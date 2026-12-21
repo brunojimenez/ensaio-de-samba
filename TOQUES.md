@@ -93,3 +93,19 @@ Se midió la sonoridad (ponderación K) de cada instrumento con su toque. El pan
 - **Pandeiro.** El dedo medio de la mano que sostiene abafa y suelta el cuero (tesis de la UDESC: https://sistemabu.udesc.br/pergamumweb/vinculos/00002e/00002e1e.pdf). En las grabaciones usadas, el grave suelto está en 136 Hz y el abafado en 232 Hz. Los toques «Abafado y suelto» y «Partido alto abafado y suelto» son propios.
 - **Conteo.** 1 tiempo = 4 cuadros. 1 vuelta = 4 tiempos = 2 compases. 1 ronda = 8 tiempos = 2 vueltas.
 - **Estrofa y refrão.** Osmianski describe discos donde el pandeiro lleva semicorcheas en la estrofa y el toque de Bira en el refrão. El largo de cada parte, los instrumentos que descansan y los cambios de volumen son propios.
+
+## Agregados del 2026-12-21 (segunda tanda)
+
+**Con fuente**
+
+- Repique de escola: toques tomados de los perfiles del «Repique 2» de BRID en samba-enredo, samba y partido alto.
+- Repique de mão, «Grabación de samba»: perfil del «Repique 1» de BRID (S1-RP1-01-SA).
+
+**Propio, sin fuente**
+
+- Toques del contrabajo.
+- Variación de cavaquinho y violão: mezcla mitades de toques parientes y cambia golpes livianos.
+- Punteos sueltos: 2 a 5 notas de la escala o del acorde, y la última siempre es del acorde.
+- Cuándo se luce la cuíca. Las frases sí salen de sus viradas.
+- Cuándo entran los platillos (al empezar 8 compases o al volver de un silencio) y el carrilhão (media vuelta antes, o al empezar).
+- Llamada corta del silencio «Total».

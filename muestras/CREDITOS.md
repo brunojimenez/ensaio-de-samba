@@ -9,12 +9,13 @@ Cortadas, filtradas y normalizadas desde la previa MP3 (Freesound) o el WAV orig
 | surdo2_*, surdo_a | [BRID](https://zenodo.org/records/14051323), pista S1-SU2-01-SA (sonido «Grabado 2» y golpe de mano o aro) | CC BY 4.0 |
 | surdo_m | [Surdo](https://freesound.org/s/527796/), gilblack1234 | CC0 |
 | tantan_* | [TanTan.wav](https://freesound.org/s/73754/), justinrobert | CC0 |
-| repique_* | [repinique-hand.flac](https://freesound.org/s/329751/), BeppeB. Es un repinique tocado con la mano, no un repique de mão | CC0 |
+| repinique_* | [repinique-hand.flac](https://freesound.org/s/329751/), BeppeB. Es un repinique tocado con la mano, no un repique de mão | CC0 |
 | cavaquinho_* | [cavaquinho.wav](https://freesound.org/s/394378/), leinad123. Cola alargada con el mismo acorde | CC0 |
 | pandeiro_* | [pandeiro A collection](https://freesound.org/s/844751/), MeanRaccoon | CC0 |
 | tamborim_* | [tamborim B collection](https://freesound.org/s/844754/), MeanRaccoon | CC0 |
 | ganza_* | [Ganza.wav](https://freesound.org/s/444344/), mattyharm | CC0 |
-| reco_* | [recoreco-texture.wav](https://freesound.org/s/219634/), andrescompovigo | CC0 |
+| repique_* | [BRID](https://zenodo.org/records/14051323), pista S1-RP1-04-VPA («Repique 1»). BRID no dice que sea repique de mão: es una deducción por el timbre y por los ritmos que toca | CC BY 4.0 |
+| reco_* | [BRID](https://zenodo.org/records/14051323), pistas S2-RR3-04-VPA (largo, estirado un tercio y emparejado) y S2-RR3-03-SE (corto) | CC BY 4.0 |
 | caixa_* | [Caixa Vazada Hit](https://freesound.org/s/531787/), Sassaby | CC0 (paquete Percussion Samples) |
 | agogo_* | [VCSL](https://github.com/sgossner/VCSL), Versilian Studios | CC0 |
 | cuica_A | [cuica sounds](https://freesound.org/s/728161/), Handhule90XD | CC0 |
@@ -24,6 +25,9 @@ Cortadas, filtradas y normalizadas desde la previa MP3 (Freesound) o el WAV orig
 
 - `violao_*.wav`: «Nylon Plucks», Freesound 833157, bangcorrupt, CC0. El número es la nota MIDI.
 - `cavaquinho_<número>.wav`: Strumstick de VCSL (Versilian Studios), CC0. Es un instrumento de cuerdas de acero parecido, no un cavaquinho.
-- `tantan_p_min.wav` y `tantan2_p_min.wav`: el tapa del repique (`repique_s_min.wav`) bajado 5 y 7 semitonos. No es un tapa de tantan grabado.
+- `tantan_p_min.wav` y `tantan2_p_min.wav`: el tapa del repinique (`repinique_s_min.wav`) bajado 5 y 7 semitonos. No es un tapa de tantan grabado.
 - `asalato_x_min.wav`: «Asalato shake 4», Freesound 761130, wasserbjorn, CC0.
 - `asalato_X.wav`: mezcla de esa misma grabación con «wood_click3_vl2» de VCSL (CC0). El choque de las bolitas no es una grabación directa.
+- `baixo_<nota>.wav`: contrabajo solista punteado, VSCO 2 CE (Versilian Studios), CC0.
+- `pratos_*.wav`: platillo suspendido, VSCO 2 CE, CC0.
+- `carrilhao_*.wav`: «36 Bar Chimes Sweep Descend Long Ring Out 01», Freesound 874688, loganzsound, CC0. Son dos trozos del mismo barrido.
