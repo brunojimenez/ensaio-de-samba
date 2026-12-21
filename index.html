@@ -626,7 +626,7 @@ const BRILLO=['pratos','carrilhao'];
 /* ---------- Idiomas: el texto en español es la clave; [portugués, inglés] ---------- */
 const DIC={
 "Cómo suena":["Como soa","How it sounds"],"Simple":["Simples","Simple"],"Avanzado":["Avançado","Advanced"],"Banda":["Banda","Band"],
-"Un loop parejo: siempre el mismo toque, sin viradas, frases, adornos ni silencios.":["Um loop reto: sempre o mesmo toque, sem viradas, frases, enfeites nem paradas.","A steady loop: always the same pattern, with no fills, phrases, ornaments or breaks."],
+"Un loop parejo de 4 acordes, uno por número: siempre el mismo toque, sin viradas, frases, adornos ni silencios.":["Um loop reto de 4 acordes, um por número: sempre o mesmo toque, sem viradas, frases, enfeites nem paradas.","A steady loop of 4 chords, one per number: always the same pattern, with no fills, phrases, ornaments or breaks."],
 "Suena como una canción que no termina: estrofa, refrão, instrumental, batucada y breque, con muchas viradas.":["Soa como uma música que não acaba: estrofe, refrão, instrumental, batucada e breque, com muitas viradas.","Sounds like a song that never ends: verse, chorus, instrumental, batucada and break, with lots of fills."],
 "Tú ajustas cada opción.":["Você ajusta cada opção.","You set each option."],
 "Cada número son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1.":["Cada número são 8 quadros. Conte 1, 2, 3, 4 e volte ao 1.","Each number is 8 squares. Count 1, 2, 3, 4 and go back to 1."],
@@ -743,7 +743,7 @@ const CORTES=[{t:[0],s:1},{t:[0],s:1},{t:[0],s:8},{t:[0,3,6],s:7},{t:[0,6,8],s:9
 const D=Object.fromEntries(I.map(d=>[d.id,d]));
 const CUA=I.find(d=>d.id==='cuica').t.length-1; /* la cuíca calla y aparece sola de vez en cuando */
 const PRE=[
-['Pagode',92,35,{surdo:0,tantan:5,repique:0,pandeiro:2,tamborim:0,ganza:0,cavaquinho:6,banjo:0,violao:1,cuica:CUA,baixo:0,pratos:0,carrilhao:0}],
+['Pagode',90,35,{surdo:0,tantan:5,repique:0,pandeiro:2,tamborim:0,ganza:0,cavaquinho:6,banjo:0,violao:1,cuica:CUA,baixo:0,pratos:0,carrilhao:0}],
 ['Partido alto',90,55,{surdo:2,tantan:5,repique:0,pandeiro:4,pandeiro2:1,reco:1,cavaquinho:3,banjo:2,palmas:0,violao:3,cuica:CUA,baixo:2,pratos:0}],
 ['Roda de samba',96,40,{surdo:1,tantan:6,repique:0,pandeiro:2,tamborim:1,cavaquinho:1,violao:0,ganza:0,reco:0,agogo:1,cuica:0,asalato:0,palmas:0}],
 ['Samba-enredo',120,95,{surdo:3,caixa:0,pratos:0,repinique:0,cavaquinho:5,tamborim:2,ganza:0,agogo:3,cuica:0}],
@@ -1171,7 +1171,7 @@ for(const a of document.querySelectorAll('.asa')){const f=a.closest('.fila');
   if(y<190)scrollBy(0,-14);else if(y>innerHeight-50)scrollBy(0,14)};
  a.onpointerup=a.onpointercancel=()=>{f.classList.remove('mueve');guarda()}}
 /* Explicación de cada opción: al pasar el mouse por el botón, o todas juntas en el botón ? */
-const AY={niv:['Cómo suena',['Un loop parejo: siempre el mismo toque, sin viradas, frases, adornos ni silencios.','Suena como una canción que no termina: estrofa, refrão, instrumental, batucada y breque, con muchas viradas.','Tú ajustas cada opción.']],vir:['Viradas',['Nadie hace viradas.','De vez en cuando alguien hace una virada.','Cada 8 compases alguien hace una virada, y a veces otro responde.','Casi siempre hay alguien haciendo una virada.','Tú eliges quién hace la virada en cada uno de los cuatro tiempos, que se repiten en orden.']],
+const AY={niv:['Cómo suena',['Un loop parejo de 4 acordes, uno por número: siempre el mismo toque, sin viradas, frases, adornos ni silencios.','Suena como una canción que no termina: estrofa, refrão, instrumental, batucada y breque, con muchas viradas.','Tú ajustas cada opción.']],vir:['Viradas',['Nadie hace viradas.','De vez en cuando alguien hace una virada.','Cada 8 compases alguien hace una virada, y a veces otro responde.','Casi siempre hay alguien haciendo una virada.','Tú eliges quién hace la virada en cada uno de los cuatro tiempos, que se repiten en orden.']],
 es:['Entradas y salidas',['Todos tocan siempre.','El surdo y el tantan no salen nunca; los demás descansan por turnos.','Cualquiera puede descansar, también el surdo y el tantan.']],
 si:['Silencios',['La banda no para.','A veces la banda corta y alguien llama la vuelta: casi siempre el repique, a veces el pandeiro, el tantan o el tamborim.','A veces todos callan casi dos compases y una llamada corta avisa la vuelta.']],
 dif:['Cambio entre rondas',['Todas las rondas suenan igual.','Cada 8 tiempos cambia el volumen y se destaca otro instrumento.','8 compases de estrofa, con menos instrumentos, y 8 de refrão con todos.','Estrofa suave que crece, y refrão fuerte con todos.']]};
@@ -1306,7 +1306,7 @@ $('real').onclick=()=>{S.real=true;S.i[S.sel].z=0;draw()};$('real2').onclick=()=
 [...$('vir').querySelectorAll('button')].forEach((b,x)=>b.onclick=()=>{S.vir=x;draw()});
 $('play').onclick=toggle;
 addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();toggle()}});
-const LEV=[{vir:0,es:0,si:0,dif:0},{vir:4,es:2,si:1,dif:3}];if(S.niv<2)Object.assign(S,LEV[S.niv]);
+const LEV=[{vir:0,es:0,si:0,dif:0,mt:0,ac:0},{vir:4,es:2,si:1,dif:3}];if(S.niv<2)Object.assign(S,LEV[S.niv]);
 [...$('niv').children].forEach((b,x)=>b.onclick=()=>{S.niv=x;if(x<2)Object.assign(S,LEV[x]);fuera=base=new Set;draw()});
 capta();idioma(LG);
 const hot=window.claude?.hot;hot?.snapshot(()=>({S:{...S,bpm:bpm0??S.bpm},mine,nm:$('nm').value}));hot?.ready?.(d=>{if(d?.S){S=ajusta(d.S);S.real??=true;mine=d.mine.map(ajusta);$('nm').value=d.nm||'';draw()}});
