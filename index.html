@@ -71,7 +71,7 @@ a{color:inherit}p{margin:6px 0;max-width:68ch;color:var(--soft)}
 #cifras{grid-column:1/-1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
 #cifras span,#cifras b{flex:1 0 auto;text-align:center;background:var(--hueco);border-radius:8px;padding:8px 9px;font-weight:600;font-size:15px;white-space:nowrap}#cifras b{flex:0 0 auto;background:none;color:var(--sol);padding-left:0}
 #cifras .ya{background:var(--sol);color:var(--tinta)}
-main[data-m="0"]:not([data-n="2"]) .adv{display:none!important}.niv{grid-column:1/-1}
+main[data-m="0"]:not([data-n="2"]) .adv{display:none!important}.niv{grid-column:1/-1;order:-2}
 /* modos: m0 Tocar, m1 Canción, m2 Entrenar */
 main[data-m="0"] :is(.m1,.m2):not(.m0),main[data-m="1"] :is(.m0,.m2):not(.m1),main[data-m="2"] :is(.m0,.m1):not(.m2),main[data-m="1"] #vir button:last-child,main[data-m="2"] :is(#solo,.mia .on){display:none!important}
 .tit{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
@@ -137,7 +137,7 @@ main[data-m="0"] :is(.m1,.m2):not(.m0),main[data-m="1"] :is(.m0,.m2):not(.m1),ma
 <section class="band"><div class="in">
 <div class="head"><div class="tit"><h1>Ensaio de samba</h1><div id="idi" role="group" aria-label="Idioma"><button data-l="pt" title="Português (Brasil)" aria-label="Português (Brasil)"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.5 27.5 10 15 17.5 2.5 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.2" fill="#002776"/></svg></button><button data-l="es" title="Español (España)" aria-label="Español (España)"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg></button><button data-l="cl" title="Español (Chile)" aria-label="Español (Chile)"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#d52b1e"/><rect width="10" height="10" fill="#0039a6"/><polygon points="5.00,2.40 5.62,4.15 7.47,4.20 6.00,5.32 6.53,7.10 5.00,6.05 3.47,7.10 4.00,5.32 2.53,4.20 4.38,4.15" fill="#fff"/></svg></button><button data-l="en" title="English" aria-label="English"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#012169"/><path d="M0 0 30 20M30 0 0 20" stroke="#fff" stroke-width="4"/><path d="M0 0 30 20M30 0 0 20" stroke="#c8102e" stroke-width="1.4"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.4"/></svg></button></div></div><div class="seg" id="modo" role="group" aria-label="Qué quieres hacer"><button>Banda</button><button>Entrenar</button><button>Canción</button></div><div class="rit"><b id="l-presets">Ritmo</b><div class="row" id="presets" role="group" aria-labelledby="l-presets"></div></div></div>
 <div class="viva">
-<div class="ctl m0 niv"><b id="l-niv">Cómo suena</b><div class="seg" id="niv" role="group" aria-labelledby="l-niv"><button>Simple</button><button>Levada loca</button><button>Avanzado</button></div></div>
+<div class="ctl m0 niv"><b id="l-niv">Cómo suena</b><div class="seg" id="niv" role="group" aria-labelledby="l-niv"><button>Simple</button><button>Levada louca</button><button>Avanzado</button></div></div>
 <div class="adv ctl m0 m1"><b id="l-vir">Viradas</b><div class="seg" id="vir" role="group" aria-labelledby="l-vir"><button>No</button><button>Pocas</button><button>Normal</button><button>Muchas</button><button>En 4 tiempos</button></div></div>
 <div class="adv ctl m0"><b id="l-es">Entradas y salidas</b><div class="seg" id="es" role="group" aria-labelledby="l-es"><button>No</button><button>Con base fija</button><button>Libres</button></div></div>
 <div class="adv ctl m0"><b id="l-si">Silencios</b><div class="seg" id="si" role="group" aria-labelledby="l-si"><button>No</button><button>Con llamada</button><button>Total</button></div></div>
@@ -625,9 +625,9 @@ const I=[
 const BRILLO=['pratos','carrilhao'];
 /* ---------- Idiomas: el texto en español es la clave; [portugués, inglés] ---------- */
 const DIC={
-"Cómo suena":["Como soa","How it sounds"],"Simple":["Simples","Simple"],"Levada loca":["Levada louca","Wild groove"],"Avanzado":["Avançado","Advanced"],"Banda":["Banda","Band"],
-"Un loop parejo: sin viradas, silencios ni cambios.":["Um loop reto: sem viradas, paradas nem mudanças.","A steady loop: no fills, breaks or changes."],
-"Todo al máximo: viradas en 4 tiempos, entradas y salidas libres, silencios con llamada y cambios entre rondas.":["Tudo no máximo: viradas em 4 tempos, entradas e saídas livres, paradas com chamada e mudanças entre rodadas.","Everything at full: fills in 4 slots, free coming in and out, breaks with a call and changes between rounds."],
+"Cómo suena":["Como soa","How it sounds"],"Simple":["Simples","Simple"],"Avanzado":["Avançado","Advanced"],"Banda":["Banda","Band"],
+"Un loop parejo: siempre el mismo toque, sin viradas, frases, adornos ni silencios.":["Um loop reto: sempre o mesmo toque, sem viradas, frases, enfeites nem paradas.","A steady loop: always the same pattern, with no fills, phrases, ornaments or breaks."],
+"Suena como una canción que no termina: estrofa, refrão, instrumental, batucada y breque, con muchas viradas.":["Soa como uma música que não acaba: estrofe, refrão, instrumental, batucada e breque, com muitas viradas.","Sounds like a song that never ends: verse, chorus, instrumental, batucada and break, with lots of fills."],
 "Tú ajustas cada opción.":["Você ajusta cada opção.","You set each option."],
 "Cada número son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1.":["Cada número são 8 quadros. Conte 1, 2, 3, 4 e volte ao 1.","Each number is 8 squares. Count 1, 2, 3, 4 and go back to 1."],
 "Para contar: cada número de arriba son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1. Los números rosados avisan una virada o un silencio.":["Para contar: cada número de cima são 8 quadros. Conte 1, 2, 3, 4 e volte ao 1. Os números cor-de-rosa avisam uma virada ou uma parada.","To count: each number at the top is 8 squares. Count 1, 2, 3, 4 and go back to 1. Pink numbers warn of a fill or a break."],
@@ -868,10 +868,10 @@ function clic(t,am=1){for(const [f,a] of [[1750,.5],[2600,.25]]){const o=C.creat
 let ciclo=0,cadena=0,V=null,ultimo=null,usada={},fuera=new Set,F={},corte=null;
 /* ---------- Armonía y frases ---------- */
 const mod=x=>(x%12+12)%12,vueltaDe=c=>{
- if(S.modo===1&&donde(c).fin){const {o,m}=tonal(c);return [[o,m?'m':'M']]}
+ if(enCan()&&donde(c).fin){const {o,m}=tonal(c);return [[o,m?'m':'M']]}
  if(!S.mt||S.modo===2){const q=SEC[S.ac]?.[1]||SEC[0][1];return q[(c%q.length+q.length)%q.length]}
  if(CAC.has(c))return CAC.get(c);
- const x=tonal(c),y=tonal(c+1),me=!!SEC[S.ac][2],q=SEC[x.m===me?S.ac:x.m?7:0][1],j=S.modo===1?donde(c).j:(c>>4)*8+c%8;
+ const x=tonal(c),y=tonal(c+1),me=!!SEC[S.ac][2],q=SEC[x.m===me?S.ac:x.m?7:0][1],j=enCan()?donde(c).j:(c>>4)*8+c%8;
  let v=q[j%q.length].map(([r,t])=>[mod(r+x.o),t,x]);if(y.o!==x.o||y.m!==x.m)v=[v[0],[mod(y.o+7),'7',y]];
  CAC.set(c,v);return v};
 /* Cambio de tono. o: semitonos desde el tono elegido; m: menor. Cambia cada 8 vueltas (16 compases) y vuelve. La media vuelta anterior toca la dominante del tono que viene.
@@ -879,7 +879,7 @@ const mod=x=>(x%12+12)%12,vueltaDe=c=>{
 const CAC=new Map,OTRO=[null,[5,true],[9,true],[2]];
 function tonal(c){
  const me=!!SEC[S.ac][2],t=S.mt;let si=false;
- if(t&&S.modo===1){let w=donde(c);for(;w.fin;)w=donde(--c);si=t===3?w.k>=S.can.p.length/2:w.t===1}else if(t&&!S.modo)si=(c>>3)%2===1;
+ if(t&&enCan()){let w=donde(c);for(;w.fin;)w=donde(--c);si=t===3?w.k>=CAN().p.length/2:w.t===1}else if(t&&!S.modo)si=(c>>3)%2===1;
  return !si?{o:0,m:me}:t===2&&me?{o:3,m:false}:{o:OTRO[t][0],m:OTRO[t][1]??me}}
 /* La última semicorchea antes de cada cambio ya toca el acorde que viene */
 const acordeEn=(c,x)=>{if(x>14)return vueltaDe(c+1)[0];const q=vueltaDe(c);return q[1]&&x>6?q[1]:q[0]};
@@ -951,9 +951,11 @@ function ronda(c){
 const nivel=(id,c,x)=>{const v=NV[id],l=F[id]?.luz||1;return l*(v?NV.r?v[0]+(v[1]-v[0])*((c%2)*16+x)/32:v[0]:1)};
 /* ---------- Canción ---------- */
 let parte=null,golpe=false,acaba=0;
-const largo=()=>S.can.p.reduce((a,x)=>a+x[1]/2,0);
+/* Levada louca: en Banda suena como una canción sin fin (estrofa, refrão, instrumental, batucada y breque) */
+const LOCA={p:[[1,8],[2,8],[1,8],[2,8],[3,8],[2,8],[4,8],[5,2],[2,8]],rep:true},enCan=()=>S.modo===1||!S.modo&&S.niv===1,CAN=()=>S.modo===1?S.can:LOCA;
+const largo=()=>CAN().p.reduce((a,x)=>a+x[1]/2,0);
 /* Dónde va la vuelta c: k parte, j vuelta dentro de la parte, n vueltas de la parte, t tipo, s tipo que sigue. fin: el golpe que cierra */
-function donde(c){const {p,rep}=S.can,T=largo(),cierra=!rep||p.at(-1)[0]===6;let x=rep?c%(T+cierra):c;if(x>=T)return {fin:true};
+function donde(c){const {p,rep}=CAN(),T=largo(),cierra=!rep||p.at(-1)[0]===6;let x=rep?c%(T+cierra):c;if(x>=T)return {fin:true};
  for(let k=0;k<p.length;k++){const n=p[k][1]/2;if(x<n)return {k,j:x,n,t:p[k][0],s:p[k+1]?.[0]};x-=n}}
 const ENTRAN=['cavaquinho','pandeiro','violao','tantan','surdo','banjo','repique','caixa','ganza','baixo'];
 function arreglo(w){
@@ -989,7 +991,7 @@ function entrena(c){
  E={...E,f:fs[x],sig:fs[(x+1)%fs.length]};const m=E.m[j%e.l];F={[e.id]:{p:m.p,n:m.n},_c:m.c};if(m.m!==undefined)F._m=m.m}
 /* Vueltas en que ya se sabe que habrá virada o silencio */
 function anuncia(c){if(S.modo===2)return '';
- if(S.modo===1){const w=donde(c),n=FRASE[S.vir===4?2:S.vir];return w.fin?'':w.t===5?'silencio':w.j===w.n-1&&w.s!==5||n&&w.j%n===n-1?'virada':''}
+ if(enCan()){const w=donde(c),n=FRASE[S.vir===4?2:S.vir];return w.fin?'':w.t===5?'silencio':w.j===w.n-1&&w.s!==5||n&&w.j%n===n-1?'virada':''}
  const n=S.vir;if(!n)return '';if(n===4){const l=S.tl||1,id=S.t4[(c/l|0)%4];return c%l!==l-1||!id||D[id]&&!audible(id)?'':id==='!'?'silencio':'virada'}
  return c%FRASE[n]===FRASE[n]-1||S.dif>1&&c%4===3?'virada':''}
 function relevo(c){
@@ -1005,7 +1007,7 @@ function relevo(c){
  while(on.length-f.size<2&&f.size)f.delete(azar([...f]));
  base=f}
 const FRASE=[0,8,4,2],RESP=[0,.25,.4,.55];
-let tiempo=-1,parada=false;
+let tiempo=-1,parada=false,FIJO='';
 /* Silencios: cada 16 compases, a veces, todos tocan el primer golpe y callan una vuelta. si=1: el repique (o el tamborim) llama la vuelta; si=2: callan casi toda la vuelta y la llamada es corta */
 function turno(){
  if(S.modo===2){entrena(ciclo++);return}
@@ -1013,7 +1015,8 @@ function turno(){
  if(w?.fin){golpe=parada=true;V=null;corte={t:[0],s:16};F=S.i.pratos.on?{pratos:{p:'P...............',r:'¡Brilla!'}}:{};return}
  if(w)parada=w.t===5;else if(S.si&&!solo&&c%8===7&&Math.random()<.6)parada=true;
  if(parada)llamada(c);
- F={};const q=I.filter(d=>d.ac&&V?.id!==d.id&&!parada&&audible(d.id)&&!fuera.has(d.id)&&S.i[d.id].k>=0&&Math.random()<(w?.t===3&&d.id!=='violao'?1:d.t[S.i[d.id].k][2]||0)),hay=()=>V?.m||Object.values(F).some(f=>f.r);
+ if(!S.modo&&!S.niv){F={_c:FIJO||(FIJO=azar(FC)+azar(FC))};return}
+ F={};const q=I.filter(d=>d.ac&&V?.id!==d.id&&!parada&&audible(d.id)&&!fuera.has(d.id)&&S.i[d.id].k>=0&&Math.random()<(w?.t===3&&!['violao','baixo'].includes(d.id)?1:d.t[S.i[d.id].k][2]||0)),hay=()=>V?.m||Object.values(F).some(f=>f.r);
  if(w?.t===3)q.sort(()=>Math.random()-.5);
  for(const d of q)if(!Object.keys(F).length||d.t[S.i[d.id].k][2]===1)F[d.id]={...frase(d.id,c),r:d.id==='violao'?'Baixaria':'Frase'};
  {const n=Math.random();VZ.lo=!S.i.violao.va?50:azar([50,50,52,55,57]);const a=VZ.alto||74+n*4;VZ.alto=!S.i.cavaquinho.va||n<.25?0:Math.max(68,Math.min(82,a+(Math.random()-.5)*8))}
@@ -1051,8 +1054,8 @@ function llamada(c){
   const g=[...v.p.slice(8)].filter(z=>z!=='.').length;if(g>=(corta?3:4)&&v.p!==ultimaLlamada)break}
  ultimaLlamada=v.p;V={id,...v};ultimo=id;cadena=3}
 function eligeVirada(){
- const n=S.modo===1&&S.vir===4?2:S.vir,sigue=V&&cadena<3&&Math.random()<RESP[n],c=ciclo++;
- parte=S.modo===1?donde(c):null;if(parte)arreglo(parte);else{relevo(c);ronda(c)}tiempo=-1;
+ const n=enCan()&&S.vir===4?2:S.vir,sigue=V&&cadena<3&&Math.random()<RESP[n],c=ciclo++;
+ parte=enCan()?donde(c):null;if(parte)arreglo(parte);else{relevo(c);ronda(c)}tiempo=-1;
  if(n===4){ /* cuatro tiempos: cada uno dura S.tl vueltas y su virada cae en la última; '' descansa, '*' al azar */
   const l=S.tl||1,id=(tiempo=(c/l|0)%4,S.t4[tiempo]);V=null;
   if(c%l!==l-1||!id)return;
@@ -1089,7 +1092,7 @@ function tick(){
    if(c!=='.'){hit(id,c,Math.max(C.currentTime,t+(Math.random()-.5)*.005),G[id],(V?.id===id&&v?1.2:1)*nivel(id,ciclo-1,step),ac,vv?.m?.[step]);if(audible(id))hits.push(id)}}
   if(cuerpo(F)[step]==='t'&&!parada&&V?.id!=='tantan'&&!fuera.has('tantan')&&!(calladoYo&&S.ent.id==='tantan')){hit('tantan','t',Math.max(C.currentTime,t+(Math.random()-.5)*.006),G.tantan,1.4*nivel('tantan',ciclo-1,step));if(audible('tantan')&&!hits.includes('tantan'))hits.push('tantan')}
   Q.push([t,step,hits,V,fuera,tiempo,parada,ac,F,ciclo-1,seccion,parte,S.modo===2?E:null,S.bpm]);if(pulso()&&step%4===0)clic(t,step?.45:.8);
-  if(golpe&&!step&&!S.can.rep)acaba=t+2.6;next+=d;step=(step+1)%16}}
+  if(golpe&&!step&&!CAN().rep)acaba=t+2.6;next+=d;step=(step+1)%16}}
 function toggle(){
  init();C.resume();playing=!playing;$('play').textContent=tr(playing?'Parar':'Tocar');
  clearInterval(timer);Q=[];acaba=0;E=parte=null;golpe=false;
@@ -1129,7 +1132,7 @@ function fase(e){const f=$('fase');f.dataset.f=e?e.f:'';const t=e?tr(FA[e.f]):tr
 let ultC=0;
 const nombreTono=n=>(LG==='pt'?PTBR:LG==='en'?NOTAS:ENES)[mod(n)],tonoDe=(o,m)=>m?tr('{0} menor',nombreTono(2+S.tono+o)):nombreTono(2+S.tono+o);
 function cifras(c,x=-1){
- let a=0,n=SEC[S.ac][1].length;if(S.mt){if(S.modo===1){const w=donde(c);if(w.fin)return;a=c-w.j;n=w.n}else{a=c-c%8;n=8}}
+ let a=0,n=SEC[S.ac][1].length;if(S.mt){if(enCan()){const w=donde(c);if(w.fin)return;a=c-w.j;n=w.n}else{a=c-c%8;n=8}}
  const t=S.mt?tonal(a):null,v=Array.from({length:n},(_,k)=>vueltaDe(a+k).map(cifra).join(' ')),k=v.join('|')+(t?tonoDe(t.o,t.m):''),el=$('cifras');
  if(el.dataset.c!==k){el.dataset.c=k;el.innerHTML=(t?`<b>${tonoDe(t.o,t.m)}</b>`:'')+v.map(z=>`<span>${z}</span>`).join('')}
  const y=x<0?-1:S.mt?x-a:x%n;[...el.querySelectorAll('span')].forEach((b,k)=>{const s=k===y;if(s&&!b.classList.contains('ya')&&el.scrollWidth>el.clientWidth)el.scrollLeft=b.offsetLeft-el.offsetLeft-60;b.classList.toggle('ya',s)})}
@@ -1168,7 +1171,7 @@ for(const a of document.querySelectorAll('.asa')){const f=a.closest('.fila');
   if(y<190)scrollBy(0,-14);else if(y>innerHeight-50)scrollBy(0,14)};
  a.onpointerup=a.onpointercancel=()=>{f.classList.remove('mueve');guarda()}}
 /* Explicación de cada opción: al pasar el mouse por el botón, o todas juntas en el botón ? */
-const AY={niv:['Cómo suena',['Un loop parejo: sin viradas, silencios ni cambios.','Todo al máximo: viradas en 4 tiempos, entradas y salidas libres, silencios con llamada y cambios entre rondas.','Tú ajustas cada opción.']],vir:['Viradas',['Nadie hace viradas.','De vez en cuando alguien hace una virada.','Cada 8 compases alguien hace una virada, y a veces otro responde.','Casi siempre hay alguien haciendo una virada.','Tú eliges quién hace la virada en cada uno de los cuatro tiempos, que se repiten en orden.']],
+const AY={niv:['Cómo suena',['Un loop parejo: siempre el mismo toque, sin viradas, frases, adornos ni silencios.','Suena como una canción que no termina: estrofa, refrão, instrumental, batucada y breque, con muchas viradas.','Tú ajustas cada opción.']],vir:['Viradas',['Nadie hace viradas.','De vez en cuando alguien hace una virada.','Cada 8 compases alguien hace una virada, y a veces otro responde.','Casi siempre hay alguien haciendo una virada.','Tú eliges quién hace la virada en cada uno de los cuatro tiempos, que se repiten en orden.']],
 es:['Entradas y salidas',['Todos tocan siempre.','El surdo y el tantan no salen nunca; los demás descansan por turnos.','Cualquiera puede descansar, también el surdo y el tantan.']],
 si:['Silencios',['La banda no para.','A veces la banda corta y alguien llama la vuelta: casi siempre el repique, a veces el pandeiro, el tantan o el tamborim.','A veces todos callan casi dos compases y una llamada corta avisa la vuelta.']],
 dif:['Cambio entre rondas',['Todas las rondas suenan igual.','Cada 8 tiempos cambia el volumen y se destaca otro instrumento.','8 compases de estrofa, con menos instrumentos, y 8 de refrão con todos.','Estrofa suave que crece, y refrão fuerte con todos.']]};
