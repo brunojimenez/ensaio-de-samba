@@ -71,6 +71,7 @@ a{color:inherit}p{margin:6px 0;max-width:68ch;color:var(--soft)}
 #cifras{grid-column:1/-1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
 #cifras span,#cifras b{flex:1 0 auto;text-align:center;background:var(--hueco);border-radius:8px;padding:8px 9px;font-weight:600;font-size:15px;white-space:nowrap}#cifras b{flex:0 0 auto;background:none;color:var(--sol);padding-left:0}
 #cifras .ya{background:var(--sol);color:var(--tinta)}
+main[data-m="0"]:not([data-n="2"]) .adv{display:none!important}.niv{grid-column:1/-1}
 /* modos: m0 Tocar, m1 Canción, m2 Entrenar */
 main[data-m="0"] :is(.m1,.m2):not(.m0),main[data-m="1"] :is(.m0,.m2):not(.m1),main[data-m="2"] :is(.m0,.m1):not(.m2),main[data-m="1"] #vir button:last-child,main[data-m="2"] :is(#solo,.mia .on){display:none!important}
 .tit{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
@@ -134,13 +135,14 @@ main[data-m="0"] :is(.m1,.m2):not(.m0),main[data-m="1"] :is(.m0,.m2):not(.m1),ma
 </div><div class="in"><p id="cuI"></p></div><div id="grab" class="in row" hidden><span id="grabT" role="status"></span><button id="baja">Guardar MP3</button><button id="bota">Descartar</button></div><div id="cu" aria-hidden="true"></div></header>
 <main data-m="0">
 <section class="band"><div class="in">
-<div class="head"><div class="tit"><h1>Ensaio de samba</h1><div id="idi" role="group" aria-label="Idioma"><button data-l="pt" title="Português (Brasil)" aria-label="Português (Brasil)"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.5 27.5 10 15 17.5 2.5 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.2" fill="#002776"/></svg></button><button data-l="es" title="Español (España)" aria-label="Español (España)"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg></button><button data-l="cl" title="Español (Chile)" aria-label="Español (Chile)"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#d52b1e"/><rect width="10" height="10" fill="#0039a6"/><polygon points="5.00,2.40 5.62,4.15 7.47,4.20 6.00,5.32 6.53,7.10 5.00,6.05 3.47,7.10 4.00,5.32 2.53,4.20 4.38,4.15" fill="#fff"/></svg></button><button data-l="en" title="English" aria-label="English"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#012169"/><path d="M0 0 30 20M30 0 0 20" stroke="#fff" stroke-width="4"/><path d="M0 0 30 20M30 0 0 20" stroke="#c8102e" stroke-width="1.4"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.4"/></svg></button></div></div><div class="seg" id="modo" role="group" aria-label="Qué quieres hacer"><button>Tocar</button><button>Entrenar</button><button>Canción</button></div><div class="rit"><b id="l-presets">Ritmo</b><div class="row" id="presets" role="group" aria-labelledby="l-presets"></div></div></div>
+<div class="head"><div class="tit"><h1>Ensaio de samba</h1><div id="idi" role="group" aria-label="Idioma"><button data-l="pt" title="Português (Brasil)" aria-label="Português (Brasil)"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.5 27.5 10 15 17.5 2.5 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.2" fill="#002776"/></svg></button><button data-l="es" title="Español (España)" aria-label="Español (España)"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg></button><button data-l="cl" title="Español (Chile)" aria-label="Español (Chile)"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#d52b1e"/><rect width="10" height="10" fill="#0039a6"/><polygon points="5.00,2.40 5.62,4.15 7.47,4.20 6.00,5.32 6.53,7.10 5.00,6.05 3.47,7.10 4.00,5.32 2.53,4.20 4.38,4.15" fill="#fff"/></svg></button><button data-l="en" title="English" aria-label="English"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#012169"/><path d="M0 0 30 20M30 0 0 20" stroke="#fff" stroke-width="4"/><path d="M0 0 30 20M30 0 0 20" stroke="#c8102e" stroke-width="1.4"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.4"/></svg></button></div></div><div class="seg" id="modo" role="group" aria-label="Qué quieres hacer"><button>Banda</button><button>Entrenar</button><button>Canción</button></div><div class="rit"><b id="l-presets">Ritmo</b><div class="row" id="presets" role="group" aria-labelledby="l-presets"></div></div></div>
 <div class="viva">
-<div class="ctl m0 m1"><b id="l-vir">Viradas</b><div class="seg" id="vir" role="group" aria-labelledby="l-vir"><button>No</button><button>Pocas</button><button>Normal</button><button>Muchas</button><button>En 4 tiempos</button></div></div>
-<div class="ctl m0"><b id="l-es">Entradas y salidas</b><div class="seg" id="es" role="group" aria-labelledby="l-es"><button>No</button><button>Con base fija</button><button>Libres</button></div></div>
-<div class="ctl m0"><b id="l-si">Silencios</b><div class="seg" id="si" role="group" aria-labelledby="l-si"><button>No</button><button>Con llamada</button><button>Total</button></div></div>
-<div class="ctl m0"><b id="l-dif">Cambio entre rondas</b><div class="seg" id="dif" role="group" aria-labelledby="l-dif"><button>No</button><button>Volumen</button><button>Estrofa y refrão</button><button>Los dos</button></div></div>
-<div id="t4" class="m0" hidden></div>
+<div class="ctl m0 niv"><b id="l-niv">Cómo suena</b><div class="seg" id="niv" role="group" aria-labelledby="l-niv"><button>Simple</button><button>Levada loca</button><button>Avanzado</button></div></div>
+<div class="adv ctl m0 m1"><b id="l-vir">Viradas</b><div class="seg" id="vir" role="group" aria-labelledby="l-vir"><button>No</button><button>Pocas</button><button>Normal</button><button>Muchas</button><button>En 4 tiempos</button></div></div>
+<div class="adv ctl m0"><b id="l-es">Entradas y salidas</b><div class="seg" id="es" role="group" aria-labelledby="l-es"><button>No</button><button>Con base fija</button><button>Libres</button></div></div>
+<div class="adv ctl m0"><b id="l-si">Silencios</b><div class="seg" id="si" role="group" aria-labelledby="l-si"><button>No</button><button>Con llamada</button><button>Total</button></div></div>
+<div class="adv ctl m0"><b id="l-dif">Cambio entre rondas</b><div class="seg" id="dif" role="group" aria-labelledby="l-dif"><button>No</button><button>Volumen</button><button>Estrofa y refrão</button><button>Los dos</button></div></div>
+<div id="t4" class="adv m0" hidden></div>
 <div id="can" class="m1"><div class="row"><b>Modelos</b><span class="row" id="paM"></span><button id="paR" aria-pressed="false">Repetir al terminar</button><span id="paD"></span></div><ol id="paL" aria-label="Partes"></ol><div class="row"><b>Agregar parte</b><span class="row" id="paA"></span></div></div>
 <div id="ent" class="m2"><div class="op"><label>Instrumento<select id="eI"></select></label><label id="eKL">Toque<select id="eK"></select></label></div>
 <div class="op"><b id="l-eQ">Qué practicar</b><div class="seg" id="eQ" role="group" aria-labelledby="l-eQ"><button>El toque</button><button>Viradas</button><button>De todo</button></div></div>
@@ -148,7 +150,7 @@ main[data-m="0"] :is(.m1,.m2):not(.m0),main[data-m="1"] :is(.m0,.m2):not(.m1),ma
 <div class="op"><b id="l-eL">Largo del turno</b><div class="seg" id="eL" role="group" aria-labelledby="l-eL"><button></button><button></button><button></button></div></div>
 <div class="op"><b id="l-eA">Acompaña</b><div class="seg" id="eA" role="group" aria-labelledby="l-eA"><button>El pulso</button><button>El surdo</button><button>El tantan</button><button>La banda</button></div></div>
 <div class="op"><b id="l-eB">Cambio de tempo</b><div class="seg" id="eB" role="group" aria-labelledby="l-eB"><button>Fijo</button><button>+2 BPM</button><button>+5 BPM</button><button>Sorpresa</button></div><div class="row" id="eM"><span>cada</span><select id="eR" aria-label="Cada cuántas rondas"></select><span>hasta</span><select id="eX" aria-label="Tempo máximo"></select></div></div></div>
-<div id="arm" class="m0 m1"><label>Tono<select id="tono"></select></label><label>Cambio de tono<select id="mt"></select></label><label>Acordes<select id="ac"></select></label><div id="cifras" aria-label="Secuencia de acordes"></div></div>
+<div id="arm" class="adv m0 m1"><label>Tono<select id="tono"></select></label><label>Cambio de tono<select id="mt"></select></label><label>Acordes<select id="ac"></select></label><div id="cifras" aria-label="Secuencia de acordes"></div></div>
 <button id="duda" aria-expanded="false" aria-controls="ayuda" aria-label="Qué hace cada opción" title="Qué hace cada opción">?</button>
 <div id="ayuda" hidden></div>
 </div>
@@ -623,6 +625,10 @@ const I=[
 const BRILLO=['pratos','carrilhao'];
 /* ---------- Idiomas: el texto en español es la clave; [portugués, inglés] ---------- */
 const DIC={
+"Cómo suena":["Como soa","How it sounds"],"Simple":["Simples","Simple"],"Levada loca":["Levada louca","Wild groove"],"Avanzado":["Avançado","Advanced"],"Banda":["Banda","Band"],
+"Un loop parejo: sin viradas, silencios ni cambios.":["Um loop reto: sem viradas, paradas nem mudanças.","A steady loop: no fills, breaks or changes."],
+"Todo al máximo: viradas en 4 tiempos, entradas y salidas libres, silencios con llamada y cambios entre rondas.":["Tudo no máximo: viradas em 4 tempos, entradas e saídas livres, paradas com chamada e mudanças entre rodadas.","Everything at full: fills in 4 slots, free coming in and out, breaks with a call and changes between rounds."],
+"Tú ajustas cada opción.":["Você ajusta cada opção.","You set each option."],
 "Cada número son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1.":["Cada número são 8 quadros. Conte 1, 2, 3, 4 e volte ao 1.","Each number is 8 squares. Count 1, 2, 3, 4 and go back to 1."],
 "Para contar: cada número de arriba son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1. Los números rosados avisan una virada o un silencio.":["Para contar: cada número de cima são 8 quadros. Conte 1, 2, 3, 4 e volte ao 1. Os números cor-de-rosa avisam uma virada ou uma parada.","To count: each number at the top is 8 squares. Count 1, 2, 3, 4 and go back to 1. Pink numbers warn of a fill or a break."],
 "{0} del 1 al 4":["{0} do 1 ao 4","{0} from 1 to 4"],
@@ -750,7 +756,7 @@ const COMP=[2,4,8,16,24,32];
 const ENT={id:'pandeiro',q:0,tu:0,l:2,a:1,b:0,r:4,mx:120};
 /* El pagode se toca con pandeiro de nylon: ese ritmo parte con ese sonido */
 const NAILON=id=>id==='pandeiro'||id==='pandeiro2';
-const preset=([name,bpm,sw,on],old)=>({ver:8,mt:old?.mt??0,modo:old?.modo??0,cu:old?.cu??0,can:old?.can??{p:MODELO[0][1].map(x=>[...x]),rep:false},ent:old?.ent??{...ENT},dif:old?.dif??0,ac:old?.ac??8,gr:old?.gr??5,tono:old?.tono??0,name,bpm,sw,vir:old?.vir??0,t4:old?.t4??['repique','tantan','','pandeiro'],tl:old?.tl??1,gp:old?.gp??0,gv:old?.gv??80,real:old?.real??true,es:old?.es??0,si:old?.si??0,ord:old?.ord??null,sel:old?.sel??null,i:Object.fromEntries(I.map(d=>[d.id,{on:d.id in on,k:on[d.id]??d.k??0,v:old?.i[d.id]?.v??d.v,p:old?.i[d.id]?.p??d.p??0,c:old?.i[d.id]?.c??null,z:NAILON(d.id)?+(name==='Pagode'):old?.i[d.id]?.z??0}]))});
+const preset=([name,bpm,sw,on],old)=>({ver:8,mt:old?.mt??0,modo:old?.modo??0,cu:old?.cu??0,can:old?.can??{p:MODELO[0][1].map(x=>[...x]),rep:false},ent:old?.ent??{...ENT},dif:old?.dif??0,niv:old?.niv??1,ac:old?.ac??8,gr:old?.gr??5,tono:old?.tono??0,name,bpm,sw,vir:old?.vir??0,t4:old?.t4??['repique','tantan','','pandeiro'],tl:old?.tl??1,gp:old?.gp??0,gv:old?.gv??80,real:old?.real??true,es:old?.es??0,si:old?.si??0,ord:old?.ord??null,sel:old?.sel??null,i:Object.fromEntries(I.map(d=>[d.id,{on:d.id in on,k:on[d.id]??d.k??0,v:old?.i[d.id]?.v??d.v,p:old?.i[d.id]?.p??d.p??0,c:old?.i[d.id]?.c??null,z:NAILON(d.id)?+(name==='Pagode'):old?.i[d.id]?.z??0}]))});
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 let S=preset(PRE[0]);S=load('roda1')||S;S.real??=true;let mine=load('roda1p')||[],solo=null;
 /* Los toques cambiaron: los presets de fábrica guardados se vuelven a armar y los propios quedan dentro de rango */
@@ -775,7 +781,7 @@ const ENSAYA=['pandeiro','tantan','repique',...I.map(d=>d.id).filter(id=>VIR[id]
 const ajusta=s=>{s=migra(s);const n=(k,a,b,d)=>{const v=Number(s[k]);s[k]=s[k]!=null&&v>=a&&v<=b?v:d};
  for(const q of [['ac',0,SEC.length-1,8],['tono',-6,5,0],['vir',0,4,0],['es',0,2,0],['si',0,2,0],['dif',0,3,0],['bpm',50,160,92],['sw',0,100,35],['gp',-12,12,0],['gv',0,100,80],['gr',0,12,5]])n(...q);
  s.ac=Math.round(s.ac);s.real??=true;if(![1,2,4].includes(s.tl))s.tl=1;if(!Array.isArray(s.t4)||s.t4.length!==4)s.t4=['repique','tantan','','pandeiro'];
- s.modo=[0,1,2].includes(s.modo)?s.modo:0;s.cu=s.cu===true?1:[0,1,2].includes(s.cu)?s.cu:0;s.mt=[0,1,2,3].includes(s.mt)?s.mt:0;{const p=(Array.isArray(s.can?.p)?s.can.p:[]).filter(x=>Array.isArray(x)&&PN[x[0]]&&COMP.includes(x[1])).slice(0,40);s.can={p:p.length?p.map(x=>[...x]):MODELO[0][1].map(x=>[...x]),rep:!!s.can?.rep}}
+ s.modo=[0,1,2].includes(s.modo)?s.modo:0;s.niv=[0,1,2].includes(s.niv)?s.niv:2;s.cu=s.cu===true?1:[0,1,2].includes(s.cu)?s.cu:0;s.mt=[0,1,2,3].includes(s.mt)?s.mt:0;{const p=(Array.isArray(s.can?.p)?s.can.p:[]).filter(x=>Array.isArray(x)&&PN[x[0]]&&COMP.includes(x[1])).slice(0,40);s.can={p:p.length?p.map(x=>[...x]):MODELO[0][1].map(x=>[...x]),rep:!!s.can?.rep}}
  {const e={...ENT,...s.ent},v=(k,a)=>{if(!a.includes(e[k]))e[k]=ENT[k]};v('id',ENSAYA);v('q',[0,1,2]);v('tu',[0,1,2]);v('l',[1,2,4]);v('a',[0,1,2,3]);v('b',[0,1,2,3]);v('r',[2,4,8]);if(!(e.mx>=60&&e.mx<=160))e.mx=ENT.mx;s.ent=e}
  for(const d of I){const i=s.i[d.id]??={on:false,k:0,v:d.v,p:0,c:null,z:0};i.v??=d.v;if(d.ac&&![0,1,2].includes(i.va))i.va=1;i.p??=0;if(!(i.k<d.t.length)||i.k<0&&i.c?.length!==16)i.k=0}
  return s};
@@ -1162,7 +1168,7 @@ for(const a of document.querySelectorAll('.asa')){const f=a.closest('.fila');
   if(y<190)scrollBy(0,-14);else if(y>innerHeight-50)scrollBy(0,14)};
  a.onpointerup=a.onpointercancel=()=>{f.classList.remove('mueve');guarda()}}
 /* Explicación de cada opción: al pasar el mouse por el botón, o todas juntas en el botón ? */
-const AY={vir:['Viradas',['Nadie hace viradas.','De vez en cuando alguien hace una virada.','Cada 8 compases alguien hace una virada, y a veces otro responde.','Casi siempre hay alguien haciendo una virada.','Tú eliges quién hace la virada en cada uno de los cuatro tiempos, que se repiten en orden.']],
+const AY={niv:['Cómo suena',['Un loop parejo: sin viradas, silencios ni cambios.','Todo al máximo: viradas en 4 tiempos, entradas y salidas libres, silencios con llamada y cambios entre rondas.','Tú ajustas cada opción.']],vir:['Viradas',['Nadie hace viradas.','De vez en cuando alguien hace una virada.','Cada 8 compases alguien hace una virada, y a veces otro responde.','Casi siempre hay alguien haciendo una virada.','Tú eliges quién hace la virada en cada uno de los cuatro tiempos, que se repiten en orden.']],
 es:['Entradas y salidas',['Todos tocan siempre.','El surdo y el tantan no salen nunca; los demás descansan por turnos.','Cualquiera puede descansar, también el surdo y el tantan.']],
 si:['Silencios',['La banda no para.','A veces la banda corta y alguien llama la vuelta: casi siempre el repique, a veces el pandeiro, el tantan o el tamborim.','A veces todos callan casi dos compases y una llamada corta avisa la vuelta.']],
 dif:['Cambio entre rondas',['Todas las rondas suenan igual.','Cada 8 tiempos cambia el volumen y se destaca otro instrumento.','8 compases de estrofa, con menos instrumentos, y 8 de refrão con todos.','Estrofa suave que crece, y refrão fuerte con todos.']]};
@@ -1207,7 +1213,7 @@ function draw(){
 const DE=a=>`${a/60|0}:${String(Math.floor(a%60)).padStart(2,'0')}`,opt=(v,t)=>`<option value="${v}">${t}</option>`;
 let canD='';
 function dibujaModo(){
- document.querySelector('main').dataset.m=S.modo;[...$('modo').children].forEach((b,x)=>b.setAttribute('aria-pressed',S.modo===[0,2,1][x]));
+ document.querySelector('main').dataset.m=S.modo;document.querySelector('main').dataset.n=S.niv;[...$('niv').children].forEach((b,x)=>b.setAttribute('aria-pressed',S.niv===x));[...$('modo').children].forEach((b,x)=>b.setAttribute('aria-pressed',S.modo===[0,2,1][x]));
  for(const {id} of I){const r=$('r-'+id);r.hidden=S.modo===2&&!audible(id);r.classList.toggle('mia',S.modo===2&&id===S.ent.id)}
  const {p,rep}=S.can,k=JSON.stringify(p)+LG+CL;$('paR').setAttribute('aria-pressed',rep);$('paD').textContent=tr('Dura {0}',DE(largo()*240/S.bpm));
  if(k!==canD){canD=k;$('paL').innerHTML=p.map(([t,n],x)=>`<li title="${tr(PD[t])}"><b>${tr(PN[t])}</b><select aria-label="${tr('Compases de la parte {0}',x+1)}">${(t===5?[2,4]:COMP).map(c=>opt(c,tr('{0} compases',c))).join('')}</select><div><button data-a="-1" aria-label="${tr('Mover antes')}"${x?'':' disabled'}>◀</button><button data-a="1" aria-label="${tr('Mover después')}"${x<p.length-1?'':' disabled'}>▶</button><button data-a="0" aria-label="${tr('Quitar')}"${p.length>1?'':' disabled'}>✕</button></div></li>`).join('');
@@ -1297,6 +1303,8 @@ $('real').onclick=()=>{S.real=true;S.i[S.sel].z=0;draw()};$('real2').onclick=()=
 [...$('vir').querySelectorAll('button')].forEach((b,x)=>b.onclick=()=>{S.vir=x;draw()});
 $('play').onclick=toggle;
 addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();toggle()}});
+const LEV=[{vir:0,es:0,si:0,dif:0},{vir:4,es:2,si:1,dif:3}];if(S.niv<2)Object.assign(S,LEV[S.niv]);
+[...$('niv').children].forEach((b,x)=>b.onclick=()=>{S.niv=x;if(x<2)Object.assign(S,LEV[x]);fuera=base=new Set;draw()});
 capta();idioma(LG);
 const hot=window.claude?.hot;hot?.snapshot(()=>({S:{...S,bpm:bpm0??S.bpm},mine,nm:$('nm').value}));hot?.ready?.(d=>{if(d?.S){S=ajusta(d.S);S.real??=true;mine=d.mine.map(ajusta);$('nm').value=d.nm||'';draw()}});
 }
