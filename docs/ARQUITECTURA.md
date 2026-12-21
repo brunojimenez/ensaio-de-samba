@@ -190,15 +190,17 @@ sequenceDiagram
 
 Cada paso deja la app funcionando y se puede subir por separado.
 
-1. **Red de seguridad.** Agregar la prueba de huella (ya existe como script) a `pruebas/`. Agregar un RNG con semilla, aún sin cambiar el sonido.
-2. **Vite sin cambiar código.** Mover el script a `src/main.js` y las muestras a `public/`. La app suena igual.
-3. **Sacar el núcleo.** Mover datos (toques, presets, acordes) y teoría a módulos puros. Las pruebas pasan a importar módulos.
-4. **Arreglador y contrato.** Crear `planVuelta` y que el programador consuma el plan. Primero con una sola estrategia que envuelva el código actual.
-5. **Estrategias.** Separar Simple, Levada louca, Avanzado, Canción y Entrenar, una por vez, comparando huellas antes y después.
-6. **TypeScript** en el núcleo; la interfaz puede quedar en JavaScript.
-7. **Interfaz en vistas.** Panel, tira, filas e idiomas en módulos propios.
+| Paso | Estado |
+|---|---|
+| 1. **Red de seguridad.** Huellas del motor con azar de semilla fija. | Hecho: `pruebas/oro.test.ts` compara 40 configuraciones (3840 vueltas) con el motor de antes de migrar. |
+| 2. **Vite sin cambiar la lógica.** Muestras como archivos. | Hecho: Vite 8, muestras en `muestras/*.wav`, salida doble (`dist/` y `dist-unico/`). |
+| 3. **Módulos.** Datos, teoría, motor, audio e interfaz en archivos propios; las pruebas importan módulos. | Hecho: 22 módulos; las 63 variables globales mutables quedaron explícitas en `src/estado.ts` (`$s`). |
+| 4. **Arreglador y contrato.** `planVuelta` puro; el programador consume el plan. | Pendiente. |
+| 5. **Estrategias.** Simple, Levada louca, Avanzado, Canción y Entrenar, una por vez, comparando huellas. | Pendiente. |
+| 6. **TypeScript de verdad.** Hoy los módulos son `.ts` con `@ts-nocheck`; se quita módulo por módulo, partiendo por `datos/` y `motor/`. | Pendiente. |
+| 7. **Interfaz en vistas.** | En parte: la interfaz ya está en `src/ui/`, pero las vistas todavía leen `$s` directo. |
 
-Estimación gruesa: pasos 1–2, una sesión; pasos 3–5, dos o tres sesiones; pasos 6–7, una o dos sesiones.
+Cómo se hizo el paso 3: un codemod con Babel leyó el script único, resolvió el alcance de cada nombre y repartió las declaraciones por sección. Lo que se asigna después de declararse pasó a `$s`; lo que solo es dato o función quedó exportado; las sentencias con efectos quedaron en `montar_<Sección>()`, que `app.ts` llama en el orden original. La verificación fue doble: las huellas del motor y una comparación en el navegador entre la versión vieja y la nueva (91 estados de pantalla y guardado idénticos, y los mismos golpes programados al tocar: 608 de 608 en Banda y 471 de 471 en Canción con llamada).
 
 ## 9. Riesgos
 

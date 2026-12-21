@@ -1,22 +1,62 @@
 # Ensaio de samba
 
-Base de samba y pagode para ensayar. Se abre `index.html` en el navegador; no hay que instalar nada.
+Base de samba y pagode para ensayar en el navegador.
 
-- `TOQUES.md`: de dónde sale cada toque.
-- `muestras/`: sonidos y sus créditos (`CREDITOS.md`).
-- `py incrustar.py`: mete los sonidos en `index.html` después de cambiarlos.
-- `node pruebas/musica.js`, `estados.js`, `adornos.js` y `muestras.js`: revisan los toques, las reglas de la banda, los datos guardados de versiones antiguas, los adornos y que no falte ninguna muestra ni nivel.
-- `node pruebas/huella.js`: corre el motor sin sonido y revisa que Simple repita exactamente lo mismo cada 4 vueltas.
-- `node pruebas/modos.js` e `idiomas.js`: revisan los modos Canción y Entrenar, el cambio de tono y que todo texto tenga portugués e inglés.
+En línea: https://ensaio-de-samba.vercel.app
 
-La revisión de arquitectura y el plan para modularizar están en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md).
+## Desarrollo
 
-El texto en español es la clave del diccionario `DIC`. Si cambias un texto, cambia también su entrada.
+Requiere Node 20.19 o más nuevo.
 
-La grabación en MP3 usa [lamejs](https://github.com/zhuker/lamejs) 1.2.1 (LGPL), incluida en `index.html`.
+```
+npm install
+npm run dev
+```
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Abre la app en `http://localhost:5173` y recarga al guardar. |
+| `npm test` | Corre las pruebas (Vitest). |
+| `npm run build` | Revisa tipos y arma `dist/` (lo que sirve Vercel). |
+| `npm run build:unico` | Arma `dist-unico/index.html`: un solo archivo con todo adentro, para claude.ai o para abrir sin servidor. |
+| `npm run verifica` | Todo lo anterior. `docs/github-actions-pruebas.yml` lo deja corriendo en GitHub Actions, una vez copiado a `.github/workflows/`. |
+
+Cada push a `main` lo publica Vercel (`vercel.json`).
+
+## Estructura
+
+```
+index.html            la página (marcado); carga src/main.ts
+muestras/*.wav        golpes grabados (mono, 16 bits, 44100 Hz) y CREDITOS.md
+src/
+  main.ts             carga las muestras y arranca
+  app.ts              montaje de cada sección, en orden
+  estado.ts           estado mutable compartido ($s)
+  guardado.ts         presets, guardado en localStorage y migración de versiones viejas
+  datos/              instrumentos y toques, acordes, ritmos
+  motor/              qué suena en cada vuelta: patrones, armonía, banda, canción, entrenar, vuelta
+  audio/              sonido (Web Audio), programador de tiempos, muestras, grabación MP3 (lamejs)
+  ui/                 dibujos, panel, vista (tira y filas), modos y controles
+  i18n/               textos (es → pt, en), traducción y cambio de idioma
+herramientas/muestras.ts   plugin de Vite: sirve los WAV o los incrusta en el archivo único
+pruebas/              pruebas de Vitest; motor.ts arma el motor sin audio ni pantalla
+```
+
+Para cambiar un sonido, reemplaza su WAV en `muestras/` con el mismo nombre. El build lo toma solo.
+
+## Pruebas
+
+- `oro`: con el azar fijado por una semilla, el motor da exactamente las mismas vueltas que antes de la migración a módulos (40 configuraciones, 3840 vueltas).
+- `huella`: Simple repite lo mismo cada 4 vueltas en cada ritmo.
+- `musica`, `modos`, `adornos`: toques, frases, acordes, reglas de Canción y Entrenar, platillos y carrilhão.
+- `estados`: los datos guardados por versiones viejas se reparan.
+- `idiomas`: todo texto visible tiene portugués e inglés.
+- `muestras`: cada golpe grabado tiene su WAV y su nivel.
+
+El texto en español es la clave del diccionario `DIC` (`src/i18n/textos.ts`). Si cambias un texto, cambia también su entrada.
+
+La arquitectura y los pasos que siguen están en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md). De dónde sale cada toque: [`TOQUES.md`](TOQUES.md).
 
 ## Licencia
 
-El código es MIT (ver `LICENSE`). Los sonidos mantienen su propia licencia (CC0, CC BY 3.0 o CC BY 4.0, detalle en `muestras/CREDITOS.md`) y `lamejs` es LGPL.
-
-En línea: https://ensaio-de-samba.vercel.app
+El código es MIT (ver `LICENSE`). Los sonidos mantienen su propia licencia (CC0, CC BY 3.0 o CC BY 4.0, detalle en `muestras/CREDITOS.md`). La grabación en MP3 usa [lamejs](https://github.com/zhuker/lamejs) 1.2.1 (LGPL), en `src/audio/lame.js`.

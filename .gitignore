@@ -1,3 +1,7 @@
 .vercel
 
 .vercel
+node_modules
+dist
+dist-unico
+.claude

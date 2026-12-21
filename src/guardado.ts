@@ -1,0 +1,162 @@
+// @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
+import { $s } from './estado';
+import { COMP, SEC } from './datos/armonia';
+import { CUA, I } from './datos/instrumentos';
+import { ENSAYA, ENT, MODELO, PN, PRE, preset } from './datos/ritmos';
+
+export const load = k => {
+  try {
+    return JSON.parse(localStorage.getItem(k));
+  } catch {
+    return null;
+  }
+};
+
+export const store = (k, v) => {
+  try {
+    localStorage.setItem(k, JSON.stringify(v));
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/* Los toques cambiaron: los presets de fábrica guardados se vuelven a armar y los propios quedan dentro de rango */
+/* La versión 3 emparejó los volúmenes: solo cambia el que seguía en el valor antiguo */
+export const VER = 8;
+
+export const VIEJO = {
+  surdo: 90,
+  tantan: 85,
+  repique: 72,
+  pandeiro: 75,
+  pandeiro2: 60,
+  tamborim: 55,
+  ganza: 45,
+  reco: 42,
+  caixa: 42,
+  agogo: 38,
+  cuica: 42
+};
+
+/* La versión 4 trae el tono común. Un instrumento nuevo entra sonando en los presets de fábrica y fuera en los propios */
+export const migra = s => {
+  if (s.ver === VER) return s;
+  const v = s.ver || 1;
+  if (s.name === 'Samba de roda') s.name = 'Roda de samba';
+  const f = PRE.find(p => p[0] === s.name);
+  for (const d of I) {
+    const i = s.i[d.id];
+    if (!i) s.i[d.id] = {
+      on: !!f && d.id in f[3],
+      k: f?.[3][d.id] ?? 0,
+      v: d.v,
+      p: d.p ?? 0,
+      c: null,
+      z: 0
+    };else if (v < 3 && i.v === VIEJO[d.id]) i.v = d.v;
+  }
+  const q = s.i.cavaquinho;
+  s.tono ??= Math.max(-6, Math.min(5, Math.round(q.p) || 0));
+  q.p = 0;
+  if (f && v === 3 && !q.k && !q.c) q.k = f[3].cavaquinho ?? 0;
+  if (f && v === 3) for (const id of ['tantan', 'pandeiro']) {
+    const i = s.i[id],
+      n = f[3][id];
+    if (!i.c && n !== undefined && i.k === (id === 'tantan' ? s.name === 'Samba lento' ? 3 : 0 : s.name === 'Partido alto' ? 0 : -9)) i.k = n;
+  }
+  if (v === 1) {
+    const bpm = s.bpm;
+    if (f) {
+      s = preset(f, s);
+      s.bpm = bpm;
+    }
+    for (const d of I) if (s.i[d.id].k >= d.t.length) s.i[d.id].k = 0;
+  }
+  if (v < 6 && !s.ac) s.ac = 8;
+  if (f && v > 1 && f[3].cuica === CUA && !s.i.cuica.on) Object.assign(s.i.cuica, {
+    on: true,
+    k: CUA
+  });
+  if (v < 8 && f?.[0] === 'Pagode') s.i.pandeiro.z = s.i.pandeiro2.z = 1;
+  s.ver = VER;
+  return s;
+};
+
+export const ajusta = s => {
+  s = migra(s);
+  const n = (k, a, b, d) => {
+    const v = Number(s[k]);
+    s[k] = s[k] != null && v >= a && v <= b ? v : d;
+  };
+  for (const q of [['ac', 0, SEC.length - 1, 8], ['tono', -6, 5, 0], ['vir', 0, 4, 0], ['es', 0, 2, 0], ['si', 0, 2, 0], ['dif', 0, 3, 0], ['bpm', 50, 160, 92], ['sw', 0, 100, 35], ['gp', -12, 12, 0], ['gv', 0, 100, 80], ['gr', 0, 12, 5]]) n(...q);
+  s.ac = Math.round(s.ac);
+  s.real ??= true;
+  if (![1, 2, 4].includes(s.tl)) s.tl = 1;
+  if (!Array.isArray(s.t4) || s.t4.length !== 4) s.t4 = ['repique', 'tantan', '', 'pandeiro'];
+  s.modo = [0, 1, 2].includes(s.modo) ? s.modo : 0;
+  s.niv = [0, 1, 2].includes(s.niv) ? s.niv : 2;
+  s.cu = s.cu === true ? 1 : [0, 1, 2].includes(s.cu) ? s.cu : 0;
+  s.mt = [0, 1, 2, 3].includes(s.mt) ? s.mt : 0;
+  {
+    const p = (Array.isArray(s.can?.p) ? s.can.p : []).filter(x => Array.isArray(x) && PN[x[0]] && COMP.includes(x[1])).slice(0, 40);
+    s.can = {
+      p: p.length ? p.map(x => [...x]) : MODELO[0][1].map(x => [...x]),
+      rep: !!s.can?.rep
+    };
+  }
+  {
+    const e = {
+        ...ENT,
+        ...s.ent
+      },
+      v = (k, a) => {
+        if (!a.includes(e[k])) e[k] = ENT[k];
+      };
+    v('id', ENSAYA);
+    v('q', [0, 1, 2]);
+    v('tu', [0, 1, 2]);
+    v('l', [1, 2, 4]);
+    v('a', [0, 1, 2, 3]);
+    v('b', [0, 1, 2, 3]);
+    v('r', [2, 4, 8]);
+    if (!(e.mx >= 60 && e.mx <= 160)) e.mx = ENT.mx;
+    s.ent = e;
+  }
+  for (const d of I) {
+    const i = s.i[d.id] ??= {
+      on: false,
+      k: 0,
+      v: d.v,
+      p: 0,
+      c: null,
+      z: 0
+    };
+    i.v ??= d.v;
+    if (d.ac && ![0, 1, 2].includes(i.va)) i.va = 1;
+    i.p ??= 0;
+    if (!(i.k < d.t.length) || i.k < 0 && i.c?.length !== 16) i.k = 0;
+  }
+  return s;
+};
+
+export function montar_Idiomas() {
+  $s.LG = 'pt';
+  $s.CL = false;
+  try {
+    const l = JSON.parse(localStorage.getItem('rodaIdioma')) || 'pt';
+    $s.LG = ['es', 'pt', 'en', 'cl'].includes(l) ? l : 'pt';
+  } catch {}
+  $s.S = preset(PRE[0]);
+  $s.S = load('roda1') || $s.S;
+  $s.S.real ??= true;
+  $s.mine = load('roda1p') || [];
+  $s.solo = null;
+  $s.S = ajusta($s.S);
+  $s.S.sel = null;
+  $s.mine = $s.mine.map(m => PRE.some(p => p[0] === m.name) ? {
+    ...m,
+    name: m.name + ' (mío)'
+  } : m).map(ajusta);
+}
+

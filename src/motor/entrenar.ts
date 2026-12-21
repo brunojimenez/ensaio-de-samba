@@ -1,0 +1,116 @@
+// @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
+import { $s } from '../estado';
+import { D, FC, LLAMA, VIR } from '../datos/instrumentos';
+import { pat } from './patrones';
+import { LLAMAN, virada } from './vuelta';
+import { azar } from '../util';
+
+export const FASES = [[0, 1], [0, 1, 2], [2]];
+
+export const FA = ['Escucha', 'Te toca', 'Juntos'];
+
+/* El toque elegido; si está vacío, como «Solo apariciones» de la cuíca, el primero */
+export const baseE = id => {
+  const k = $s.S.i[id].k,
+    v = /[^.]/.test(pat(id));
+  return {
+    p: v ? pat(id) : D[id].t[0][1],
+    n: !v ? D[id].t[0][0] : k < 0 ? 'Mi toque' : D[id].t[k][0]
+  };
+};
+
+export function modelo() {
+  const {
+      id,
+      q,
+      l
+    } = $s.S.ent,
+    i = $s.S.i[id],
+    d = D[id],
+    base = baseE(id),
+    c = azar(FC) + azar(FC),
+    u = Math.random();
+  let a;
+  if (!q) a = Array(l).fill(base);else if (q === 2 && u < .45) {
+    const o = d.t.filter(t => /[^.]/.test(t[1]) && t[0] !== $s.E?.m[0].n),
+      t = azar(o.length ? o : d.t),
+      m = id === 'tantan' ? i.m ?? (t[3] || 0) : undefined;
+    a = Array(l).fill({
+      p: m ? t[1].replace(/t/g, '.') : t[1],
+      n: t[0],
+      m
+    });
+  } else {
+    const f = VIR[id][1],
+      l0 = LLAMA[id]?.[0],
+      ll = q === 2 && u > .8 && LLAMAN.some(x => x[0] === id);
+    let p;
+    if (ll) for (let n = 0; n < 40; n++) {
+      p = l0 && Math.random() < .3 ? l0 : azar(f).slice(0, 8) + azar(f).slice(8);
+      if ([...p].filter(z => !'.-'.includes(z)).length > 5) break;
+    } else {
+      virada(id);
+      p = $s.V.p;
+      $s.V = null;
+    }
+    p = [...p].map((z, x) => z === '-' ? base.p[x] : z).join('');
+    a = [...Array(l - 1).fill(base), {
+      p,
+      n: ll ? 'Llamada' : 'Virada',
+      m: id === 'tantan' ? 0 : undefined
+    }];
+  }
+  return a.map(x => ({
+    ...x,
+    c
+  }));
+}
+
+export function entrena(c) {
+  const e = $s.S.ent,
+    fs = FASES[e.tu],
+    key = [e.id, e.q, e.tu, e.l].join();
+  $s.V = null;
+  $s.parada = $s.golpe = false;
+  $s.corte = $s.parte = null;
+  $s.tiempo = -1;
+  $s.NV = {};
+  $s.seccion = '';
+  if ($s.fuera.size) $s.fuera = new Set();
+  if (!$s.E || $s.E.key !== key || c - $s.E.c0 >= e.l * fs.length) {
+    const rn = $s.E?.key === key ? $s.E.rn + 1 : 0;
+    if (rn && e.b && rn % e.r === 0) {
+      const b = $s.bpm0 ?? $s.S.bpm;
+      $s.S.bpm = e.b === 3 ? Math.round(b + Math.random() * Math.max(0, e.mx - b)) : Math.max($s.S.bpm, Math.min(e.mx, $s.S.bpm + [0, 2, 5][e.b]));
+    }
+    const m = modelo();
+    $s.E = {
+      key,
+      c0: c,
+      rn,
+      m
+    };
+  }
+  const j = c - $s.E.c0,
+    x = j / e.l | 0;
+  if (!e.q) $s.E.m = $s.E.m.map(m => ({
+    ...m,
+    ...baseE(e.id)
+  })); /* el toque se puede corregir mientras suena */
+  $s.E = {
+    ...$s.E,
+    f: fs[x],
+    sig: fs[(x + 1) % fs.length]
+  };
+  const m = $s.E.m[j % e.l];
+  $s.F = {
+    [e.id]: {
+      p: m.p,
+      n: m.n
+    },
+    _c: m.c
+  };
+  if (m.m !== undefined) $s.F._m = m.m;
+}
+/* Vueltas en que ya se sabe que habrá virada o silencio */
+

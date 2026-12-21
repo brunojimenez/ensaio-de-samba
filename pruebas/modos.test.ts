@@ -1,7 +1,9 @@
 /* Canción: las partes caen donde corresponde, siempre hay virada antes de cambiar y cierra con un golpe. Entrenar: tu turno repite lo que se escuchó. */
-const fs=require('fs');const h=fs.readFileSync(__dirname+'/../index.html','utf8');
-const a=h.lastIndexOf('const J=(d,a)'),b=h.indexOf('/* ---------- Audio',a),c=h.indexOf('/* ---------- Viradas:',b),d=h.indexOf('const OFF=',c);
-const X=new Function('localStorage','clone',h.slice(a,b)+h.slice(c,d)+`;return {PRE,I,D,MODELO,ENSAYA,FASES,BRILLO,TIPO,SEC,preset,ajusta,donde,largo,anuncia,audible,vueltaDe,acordeEn,tonal,escala,mod,limpia(){CAC.clear()},set:s=>{S=s},get:()=>S,run(){turno();return {V,F,E,parte,golpe,parada,fuera,NV,c:ciclo-1,bpm:S.bpm}},reset(){ciclo=cadena=0;V=null;E=null;F={};fuera=new Set;CAC.clear()}}`)({getItem:()=>null,setItem(){}},x=>JSON.parse(JSON.stringify(x)));
+// @ts-nocheck: pruebas traídas del index.html único; usan el motor por X
+import { test, expect } from 'vitest';
+import { X } from './motor';
+
+test('Canción y Entrenar respetan sus reglas', () => {
 let mal=0,n=0;const no=(...x)=>{if(mal++<12)console.log('MAL',...x)};
 for(const P of X.PRE)for(const [nom,p] of X.MODELO)for(const rep of [false,true])for(const mt of [0,1,2,3])for(let q=0;q<6;q++){
  const s=X.preset(P);Object.assign(s,{modo:1,can:{p,rep},vir:q%5,ac:(q+mt)%9,mt});X.set(s);X.reset();const T=X.largo();
@@ -30,4 +32,6 @@ for(const id of X.ENSAYA)for(const q of [0,1,2])for(const tu of [0,1,2])for(cons
   (vistos[id]??=new Set).add(f.p)}
  if(o_bpm(bs,b))no('tempo',b,[...bs])}
 function o_bpm(s,b){const v=[...s];return b?v.length<2||Math.max(...v)>112||Math.min(...v)<X.preset(X.PRE[1]).bpm:v.length>1}
-console.log('vueltas',n,'malas',mal,'patrones por instrumento',Object.fromEntries(Object.entries(vistos).map(([k,v])=>[k,v.size])));process.exit(mal?1:0);
+console.log('vueltas',n,'malas',mal,'patrones por instrumento',Object.fromEntries(Object.entries(vistos).map(([k,v])=>[k,v.size])));
+expect(mal).toBe(0);
+});

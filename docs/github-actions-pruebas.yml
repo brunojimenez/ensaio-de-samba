@@ -1,0 +1,17 @@
+# Para activarlo: copiar a .github/workflows/pruebas.yml (requiere un token con permiso "workflow").
+name: Pruebas
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run verifica

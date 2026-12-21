@@ -1,0 +1,26 @@
+{
+  "name": "ensaio-de-samba",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Banda de samba y pagode para ensayar en el navegador",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:unico": "vite build --mode unico",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "verifica": "tsc --noEmit && vitest run && vite build && vite build --mode unico"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,7 +1,8 @@
-const fs=require('fs');const h=fs.readFileSync(__dirname+'/../index.html','utf8');
-for(const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(m[1]);
-const a=h.lastIndexOf('const J=(d,a)'),b=h.indexOf('/* ---------- Audio',a),c=h.indexOf('/* ---------- Viradas:',b),d=h.indexOf('const OFF=',c);
-const X=new Function('localStorage','clone',h.slice(a,b)+h.slice(c,d)+';return {PRE,I,D,VIR,SEC,TIPO,CUERDA,preset,ajusta,acordeEn,rasgueo,dedos,bajo,grado,escala,mod,set:s=>{S=s},run(){turno();return {V,F,fuera,parada,corte,c:ciclo-1}},reset(){ciclo=cadena=0;V=null;F={};ultimo=null;parada=false;fuera=new Set}}')({getItem:()=>null,setItem(){}},o=>JSON.parse(JSON.stringify(o)));
+// @ts-nocheck: pruebas traídas del index.html único; usan el motor por X
+import { test, expect } from 'vitest';
+import { X } from './motor';
+
+test('los toques, frases y acordes son válidos', () => {
 let mal=0;const N=['D','Eb','E','F','F#','G','Ab','A','Bb','B','C','C#'];
 for(const d of X.I)for(const t of d.t)if(t[1].length!==16||[...t[1]].some(z=>z!=='.'&&!d.s.some(s=>s[0]===z))){mal++;console.log('toque malo',d.id,t)}
 let roto=0,quien={},llam=new Set,vir={},fr=0,fuer=0,tot=0,reg={cavaquinho:[99,0],banjo:[99,0],violao:[99,0]},fin=0,finOk=0,rep=0,ej=[];
@@ -17,3 +18,7 @@ console.log({mal,roto,frases:fr,notas:tot,'% fuera de escala':(100*fuer/tot).toF
 let mx=0,bad=0;for(let t=-6;t<6;t++)for(const q of X.SEC)for(const v of q[1])for(const k of v){X.set({...X.preset(X.PRE[0]),tono:t,gp:0});mx=Math.max(mx,Math.abs(X.rasgueo(k)[1]));const dd=X.dedos(k);if(dd.length<3||dd.some(m=>m<50||m>61))bad++}
 console.log('máx transposición rasgueo',mx,'acordes malos',bad);
 const v3=X.preset(X.PRE[0]);v3.ver=3;delete v3.i.violao;delete v3.tono;v3.i.cavaquinho.p=5;v3.i.cavaquinho.k=0;const m=X.ajusta(JSON.parse(JSON.stringify(v3)));console.log('migra',m.ver,m.tono,m.i.violao.on,m.i.cavaquinho.k);v3.name='mío';const o=X.ajusta(JSON.parse(JSON.stringify(v3)));console.log('propio violão',o.i.violao.on,'cavaquinho',o.i.cavaquinho.k);delete v3.ver;console.log('v1',X.ajusta(v3).ver);
+expect(mal).toBe(0);
+expect(roto).toBe(0);
+expect(bad).toBe(0);
+});

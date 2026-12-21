@@ -1,0 +1,14 @@
+/* El motor migrado hace exactamente lo mismo que el index.html de antes de la migración.
+   Con el azar fijado por una semilla, cada configuración da las mismas 96 vueltas que dio el motor viejo (oro-huellas.json). */
+import { test, expect } from 'vitest';
+import { createHash } from 'node:crypto';
+import { X } from './motor';
+import { huellas } from './huellas';
+import oro from './oro-huellas.json';
+
+test('las huellas del motor son iguales a las de antes de migrar', () => {
+  const H = huellas(X);
+  const mias = Object.fromEntries(Object.entries(H).map(([k, v]) => [k, createHash('sha256').update((v as string[]).join('\n')).digest('hex').slice(0, 24)]));
+  expect(Object.keys(mias).length).toBe(40);
+  expect(mias).toEqual(oro);
+});

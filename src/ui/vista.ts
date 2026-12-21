@@ -1,0 +1,237 @@
+// @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
+import { $s } from '../estado';
+import { ENES, NOTAS, PTBR, SEC } from '../datos/armonia';
+import { D, I, SUF } from '../datos/instrumentos';
+import { PN } from '../datos/ritmos';
+import { tr } from '../i18n/traducir';
+import { tonal, vueltaDe } from '../motor/armonia';
+import { donde, enCan } from '../motor/cancion';
+import { FA } from '../motor/entrenar';
+import { audible, cuerpo, pat } from '../motor/patrones';
+import { anuncia } from '../motor/vuelta';
+import { $, mod } from '../util';
+
+export const suena = n => mod(Math.round($s.S.tono + $s.S.gp) + n);
+
+export const cifra = ([r, t]) => NOTAS[suena(2 + r)] + SUF[t];
+
+export const P = {};
+
+/* cuadros de cada instrumento */
+export const otra = () => $s.vira?.id === 'tantan' ? '' : cuerpo($s.frases);
+
+export function pinta(id) {
+  if (id === 'tantan') {
+    const o = otra();
+    P[id].forEach((b, x) => b.classList.toggle('dos', o[x] === 't'));
+  }
+  const w = $s.vira?.id === id ? $s.vira : $s.frases[id],
+    p = w ? [...w.p].map((c, x) => c === '-' ? pat(id)[x] : c) : pat(id),
+    d = D[id];
+  P[id].forEach((b, x) => {
+    const c = p[x],
+      k = c === 'n' ? NOTAS[suena(w.m[x])] : c;
+    if (b.dataset.c === k) return;
+    b.dataset.c = k;
+    const n = c === 'n' ? 0 : d.s.findIndex(s => s[0] === c);
+    b.textContent = n < 0 ? '' : k;
+    b.classList.toggle('x', n > 0);
+    b.classList.toggle('s0', n === 0);
+    b.setAttribute('aria-label', tr('{0}, paso {1}: {2}', tr(d.n), x + 1, c === 'n' ? tr('nota {0}', k) : tr(n < 0 ? 'silencio' : d.s[n][1])));
+  });
+}
+
+export function estado(id) {
+  const i = $s.S.i[id],
+    tren = $s.S.modo === 2,
+    on = tren ? audible(id) : i.on,
+    sl = tren ? null : $s.solo,
+    v = $s.vira?.id === id,
+    r = $('r-' + id),
+    mu = $s.mudos && !v && on,
+    q = mu || on && !sl && $s.calla.has(id),
+    f = $s.frases[id];
+  let t = v ? $s.mudos ? '¡Llamada!' : '¡Virada!' : sl === id ? 'Solo' : sl && on ? 'En espera' : mu ? 'Silencio' : q ? 'Descansa' : i.k < 0 ? 'Mi toque' : D[id].t[i.k][0];
+  if (on && !q && !v) t = f?.r || f?.n || t;
+  $('t-' + id).textContent = tr(t) + (D[id].ac && $s.acorde && on && !q ? ' · ' + cifra($s.acorde) : '');
+  r.classList.toggle('vira', v);
+  r.classList.toggle('calla', q);
+  r.classList.toggle('off', !on && sl !== id);
+}
+
+export function marca(v, f = $s.calla, m = false) {
+  if (m !== $s.mudos) {
+    $s.mudos = m;
+    $s.vira = v;
+    $s.calla = f;
+    for (const {
+      id
+    } of I) {
+      pinta(id);
+      estado(id);
+    }
+    return;
+  }
+  if (v !== $s.vira) {
+    const a = $s.vira;
+    $s.vira = v;
+    for (const y of [a, v]) if (y) {
+      pinta(y.id);
+      estado(y.id);
+    }
+  }
+  if (f !== $s.calla) {
+    const a = $s.calla;
+    $s.calla = f;
+    for (const id of new Set([...a, ...f])) estado(id);
+  }
+}
+/* Guía para contar: 4 números de 8 cuadros (2 vueltas). Cada tiempo son 4 cuadros; el grave del surdo cae en los pares */
+
+/* Guía para contar: 4 números de 8 cuadros (2 vueltas). Cada tiempo son 4 cuadros; el grave del surdo cae en los pares */
+export function cuenta(c, x, sec = '', w = null, e = null) {
+  const r = w && !w.fin ? w.j : c,
+    n = x < 0 ? -1 : r % 2 * 4 + (x >> 2),
+    a = c - r % 2,
+    l = [...$('cu').children],
+    an = [anuncia(a), anuncia(a + 1)];
+  const g = n < 0 ? -1 : n >> 1,
+    q = (n & 1) * 4 + x % 4;
+  l.forEach((p, k) => {
+    const w = an[k >> 1],
+      y = k === g;
+    p.classList.toggle('ya', y);
+    p.classList.toggle('vi', !!w);
+    [...p.children].forEach((b, z) => {
+      b.classList.toggle('on', y && z === q);
+      b.classList.toggle('ido', k < g || y && z <= q);
+    });
+  });
+  $('cu').classList.toggle('va', x >= 0);
+  [...$('rg').children].forEach((b, k) => {
+    const t = k % 4 ? ' eya'[k % 4] : String((k >> 2) + 1);
+    if (b.textContent !== t) b.textContent = t;
+    b.classList.toggle('now', k === x);
+  });
+  const [y, z] = an.map(s => s && tr(s)),
+    av = !y && !z ? '' : y === z ? tr('{0} del 1 al 4', y) : [y && tr('{0} en el 1 y el 2', y), z && tr('{0} en el 3 y el 4', z)].filter(Boolean).join(', ');
+  const tx = x < 0 ? tr('Cada número son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1.') : (e ? [tr(FA[e.f]), tr('Ronda {0}', e.rn + 1), tr('Después: {0}', tr(FA[e.sig]))] : w ? [tr(w.fin ? 'Final' : PN[w.t]), !w.fin && tr('compás {0} de {1}', w.j * 2 + (x >> 3) + 1, w.n * 2), !w.fin && av] : [tr('Ronda {0} de 4', a / 2 % 4 + 1), sec, av]).filter(Boolean).join(' · ');
+  if ($('cuI').textContent !== tx) $('cuI').textContent = tx;
+}
+/* Cuenta de entrada: 1, 2, 3, 4 */
+
+/* Cuenta de entrada: 1, 2, 3, 4 */
+export function entrada(k) {
+  [...$('cu').children].forEach((p, x) => {
+    p.classList.toggle('ya', x === k - 1);
+    [...p.children].forEach(b => b.classList.toggle('ido', x < k));
+  });
+  $('cu').classList.add('va');
+  $('cuI').textContent = tr('Entrada: {0}', k);
+  if ($s.S.modo === 2) {
+    $('faT').textContent = k;
+    $('fase').dataset.f = '';
+  }
+}
+
+export function enParte(k) {
+  [...$('paL').children].forEach((b, x) => b.classList.toggle('ya', x === k));
+}
+
+export function fase(e) {
+  const f = $('fase');
+  f.dataset.f = e ? e.f : '';
+  const t = e ? tr(FA[e.f]) : tr(D[$s.S.ent.id].n.replace(' 1', ''));
+  if ($('faT').textContent !== t) $('faT').textContent = t;
+  const i = e ? tr('Ronda {0}', e.rn + 1) + ' · ' + tr('Después: {0}', tr(FA[e.sig])) : tr('Toma tu instrumento y aprieta Tocar. Primero escuchas, después repites lo mismo.');
+  if ($('faI').textContent !== i) $('faI').textContent = i;
+}
+/* Los acordes de la secuencia o, si el tono cambia, los del tramo que suena */
+
+export const nombreTono = n => ($s.LG === 'pt' ? PTBR : $s.LG === 'en' ? NOTAS : ENES)[mod(n)];
+
+export const tonoDe = (o, m) => m ? tr('{0} menor', nombreTono(2 + $s.S.tono + o)) : nombreTono(2 + $s.S.tono + o);
+
+export function cifras(c, x = -1) {
+  let a = 0,
+    n = SEC[$s.S.ac][1].length;
+  if ($s.S.mt) {
+    if (enCan()) {
+      const w = donde(c);
+      if (w.fin) return;
+      a = c - w.j;
+      n = w.n;
+    } else {
+      a = c - c % 8;
+      n = 8;
+    }
+  }
+  const t = $s.S.mt ? tonal(a) : null,
+    v = Array.from({
+      length: n
+    }, (_, k) => vueltaDe(a + k).map(cifra).join(' ')),
+    k = v.join('|') + (t ? tonoDe(t.o, t.m) : ''),
+    el = $('cifras');
+  if (el.dataset.c !== k) {
+    el.dataset.c = k;
+    el.innerHTML = (t ? `<b>${tonoDe(t.o, t.m)}</b>` : '') + v.map(z => `<span>${z}</span>`).join('');
+  }
+  const y = x < 0 ? -1 : $s.S.mt ? x - a : x % n;
+  [...el.querySelectorAll('span')].forEach((b, k) => {
+    const s = k === y;
+    if (s && !b.classList.contains('ya') && el.scrollWidth > el.clientWidth) el.scrollLeft = b.offsetLeft - el.offsetLeft - 60;
+    b.classList.toggle('ya', s);
+  });
+}
+
+export function enTiempo(n) {
+  [...$('t4').querySelectorAll('.t')].forEach((l, x) => l.classList.toggle('ya', x === n));
+}
+
+export function columna(x) {
+  for (const id in P) {
+    P[id][$s.col]?.classList.remove('now');
+    P[id][x]?.classList.add('now');
+  }
+  $s.col = x;
+}
+
+export function frame() {
+  if (!$s.playing) return;
+  let e;
+  while ($s.Q.length && $s.Q[0][0] <= $s.C.currentTime) {
+    e = $s.Q.shift();
+    if (e[1] < 0) continue;
+    if (!$s.calm.matches) for (const id of e[2]) $('e-' + id).firstElementChild.animate([{
+      transform: 'scale(1.09)'
+    }, {
+      transform: 'none'
+    }], {
+      duration: 130
+    });
+  }
+  if (e?.[1] < 0) entrada(e[2]);else if (e) {
+    columna(e[1]);
+    marca(e[3], e[4], e[6]);
+    enTiempo(e[5]);
+    cuenta(e[9], e[1], e[10], e[11], e[12]);
+    if (e[11]) enParte(e[11].fin ? -1 : e[11].k);
+    if ($s.S.modo === 2) fase(e[12]);
+    if ($s.bpm0 !== null && +$('bpmO').textContent !== e[13]) $('bpmO').textContent = $('bpm').value = e[13];
+    const nf = e[8] !== $s.frases;
+    if (nf || e[7] !== $s.acorde) {
+      const a = $s.frases;
+      $s.frases = e[8];
+      $s.acorde = e[7];
+      if (a._c !== $s.frases._c || a._m !== $s.frases._m) pinta('tantan');
+      for (const d of I) if (d.ac || a[d.id] || $s.frases[d.id]) {
+        if (a[d.id] || $s.frases[d.id]) pinta(d.id);
+        estado(d.id);
+      }
+      $s.ultC = e[9];
+      cifras($s.ultC, e[9] + (e[1] > 14));
+    }
+  }
+  requestAnimationFrame(frame);
+}
+

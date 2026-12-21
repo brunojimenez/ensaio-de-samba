@@ -1,0 +1,131 @@
+// @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
+import { CUA, D, I, NAILON, VIR } from './instrumentos';
+
+/* la cuíca calla y aparece sola de vez en cuando */
+export const PRE = [['Pagode', 90, 35, {
+  surdo: 0,
+  tantan: 5,
+  repique: 0,
+  pandeiro: 2,
+  tamborim: 0,
+  ganza: 0,
+  cavaquinho: 6,
+  banjo: 0,
+  violao: 1,
+  cuica: CUA,
+  baixo: 0,
+  pratos: 0,
+  carrilhao: 0
+}], ['Partido alto', 90, 55, {
+  surdo: 2,
+  tantan: 5,
+  repique: 0,
+  pandeiro: 4,
+  pandeiro2: 1,
+  reco: 1,
+  cavaquinho: 3,
+  banjo: 2,
+  palmas: 0,
+  violao: 3,
+  cuica: CUA,
+  baixo: 2,
+  pratos: 0
+}], ['Roda de samba', 96, 40, {
+  surdo: 1,
+  tantan: 6,
+  repique: 0,
+  pandeiro: 2,
+  tamborim: 1,
+  cavaquinho: 1,
+  violao: 0,
+  ganza: 0,
+  reco: 0,
+  agogo: 1,
+  cuica: 0,
+  asalato: 0,
+  palmas: 0
+}], ['Samba-enredo', 120, 95, {
+  surdo: 3,
+  caixa: 0,
+  pratos: 0,
+  repinique: 0,
+  cavaquinho: 5,
+  tamborim: 2,
+  ganza: 0,
+  agogo: 3,
+  cuica: 0
+}], ['Samba lento', 70, 35, {
+  surdo: 0,
+  tantan: 4,
+  repique: 0,
+  cavaquinho: 7,
+  violao: 1,
+  pandeiro: 1,
+  ganza: 1,
+  baixo: 0,
+  pratos: 0,
+  carrilhao: 0
+}]];
+
+/* Canción: partes [tipo, compases]. Los modelos y el arreglo de cada parte son propios */
+export const PN = ['Intro', 'Estrofa', 'Refrão', 'Instrumental', 'Batucada', 'Breque', 'Final'];
+
+export const PD = ['Los instrumentos entran de a poco.', 'Más suave y con menos adornos, para que se escuche la voz.', 'Toda la banda, fuerte.', 'Las cuerdas llevan la melodía y la cuíca se luce.', 'Solo la percusión.', 'La banda corta y alguien llama la vuelta.', 'Todos cierran juntos y la canción termina.'];
+
+export const MODELO = [['Pagode', [[0, 8], [1, 16], [2, 16], [3, 8], [1, 16], [2, 16], [6, 4]]], ['Partido alto', [[0, 4], [2, 8], [1, 8], [2, 8], [1, 8], [5, 2], [2, 8], [6, 4]]], ['Samba-enredo', [[4, 8], [1, 16], [2, 16], [1, 16], [5, 2], [2, 16], [6, 4]]]];
+
+/* Entrenar: id instrumento; q qué (toque, viradas, de todo); tu turnos; l vueltas por turno; a acompaña; b cambio de tempo; r cada cuántas rondas; mx tope */
+export const ENT = {
+  id: 'pandeiro',
+  q: 0,
+  tu: 0,
+  l: 2,
+  a: 1,
+  b: 0,
+  r: 4,
+  mx: 120
+};
+
+export const preset = ([name, bpm, sw, on], old) => ({
+  ver: 8,
+  mt: old?.mt ?? 0,
+  modo: old?.modo ?? 0,
+  cu: old?.cu ?? 0,
+  can: old?.can ?? {
+    p: MODELO[0][1].map(x => [...x]),
+    rep: false
+  },
+  ent: old?.ent ?? {
+    ...ENT
+  },
+  dif: old?.dif ?? 0,
+  niv: old?.niv ?? 1,
+  ac: old?.ac ?? 8,
+  gr: old?.gr ?? 5,
+  tono: old?.tono ?? 0,
+  name,
+  bpm,
+  sw,
+  vir: old?.vir ?? 0,
+  t4: old?.t4 ?? ['repique', 'tantan', '', 'pandeiro'],
+  tl: old?.tl ?? 1,
+  gp: old?.gp ?? 0,
+  gv: old?.gv ?? 80,
+  real: old?.real ?? true,
+  es: old?.es ?? 0,
+  si: old?.si ?? 0,
+  ord: old?.ord ?? null,
+  sel: old?.sel ?? null,
+  i: Object.fromEntries(I.map(d => [d.id, {
+    on: d.id in on,
+    k: on[d.id] ?? d.k ?? 0,
+    v: old?.i[d.id]?.v ?? d.v,
+    p: old?.i[d.id]?.p ?? d.p ?? 0,
+    c: old?.i[d.id]?.c ?? null,
+    z: NAILON(d.id) ? +(name === 'Pagode') : old?.i[d.id]?.z ?? 0
+  }]))
+});
+
+/* Un estado guardado puede venir de cualquier versión: todo dato que falte o no exista se repone */
+export const ENSAYA = ['pandeiro', 'tantan', 'repique', ...I.map(d => d.id).filter(id => VIR[id] && !D[id].ac && id !== 'pandeiro2')].filter((x, k, a) => a.indexOf(x) === k);
+
