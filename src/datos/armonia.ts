@@ -1,6 +1,10 @@
-// @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
 
-export const SEC = [['Vuelta de samba', [[[0, 'M']], [[9, 7]], [[2, 'm']], [[7, 7]]]], ['Un solo acorde', [[[0, 'M']]]], ['Vuelta con II7', [[[0, 'M']], [[9, 7]], [[2, 7]], [[7, 7]]]], ['Camino al IV', [[[0, 'M']], [[0, 7]], [[5, 'M']], [[7, 7]]]], ['Vuelta con paso', [[[0, 'M']], [[4, 'h'], [9, 7]], [[2, 'm']], [[7, 7]]]], ['Larga con IV menor', [[[0, 'M']], [[7, 7]], [[0, 'M']], [[0, 7]], [[5, 'M']], [[5, 'm']], [[0, 'M'], [9, 7]], [[2, 'm'], [7, 7]]]], ['Larga con paseo', [[[0, 'M']], [[9, 7]], [[2, 'm']], [[11, 7]], [[4, 'm']], [[0, 7]], [[5, 'M']], [[2, 7]], [[7, 7]], [[4, 7]], [[9, 'm']], [[7, 7]]]], ['Menor', [[[0, 'm']], [[7, 7]], [[0, 'm']], [[0, 7]], [[5, 'm']], [[10, 7]], [[3, 'M']], [[2, 7], [7, 7]]], 1]];
+/** Acorde: [semitonos desde el tono, tipo ('M', 'm', 7…), y a veces el tono de donde viene] */
+export type Acorde = [number, string | number, ...unknown[]];
+/** Secuencia de acordes: [nombre, vueltas (cada una con sus acordes), 1 si es menor] */
+export type Secuencia = [string, Acorde[][], (1 | boolean)?];
+
+export const SEC: Secuencia[] = [['Vuelta de samba', [[[0, 'M']], [[9, 7]], [[2, 'm']], [[7, 7]]]], ['Un solo acorde', [[[0, 'M']]]], ['Vuelta con II7', [[[0, 'M']], [[9, 7]], [[2, 7]], [[7, 7]]]], ['Camino al IV', [[[0, 'M']], [[0, 7]], [[5, 'M']], [[7, 7]]]], ['Vuelta con paso', [[[0, 'M']], [[4, 'h'], [9, 7]], [[2, 'm']], [[7, 7]]]], ['Larga con IV menor', [[[0, 'M']], [[7, 7]], [[0, 'M']], [[0, 7]], [[5, 'M']], [[5, 'm']], [[0, 'M'], [9, 7]], [[2, 'm'], [7, 7]]]], ['Larga con paseo', [[[0, 'M']], [[9, 7]], [[2, 'm']], [[11, 7]], [[4, 'm']], [[0, 7]], [[5, 'M']], [[2, 7]], [[7, 7]], [[4, 7]], [[9, 'm']], [[7, 7]]]], ['Menor', [[[0, 'm']], [[7, 7]], [[0, 'm']], [[0, 7]], [[5, 'm']], [[10, 7]], [[3, 'M']], [[2, 7], [7, 7]]], 1]];
 
 SEC.push(['Va cambiando', [0, 3, 4, 2].flatMap(x => SEC[x][1])]);
 

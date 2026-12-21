@@ -208,7 +208,9 @@ export function montar_Cambio() {
     }
   });
   if ($s.S.niv < 2) Object.assign($s.S, LEV[$s.S.niv]);
-  [...$('niv').children].forEach((b, x) => b.onclick = () => {
+  /* cada botón dice su nivel en data-v: el orden en pantalla es Levada louca, Simple, Avanzado */
+  [...$('niv').children].forEach(b => b.onclick = () => {
+    const x = +b.dataset.v;
     $s.S.niv = x;
     if (x < 2) Object.assign($s.S, LEV[x]);
     $m.fuera = $m.base = new Set();

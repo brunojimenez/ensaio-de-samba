@@ -8,7 +8,8 @@ import { acordeEn } from '../motor/armonia';
 import { MARCA, nivel } from '../motor/banda';
 import { CAN } from '../motor/cancion';
 import { audible, cuerpo, pat, pulso } from '../motor/patrones';
-import { turno } from '../motor/vuelta';
+import { planVuelta, reiniciaMotor } from '../motor/arreglador';
+import { modoDe } from '../motor/modos';
 import { draw } from '../ui/panel';
 import { columna, enParte, enTiempo, estado, frame, marca, pinta } from '../ui/vista';
 import { $ } from '../util';
@@ -24,12 +25,12 @@ export function tick() {
   }
   if ($s.next < $s.C.currentTime - .2) $s.next = $s.C.currentTime + .05;
   while ($s.next < $s.C.currentTime + hz && !$s.acaba) {
-    if (!$s.step) turno();
+    if (!$s.step) planVuelta();
     const d = 15 / $s.S.bpm,
       ac = acordeEn($m.ciclo - 1, $s.step),
       t = Math.max($s.C.currentTime, $s.next + OFF[$s.step % 4] * d * $s.S.sw / 100),
       hits = [];
-    const calladoYo = $s.S.modo === 2 && $m.E?.f === 1;
+    const calladoYo = modoDe($s.S).entrena && $m.E?.f === 1;
     for (const {
       id
     } of I) {
@@ -53,7 +54,7 @@ export function tick() {
       hit('tantan', 't', Math.max($s.C.currentTime, t + (Math.random() - .5) * .006), $s.G.tantan, 1.4 * nivel('tantan', $m.ciclo - 1, $s.step));
       if (audible('tantan') && !hits.includes('tantan')) hits.push('tantan');
     }
-    $s.Q.push([t, $s.step, hits, $m.V, $m.fuera, $m.tiempo, $m.parada, ac, $m.F, $m.ciclo - 1, $m.seccion, $m.parte, $s.S.modo === 2 ? $m.E : null, $s.S.bpm]);
+    $s.Q.push([t, $s.step, hits, $m.V, $m.fuera, $m.tiempo, $m.parada, ac, $m.F, $m.ciclo - 1, $m.seccion, $m.parte, modoDe($s.S).entrena ? $m.E : null, $s.S.bpm]);
     if (pulso() && $s.step % 4 === 0) clic(t, $s.step ? .45 : .8);
     if ($m.golpe && !$s.step && !CAN().rep) $s.acaba = t + 2.6;
     $s.next += d;
@@ -82,18 +83,7 @@ export function toggle() {
       });
     }
     $s.step = 0;
-    $m.ciclo = $m.cadena = 0;
-    $m.V = null;
-    $m.F = {};
-    $m.parada = false;
-    $m.fuera = $m.base = new Set();
-    $m.destaca = null;
-    $m.brillo = 0;
-    $m.espera = 2;
-    $m.pausa = {
-      pratos: 0,
-      carrilhao: 2
-    };
+    reiniciaMotor();
     $s.next = $s.C.currentTime + .1;
     if ($s.S.cu) {
       const id = $s.S.i.tantan?.on ? 'tantan' : 'surdo';

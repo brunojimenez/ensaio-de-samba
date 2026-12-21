@@ -1,4 +1,5 @@
 // @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
+import { rnd } from './azar';
 import { $m } from './memoria';
 import { $s } from '../estado';
 import { D, FC, LLAMA, VIR } from '../datos/instrumentos';
@@ -30,7 +31,7 @@ export function modelo() {
     d = D[id],
     base = baseE(id),
     c = azar(FC) + azar(FC),
-    u = Math.random();
+    u = rnd();
   let a;
   if (!q) a = Array(l).fill(base);else if (q === 2 && u < .45) {
     const o = d.t.filter(t => /[^.]/.test(t[1]) && t[0] !== $m.E?.m[0].n),
@@ -47,7 +48,7 @@ export function modelo() {
       ll = q === 2 && u > .8 && LLAMAN.some(x => x[0] === id);
     let p;
     if (ll) for (let n = 0; n < 40; n++) {
-      p = l0 && Math.random() < .3 ? l0 : azar(f).slice(0, 8) + azar(f).slice(8);
+      p = l0 && rnd() < .3 ? l0 : azar(f).slice(0, 8) + azar(f).slice(8);
       if ([...p].filter(z => !'.-'.includes(z)).length > 5) break;
     } else {
       virada(id);
@@ -82,7 +83,7 @@ export function entrena(c) {
     const rn = $m.E?.key === key ? $m.E.rn + 1 : 0;
     if (rn && e.b && rn % e.r === 0) {
       const b = $s.bpm0 ?? $s.S.bpm;
-      $s.S.bpm = e.b === 3 ? Math.round(b + Math.random() * Math.max(0, e.mx - b)) : Math.max($s.S.bpm, Math.min(e.mx, $s.S.bpm + [0, 2, 5][e.b]));
+      $s.S.bpm = e.b === 3 ? Math.round(b + rnd() * Math.max(0, e.mx - b)) : Math.max($s.S.bpm, Math.min(e.mx, $s.S.bpm + [0, 2, 5][e.b]));
     }
     const m = modelo();
     $m.E = {

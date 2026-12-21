@@ -1,4 +1,6 @@
 // @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
+import { rnd } from './azar';
+import { modoDe } from './modos';
 import { $m } from './memoria';
 import { $s } from '../estado';
 import { RASGUEO, SEC } from '../datos/armonia';
@@ -14,7 +16,7 @@ export const vueltaDe = c => {
     } = tonal(c);
     return [[o, m ? 'm' : 'M']];
   }
-  if (!$s.S.mt || $s.S.modo === 2) {
+  if (!$s.S.mt || modoDe($s.S).entrena) {
     const q = SEC[$s.S.ac]?.[1] || SEC[0][1];
     return q[(c % q.length + q.length) % q.length];
   }
@@ -44,7 +46,7 @@ export function tonal(c) {
     let w = donde(c);
     for (; w.fin;) w = donde(--c);
     si = t === 3 ? w.k >= CAN().p.length / 2 : w.t === 1;
-  } else if (t && !$s.S.modo) si = (c >> 3) % 2 === 1;
+  } else if (t && modoDe($s.S).banda) si = (c >> 3) % 2 === 1;
   return !si ? {
     o: 0,
     m: me
@@ -126,10 +128,10 @@ export function baixaria(c) {
     n = pasos.length,
     sig = acordeEn(c + 1, 0),
     fin = bajo(sig),
-    k = Math.min(n - 2, 2 + (Math.random() * 4 | 0)),
+    k = Math.min(n - 2, 2 + (rnd() * 4 | 0)),
     ini = bajo(acordeEn(c, 0)),
-    dir = Math.random() < .5 ? -1 : 1,
-    cro = Math.random() < .4,
+    dir = rnd() < .5 ? -1 : 1,
+    cro = rnd() < .4,
     m = [];
   let cola = [],
     x = fin;
@@ -157,11 +159,11 @@ export const RC = [[1, 3, 5, 6], [0, 2, 3, 5, 6], [2, 3, 4, 6], [0, 1, 2, 3, 4, 
 
 export function contracanto(c, lo = 62, hi = 86) {
   const a = azar(RC),
-    b = Math.random() < .55 ? a : azar(RC),
+    b = rnd() < .55 ? a : azar(RC),
     pasos = [...a, ...b.map(x => x + 8)].filter(x => x < 15),
     sube = [];
-  let y = cerca(delAcorde(acordeEn(c, pasos[0]), lo + 4, hi - 4), lo + 6 + Math.random() * (hi - lo - 12)),
-    d = Math.random() < .5 ? -1 : 1;
+  let y = cerca(delAcorde(acordeEn(c, pasos[0]), lo + 4, hi - 4), lo + 6 + rnd() * (hi - lo - 12)),
+    d = rnd() < .5 ? -1 : 1;
   const m = [];
   pasos.forEach((x, q) => {
     const e = acordeEn(c, x),
@@ -170,8 +172,8 @@ export function contracanto(c, lo = 62, hi = 86) {
     if (q) {
       let s;
       if (q >= a.length && a === b) s = sube[q - a.length];else {
-        if (Math.random() < .28) d = -d;
-        s = d * (Math.random() < .25 ? 2 : 1);
+        if (rnd() < .28) d = -d;
+        s = d * (rnd() < .25 ? 2 : 1);
       }
       sube[q] = s;
       let z = l.indexOf(cerca(l, y)) + s;
@@ -237,13 +239,13 @@ export function varia(id, n) {
     t = D[id].t,
     g = PAR[id].find(g => g.includes(k));
   let p = t[k][1];
-  if (g && Math.random() < .6) {
+  if (g && rnd() < .6) {
     const o = t[azar(g)][1];
-    p = Math.random() < .5 ? p.slice(0, 8) + o.slice(8) : o.slice(0, 8) + p.slice(8);
+    p = rnd() < .5 ? p.slice(0, 8) + o.slice(8) : o.slice(0, 8) + p.slice(8);
   }
   p = [...p];
   for (let q = 0; q < n; q++) {
-    const x = Math.random() * 16 | 0,
+    const x = rnd() * 16 | 0,
       z = p[x];
     if (!x) continue;
     if ('13578'.includes(z)) p[x] = azar([...'13578']);else if (id === 'violao') p[x] = {

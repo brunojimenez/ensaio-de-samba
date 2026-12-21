@@ -62,7 +62,7 @@ export const baja = f => f.nextElementSibling && f.before(f.nextElementSibling);
 
 /* Explicación de cada opción: al pasar el mouse por el botón, o todas juntas en el botón ? */
 export const AY = {
-  niv: ['Cómo suena', ['Un loop parejo de 4 acordes, uno por número: siempre el mismo toque, sin viradas, frases, adornos ni silencios.', 'Suena como una canción que no termina: estrofa, refrão, instrumental, batucada y breque, con muchas viradas.', 'Tú ajustas cada opción.']],
+  niv: ['Cómo suena', /* en el orden de los botones: Levada louca, Simple, Avanzado */ ['Suena como una canción que no termina: estrofa, refrão, instrumental, batucada y breque, con muchas viradas.', 'Un loop parejo de 4 acordes, uno por número: siempre el mismo toque, sin viradas, frases, adornos ni silencios.', 'Tú ajustas cada opción.']],
   vir: ['Viradas', ['Nadie hace viradas.', 'De vez en cuando alguien hace una virada.', 'Cada 8 compases alguien hace una virada, y a veces otro responde.', 'Casi siempre hay alguien haciendo una virada.', 'Tú eliges quién hace la virada en cada uno de los cuatro tiempos, que se repiten en orden.']],
   es: ['Entradas y salidas', ['Todos tocan siempre.', 'El surdo y el tantan no salen nunca; los demás descansan por turnos.', 'Cualquiera puede descansar, también el surdo y el tantan.']],
   si: ['Silencios', ['La banda no para.', 'A veces la banda corta y alguien llama la vuelta: casi siempre el repique, a veces el pandeiro, el tantan o el tamborim.', 'A veces todos callan casi dos compases y una llamada corta avisa la vuelta.']],
@@ -73,7 +73,7 @@ export const EY = [['eQ', ['Siempre el mismo toque, el que elijas en la lista.',
 
 export function ayuda() {
   const g = (n, l) => `<div><b>${tr(n)}</b><ul>${l.map(([a, b, y]) => `<li${y ? ' class="ya"' : ''}><strong>${a}:</strong> ${tr(b)}</li>`).join('')}</ul></div>`,
-    op = (k, l, s) => l.map((t, x) => [$(k).children[x].textContent, t, x === s]),
+    op = (k, l, s) => l.map((t, x) => [$(k).children[x].textContent, t, +($(k).children[x].dataset.v ?? x) === s]),
     p = s => `<p>${tr(s)}</p>`;
   $('ayuda').innerHTML = $s.S.modo === 1 ? p('Antes de cada cambio de parte alguien hace una virada.') + p('El tono cambia cada 16 compases y vuelve. En Canción, el tono menor va en la estrofa.') + g('Partes', PN.map((n, x) => [tr(n), PD[x]])) : $s.S.modo === 2 ? g('Qué practicar', op('eQ', EY[0][1], $s.S.ent.q)) + g('Turnos', op('eT', EY[1][1], $s.S.ent.tu)) + p('Con Sorpresa, el tempo salta a un valor al azar entre el tuyo y el máximo.') + p('Al parar, vuelve el tempo con el que partiste.') : p('Para contar: cada número de arriba son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1. Los números rosados avisan una virada o un silencio.') + Object.entries(AY).map(([k, [n, l]]) => g(n, op(k, l, $s.S[k] || 0))).join('') + `<b>${tr('Cambio de tono')}</b>` + p('El tono cambia cada 16 compases y vuelve. En Canción, el tono menor va en la estrofa.');
 }

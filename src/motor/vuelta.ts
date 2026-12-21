@@ -1,17 +1,18 @@
 // @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
+import { rnd } from './azar';
+import { modoDe } from './modos';
 import { $m } from './memoria';
 import { $s } from '../estado';
 import { BRILLO, CORTES, D, FC, I, LLAMA, PT, VIR } from '../datos/instrumentos';
 import { PAR, VZ, frase, punteo, varia } from './armonia';
 import { LLENA, MARCA, entra, ronda } from './banda';
 import { arreglo, donde, enCan } from './cancion';
-import { entrena } from './entrenar';
 import { audible, pat } from './patrones';
 import { azar } from '../util';
 
 /* Vueltas en que ya se sabe que habrá virada o silencio */
 export function anuncia(c) {
-  if ($s.S.modo === 2) return '';
+  if (modoDe($s.S).entrena) return '';
   if (enCan()) {
     const w = donde(c),
       n = FRASE[$s.S.vir === 4 ? 2 : $s.S.vir];
@@ -37,7 +38,7 @@ export function relevo(c) {
   const fija = $s.S.es === 1,
     sale = on.filter(id => !fija || !MARCA.includes(id)),
     f = new Set([...$m.base].filter(id => sale.includes(id))),
-    u = Math.random();
+    u = rnd();
   if (f.size && u < .35) f.clear(); /* vuelve toda la banda */else if (!f.size && u < .2) {
     const q = [azar(on.filter(x => MARCA.includes(x))), azar(on.filter(x => LLENA.includes(x)))];
     sale.forEach(id => q.includes(id) || f.add(id));
@@ -45,7 +46,7 @@ export function relevo(c) {
     const vuelve = azar([...f]),
       q = sale.filter(id => !f.has(id));
     if (vuelve) f.delete(vuelve);
-    for (let n = 1 + (Math.random() < .4); n-- && q.length && f.size < on.length / 2;) f.add(q.splice(Math.random() * q.length | 0, 1)[0]);
+    for (let n = 1 + (rnd() < .4); n-- && q.length && f.size < on.length / 2;) f.add(q.splice(rnd() * q.length | 0, 1)[0]);
   }
   for (const g of [LLENA]) {
     const q = on.filter(id => g.includes(id));
@@ -60,11 +61,7 @@ export const FRASE = [0, 8, 4, 2];
 export const RESP = [0, .25, .4, .55];
 
 /* Silencios: cada 16 compases, a veces, todos tocan el primer golpe y callan una vuelta. si=1: el repique (o el tamborim) llama la vuelta; si=2: callan casi toda la vuelta y la llamada es corta */
-export function turno() {
-  if ($s.S.modo === 2) {
-    entrena($m.ciclo++);
-    return;
-  }
+export function turnoBanda() {
   const callo = $m.parada;
   $m.parada = $m.golpe = false;
   $m.corte = null;
@@ -86,27 +83,27 @@ export function turno() {
     } : {};
     return;
   }
-  if (w) $m.parada = w.t === 5;else if ($s.S.si && !$s.solo && c % 8 === 7 && Math.random() < .6) $m.parada = true;
+  if (w) $m.parada = w.t === 5;else if ($s.S.si && !$s.solo && c % 8 === 7 && rnd() < .6) $m.parada = true;
   if ($m.parada) llamada(c);
-  if (!$s.S.modo && !$s.S.niv) {
+  if (modoDe($s.S).plano) {
     $m.F = {
       _c: $m.FIJO || ($m.FIJO = azar(FC) + azar(FC))
     };
     return;
   }
   $m.F = {};
-  const q = I.filter(d => d.ac && $m.V?.id !== d.id && !$m.parada && audible(d.id) && !$m.fuera.has(d.id) && $s.S.i[d.id].k >= 0 && Math.random() < (w?.t === 3 && !['violao', 'baixo'].includes(d.id) ? 1 : d.t[$s.S.i[d.id].k][2] || 0)),
+  const q = I.filter(d => d.ac && $m.V?.id !== d.id && !$m.parada && audible(d.id) && !$m.fuera.has(d.id) && $s.S.i[d.id].k >= 0 && rnd() < (w?.t === 3 && !['violao', 'baixo'].includes(d.id) ? 1 : d.t[$s.S.i[d.id].k][2] || 0)),
     hay = () => $m.V?.m || Object.values($m.F).some(f => f.r);
-  if (w?.t === 3) q.sort(() => Math.random() - .5);
+  if (w?.t === 3) q.sort(() => rnd() - .5);
   for (const d of q) if (!Object.keys($m.F).length || d.t[$s.S.i[d.id].k][2] === 1) $m.F[d.id] = {
     ...frase(d.id, c),
     r: d.id === 'violao' ? 'Baixaria' : 'Frase'
   };
   {
-    const n = Math.random();
+    const n = rnd();
     VZ.lo = !$s.S.i.violao.va ? 50 : azar([50, 50, 52, 55, 57]);
     const a = VZ.alto || 74 + n * 4;
-    VZ.alto = !$s.S.i.cavaquinho.va || n < .25 ? 0 : Math.max(68, Math.min(82, a + (Math.random() - .5) * 8));
+    VZ.alto = !$s.S.i.cavaquinho.va || n < .25 ? 0 : Math.max(68, Math.min(82, a + (rnd() - .5) * 8));
   }
   for (const d of azar([0, 1]) ? I : [...I].reverse()) {
     if (!PAR[d.id] || $m.F[d.id] || $m.V?.id === d.id || $m.parada || !audible(d.id) || $m.fuera.has(d.id)) continue;
@@ -115,8 +112,8 @@ export function turno() {
       va
     } = $s.S.i[d.id];
     if (!(va && k >= 0)) continue;
-    const p = Math.random() < [0, .65, .95][va] ? varia(d.id, va === 2 ? 4 : 2) : pat(d.id),
-      f = !hay() && Math.random() < [0, .28, .5][va] && punteo(d.id, c, p);
+    const p = rnd() < [0, .65, .95][va] ? varia(d.id, va === 2 ? 4 : 2) : pat(d.id),
+      f = !hay() && rnd() < [0, .28, .5][va] && punteo(d.id, c, p);
     if (f) $m.F[d.id] = f;else if (p !== pat(d.id)) $m.F[d.id] = {
       p
     };
@@ -143,9 +140,9 @@ export function luce() {
     return;
   }
   if (!$m.brillo) {
-    if ($m.parte?.t !== 3 && ($m.espera-- > 0 || Math.random() > .35)) return;
-    $m.brillo = 1 + (Math.random() < .5);
-    $m.espera = 3 + (Math.random() * 4 | 0);
+    if ($m.parte?.t !== 3 && ($m.espera-- > 0 || rnd() > .35)) return;
+    $m.brillo = 1 + (rnd() < .5);
+    $m.espera = 3 + (rnd() * 4 | 0);
   }
   $m.brillo--;
   const f = VIR.cuica[1],
@@ -161,7 +158,7 @@ export function luce() {
    El carrilhão se adelanta media vuelta a la sección que viene, o la abre. Después cada uno descansa varias vueltas */
 
 export function brilla(c, callo) {
-  const cae = (id, x) => $s.S.i[id].k === 0 && audible(id) && !$m.fuera.has(id) && !$m.parada && c >= $m.pausa[id] && Math.random() < ($s.solo === id ? 1 : x),
+  const cae = (id, x) => $s.S.i[id].k === 0 && audible(id) && !$m.fuera.has(id) && !$m.parada && c >= $m.pausa[id] && rnd() < ($s.solo === id ? 1 : x),
     toca = (id, p) => {
       $m.F[id] = {
         p,
@@ -172,11 +169,11 @@ export function brilla(c, callo) {
     ante = $m.parte ? $m.parte.j === $m.parte.n - 1 : c % 4 === 3;
   if (cae('carrilhao', ante ? .4 : ini ? .2 : 0)) {
     toca('carrilhao', ante ? azar(['........C.......', '........C.......', '............c...']) : azar(['C...............', 'c...............']));
-    $m.pausa.carrilhao = c + 6 + (Math.random() * 5 | 0);
+    $m.pausa.carrilhao = c + 6 + (rnd() * 5 | 0);
   }
   if (cae('pratos', callo ? .85 : ini ? .5 : .04)) {
     toca('pratos', azar(['P...............', 'P...............', 'P...............', 'p.......p.......']));
-    $m.pausa.pratos = c + 3 + (Math.random() * 4 | 0);
+    $m.pausa.pratos = c + 3 + (rnd() * 4 | 0);
   }
 }
 /* Quien llama: casi siempre un repique; también el pandeiro, el tantan o el tamborim. Las cuerdas llaman solo si no hay percusión que pueda */
@@ -190,7 +187,7 @@ export function llamada(c) {
   let q = LLAMAN.filter(puede);
   if (!q.length) q = [['violao', 1], ['cavaquinho', 1], ['banjo', 1]].filter(puede);
   if (!q.length) return;
-  let x = Math.random() * q.reduce((a, b) => a + b[1], 0);
+  let x = rnd() * q.reduce((a, b) => a + b[1], 0);
   const id = (q.find(b => (x -= b[1]) < 0) || q[0])[0];
   if ($m.fuera.has(id)) entra(id);
   const corta = $s.S.si === 2 && !$m.parte;
@@ -203,7 +200,7 @@ export function llamada(c) {
   } else for (let n = 0; n < 40; n++) {
     const f = VIR[id][1],
       l = LLAMA[id]?.[0],
-      p = l && Math.random() < .2 ? l : azar(f).slice(0, 8) + (l && Math.random() < .3 ? l : azar(f)).slice(8),
+      p = l && rnd() < .2 ? l : azar(f).slice(0, 8) + (l && rnd() < .3 ? l : azar(f)).slice(8),
       b = pat(id);
     v = {
       p: [...p].map((z, k) => $m.corte.t.includes(k) ? '-' : k < (corta ? 11 : $m.corte.s) ? '.' : z === '-' ? b[k] : z).join('')
@@ -222,7 +219,7 @@ export function llamada(c) {
 
 export function eligeVirada() {
   const n = enCan() && $s.S.vir === 4 ? 2 : $s.S.vir,
-    sigue = $m.V && $m.cadena < 3 && Math.random() < RESP[n],
+    sigue = $m.V && $m.cadena < 3 && rnd() < RESP[n],
     c = $m.ciclo++;
   $m.parte = enCan() ? donde(c) : null;
   if ($m.parte) arreglo($m.parte);else {
@@ -267,7 +264,7 @@ export function sortea(evita = []) {
     $m.V = null;
     return;
   }
-  let x = Math.random() * q.reduce((a, d) => a + VIR[d.id][0], 0);
+  let x = rnd() * q.reduce((a, d) => a + VIR[d.id][0], 0);
   const id = (q.find(d => (x -= VIR[d.id][0]) < 0) || q[0]).id;
   virada(id);
 }
@@ -284,7 +281,7 @@ export function virada(id) {
   let f = VIR[id][1];
   if (f.length > 1) f = f.filter(p => p !== $m.usada[id]);
   let p = $m.usada[id] = azar(f);
-  if (f.length > 2 && Math.random() < .35) p = p.slice(0, 8) + azar(f).slice(8); /* a veces mezcla dos viradas por la mitad */
+  if (f.length > 2 && rnd() < .35) p = p.slice(0, 8) + azar(f).slice(8); /* a veces mezcla dos viradas por la mitad */
   if (id === 'agogo' && /[1-4]/.test(pat(id))) p = [...p].map(z => z === 'A' ? azar(['3', '4']) : z === 'B' ? azar(['1', '2']) : z).join('');
   $m.V = {
     id,

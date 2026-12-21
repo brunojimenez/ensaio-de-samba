@@ -18,7 +18,7 @@ export const opt = (v, t) => `<option value="${v}">${t}</option>`;
 export function dibujaModo() {
   document.querySelector('main').dataset.m = $s.S.modo;
   document.querySelector('main').dataset.n = $s.S.niv;
-  [...$('niv').children].forEach((b, x) => b.setAttribute('aria-pressed', $s.S.niv === x));
+  [...$('niv').children].forEach(b => b.setAttribute('aria-pressed', $s.S.niv === +b.dataset.v));
   [...$('modo').children].forEach((b, x) => b.setAttribute('aria-pressed', $s.S.modo === [0, 2, 1][x]));
   for (const {
     id

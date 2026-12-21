@@ -34,7 +34,8 @@ src/
   estado.ts           estado mutable compartido ($s)
   guardado.ts         presets, guardado en localStorage y migración de versiones viejas
   datos/              instrumentos y toques, acordes, ritmos
-  motor/              qué suena en cada vuelta: patrones, armonía, banda, canción, entrenar, vuelta
+  motor/              qué suena en cada vuelta: arreglador (entrada), memoria (tipos del plan), azar (semilla),
+                      modos/ (Simple, Levada louca, Avanzado, Canción, Entrenar), armonía, banda, canción, entrenar, vuelta
   audio/              sonido (Web Audio), programador de tiempos, muestras, grabación MP3 (lamejs)
   ui/                 dibujos, panel, vista (tira y filas), modos y controles
   i18n/               textos (es → pt, en), traducción y cambio de idioma
@@ -47,6 +48,7 @@ Para cambiar un sonido, reemplaza su WAV en `muestras/` con el mismo nombre. El 
 ## Pruebas
 
 - `oro`: con el azar fijado por una semilla, el motor da exactamente las mismas vueltas que antes de la migración a módulos (40 configuraciones, 3840 vueltas).
+- `arreglador`: cada modo se elige como antes y, con semilla, un ensayo se repite exacto.
 - `huella`: Simple repite lo mismo cada 4 vueltas en cada ritmo.
 - `musica`, `modos`, `adornos`: toques, frases, acordes, reglas de Canción y Entrenar, platillos y carrilhão.
 - `estados`: los datos guardados por versiones viejas se reparan.

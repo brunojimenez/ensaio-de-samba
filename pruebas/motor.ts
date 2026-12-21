@@ -4,6 +4,7 @@
 import { $m } from '../src/motor/memoria';
 import './entorno';
 import { $s } from '../src/estado';
+import { planVuelta } from '../src/motor/arreglador';
 import * as util from '../src/util';
 import * as instrumentos from '../src/datos/instrumentos';
 import * as armoniaD from '../src/datos/armonia';
@@ -34,7 +35,7 @@ export const X: any = {
   set: (s: any) => { $s.S = s },
   get: () => $s.S,
   run() {
-    vuelta.turno();
+    planVuelta();
     const ch = [];
     for (let x = 0; x < 16; x += 4) ch.push(armonia.acordeEn($m.ciclo - 1, x));
     return { V: $m.V, F: $m.F, E: $m.E, parte: $m.parte, golpe: $m.golpe, parada: $m.parada, corte: $m.corte, fuera: $m.fuera, NV: $m.NV, c: $m.ciclo - 1, bpm: $s.S.bpm, ch };

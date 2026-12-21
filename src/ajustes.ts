@@ -1,0 +1,69 @@
+/* Ajustes que elige el usuario (S): se guardan en localStorage y los repara guardado.ajusta() al cargar. */
+import type { Cancion } from './motor/modos/tipos';
+
+/** Ajustes de un instrumento */
+export interface AjusteInstrumento {
+  on: boolean;
+  /** Toque elegido (índice en D[id].t) o -1 si es uno propio (c) */
+  k: number;
+  /** Volumen 0–100 */
+  v: number;
+  p: number;
+  /** Toque propio: 16 pasos */
+  c: string | null;
+  /** Grabación alternativa (pandeiro de nylon…) */
+  z: number;
+  /** Variación de las cuerdas: 0 fija, 1 un poco, 2 mucho */
+  va?: number;
+  /** Mano del tantan (índice en CUERPO) */
+  m?: number;
+}
+
+/** Entrenar: id instrumento; q qué (toque, viradas, de todo); tu turnos; l vueltas por turno; a acompaña; b cambio de tempo; r cada cuántas rondas; mx tope */
+export interface AjusteEntreno {
+  id: string;
+  q: number;
+  tu: number;
+  l: number;
+  a: number;
+  b: number;
+  r: number;
+  mx: number;
+}
+
+export interface Ajustes {
+  ver: number;
+  name: string;
+  bpm: number;
+  sw: number;
+  /** 0 Banda, 1 Canción, 2 Entrenar */
+  modo: number;
+  /** En Banda: 0 Simple, 1 Levada louca, 2 Avanzado */
+  niv: number;
+  /** Cuenta: 0 sin cuenta, 1 con cuenta, 2 con llamada */
+  cu: number;
+  can: Cancion;
+  ent: AjusteEntreno;
+  /** Viradas: 0 no … 4 en 4 tiempos */
+  vir: number;
+  /** Entradas y salidas: 0 no, 1 con base fija, 2 libres */
+  es: number;
+  /** Paradas: 0 no, 1 con llamada, 2 total */
+  si: number;
+  /** Mudanza entre rodadas: 0 no, 1 volumen, 2 estrofa y refrão, 3 los dos */
+  dif: number;
+  /** Cambio de tono */
+  mt: number;
+  /** Secuencia de acordes (índice en SEC) */
+  ac: number;
+  tono: number;
+  gr: number;
+  gp: number;
+  gv: number;
+  t4: string[];
+  tl: number;
+  real: boolean;
+  ord: string[] | null;
+  sel: string | null;
+  i: Record<string, AjusteInstrumento>;
+}

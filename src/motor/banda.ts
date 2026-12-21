@@ -1,4 +1,3 @@
-// @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
 import { $m } from './memoria';
 import { $s } from '../estado';
 import { BRILLO, D, I } from '../datos/instrumentos';
@@ -10,7 +9,7 @@ export const MARCA = ['surdo', 'tantan'];
 
 export const LLENA = ['pandeiro', 'pandeiro2', 'ganza', 'repique', 'repinique', 'caixa', 'reco', 'tamborim'];
 
-export const entra = id => {
+export const entra = (id: string) => {
   $m.base = new Set($m.base);
   $m.base.delete(id);
   $m.fuera = new Set($m.fuera);
@@ -19,13 +18,13 @@ export const entra = id => {
 
 /* Rondas: 8 tiempos, o sea 2 vueltas. dif=1: cada ronda cambia de volumen y destaca a otro; dif=2: 4 vueltas de estrofa y 4 de refrão; dif=3: las dos.
    En la estrofa el pandeiro lleva semicorcheas corridas y en el refrão el partido alto, como en los discos que transcribe Osmianski */
-export const RON = [['Suave', .5, .5], ['Va creciendo', .5, 1], ['Fuerte', 1.1, 1.1], ['Media', .78, .78]];
+export const RON: [string, number, number][] = [['Suave', .5, .5], ['Va creciendo', .5, 1], ['Fuerte', 1.1, 1.1], ['Media', .78, .78]];
 
 export const ADORNO = ['palmas', 'pandeiro2', 'tamborim', 'agogo', 'caixa', 'cuica', 'reco', 'asalato'];
 
-export const esEstrofa = c => $s.S.dif > 1 && !$s.solo && c % 8 < 4;
+export const esEstrofa = (c: number) => $s.S.dif > 1 && !$s.solo && c % 8 < 4;
 
-export function ronda(c) {
+export function ronda(c: number) {
   const n = $s.S.dif || 0,
     on = I.map(d => d.id).filter(id => $s.S.i[id].on && !BRILLO.includes(id)),
     t = [];
@@ -41,7 +40,7 @@ export function ronda(c) {
   if (n & 1 && !$s.solo) {
     const [nom, a, b] = RON[(c >> 1) % 4],
       u = on.filter(id => !MARCA.includes(id) && !$m.fuera.has(id));
-    if (c % 2 === 0 || !u.includes($m.destaca)) {
+    if (c % 2 === 0 || !$m.destaca || !u.includes($m.destaca)) {
       const z = u.filter(id => id !== $m.destaca);
       $m.destaca = azar(z.length ? z : u) || null;
     }
@@ -53,7 +52,7 @@ export function ronda(c) {
   $m.seccion = t.join(' · ');
 }
 
-export const nivel = (id, c, x) => {
+export const nivel = (id: string, c: number, x: number): number => {
   const v = $m.NV[id],
     l = $m.F[id]?.luz || 1;
   return l * (v ? $m.NV.r ? v[0] + (v[1] - v[0]) * (c % 2 * 16 + x) / 32 : v[0] : 1);

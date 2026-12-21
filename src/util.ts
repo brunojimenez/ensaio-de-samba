@@ -1,11 +1,11 @@
-// @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
+import { rnd } from './motor/azar';
 
-export const $ = i => document.getElementById(i);
+export const $ = (i: string) => document.getElementById(i) as HTMLElement;
 
-export const clone = o => JSON.parse(JSON.stringify(o));
+export const clone = <T>(o: T): T => JSON.parse(JSON.stringify(o));
 
 /* ---------- Armonía y frases ---------- */
-export const mod = x => (x % 12 + 12) % 12;
+export const mod = (x: number): number => (x % 12 + 12) % 12;
 
-export const azar = a => a[Math.random() * a.length | 0];
+export const azar = <T>(a: readonly T[]): T => a[rnd() * a.length | 0];
 

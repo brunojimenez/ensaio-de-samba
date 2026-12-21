@@ -1,9 +1,8 @@
-// @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
 import { $s } from '../estado';
 
 /* ---------- Golpes: [letra, nombre, volumen, sonido, corta la resonancia anterior]
    t: tono [t,Hz,caída s,nivel,barrido]; n: ruido [n,Hz,Q,caída,nivel]; m: platinelas; r: raspado; q: cuíca ---------- */
-export const J = (d, a) => [['m', 0, d, a], ['n', 8500, .8, d * .7, a * .8]];
+export const J = (d: number, a: number) => [['m', 0, d, a], ['n', 8500, .8, d * .7, a * .8]];
 
 /* Grave suelto: el cuero vibra libre. Abafado: el dedo medio de la mano que sostiene toca el cuero, y suena más corto y más agudo (en estas grabaciones, 232 Hz contra 136) */
 export const PS = [['G', 'Grave suelto', 1, [['t', 92, .2, 1, .6], ['t', 185, .08, .3, .3], ...J(.05, .12)], 1], ['s', 'Tapa', .85, [['n', 1700, .8, .03, 1.2], ['t', 330, .04, .6, .2], ...J(.07, .3)], 1], ['g', 'Grave abafado', .85, [['t', 105, .05, 1, .5], ...J(.04, .12)], 1], ['j', 'Platinela', .42, J(.055, .6)]];
@@ -300,7 +299,8 @@ export const NIV = {
 };
 
 /* Viradas transcritas de los solos de viradas de BRID, más una variación de Guimarães para tamborim, cuíca y agogô. '-' seguiría el toque base. El peso dice qué tan seguido le toca a cada uno */
-export const VIR = {
+/** Viradas por instrumento: [peso al sortear quién la hace, viradas de 16 pasos] */
+export const VIR: Record<string, [number, string[]?]> = {
   surdo: [2, ['m.O.O..O.aaam..O', 'O.a.mOOO.O..m..O', 'O.a.Oa..Oa..O.a.', 'O.a.mOOa.O..O.O.', 'm.a.mOaO.a.aO.O.', 'm.a.Oa..ma..O.O.', '.a.a.aO.a.a.O.O.', '..aaaaO...a.O.a.', 'O.a.aaO.O.a.a.O.', 'Oaa...O.O.maO.O.', 'O...a.O.O.m...O.']],
   tantan: [3, ['p.O.O.p.pOO.O.OO', 'p..OOp.Op.OOpOO.', 'O.pO.pO.O.pO.pOO', 'mtmmO...mt.O..O.', 'm.tOO....tOOO.O.', 'Ot.mO...mm.OO.t.', 'mt.O.O..mt.OOtt.', 'mttOO.t.O..O..O.', 'OO......mt.OO.t.', 'm..OO...mt.OO...', 'OtmO..OttOOtmtOt', '.O..t.OmOOtOOmOO', 'tOO.tOOmOOtOOmOO', 'tOOOtOmttOO.OtOt', 'O.OttOO.OttOO...', 'tOOttOttOOO.OtOO']],
   /* Las cinco primeras son propias. Siguen la idea de Ubirany: tocar liviano con los dedos y uno que otro tapa */
@@ -368,17 +368,17 @@ export const CORTES = [{
 
 export const D = Object.fromEntries(I.map(d => [d.id, d]));
 
-export const CUA = I.find(d => d.id === 'cuica').t.length - 1;
+export const CUA = I.find(d => d.id === 'cuica')!.t.length - 1;
 
 /* El pagode se toca con pandeiro de nylon: ese ritmo parte con ese sonido */
-export const NAILON = id => id === 'pandeiro' || id === 'pandeiro2';
+export const NAILON = (id: string) => id === 'pandeiro' || id === 'pandeiro2';
 
 /* La otra mano del tantan toca en el cuerpo (Guimarães, UNIRIO, p. 29). Se suma al toque del cuero y no depende de él */
 export const CUERPO = [['La del toque', ''], ['No toca', '................'], ['Contratiempo sencillo', '..t...t...t...t.'], ['Contratiempo doble', '..tt..tt..tt..tt'], ['Como tamborim', '.t.t.tt.t.t.t..t'], ['Como tamborim lleno', 't.t.tt.t.t.t.tt.'], ['Improvisa', '']];
 
 export const FC = ['..t...t.', '..tt..tt', '.t.t.tt.', 't.t.t..t', 't..t..t.', '.tt..tt.', 't.tt.t.t', '.t.t.t.t'];
 
-export const mano = id => {
+export const mano = (id: string): number => {
   if (id !== 'tantan') return 0;
   const i = $s.S.i[id];
   return i.m ?? (i.k < 0 ? 0 : D[id].t[i.k][3] || 0);

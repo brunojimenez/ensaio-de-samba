@@ -1,8 +1,11 @@
-// @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
+import type { Ajustes } from '../ajustes';
 import { CUA, D, I, NAILON, VIR } from './instrumentos';
 
 /* la cuíca calla y aparece sola de vez en cuando */
-export const PRE = [['Pagode', 90, 35, {
+/** Ritmo de fábrica: [nombre, BPM, swing, toque de cada instrumento que suena] */
+export type Ritmo = [string, number, number, Record<string, number>];
+
+export const PRE: Ritmo[] = [['Pagode', 90, 35, {
   surdo: 0,
   tantan: 5,
   repique: 0,
@@ -72,7 +75,8 @@ export const PN = ['Intro', 'Estrofa', 'Refrão', 'Instrumental', 'Batucada', 'B
 
 export const PD = ['Los instrumentos entran de a poco.', 'Más suave y con menos adornos, para que se escuche la voz.', 'Toda la banda, fuerte.', 'Las cuerdas llevan la melodía y la cuíca se luce.', 'Solo la percusión.', 'La banda corta y alguien llama la vuelta.', 'Todos cierran juntos y la canción termina.'];
 
-export const MODELO = [['Pagode', [[0, 8], [1, 16], [2, 16], [3, 8], [1, 16], [2, 16], [6, 4]]], ['Partido alto', [[0, 4], [2, 8], [1, 8], [2, 8], [1, 8], [5, 2], [2, 8], [6, 4]]], ['Samba-enredo', [[4, 8], [1, 16], [2, 16], [1, 16], [5, 2], [2, 16], [6, 4]]]];
+/** Canciones de ejemplo: [nombre, partes [tipo, compases]] */
+export const MODELO: [string, [number, number][]][] = [['Pagode', [[0, 8], [1, 16], [2, 16], [3, 8], [1, 16], [2, 16], [6, 4]]], ['Partido alto', [[0, 4], [2, 8], [1, 8], [2, 8], [1, 8], [5, 2], [2, 8], [6, 4]]], ['Samba-enredo', [[4, 8], [1, 16], [2, 16], [1, 16], [5, 2], [2, 16], [6, 4]]]];
 
 /* Entrenar: id instrumento; q qué (toque, viradas, de todo); tu turnos; l vueltas por turno; a acompaña; b cambio de tempo; r cada cuántas rondas; mx tope */
 export const ENT = {
@@ -86,7 +90,7 @@ export const ENT = {
   mx: 120
 };
 
-export const preset = ([name, bpm, sw, on], old) => ({
+export const preset = ([name, bpm, sw, on]: Ritmo, old?: any): Ajustes => ({
   ver: 8,
   mt: old?.mt ?? 0,
   modo: old?.modo ?? 0,

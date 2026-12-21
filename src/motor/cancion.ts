@@ -1,29 +1,25 @@
-// @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
+import { LOCA, modoDe } from './modos';
+import type { Parte } from './memoria';
 import { $m } from './memoria';
 import { $s } from '../estado';
 import { BRILLO, D, I } from '../datos/instrumentos';
 import { ADORNO, MARCA } from './banda';
 
-/* Levada louca: en Banda suena como una canción sin fin (estrofa, refrão, instrumental, batucada y breque) */
-export const LOCA = {
-  p: [[1, 8], [2, 8], [1, 8], [2, 8], [3, 8], [2, 8], [4, 8], [5, 2], [2, 8]],
-  rep: true
-};
+/* La estructura que sigue la banda la decide el modo: Canción usa la del usuario, Levada louca la suya (LOCA) */
+export const enCan = () => modoDe($s.S).cancion($s.S) !== null;
 
-export const enCan = () => $s.S.modo === 1 || !$s.S.modo && $s.S.niv === 1;
-
-export const CAN = () => $s.S.modo === 1 ? $s.S.can : LOCA;
+export const CAN = () => modoDe($s.S).cancion($s.S) ?? LOCA;
 
 export const largo = () => CAN().p.reduce((a, x) => a + x[1] / 2, 0);
 
 /* Dónde va la vuelta c: k parte, j vuelta dentro de la parte, n vueltas de la parte, t tipo, s tipo que sigue. fin: el golpe que cierra */
-export function donde(c) {
+export function donde(c: number): Parte {
   const {
       p,
       rep
     } = CAN(),
     T = largo(),
-    cierra = !rep || p.at(-1)[0] === 6;
+    cierra = +(!rep || p.at(-1)?.[0] === 6);
   let x = rep ? c % (T + cierra) : c;
   if (x >= T) return {
     fin: true
@@ -39,11 +35,13 @@ export function donde(c) {
     };
     x -= n;
   }
+  /* no pasa: x < T y las partes suman T */
+  throw new Error('vuelta fuera de la canción: ' + c);
 }
 
 export const ENTRAN = ['cavaquinho', 'pandeiro', 'violao', 'tantan', 'surdo', 'banjo', 'repique', 'caixa', 'ganza', 'baixo'];
 
-export function arreglo(w) {
+export function arreglo(w: Parte) {
   const on = I.map(d => d.id).filter(id => $s.S.i[id].on && !BRILLO.includes(id)),
     f = [],
     t = w.fin ? 6 : w.t;
