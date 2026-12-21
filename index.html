@@ -155,7 +155,7 @@ main[data-m="0"] :is(.m1,.m2):not(.m0),main[data-m="1"] :is(.m0,.m2):not(.m1),ma
 <div id="ayuda" hidden></div>
 </div>
 <div id="fase" class="m2"><b id="faT"></b><span id="faI"></span><p id="ley"></p></div>
-<div class="lista m0 m1"><h2>Instrumentos</h2><div class="row"><button id="all">Todos</button><button id="none">Ninguno</button></div></div>
+<div class="lista m0 m1"><h2>Instrumentos</h2><div class="row"><button id="def" title="Vuelve a los instrumentos que trae el ritmo">Del ritmo</button><button id="all">Todos</button><button id="none">Ninguno</button></div></div>
 <div class="fila regla" aria-hidden="true"><div class="ins">Cuenta en voz alta</div><div class="pasos" id="rg"><span class=b></span><span></span><span></span><span></span><span class=b></span><span></span><span></span><span></span><span class=b></span><span></span><span></span><span></span><span class=b></span><span></span><span></span><span></span></div></div>
 <div id="list"></div>
 </div></section>
@@ -652,7 +652,7 @@ const DIC={
 "Ritmo":["Ritmo","Style"],"Viradas":["Viradas","Fills"],"Entradas y salidas":["Entradas e saídas","Coming in and out"],"Silencios":["Paradas","Breaks"],"Cambio entre rondas":["Mudança entre rodadas","Change between rounds"],
 "Pocas":["Poucas","Few"],"Muchas":["Muitas","Many"],"En 4 tiempos":["Em 4 tempos","In 4 slots"],"Con base fija":["Com base fixa","Steady base"],"Libres":["Livres","Free"],"Sin cuenta":["Sem contagem","No count-in"],"Con llamada":["Com chamada","With a call"],"Volumen":["Volume","Volume"],"Estrofa y refrão":["Estrofe e refrão","Verse and chorus"],"Los dos":["Os dois","Both"],
 "Tono":["Tom","Key"],"Acordes":["Acordes","Chords"],"Secuencia de acordes":["Sequência de acordes","Chord sequence"],"Qué hace cada opción":["O que cada opção faz","What each option does"],
-"Instrumentos":["Instrumentos","Instruments"],"Todos":["Todos","All"],"Ninguno":["Nenhum","None"],"Cuenta en voz alta":["Conte em voz alta","Count out loud"],
+"Instrumentos":["Instrumentos","Instruments"],"Todos":["Todos","All"],"Del ritmo":["Do ritmo","Style default"],"Vuelve a los instrumentos que trae el ritmo":["Volta aos instrumentos que o ritmo traz","Goes back to the instruments the style comes with"],"Ninguno":["Nenhum","None"],"Cuenta en voz alta":["Conte em voz alta","Count out loud"],
 "Toque":["Toque","Pattern"],"Mano en el cuerpo":["Mão no corpo","Hand on the shell"],"Variar cada vuelta":["Variar a cada volta","Vary each cycle"],"Un poco":["Um pouco","A little"],"Harto":["Bastante","A lot"],"Pincha los cuadros para cambiar golpes.":["Clique nos quadros para mudar as batidas.","Click the squares to change the strokes."],
 "Afinación del instrumento":["Afinação do instrumento","Instrument tuning"],"Afinación general":["Afinação geral","Overall tuning"],"Escuchar golpe:":["Ouvir batida:","Hear a stroke:"],"Sonido:":["Som:","Sound:"],"Grabado":["Gravado","Recorded"],"Grabado 2":["Gravado 2","Recorded 2"],"Sintetizado":["Sintetizado","Synthesized"],"Resortes":["Molas","Springs"],"Madera":["Madeira","Wood"],
 "Ajustes de toda la banda":["Ajustes de toda a banda","Settings for the whole band"],"Volumen general":["Volume geral","Overall volume"],"Graves":["Graves","Bass"],"Nombre del preset":["Nome do preset","Preset name"],"Guardar preset":["Salvar preset","Save preset"],"Borrar preset":["Apagar preset","Delete preset"],
@@ -1210,7 +1210,7 @@ function draw(){
  $('gr').value=S.gr;$('grO').textContent='+'+S.gr+' dB';$('gp').value=S.gp;$('gpO').textContent=sg(S.gp);$('sw').value=S.sw;$('swO').textContent=S.sw+' %';$('gv').value=S.gv;$('gvO').textContent=S.gv+' %';
  [...$('vir').querySelectorAll('button')].forEach((b,x)=>b.setAttribute('aria-pressed',(S.modo===1&&S.vir===4?2:S.vir||0)===x));
  $('bpm').value=S.bpm;$('bpmO').textContent=S.bpm;
- $('cuenta4').setAttribute('aria-pressed',!!S.cu);$('cuenta4').textContent=tr(['Sin cuenta','Con cuenta','Con llamada'][S.cu]);$('play').textContent=tr(playing?'Parar':'Tocar');
+ $('def').hidden=!PRE.some(x=>x[0]===S.name);$('cuenta4').setAttribute('aria-pressed',!!S.cu);$('cuenta4').textContent=tr(['Sin cuenta','Con cuenta','Con llamada'][S.cu]);$('play').textContent=tr(playing?'Parar':'Tocar');
  mix();store('roda1',{...S,bpm:bpm0??S.bpm})}
 /* ---------- Modos ---------- */
 const DE=a=>`${a/60|0}:${String(Math.floor(a%60)).padStart(2,'0')}`,opt=(v,t)=>`<option value="${v}">${t}</option>`;
@@ -1298,7 +1298,7 @@ const bpm=x=>{S.bpm=Math.max(50,Math.min(160,Math.round(x)));if(bpm0!==null)bpm0
 $('bpm').oninput=e=>bpm(+e.target.value);$('dn').onclick=()=>bpm(S.bpm-1);$('up').onclick=()=>bpm(S.bpm+1);$('dn10').onclick=()=>bpm(S.bpm-10);$('up10').onclick=()=>bpm(S.bpm+10);
 let taps=[],tapT;$('tap').onclick=()=>{const n=performance.now();if(n-taps.at(-1)>1500)taps=[];taps=[...taps,n].slice(-5);if(taps.length>2)bpm(60000*(taps.length-1)/(n-taps[0]));$('tap').textContent=taps.length>2?tr('Listo: {0} BPM',S.bpm):tr('Sigue pulsando…');clearTimeout(tapT);tapT=setTimeout(()=>$('tap').textContent=tr('Pulsa al ritmo'),1800)};
 for(const [k,f] of [['gp',0],['sw',0],['gv',0],['gr',0],['p',1]])$(k).oninput=e=>{(f?S.i[S.sel]:S)[k]=+e.target.value;draw()};
-$('all').onclick=()=>{I.forEach(d=>S.i[d.id].on=true);draw()};$('none').onclick=()=>{I.forEach(d=>S.i[d.id].on=false);solo=null;draw()};
+$('def').onclick=()=>{const p=PRE.find(x=>x[0]===S.name);if(!p)return;I.forEach(d=>S.i[d.id].on=d.id in p[3]);solo=null;draw()};$('all').onclick=()=>{I.forEach(d=>S.i[d.id].on=true);draw()};$('none').onclick=()=>{I.forEach(d=>S.i[d.id].on=false);solo=null;draw()};
 $('save').onclick=()=>{const n=$('nm').value.trim();if(!n||PRE.some(p=>p[0]===n)){di(n?'Ese nombre es de un preset de fábrica. Elige otro.':'Escribe un nombre para el preset.');return}
  S.name=n;mine=[...mine.filter(m=>m.name!==n),clone({...S,bpm:bpm0??S.bpm})];di(store('roda1p',mine)?'Guardado: {0}. Queda solo en este navegador.':'Este navegador no permite guardar. El preset dura hasta cerrar la página.',n);$('nm').value='';draw()};
 $('del').onclick=()=>{const n=S.name;mine=mine.filter(m=>m.name!==n);store('roda1p',mine);S.name='';di('Borrado: {0}.',n);draw()};
