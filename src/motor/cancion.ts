@@ -1,4 +1,5 @@
 // @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
+import { $m } from './memoria';
 import { $s } from '../estado';
 import { BRILLO, D, I } from '../datos/instrumentos';
 import { ADORNO, MARCA } from './banda';
@@ -46,8 +47,8 @@ export function arreglo(w) {
   const on = I.map(d => d.id).filter(id => $s.S.i[id].on && !BRILLO.includes(id)),
     f = [],
     t = w.fin ? 6 : w.t;
-  $s.NV = {};
-  $s.seccion = '';
+  $m.NV = {};
+  $m.seccion = '';
   if (!w.fin && !$s.solo) {
     if (t === 0) {
       const o = [...ENTRAN.filter(id => on.includes(id)), ...on.filter(id => !ENTRAN.includes(id))];
@@ -58,16 +59,16 @@ export function arreglo(w) {
   }
   for (const id of on) {
     const v = [.8, .62, 1.08, D[id].ac ? 1.3 : .72, 1.05, 1, 1.1][t];
-    $s.NV[id] = Array(2).fill(MARCA.includes(id) ? Math.sqrt(v) : v);
+    $m.NV[id] = Array(2).fill(MARCA.includes(id) ? Math.sqrt(v) : v);
   }
-  if (f.length !== $s.fuera.size || f.some(id => !$s.fuera.has(id))) $s.fuera = new Set(f);
+  if (f.length !== $m.fuera.size || f.some(id => !$m.fuera.has(id))) $m.fuera = new Set(f);
 }
 /* ---------- Entrenar: solo toques, viradas y llamadas que la banda ya usa ---------- */
 
 export function montar_Cancion() {
   /* ---------- Canción ---------- */
-  $s.parte = null;
-  $s.golpe = false;
+  $m.parte = null;
+  $m.golpe = false;
   $s.acaba = 0;
 }
 

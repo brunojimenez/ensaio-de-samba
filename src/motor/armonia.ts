@@ -1,4 +1,5 @@
 // @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
+import { $m } from './memoria';
 import { $s } from '../estado';
 import { RASGUEO, SEC } from '../datos/armonia';
 import { D, TIPO } from '../datos/instrumentos';
@@ -263,9 +264,9 @@ export function varia(id, n) {
 export const frase = (id, c) => id === 'violao' ? baixaria(c) : contracanto(c);
 
 export function montar_Armonia() {
-  $s.base = new Set();
-  $s.NV = {};
-  $s.seccion = '';
-  $s.destaca = null;
+  $m.base = new Set();
+  $m.NV = {};
+  $m.seccion = '';
+  $m.destaca = null;
 }
 

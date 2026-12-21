@@ -1,4 +1,5 @@
 // @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
+import { $m } from './memoria';
 import { $s } from '../estado';
 import { D, FC, LLAMA, VIR } from '../datos/instrumentos';
 import { pat } from './patrones';
@@ -32,7 +33,7 @@ export function modelo() {
     u = Math.random();
   let a;
   if (!q) a = Array(l).fill(base);else if (q === 2 && u < .45) {
-    const o = d.t.filter(t => /[^.]/.test(t[1]) && t[0] !== $s.E?.m[0].n),
+    const o = d.t.filter(t => /[^.]/.test(t[1]) && t[0] !== $m.E?.m[0].n),
       t = azar(o.length ? o : d.t),
       m = id === 'tantan' ? i.m ?? (t[3] || 0) : undefined;
     a = Array(l).fill({
@@ -50,8 +51,8 @@ export function modelo() {
       if ([...p].filter(z => !'.-'.includes(z)).length > 5) break;
     } else {
       virada(id);
-      p = $s.V.p;
-      $s.V = null;
+      p = $m.V.p;
+      $m.V = null;
     }
     p = [...p].map((z, x) => z === '-' ? base.p[x] : z).join('');
     a = [...Array(l - 1).fill(base), {
@@ -70,47 +71,47 @@ export function entrena(c) {
   const e = $s.S.ent,
     fs = FASES[e.tu],
     key = [e.id, e.q, e.tu, e.l].join();
-  $s.V = null;
-  $s.parada = $s.golpe = false;
-  $s.corte = $s.parte = null;
-  $s.tiempo = -1;
-  $s.NV = {};
-  $s.seccion = '';
-  if ($s.fuera.size) $s.fuera = new Set();
-  if (!$s.E || $s.E.key !== key || c - $s.E.c0 >= e.l * fs.length) {
-    const rn = $s.E?.key === key ? $s.E.rn + 1 : 0;
+  $m.V = null;
+  $m.parada = $m.golpe = false;
+  $m.corte = $m.parte = null;
+  $m.tiempo = -1;
+  $m.NV = {};
+  $m.seccion = '';
+  if ($m.fuera.size) $m.fuera = new Set();
+  if (!$m.E || $m.E.key !== key || c - $m.E.c0 >= e.l * fs.length) {
+    const rn = $m.E?.key === key ? $m.E.rn + 1 : 0;
     if (rn && e.b && rn % e.r === 0) {
       const b = $s.bpm0 ?? $s.S.bpm;
       $s.S.bpm = e.b === 3 ? Math.round(b + Math.random() * Math.max(0, e.mx - b)) : Math.max($s.S.bpm, Math.min(e.mx, $s.S.bpm + [0, 2, 5][e.b]));
     }
     const m = modelo();
-    $s.E = {
+    $m.E = {
       key,
       c0: c,
       rn,
       m
     };
   }
-  const j = c - $s.E.c0,
+  const j = c - $m.E.c0,
     x = j / e.l | 0;
-  if (!e.q) $s.E.m = $s.E.m.map(m => ({
+  if (!e.q) $m.E.m = $m.E.m.map(m => ({
     ...m,
     ...baseE(e.id)
   })); /* el toque se puede corregir mientras suena */
-  $s.E = {
-    ...$s.E,
+  $m.E = {
+    ...$m.E,
     f: fs[x],
     sig: fs[(x + 1) % fs.length]
   };
-  const m = $s.E.m[j % e.l];
-  $s.F = {
+  const m = $m.E.m[j % e.l];
+  $m.F = {
     [e.id]: {
       p: m.p,
       n: m.n
     },
     _c: m.c
   };
-  if (m.m !== undefined) $s.F._m = m.m;
+  if (m.m !== undefined) $m.F._m = m.m;
 }
 /* Vueltas en que ya se sabe que habrá virada o silencio */
 

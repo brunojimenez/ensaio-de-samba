@@ -1,0 +1,90 @@
+/* Memoria del motor: lo que el arreglador recuerda de una vuelta a la otra.
+   Solo el motor la escribe. El programador de tiempos y la pantalla la leen como PlanVuelta (ver arreglador.ts). */
+
+/** Lo que toca un instrumento en una vuelta, si no es su toque de siempre. p: 16 pasos, una letra por golpe, '.' silencio. */
+export interface Frase {
+  p: string;
+  /** Rótulo que ve el usuario: «Frase», «Baixaria», «¡Brilla!», «Se luce»… */
+  r?: string;
+  /** Notas MIDI por paso, para las cuerdas */
+  m?: (number | undefined)[];
+  /** Nombre del toque, si es uno de la lista */
+  n?: string;
+  /** Multiplica el volumen (la cuíca cuando se luce) */
+  luz?: number;
+}
+
+/** Frases de la vuelta por instrumento, más el cuerpo del tantan (_c) y su mano (_m). */
+export type Frases = Record<string, Frase> & { _c?: string; _m?: number };
+
+/** Virada o llamada: un instrumento que sale de su toque. '-' en p: sigue su toque en ese paso. */
+export interface Virada extends Frase {
+  id: string;
+}
+
+/** Corte de una parada: pasos donde todos golpean (t) y desde dónde vuelve a sonar la llamada (s). */
+export interface Corte {
+  t: number[];
+  s: number;
+}
+
+/** Dónde va la vuelta dentro de la canción. */
+export type Parte =
+  | { fin: true }
+  | { fin?: false; k: number; j: number; n: number; t: number; s?: number };
+
+/** Niveles por instrumento: [inicio, fin] de la vuelta; r: sube de a poco. */
+export type Niveles = Record<string, number[]> & { r?: boolean };
+
+/** Estado de Entrenar: modelo que se repite, fase actual (Escucha, Te toca, Juntos) y la que sigue. */
+export interface Entreno {
+  key: string;
+  c0: number;
+  rn: number;
+  m: { p: string; n?: string; c?: string; m?: number }[];
+  f?: number;
+  sig?: number;
+}
+
+/** Lo que el programador necesita para tocar una vuelta. */
+export interface PlanVuelta {
+  /** Vueltas planeadas; la que suena es ciclo - 1 */
+  ciclo: number;
+  F: Frases;
+  V: Virada | null;
+  /** Instrumentos que descansan esta vuelta */
+  fuera: Set<string>;
+  parada: boolean;
+  /** Golpe final de la canción */
+  golpe: boolean;
+  corte: Corte | null;
+  NV: Niveles;
+  parte: Parte | null;
+  /** Número 0–3 de la tira en «Viradas en 4 tiempos», o -1 */
+  tiempo: number;
+  /** Texto de la sección (Estrofa · Fuerte · destaca…) */
+  seccion: string;
+  E: Entreno | null;
+}
+
+/** Todo lo que el motor recuerda: el plan más su memoria interna. */
+export interface Memoria extends PlanVuelta {
+  cadena: number;
+  ultimo: string | null;
+  usada: Record<string, string>;
+  base: Set<string>;
+  destaca: string | null;
+  FIJO: string;
+  brillo: number;
+  espera: number;
+  pausa: Record<string, number>;
+  ultimaLlamada: string;
+}
+
+export const nuevaMemoria = (): Memoria => ({
+  ciclo: 0, cadena: 0, F: {}, V: null, fuera: new Set(), parada: false, golpe: false, corte: null, NV: {}, parte: null,
+  tiempo: -1, seccion: '', E: null, ultimo: null, usada: {}, base: new Set(), destaca: null, FIJO: '', brillo: 0, espera: 2,
+  pausa: { pratos: 0, carrilhao: 2 }, ultimaLlamada: '',
+});
+
+export const $m: Memoria = nuevaMemoria();

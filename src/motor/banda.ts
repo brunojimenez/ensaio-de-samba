@@ -1,4 +1,5 @@
 // @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
+import { $m } from './memoria';
 import { $s } from '../estado';
 import { BRILLO, D, I } from '../datos/instrumentos';
 import { tr } from '../i18n/traducir';
@@ -10,10 +11,10 @@ export const MARCA = ['surdo', 'tantan'];
 export const LLENA = ['pandeiro', 'pandeiro2', 'ganza', 'repique', 'repinique', 'caixa', 'reco', 'tamborim'];
 
 export const entra = id => {
-  $s.base = new Set($s.base);
-  $s.base.delete(id);
-  $s.fuera = new Set($s.fuera);
-  $s.fuera.delete(id);
+  $m.base = new Set($m.base);
+  $m.base.delete(id);
+  $m.fuera = new Set($m.fuera);
+  $m.fuera.delete(id);
 };
 
 /* Rondas: 8 tiempos, o sea 2 vueltas. dif=1: cada ronda cambia de volumen y destaca a otro; dif=2: 4 vueltas de estrofa y 4 de refrão; dif=3: las dos.
@@ -28,33 +29,33 @@ export function ronda(c) {
   const n = $s.S.dif || 0,
     on = I.map(d => d.id).filter(id => $s.S.i[id].on && !BRILLO.includes(id)),
     t = [];
-  $s.NV = {};
-  let q = [...$s.base];
+  $m.NV = {};
+  let q = [...$m.base];
   if (esEstrofa(c)) {
     const a = on.filter(id => ADORNO.includes(id));
     for (const id of a) if (!q.includes(id) && on.length - q.length > 3) q.push(id);
   }
   q = q.filter((x, k) => q.indexOf(x) === k);
-  if (q.length !== $s.fuera.size || q.some(id => !$s.fuera.has(id))) $s.fuera = new Set(q);
+  if (q.length !== $m.fuera.size || q.some(id => !$m.fuera.has(id))) $m.fuera = new Set(q);
   if (n > 1 && !$s.solo) t.push(tr(c % 8 < 4 ? 'Estrofa' : 'Refrão'));
   if (n & 1 && !$s.solo) {
     const [nom, a, b] = RON[(c >> 1) % 4],
-      u = on.filter(id => !MARCA.includes(id) && !$s.fuera.has(id));
-    if (c % 2 === 0 || !u.includes($s.destaca)) {
-      const z = u.filter(id => id !== $s.destaca);
-      $s.destaca = azar(z.length ? z : u) || null;
+      u = on.filter(id => !MARCA.includes(id) && !$m.fuera.has(id));
+    if (c % 2 === 0 || !u.includes($m.destaca)) {
+      const z = u.filter(id => id !== $m.destaca);
+      $m.destaca = azar(z.length ? z : u) || null;
     }
-    for (const id of on) $s.NV[id] = [a, b].map(v => (MARCA.includes(id) ? Math.sqrt(v) : v) * (id === $s.destaca ? 1.45 : 1));
-    $s.NV.r = nom === 'Va creciendo';
+    for (const id of on) $m.NV[id] = [a, b].map(v => (MARCA.includes(id) ? Math.sqrt(v) : v) * (id === $m.destaca ? 1.45 : 1));
+    $m.NV.r = nom === 'Va creciendo';
     t.push(tr(nom));
-    if ($s.destaca) t.push(tr('destaca {0}', tr(D[$s.destaca].n)));
+    if ($m.destaca) t.push(tr('destaca {0}', tr(D[$m.destaca].n)));
   }
-  $s.seccion = t.join(' · ');
+  $m.seccion = t.join(' · ');
 }
 
 export const nivel = (id, c, x) => {
-  const v = $s.NV[id],
-    l = $s.F[id]?.luz || 1;
-  return l * (v ? $s.NV.r ? v[0] + (v[1] - v[0]) * (c % 2 * 16 + x) / 32 : v[0] : 1);
+  const v = $m.NV[id],
+    l = $m.F[id]?.luz || 1;
+  return l * (v ? $m.NV.r ? v[0] + (v[1] - v[0]) * (c % 2 * 16 + x) / 32 : v[0] : 1);
 };
 

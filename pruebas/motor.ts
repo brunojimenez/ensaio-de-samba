@@ -1,6 +1,7 @@
 /* Arma el motor para las pruebas: corre en Node, sin audio ni pantalla.
    Junta todo lo que exportan los módulos y prepara el estado como lo hace la página al cargar. */
 // @ts-nocheck
+import { $m } from '../src/motor/memoria';
 import './entorno';
 import { $s } from '../src/estado';
 import * as util from '../src/util';
@@ -35,11 +36,11 @@ export const X: any = {
   run() {
     vuelta.turno();
     const ch = [];
-    for (let x = 0; x < 16; x += 4) ch.push(armonia.acordeEn($s.ciclo - 1, x));
-    return { V: $s.V, F: $s.F, E: $s.E, parte: $s.parte, golpe: $s.golpe, parada: $s.parada, corte: $s.corte, fuera: $s.fuera, NV: $s.NV, c: $s.ciclo - 1, bpm: $s.S.bpm, ch };
+    for (let x = 0; x < 16; x += 4) ch.push(armonia.acordeEn($m.ciclo - 1, x));
+    return { V: $m.V, F: $m.F, E: $m.E, parte: $m.parte, golpe: $m.golpe, parada: $m.parada, corte: $m.corte, fuera: $m.fuera, NV: $m.NV, c: $m.ciclo - 1, bpm: $s.S.bpm, ch };
   },
   reset() {
-    $s.ciclo = $s.cadena = 0; $s.V = null; $s.E = null; $s.F = {}; $s.ultimo = null; $s.parada = false;
-    $s.fuera = new Set(); $s.base = new Set(); todo.CAC.clear();
+    $m.ciclo = $m.cadena = 0; $m.V = null; $m.E = null; $m.F = {}; $m.ultimo = null; $m.parada = false;
+    $m.fuera = new Set(); $m.base = new Set(); todo.CAC.clear();
   },
 };

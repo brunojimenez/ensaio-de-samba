@@ -1,4 +1,5 @@
 // @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
+import { $m } from '../motor/memoria';
 import { $s } from '../estado';
 import { toggle } from '../audio/programador';
 import { hit, init } from '../audio/sonido';
@@ -73,7 +74,7 @@ export function montar_Cambio() {
   } of I) {
     $('d-' + id).onclick = () => {
       $s.S.i[id].on = !$s.S.i[id].on;
-      if ($s.fuera.has(id)) entra(id);
+      if ($m.fuera.has(id)) entra(id);
       draw();
     };
     $('e-' + id).onclick = () => {
@@ -119,7 +120,7 @@ export function montar_Cambio() {
   };
   for (const k of ['es', 'si', 'dif']) [...$(k).children].forEach((b, x) => b.onclick = () => {
     $s.S[k] = x;
-    if (k === 'es') $s.fuera = $s.base = new Set();
+    if (k === 'es') $m.fuera = $m.base = new Set();
     draw();
   });
   $('bpm').oninput = e => bpm(+e.target.value);
@@ -210,7 +211,7 @@ export function montar_Cambio() {
   [...$('niv').children].forEach((b, x) => b.onclick = () => {
     $s.S.niv = x;
     if (x < 2) Object.assign($s.S, LEV[x]);
-    $s.fuera = $s.base = new Set();
+    $m.fuera = $m.base = new Set();
     draw();
   });
   capta();
