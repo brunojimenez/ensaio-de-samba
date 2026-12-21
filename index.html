@@ -116,7 +116,7 @@ main[data-m="0"] :is(.m1,.m2):not(.m0),main[data-m="1"] :is(.m0,.m2):not(.m1),ma
 .sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 28px;margin:14px 0}
 .sl output{float:right;font-weight:600}
 .pie{background:var(--panel);margin-top:32px;padding-block:28px 40px}
-details{margin-top:18px}summary{cursor:pointer;min-height:44px;font-weight:600;padding-block:10px}
+details{margin-top:18px}#pie{max-width:1100px;margin:0 auto;padding:28px 20px 40px;text-align:center;font-size:.9rem;opacity:.8;line-height:1.6}#pie p{margin:2px 0}summary{cursor:pointer;min-height:44px;font-weight:600;padding-block:10px}
 @media(max-width:1100px){.tempo input{display:none}.tempo{justify-content:flex-end}#t4{grid-template-columns:minmax(0,1fr)}.fila{grid-template-columns:minmax(0,1fr);padding-left:8px}.asa{padding-inline:4px}.ctl{grid-column:1/-1}.head{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
 #cu{grid-template-columns:repeat(4,minmax(0,1fr))}#cu b{font-size:14px}#cu span{border-bottom-width:4px}#cuI{font-size:13px;line-height:17px;min-height:34px;margin-top:6px}#arm{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}#arm label:nth-child(3){grid-column:1/-1}.regla .ins{display:none}
@@ -175,6 +175,8 @@ details{margin-top:18px}summary{cursor:pointer;min-height:44px;font-weight:600;p
 </details>
 </div></section>
 </main>
+<footer id="pie"><p>Hecho por <a href="https://github.com/brunojimenez">brunojimenez</a> y Claude (Anthropic).</p>
+<p>Código abierto en <a href="https://github.com/brunojimenez/ensaio-de-samba">GitHub</a>, con <a href="https://github.com/brunojimenez/ensaio-de-samba/blob/main/LICENSE">licencia MIT</a>. Si te sirve, déjale una estrella ★.</p></footer>
 <script>/* lamejs 1.2.1, LGPL, https://github.com/zhuker/lamejs. Convierte la grabación en MP3 */
 function lamejs(){function X(c){return new Int32Array(c)}function K(c){return new Float32Array(c)}function ca(c){if(1==c.length)return K(c[0]);var k=c[0];c=c.slice(1);for(var n=[],u=0;u<k;u++)n.push(ca(c));return n}function Ia(c){if(1==c.length)return X(c[0]);var k=c[0];c=c.slice(1);for(var n=[],u=0;u<k;u++)n.push(Ia(c));return n}function dc(c){if(1==c.length)return new Int16Array(c[0]);var k=c[0];c=c.slice(1);for(var n=[],u=0;u<k;u++)n.push(dc(c));return n}function Ob(c){if(1==c.length)return Array(c[0]);
 var k=c[0];c=c.slice(1);for(var n=[],u=0;u<k;u++)n.push(Ob(c));return n}function ra(c){this.ordinal=c}function G(c){this.ordinal=c}function la(c){this.ordinal=function(){return c}}function mc(){this.getLameVersion=function(){return"3.98.4"};this.getLameShortVersion=function(){return"3.98.4"};this.getLameVeryShortVersion=function(){return"LAME3.98r"};this.getPsyVersion=function(){return"0.93"};this.getLameUrl=function(){return"http://www.mp3dev.org/"};this.getLameOsBitness=function(){return"32bits"}}
@@ -621,6 +623,12 @@ const I=[
 const BRILLO=['pratos','carrilhao'];
 /* ---------- Idiomas: el texto en español es la clave; [portugués, inglés] ---------- */
 const DIC={
+"Hecho por":["Feito por","Made by"],
+"y Claude (Anthropic).":["e Claude (Anthropic).","and Claude (Anthropic)."],
+"Código abierto en":["Código aberto no","Open source on"],
+", con":[", com",", under the"],
+"licencia MIT":["licença MIT","MIT license"],
+". Si te sirve, déjale una estrella ★.":[". Se for útil, deixe uma estrela ★.",". If it helps you, leave it a star ★."],
 "Cambio de tono":["Mudança de tom","Key change"],"{0} y {1}":["{0} e {1}","{0} and {1}"],"{0} menor":["{0} menor","{0} minor"],"Quién hace cada virada":["Quem faz cada virada","Who plays each fill"],
 "El tono cambia cada 16 compases y vuelve. En Canción, el tono menor va en la estrofa.":["O tom muda a cada 16 compassos e volta. Em Música, o tom menor fica na estrofe.","The key changes every 16 bars and comes back. In Song mode, the minor key goes in the verse."],
 "Tocar":["Tocar","Play"],"Parar":["Parar","Stop"],"Canción":["Música","Song"],"Entrenar":["Treinar","Practice"],"Qué quieres hacer":["O que você quer fazer","What do you want to do"],"Idioma":["Idioma","Language"],
