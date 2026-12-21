@@ -4,8 +4,8 @@ const a=h.lastIndexOf('const J=(d,a)'),b=h.indexOf('/* ---------- Audio',a),c=h.
 const X=new Function('localStorage','clone',h.slice(a,b)+h.slice(c,d)+';return {PRE,I,D,VIR,SEC,TIPO,CUERDA,preset,ajusta,acordeEn,rasgueo,dedos,bajo,grado,escala,mod,set:s=>{S=s},run(){turno();return {V,F,fuera,parada,corte,c:ciclo-1}},reset(){ciclo=cadena=0;V=null;F={};ultimo=null;parada=false;fuera=new Set}}')({getItem:()=>null,setItem(){}},o=>JSON.parse(JSON.stringify(o)));
 let mal=0;const N=['D','Eb','E','F','F#','G','Ab','A','Bb','B','C','C#'];
 for(const d of X.I)for(const t of d.t)if(t[1].length!==16||[...t[1]].some(z=>z!=='.'&&!d.s.some(s=>s[0]===z))){mal++;console.log('toque malo',d.id,t)}
-let roto=0,quien={},llam=new Set,vir={},fr=0,fuer=0,tot=0,reg={cavaquinho:[99,0],violao:[99,0]},fin=0,finOk=0,rep=0,ej=[];
-for(const P of X.PRE)for(let ac=0;ac<X.SEC.length;ac++)for(const vir4 of[0,2,4])for(const si of[0,1,2]){const s=X.preset(P);Object.assign(s,{vir:vir4,es:2,si,ac,dif:ac%4,t4:['violao','cavaquinho','!','repique']});X.set(s);X.reset();
+let roto=0,quien={},llam=new Set,vir={},fr=0,fuer=0,tot=0,reg={cavaquinho:[99,0],banjo:[99,0],violao:[99,0]},fin=0,finOk=0,rep=0,ej=[];
+for(const P of X.PRE)for(let ac=0;ac<X.SEC.length;ac++)for(const vir4 of[0,2,4])for(const si of[0,1,2]){const s=X.preset(P);Object.assign(s,{mt:(ac+si)%4,vir:vir4,es:2,si,ac,dif:ac%4,t4:['violao','cavaquinho','!','repique']});X.set(s);X.reset();
  for(let i=0;i<250;i++){const R=X.run();
   if(R.V&&!X.D[R.V.id].ac){(vir[R.V.id]??=new Set).add(R.V.p);if([...R.V.p].some(z=>!'.-'.includes(z)&&!X.D[R.V.id].s.some(q=>q[0]===z)))roto++}
   if(R.parada){if(!R.V||!X.D[R.V.id].ac&&[...R.V.p.slice(8)].filter(z=>z!=='.').length<3)roto++;if(R.V){quien[R.V.id]=(quien[R.V.id]||0)+1;llam.add(R.V.id+R.V.p)}if(!R.corte)roto++}

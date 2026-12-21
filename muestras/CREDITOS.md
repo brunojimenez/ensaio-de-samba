@@ -32,3 +32,6 @@ Cortadas, filtradas y normalizadas desde la previa MP3 (Freesound) o el WAV orig
 - `baixo_<nota>.wav`: contrabajo solista punteado, VSCO 2 CE (Versilian Studios), CC0.
 - `pratos_*.wav`: platillo suspendido, VSCO 2 CE, CC0.
 - `carrilhao_*.wav`: «36 Bar Chimes Sweep Descend Long Ring Out 01», Freesound 874688, loganzsound, CC0. Son dos trozos del mismo barrido.
+- `pandeiron_*.wav`: pandeiro 3 de BRID (11", nylon), pistas S1-PD3-02-PA y S1-PD3-07-VSA, CC BY 4.0.
+- `banjo_59, 62, 64.wav`: «070714 banjo», Freesound 390309, pflanigan, CC0. `banjo_76, 77.wav`: «Banjo 1», Freesound 671464, wipeoutpop, CC0. Son banjos de 5 cuerdas, no de samba.
+- `palmas_*.wav`: palmas de VCSL (Versilian Studios), CC0.

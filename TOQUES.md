@@ -113,3 +113,18 @@ Se midió la sonoridad (ponderación K) de cada instrumento con su toque. El pan
 ## Reco-reco (2026-12-21)
 
 «Samba (grabación)» sale del perfil de S2-RR3-01-SA y «Partido alto (grabación)» del de S1-RR4-02-PA, ambos de BRID.
+
+## Banjo, palmas, nylon, tonos y modos (2026-12-21, tercera tanda)
+
+**Con fuente**
+
+- Pandeiro de nylon: el usuario indica que es el habitual en el pagode. Varias guías de compra brasileñas dicen lo mismo, pero no son una fuente académica. El sonido es el pandeiro 3 de BRID (11", nylon).
+- Palmas «3-3-2»: patrón que Sandroni («Feitiço decente») describe en el samba de roda. Citado de memoria, sin revisar el libro.
+
+**Propio, sin fuente**
+
+- Toques del banjo: adaptados de los del cavaquinho, con el que comparte afinación.
+- Los demás toques de palmas.
+- Modo Canción: los modelos, el arreglo de cada parte y el golpe final.
+- Cambio de tono: cada 16 compases, con la dominante del tono nuevo antes. En Canción, el tono menor va en la estrofa. La pareja Re y Sol menor la propuso el usuario; no encontré una fuente que diga cuáles son los tonos más usados.
+- Modo Entrenar: solo usa toques, viradas y llamadas que la banda ya toca.
