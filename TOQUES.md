@@ -1,0 +1,95 @@
+# De dónde sale cada toque
+
+16 semicorcheas: dos compases de 2/4. El surdo abierto cae en los pasos 5 y 13.
+
+Fuentes:
+- **BRID**: solos de percusionistas con metrónomo (UFRJ, [Zenodo](https://zenodo.org/records/14051323), CC BY 4.0). Se midió en qué semicorchea cae cada golpe.
+- **G**: Luiz Augusto Guimarães, [tesis UNIRIO](https://www.unirio.br/cla/ivl/cursos/luizguimaraes.pdf), ejemplos 28 a 38.
+- **C**: Eduardo Costa, [tesis UNIRIO](https://www.unirio.br/cla/ivl/cursos/eduardocosta.pdf), figuras 9 y 10.
+- **L**: Leppaus, [ANPPOM 2019](https://anppom.org.br/anais/anaiscongresso_anppom_2019/5629/public/5629-20667-1-PB.pdf), figuras 5 y 7 (adaptación a otro tambor).
+
+| Instrumento | Toque | Fuente | Confianza |
+|---|---|---|---|
+| Pandeiro | Partido alto | BRID, 3 pistas del mismo músico | Alta |
+| Pandeiro | Partido alto 2 | L | Media |
+| Pandeiro | Samba corrido | BRID + primer tiempo apagado de G | Alta |
+| Pandeiro | Roda de samba | G | Alta |
+| Tamborim | Teleco-teco | BRID, 5 pistas de 2 músicos; C y G varían solo el final | Alta |
+| Tamborim | Con dedo / Desde el uno | G / C | Alta |
+| Tamborim | Carreteiro | BRID | Alta |
+| Tantan | Roda de samba | G, y el mismo esqueleto en BRID | Alta |
+| Tantan | Con remate / Clave en el cuerpo | G / BRID, 1 pista | Media |
+| Surdo | Marcación, Con mano, Partido alto | BRID (Marcación también en C) | Alta |
+| Surdo | Primera y segunda | Práctica conocida; BRID graba cada surdo por separado | Media |
+| Repique de mão | Roda de samba, Variación | G | Media: sin grabación que lo confirme |
+| Repique de mão | Lleno | L | Media |
+| Caixa | Los tres | BRID, 1 músico | Media |
+| Agogô | Samba-enredo | BRID, y G calza salvo un golpe | Alta |
+| Agogô | Roda de samba, Variación | G | Media |
+| Reco-reco | Samba, Con la clave | BRID | Media: el paso 1 es ambiguo |
+| Ganzá | Samba / Parejo | G / BRID | Alta |
+| Cuíca | Los dos | G | Media |
+| Tantan, reco-reco, surdo | Simple, Solo el dos | Versión reducida, para ensayar | - |
+
+Swing: al 100 % reproduce el samba-enredo medido (3ª y 4ª semicorcheas adelantadas casi 30 %). El samba a 80 queda cerca del 35 % y el partido alto del 55 %.
+
+## Viradas
+
+Una virada dura una vuelta completa (dos compases) y reemplaza el toque base. Están en `VIR`, dentro de `index.html`.
+
+| Instrumento | Viradas | Fuente |
+|---|---|---|
+| Surdo | 11 | BRID, S1-SU2-04-VPA y S2-SU3-05-VPA |
+| Tantan | 13 | BRID, S1-TT2-04-VPA y S3-TT1-04-VPA |
+| Repique | 15 | BRID, S1-RP1-04-VPA y S3-RP2-04-VPA. BRID no dice si es repique de mão |
+| Pandeiro | 16 | BRID, S1-PD1-06-VPA, S1-PD2-06-VPA y S1-PD3-07-VSA |
+| Tamborim | 6 | BRID, S2-TB2-04-VPA, y G, ejemplo 32 |
+| Caixa | 6 | BRID, S2-CX2-05-VSE |
+| Reco-reco | 5 | BRID, S2-RR3-04-VPA |
+| Agogô | 7 | BRID, S2-AG1-04-VPA, y G, ejemplo 30 |
+| Cuíca | 7 | BRID, S2-CU3-04-VPA, y G, ejemplo 33 |
+
+La transcripción es automática. El momento de cada golpe es confiable; el tipo de golpe puede fallar en algunos. La menos segura es la cuíca, porque su altura se desliza.
+
+Quién hace la virada y cuándo es una regla propia de la app, no sale de una fuente.
+
+### Modo "En 4 tiempos"
+
+Un ciclo de cuatro partes. Cada parte dura 2, 4 u 8 compases y tiene un instrumento fijo, uno al azar o un descanso. La virada cae al final de cada parte.
+G documenta el diálogo entre el repique de mão y el tantan de corte en el Cacique de Ramos. El reparto fijo por tiempos lo describió el usuario; no encontramos una fuente escrita que lo detalle.
+
+### Largo de las frases y silencios
+
+- La levada del samba se completa en dos compases y sugiere un pulso de cuatro: Bernardo Pinto, [tesis UNIRIO](https://www.unirio.br/cla%3B/ivl/cursos/bernardopinto.pdf). Por eso una virada dura dos compases.
+- En los ejercicios de roda, cada 8 compases se toca una variación y se vuelve a la base: G, páginas 55 y 57. Por eso "Normal" es cada 8 compases, y cuatro tiempos de 2 compases suman 8.
+- La paradinha es de pregunta y respuesta entre un solista y todo el grupo: Rafael Reif de Paula, [tesis UNIRIO](https://www.unirio.br/cla/ivl/cursos/copy_of_rafaelpaula.pdf). Nombra al repenique y al tamborim como solistas tradicionales.
+- El repique de mão hace las entradas en la roda (G). Su llamada está escrita en el ejemplo 29, página 61: es la que usa "Con llamada", entera o solo su segundo compás. El surdo y el tantan entran en la última corchea, igual que en esa partitura. Sin repique, llama el tamborim. Un pandeiro solo en el silencio no tiene respaldo, y se quitó.
+- La probabilidad de cada cosa la define la app, no sale de una fuente.
+
+## Cavaquinho
+
+Las seis batidas vienen de Manoela Rego, [A parte rítmica do cavaquinho](https://www.unirio.br/cla/ivl/cursos/manoelarego.pdf) (UNIRIO, 2010), páginas 29 y 30. Letras: A = TA, I = KI, u = TU, i = KO, k = (ta) o (ko), ahogado.
+El sonido son cuatro rasgueos de una grabación CC0: D, B7, Em y A7. La cola se alargó con el mismo acorde. El pitch cambia el tono. La última semicorchea de cada vuelta ya toca el acorde siguiente.
+
+## Volúmenes
+
+Se midió la sonoridad (ponderación K) de cada instrumento con su toque. El pandeiro sonaba tan fuerte como el surdo. Ahora el orden es surdo y tantan; repique y cavaquinho; pandeiro; tamborim y caixa; el resto atrás. Ese orden es criterio propio, no de una fuente.
+
+## Violão, armonía, melodías y maestros (2026-12-21)
+
+- **Violão.** Levadas citadas por Corrêa y Mantovani (Orfeu, UDESC, 2025): variante de Becker, partido alto de Pereira y levada de Baden Powell. El bajo en los tiempos fuertes sale de su figura 2. La ubicación exacta de los bajos es una adaptación propia.
+- **Secuencias de acordes.** Croset (UNIRIO, fig. 21 a 24), método Índio citado por Luciana Oliveira (UNIRIO, p. 18 a 20) y cliché con IV menor citado por Montes (UNIRIO, p. 71). Algunas están recortadas para que entren en vueltas completas.
+- **Baixarias.** Las calcula la página. Usa los tipos que Meire cita de Braga (UNIRIO, p. 34 a 37): diatónica, cromática, arpegiada y mixta. Parten en el bajo del acorde y llegan por paso al siguiente.
+- **Frases del cavaquinho.** Invención de la página: motivo, respuesta y resolución en una nota del acorde que viene.
+- **Pandeiro de Bira Presidente.** «Vai lá, Vai lá», Fundo de Quintal, transcripción de Adam Osmianski: https://thatdrumblog.blogspot.com/2020/07/pandeiro-transcription-bira-presidente.html. De ahí salen dos toques, el toque de introducción y seis viradas. Queda fuera la virada de tresillos: no cabe en una grilla de 16.
+- **Repique de Ubirany.** No encontré transcripciones de sus viradas. En una entrevista (https://catracalivre.com.br/samba-em-rede/samba-na-ponta-dos-dedos/) dice que se toca liviano, con los dedos y con uno que otro tapa. Cinco viradas y el toque «Con los dedos» son propios y siguen esa idea. No son transcripciones suyas.
+- **Tantan a dos manos.** Guimarães (UNIRIO, p. 29): una mano en el cuero (grave y tapa) y la otra en el cuerpo, con sonido metálico y agudo. También cuenta que Neoci fraseaba con la mano del cuerpo. Los toques «Pum pa» salen de la descripción del usuario; el pum cae en el segundo tiempo, que es la marcación que describe la tesis.
+- **Agogô de 4 campanas.** Toque de Guimarães, ej. 2, p. 37. La afinación entre campanas y la variación son propias.
+- **Llamadas.** Juntan mitades de viradas reales o la llamada de Guimarães (ej. 29, p. 61). Los cortes de toda la banda son propios.
+
+## Asalato, pandeiro abafado, conteo y rondas (2026-12-21)
+
+- **Asalato** (kashaka, patica). Idiófono de África occidental: dos bolitas con granos unidas por una cuerda, y se toca un par en cada mano. Suena el grano o el choque. No encontré fuentes de su uso en samba: los toques y viradas son propios.
+- **Pandeiro.** El dedo medio de la mano que sostiene abafa y suelta el cuero (tesis de la UDESC: https://sistemabu.udesc.br/pergamumweb/vinculos/00002e/00002e1e.pdf). En las grabaciones usadas, el grave suelto está en 136 Hz y el abafado en 232 Hz. Los toques «Abafado y suelto» y «Partido alto abafado y suelto» son propios.
+- **Conteo.** 1 tiempo = 4 cuadros. 1 vuelta = 4 tiempos = 2 compases. 1 ronda = 8 tiempos = 2 vueltas.
+- **Estrofa y refrão.** Osmianski describe discos donde el pandeiro lleva semicorcheas en la estrofa y el toque de Bira en el refrão. El largo de cada parte, los instrumentos que descansan y los cambios de volumen son propios.

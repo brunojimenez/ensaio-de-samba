@@ -1,0 +1,29 @@
+# Créditos de las muestras
+
+Cortadas, filtradas y normalizadas desde la previa MP3 (Freesound) o el WAV original (VCSL).
+
+| Muestra | Fuente | Licencia |
+|---|---|---|
+| surdo_O | [Surdo.wav](https://freesound.org/s/144146/), Vivabarca1899 | CC BY 3.0 |
+| tantan2_* (sonido «Grabado 2») | [BRID](https://zenodo.org/records/14051323), pista S1-TT2-01-SA | CC BY 4.0 |
+| surdo2_*, surdo_a | [BRID](https://zenodo.org/records/14051323), pista S1-SU2-01-SA (sonido «Grabado 2» y golpe de mano o aro) | CC BY 4.0 |
+| surdo_m | [Surdo](https://freesound.org/s/527796/), gilblack1234 | CC0 |
+| tantan_* | [TanTan.wav](https://freesound.org/s/73754/), justinrobert | CC0 |
+| repique_* | [repinique-hand.flac](https://freesound.org/s/329751/), BeppeB. Es un repinique tocado con la mano, no un repique de mão | CC0 |
+| cavaquinho_* | [cavaquinho.wav](https://freesound.org/s/394378/), leinad123. Cola alargada con el mismo acorde | CC0 |
+| pandeiro_* | [pandeiro A collection](https://freesound.org/s/844751/), MeanRaccoon | CC0 |
+| tamborim_* | [tamborim B collection](https://freesound.org/s/844754/), MeanRaccoon | CC0 |
+| ganza_* | [Ganza.wav](https://freesound.org/s/444344/), mattyharm | CC0 |
+| reco_* | [recoreco-texture.wav](https://freesound.org/s/219634/), andrescompovigo | CC0 |
+| caixa_* | [Caixa Vazada Hit](https://freesound.org/s/531787/), Sassaby | CC0 (paquete Percussion Samples) |
+| agogo_* | [VCSL](https://github.com/sgossner/VCSL), Versilian Studios | CC0 |
+| cuica_A | [cuica sounds](https://freesound.org/s/728161/), Handhule90XD | CC0 |
+| cuica_B | [cuica (9).wav](https://freesound.org/s/21727/), reinsamba | CC BY 4.0 |
+
+## Agregados del 2026-12-21
+
+- `violao_*.wav`: «Nylon Plucks», Freesound 833157, bangcorrupt, CC0. El número es la nota MIDI.
+- `cavaquinho_<número>.wav`: Strumstick de VCSL (Versilian Studios), CC0. Es un instrumento de cuerdas de acero parecido, no un cavaquinho.
+- `tantan_p_min.wav` y `tantan2_p_min.wav`: el tapa del repique (`repique_s_min.wav`) bajado 5 y 7 semitonos. No es un tapa de tantan grabado.
+- `asalato_x_min.wav`: «Asalato shake 4», Freesound 761130, wasserbjorn, CC0.
+- `asalato_X.wav`: mezcla de esa misma grabación con «wood_click3_vl2» de VCSL (CC0). El choque de las bolitas no es una grabación directa.
