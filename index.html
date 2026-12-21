@@ -128,7 +128,7 @@ details{margin-top:18px}#pie{max-width:1100px;margin:0 auto;padding:28px 20px 40
 <header class="band top"><div class="in">
 <button id="play">Tocar</button>
 <button id="rec" title="Graba lo que suena. Si la banda está parada, parte grabando"><i></i><span id="recT"></span></button>
-<button id="cuenta4" aria-pressed="false" title="Cuatro golpes antes de partir, para entrar todos juntos">Con cuenta</button>
+<button id="cuenta4" aria-pressed="false" title="Cuatro tiempos antes de partir, para entrar todos juntos. Púlsalo otra vez y la llamada la hace el tantan, o el surdo si no hay tantan. Una tercera vez la quita.">Con cuenta</button>
 <div class="num"><output id="bpmO" for="bpm"></output><span>BPM</span></div>
 <div class="tempo"><button id="dn10" aria-label="Bajar 10 BPM">−10</button><button id="dn" aria-label="Bajar 1 BPM">−1</button><input id="bpm" type="range" min="50" max="160" aria-label="Tempo en BPM"><button id="up" aria-label="Subir 1 BPM">+1</button><button id="up10" aria-label="Subir 10 BPM">+10</button><button id="tap" title="Pulsa este botón al ritmo de una canción y la banda toma ese tempo">Pulsa al ritmo</button></div>
 </div><div class="in"><p id="cuI"></p></div><div id="grab" class="in row" hidden><span id="grabT" role="status"></span><button id="baja">Guardar MP3</button><button id="bota">Descartar</button></div><div id="cu" aria-hidden="true"></div></header>
@@ -637,7 +637,7 @@ const DIC={
 "Cambio de tono":["Mudança de tom","Key change"],"{0} y {1}":["{0} e {1}","{0} and {1}"],"{0} menor":["{0} menor","{0} minor"],"Quién hace cada virada":["Quem faz cada virada","Who plays each fill"],
 "El tono cambia cada 16 compases y vuelve. En Canción, el tono menor va en la estrofa.":["O tom muda a cada 16 compassos e volta. Em Música, o tom menor fica na estrofe.","The key changes every 16 bars and comes back. In Song mode, the minor key goes in the verse."],
 "Tocar":["Tocar","Play"],"Parar":["Parar","Stop"],"Canción":["Música","Song"],"Entrenar":["Treinar","Practice"],"Qué quieres hacer":["O que você quer fazer","What do you want to do"],"Idioma":["Idioma","Language"],
-"Con cuenta":["Com contagem","Count-in"],"Cuatro golpes antes de partir, para entrar todos juntos":["Quatro batidas antes de começar, para todos entrarem juntos","Four clicks before the start, so everyone comes in together"],
+"Con cuenta":["Com contagem","Count-in"],"Cuatro tiempos antes de partir, para entrar todos juntos. Púlsalo otra vez y la llamada la hace el tantan, o el surdo si no hay tantan. Una tercera vez la quita.":["Quatro tempos antes de começar, para todos entrarem juntos. Toque outra vez e a chamada é do tantan, ou do surdo se não houver tantan. Uma terceira vez tira a contagem.","Four beats before the start, so everyone comes in together. Press it again and the tantan plays the call, or the surdo if there is no tantan. A third press turns it off."],"Con llamada":["Com chamada","With a call"],
 "Grabar":["Gravar","Record"],"Dejar de grabar":["Parar de gravar","Stop recording"],"Graba lo que suena. Si la banda está parada, parte grabando":["Grava o que está tocando. Se a banda estiver parada, já começa gravando","Records what is playing. If the band is stopped, it starts recording right away"],
 "Pulsa al ritmo":["Toque no ritmo","Tap the beat"],"Pulsa este botón al ritmo de una canción y la banda toma ese tempo":["Toque neste botão no ritmo de uma música e a banda pega esse andamento","Tap this button along with a song and the band takes that tempo"],
 "Sigue pulsando…":["Continue tocando…","Keep tapping…"],"Listo: {0} BPM":["Pronto: {0} BPM","Done: {0} BPM"],
@@ -749,7 +749,7 @@ const COMP=[2,4,8,16,24,32];
 const ENT={id:'pandeiro',q:0,tu:0,l:2,a:1,b:0,r:4,mx:120};
 /* El pagode se toca con pandeiro de nylon: ese ritmo parte con ese sonido */
 const NAILON=id=>id==='pandeiro'||id==='pandeiro2';
-const preset=([name,bpm,sw,on],old)=>({ver:8,mt:old?.mt??0,modo:old?.modo??0,cu:old?.cu??false,can:old?.can??{p:MODELO[0][1].map(x=>[...x]),rep:false},ent:old?.ent??{...ENT},dif:old?.dif??0,ac:old?.ac??8,gr:old?.gr??5,tono:old?.tono??0,name,bpm,sw,vir:old?.vir??0,t4:old?.t4??['repique','tantan','','pandeiro'],tl:old?.tl??1,gp:old?.gp??0,gv:old?.gv??80,real:old?.real??true,es:old?.es??0,si:old?.si??0,ord:old?.ord??null,sel:old?.sel??null,i:Object.fromEntries(I.map(d=>[d.id,{on:d.id in on,k:on[d.id]??d.k??0,v:old?.i[d.id]?.v??d.v,p:old?.i[d.id]?.p??d.p??0,c:old?.i[d.id]?.c??null,z:NAILON(d.id)?+(name==='Pagode'):old?.i[d.id]?.z??0}]))});
+const preset=([name,bpm,sw,on],old)=>({ver:8,mt:old?.mt??0,modo:old?.modo??0,cu:old?.cu??0,can:old?.can??{p:MODELO[0][1].map(x=>[...x]),rep:false},ent:old?.ent??{...ENT},dif:old?.dif??0,ac:old?.ac??8,gr:old?.gr??5,tono:old?.tono??0,name,bpm,sw,vir:old?.vir??0,t4:old?.t4??['repique','tantan','','pandeiro'],tl:old?.tl??1,gp:old?.gp??0,gv:old?.gv??80,real:old?.real??true,es:old?.es??0,si:old?.si??0,ord:old?.ord??null,sel:old?.sel??null,i:Object.fromEntries(I.map(d=>[d.id,{on:d.id in on,k:on[d.id]??d.k??0,v:old?.i[d.id]?.v??d.v,p:old?.i[d.id]?.p??d.p??0,c:old?.i[d.id]?.c??null,z:NAILON(d.id)?+(name==='Pagode'):old?.i[d.id]?.z??0}]))});
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 let S=preset(PRE[0]);S=load('roda1')||S;S.real??=true;let mine=load('roda1p')||[],solo=null;
 /* Los toques cambiaron: los presets de fábrica guardados se vuelven a armar y los propios quedan dentro de rango */
@@ -774,7 +774,7 @@ const ENSAYA=['pandeiro','tantan','repique',...I.map(d=>d.id).filter(id=>VIR[id]
 const ajusta=s=>{s=migra(s);const n=(k,a,b,d)=>{const v=Number(s[k]);s[k]=s[k]!=null&&v>=a&&v<=b?v:d};
  for(const q of [['ac',0,SEC.length-1,8],['tono',-6,5,0],['vir',0,4,0],['es',0,2,0],['si',0,2,0],['dif',0,3,0],['bpm',50,160,92],['sw',0,100,35],['gp',-12,12,0],['gv',0,100,80],['gr',0,12,5]])n(...q);
  s.ac=Math.round(s.ac);s.real??=true;if(![1,2,4].includes(s.tl))s.tl=1;if(!Array.isArray(s.t4)||s.t4.length!==4)s.t4=['repique','tantan','','pandeiro'];
- s.modo=[0,1,2].includes(s.modo)?s.modo:0;s.cu=!!s.cu;s.mt=[0,1,2,3].includes(s.mt)?s.mt:0;{const p=(Array.isArray(s.can?.p)?s.can.p:[]).filter(x=>Array.isArray(x)&&PN[x[0]]&&COMP.includes(x[1])).slice(0,40);s.can={p:p.length?p.map(x=>[...x]):MODELO[0][1].map(x=>[...x]),rep:!!s.can?.rep}}
+ s.modo=[0,1,2].includes(s.modo)?s.modo:0;s.cu=s.cu===true?1:[0,1,2].includes(s.cu)?s.cu:0;s.mt=[0,1,2,3].includes(s.mt)?s.mt:0;{const p=(Array.isArray(s.can?.p)?s.can.p:[]).filter(x=>Array.isArray(x)&&PN[x[0]]&&COMP.includes(x[1])).slice(0,40);s.can={p:p.length?p.map(x=>[...x]):MODELO[0][1].map(x=>[...x]),rep:!!s.can?.rep}}
  {const e={...ENT,...s.ent},v=(k,a)=>{if(!a.includes(e[k]))e[k]=ENT[k]};v('id',ENSAYA);v('q',[0,1,2]);v('tu',[0,1,2]);v('l',[1,2,4]);v('a',[0,1,2,3]);v('b',[0,1,2,3]);v('r',[2,4,8]);if(!(e.mx>=60&&e.mx<=160))e.mx=ENT.mx;s.ent=e}
  for(const d of I){const i=s.i[d.id]??={on:false,k:0,v:d.v,p:0,c:null,z:0};i.v??=d.v;if(d.ac&&![0,1,2].includes(i.va))i.va=1;i.p??=0;if(!(i.k<d.t.length)||i.k<0&&i.c?.length!==16)i.k=0}
  return s};
@@ -1086,7 +1086,7 @@ function tick(){
 function toggle(){
  init();C.resume();playing=!playing;$('play').textContent=tr(playing?'Parar':'Tocar');
  clearInterval(timer);Q=[];acaba=0;E=parte=null;golpe=false;
- if(playing){mix();if(S.modo===2){bpm0=S.bpm;$('fase').style.scrollMarginTop=document.querySelector('.top').offsetHeight+8+'px';$('fase').scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'})}step=0;ciclo=cadena=0;V=null;F={};parada=false;fuera=base=new Set;destaca=null;brillo=0;espera=2;pausa={pratos:0,carrilhao:2};next=C.currentTime+.1;if(S.cu)for(let k=1;k<5;k++){clic(next,k===1?1:.7);Q.push([next,-1,k]);next+=60/S.bpm}tick();timer=setInterval(tick,25);requestAnimationFrame(frame)}
+ if(playing){mix();if(S.modo===2){bpm0=S.bpm;$('fase').style.scrollMarginTop=document.querySelector('.top').offsetHeight+8+'px';$('fase').scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'})}step=0;ciclo=cadena=0;V=null;F={};parada=false;fuera=base=new Set;destaca=null;brillo=0;espera=2;pausa={pratos:0,carrilhao:2};next=C.currentTime+.1;if(S.cu){const id=S.i.tantan?.on?'tantan':'surdo';for(let k=1;k<5;k++){if(S.cu===2)hit(id,k<4?'m':'O',next,master,k<4?.8:1.15);else clic(next,k===1?1:.7);Q.push([next,-1,k]);next+=60/S.bpm}}tick();timer=setInterval(tick,25);requestAnimationFrame(frame)}
  else{master.gain.cancelScheduledValues(C.currentTime);master.gain.setTargetAtTime(0,C.currentTime,.02);columna(-1);acorde=null;frases={};marca(null,new Set);for(const d of I)if(d.ac||['pandeiro','cuica',...BRILLO].includes(d.id)){pinta(d.id);estado(d.id)}if(bpm0!==null){S.bpm=bpm0;bpm0=null}ultC=0;enTiempo(-1);enParte(-1);if(rec)setTimeout(()=>rec?.stop(),150);draw()}}
 let vira=null,calla=new Set,col=-1,mudos=false,acorde=null;
 let frases={},vuelta=-1;
@@ -1200,7 +1200,7 @@ function draw(){
  $('gr').value=S.gr;$('grO').textContent='+'+S.gr+' dB';$('gp').value=S.gp;$('gpO').textContent=sg(S.gp);$('sw').value=S.sw;$('swO').textContent=S.sw+' %';$('gv').value=S.gv;$('gvO').textContent=S.gv+' %';
  [...$('vir').querySelectorAll('button')].forEach((b,x)=>b.setAttribute('aria-pressed',(S.modo===1&&S.vir===4?2:S.vir||0)===x));
  $('bpm').value=S.bpm;$('bpmO').textContent=S.bpm;
- $('cuenta4').setAttribute('aria-pressed',S.cu);$('play').textContent=tr(playing?'Parar':'Tocar');
+ $('cuenta4').setAttribute('aria-pressed',!!S.cu);$('cuenta4').textContent=tr(S.cu===2?'Con llamada':'Con cuenta');$('play').textContent=tr(playing?'Parar':'Tocar');
  mix();store('roda1',{...S,bpm:bpm0??S.bpm})}
 /* ---------- Modos ---------- */
 const DE=a=>`${a/60|0}:${String(Math.floor(a%60)).padStart(2,'0')}`,opt=(v,t)=>`<option value="${v}">${t}</option>`;
@@ -1230,7 +1230,7 @@ const en=(k,v)=>{S.ent={...S.ent,[k]:v};draw()};
 $('eI').onchange=e=>{const id=e.target.value;S.sel=id,i=S.i[id];if(!/[^.]/.test(pat(id)))i.k=0;frases={};en('id',id)};$('eK').onchange=e=>{S.i[S.ent.id].k=+e.target.value;draw()};
 for(const [q,k,f] of [['eQ','q'],['eT','tu'],['eL','l',x=>2**x],['eA','a'],['eB','b']])[...$(q).children].forEach((b,x)=>b.onclick=()=>en(k,f?f(x):x));
 $('eR').onchange=e=>en('r',+e.target.value);$('eX').onchange=e=>en('mx',+e.target.value);
-$('cuenta4').onclick=()=>{S.cu=!S.cu;draw()};
+$('cuenta4').onclick=()=>{S.cu=(S.cu+1)%3;draw()};
 /* ---------- Grabar: MediaRecorder guarda lo que sale por los parlantes y lamejs lo pasa a MP3 ---------- */
 let rec=null,dst,mp3=null,recI,baja0=null;
 Promise.resolve(window.claude?.use?.('downloads')).then(d=>baja0=d||null,()=>{});
