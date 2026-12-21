@@ -109,3 +109,7 @@ Se midió la sonoridad (ponderación K) de cada instrumento con su toque. El pan
 - Cuándo se luce la cuíca. Las frases sí salen de sus viradas.
 - Cuándo entran los platillos (al empezar 8 compases o al volver de un silencio) y el carrilhão (media vuelta antes, o al empezar).
 - Llamada corta del silencio «Total».
+
+## Reco-reco (2026-12-21)
+
+«Samba (grabación)» sale del perfil de S2-RR3-01-SA y «Partido alto (grabación)» del de S1-RR4-02-PA, ambos de BRID.

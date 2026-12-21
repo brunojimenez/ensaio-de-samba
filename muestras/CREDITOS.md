@@ -14,8 +14,9 @@ Cortadas, filtradas y normalizadas desde la previa MP3 (Freesound) o el WAV orig
 | pandeiro_* | [pandeiro A collection](https://freesound.org/s/844751/), MeanRaccoon | CC0 |
 | tamborim_* | [tamborim B collection](https://freesound.org/s/844754/), MeanRaccoon | CC0 |
 | ganza_* | [Ganza.wav](https://freesound.org/s/444344/), mattyharm | CC0 |
-| repique_* | [BRID](https://zenodo.org/records/14051323), pista S1-RP1-04-VPA («Repique 1»). BRID no dice que sea repique de mão: es una deducción por el timbre y por los ritmos que toca | CC BY 4.0 |
-| reco_* | [BRID](https://zenodo.org/records/14051323), pistas S2-RR3-04-VPA (largo, estirado un tercio y emparejado) y S2-RR3-03-SE (corto) | CC BY 4.0 |
+| repique_* | [BRID](https://zenodo.org/records/14051323), pista S1-RP1-04-VPA. La ficha lo llama «repique de mão», de nylon | CC BY 4.0 |
+| reco_* (sonido «Resortes») | [BRID](https://zenodo.org/records/14051323), pistas S1-RR2-03-SE y S1-RR2-02-PA. Metal, dos resortes | CC BY 4.0 |
+| reco2_* (sonido «Madera») | [BRID](https://zenodo.org/records/14051323), pistas S2-RR4-01-SA y S2-RR4-03-SE | CC BY 4.0 |
 | caixa_* | [Caixa Vazada Hit](https://freesound.org/s/531787/), Sassaby | CC0 (paquete Percussion Samples) |
 | agogo_* | [VCSL](https://github.com/sgossner/VCSL), Versilian Studios | CC0 |
 | cuica_A | [cuica sounds](https://freesound.org/s/728161/), Handhule90XD | CC0 |
