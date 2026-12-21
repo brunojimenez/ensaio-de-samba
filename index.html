@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Roda de samba</title>
+<title>Ensaio de samba</title>
 <meta name="claude:search" content="Banda de samba y pagode para ensayar, en español, portugués e inglés. Se ponen o sacan instrumentos (surdo, tantan, pandeiro, repique de mão, cavaquinho, banjo, violão, palmas y otros) y se ajustan toque, volumen, tempo y swing. Modo Entrenar: escuchas un toque o virada y lo repites con tu instrumento real. Modo Canción: partes con estrofa, refrão, breque y final. Cuenta de entrada y grabación en MP3. Fondo ciruela con azulejos de colores. Drum machine, backing track, practice.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Unbounded:wght@700&display=swap">
@@ -134,7 +134,7 @@ details{margin-top:18px}summary{cursor:pointer;min-height:44px;font-weight:600;p
 </div><div class="in"><p id="cuI"></p></div><div id="grab" class="in row" hidden><span id="grabT" role="status"></span><button id="baja">Guardar MP3</button><button id="bota">Descartar</button></div><div id="cu" aria-hidden="true"></div></header>
 <main data-m="0">
 <section class="band"><div class="in">
-<div class="head"><div class="tit"><h1>Roda de samba</h1><select id="idi" aria-label="Idioma"><option value="es" lang="es">Español</option><option value="pt" lang="pt-BR">Português</option><option value="en" lang="en">English</option></select></div><div class="seg" id="modo" role="group" aria-label="Qué quieres hacer"><button>Tocar</button><button>Entrenar</button><button>Canción</button></div><div class="rit"><b id="l-presets">Ritmo</b><div class="row" id="presets" role="group" aria-labelledby="l-presets"></div></div></div>
+<div class="head"><div class="tit"><h1>Ensaio de samba</h1><select id="idi" aria-label="Idioma"><option value="es" lang="es">Español</option><option value="pt" lang="pt-BR">Português</option><option value="en" lang="en">English</option></select></div><div class="seg" id="modo" role="group" aria-label="Qué quieres hacer"><button>Tocar</button><button>Entrenar</button><button>Canción</button></div><div class="rit"><b id="l-presets">Ritmo</b><div class="row" id="presets" role="group" aria-labelledby="l-presets"></div></div></div>
 <div class="viva">
 <div class="ctl m0 m1"><b id="l-vir">Viradas</b><div class="seg" id="vir" role="group" aria-labelledby="l-vir"><button>No</button><button>Pocas</button><button>Normal</button><button>Muchas</button><button>En 4 tiempos</button></div></div>
 <div class="ctl m0"><b id="l-es">Entradas y salidas</b><div class="seg" id="es" role="group" aria-labelledby="l-es"><button>No</button><button>Con base fija</button><button>Libres</button></div></div>
@@ -1241,7 +1241,7 @@ async function aMp3(b){
  catch(e){console.error(e);graT('No se pudo preparar la grabación.')}
  $('rec').disabled=false}
 let dura='';
-$('baja').onclick=async()=>{if(!mp3)return;const d=new Date,f=x=>String(x).padStart(2,'0'),filename=`roda-de-samba-${d.getFullYear()}-${f(d.getMonth()+1)}-${f(d.getDate())}-${f(d.getHours())}${f(d.getMinutes())}.mp3`,no='Aquí no se puede guardar. Abre la página en claude.ai desde un computador.';
+$('baja').onclick=async()=>{if(!mp3)return;const d=new Date,f=x=>String(x).padStart(2,'0'),filename=`ensaio-de-samba-${d.getFullYear()}-${f(d.getMonth()+1)}-${f(d.getDate())}-${f(d.getHours())}${f(d.getMinutes())}.mp3`,no='Aquí no se puede guardar. Abre la página en claude.ai desde un computador.';
  if(baja0)try{await baja0.save({filename,data:mp3});graT('Guardado.')}catch(e){graT(['declined','rate_limited'].includes(e?.code)?'No se guardó. Puedes intentarlo otra vez.':no)}
  else if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(mp3);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);graT('Guardado.')}
  else graT(no)};

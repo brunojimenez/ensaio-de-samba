@@ -1,4 +1,4 @@
-# Roda de samba
+# Ensaio de samba
 
 Base de samba y pagode para ensayar. Se abre `index.html` en el navegador; no hay que instalar nada.
 
@@ -11,3 +11,9 @@ Base de samba y pagode para ensayar. Se abre `index.html` en el navegador; no ha
 El texto en español es la clave del diccionario `DIC`. Si cambias un texto, cambia también su entrada.
 
 La grabación en MP3 usa [lamejs](https://github.com/zhuker/lamejs) 1.2.1 (LGPL), incluida en `index.html`.
+
+## Licencia
+
+El código es MIT (ver `LICENSE`). Los sonidos mantienen su propia licencia (CC0, CC BY 3.0 o CC BY 4.0, detalle en `muestras/CREDITOS.md`) y `lamejs` es LGPL.
+
+En línea: https://ensaio-de-samba.vercel.app
