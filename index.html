@@ -1205,7 +1205,7 @@ function dibujaModo(){
  [...$('eL').children].forEach((b,x)=>b.textContent=tr('{0} compases',2**(x+1)));
  $('eM').hidden=!e.b;$('eR').innerHTML=[2,4,8].map(n=>opt(n,tr('{0} rondas',n))).join('');$('eR').value=e.r;$('eX').innerHTML=Array.from({length:21},(_,x)=>opt(60+x*5,60+x*5+' BPM')).join('');$('eX').value=e.mx;
  $('ley').innerHTML=d.s.map(s=>`<b>${s[0]}</b> ${tr(s[1])}`).join(' &nbsp; ')}
-$('modo').onclick=e=>{const x=[...$('modo').children].indexOf(e.target.closest('button'));if(x<0)return;if(playing)toggle();solo=null;frases={};S.sel=null;S.modo=[0,2,1][x];draw()};
+$('modo').onclick=e=>{const x=[...$('modo').children].indexOf(e.target.closest('button'));if(x<0)return;if(playing)toggle();solo=null;frases={};S.modo=[0,2,1][x];S.sel=S.modo===2?S.ent.id:null;draw()};
 /* Canción */
 const cambia=f=>{f();draw()};
 $('paM').innerHTML=MODELO.map(m=>`<button>${m[0]}</button>`).join('');[...$('paM').children].forEach((b,x)=>b.onclick=()=>cambia(()=>S.can.p=clone(MODELO[x][1])));
@@ -1215,7 +1215,7 @@ $('paL').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=[..
  const l=$('paL').children[Math.min(p.length-1,x+a)],q=l.querySelector(`[data-a="${a}"]`);(q.disabled?l.querySelector('select'):q).focus()};
 /* Entrenar */
 const en=(k,v)=>{S.ent={...S.ent,[k]:v};draw()};
-$('eI').onchange=e=>{S.sel=null;const id=e.target.value,i=S.i[id];if(!/[^.]/.test(pat(id)))i.k=0;frases={};en('id',id)};$('eK').onchange=e=>{S.i[S.ent.id].k=+e.target.value;draw()};
+$('eI').onchange=e=>{const id=e.target.value;S.sel=id,i=S.i[id];if(!/[^.]/.test(pat(id)))i.k=0;frases={};en('id',id)};$('eK').onchange=e=>{S.i[S.ent.id].k=+e.target.value;draw()};
 for(const [q,k,f] of [['eQ','q'],['eT','tu'],['eL','l',x=>2**x],['eA','a'],['eB','b']])[...$(q).children].forEach((b,x)=>b.onclick=()=>en(k,f?f(x):x));
 $('eR').onchange=e=>en('r',+e.target.value);$('eX').onchange=e=>en('mx',+e.target.value);
 $('cuenta4').onclick=()=>{S.cu=!S.cu;draw()};
