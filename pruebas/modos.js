@@ -29,5 +29,5 @@ for(const id of X.ENSAYA)for(const q of [0,1,2])for(const tu of [0,1,2])for(cons
   if(j<l)m[j]=JSON.stringify([f,o.F._c,o.F._m]);else if(m[j%l]!==JSON.stringify([f,o.F._c,o.F._m]))no('tu turno no repite',id,q);
   (vistos[id]??=new Set).add(f.p)}
  if(o_bpm(bs,b))no('tempo',b,[...bs])}
-function o_bpm(s,b){const v=[...s];return b?v.length<2||Math.max(...v)>112||Math.min(...v)<100:v.length>1}
+function o_bpm(s,b){const v=[...s];return b?v.length<2||Math.max(...v)>112||Math.min(...v)<X.preset(X.PRE[1]).bpm:v.length>1}
 console.log('vueltas',n,'malas',mal,'patrones por instrumento',Object.fromEntries(Object.entries(vistos).map(([k,v])=>[k,v.size])));process.exit(mal?1:0);
