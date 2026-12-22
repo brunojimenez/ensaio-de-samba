@@ -60,9 +60,9 @@ export const ACENTO: Record<string, number[]> = {
 };
 
 /** Variación de un golpe a otro. Los músicos medidos varían unos 12 ms: solos con metrónomo.
-    Aquí va la mitad, porque en una roda se escuchan y se ajustan entre ellos. */
+    Aquí va mucho menos: con 6 ms la banda sonaba suelta y el usuario eligió de oído el tiempo firme. */
 export const VARIA = {
-  ms: 6,
+  ms: 1.4,
   /** Cuánto se parece la desviación de un golpe a la del anterior (medido: 0,33 a 0,80) */
   sigue: .65,
   db: 1.1,

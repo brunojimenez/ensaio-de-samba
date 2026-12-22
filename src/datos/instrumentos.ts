@@ -336,7 +336,7 @@ export const NIV: Record<string, number> = {
   "tantan_O": 1.14,
   "tantan_m_min": 1.39,
   "tantan_p_min": 0.83,
-  "tantan2_p_min": 0.83,
+  "tantan2_p_min": 1.4,
   "tantan_t_min": 1.92,
   "tantan2_O": 0.88,
   "tantan2_m_min": 0.84,
