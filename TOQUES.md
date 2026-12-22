@@ -142,6 +142,7 @@ El 2026-12-22 se midió de nuevo, en Pagode: el contrabajo sonaba tan fuerte com
 - **Lo que esa página pide evitar** (fig. 12): corchea con puntillo y semicorchea, repetidas. El motivo es que congestiona, porque otros instrumentos ya hacen esa figura. Habla del choro y el samba antiguos; en la bossa nova sí se usa. El toque «Samba» de la app es casi esa figura.
 - **Estilo Luizão Maia.** Neil Teixeira, [monografía](https://www.unirio.br/cla/ivl/cursos/neilteixeira.pdf) (UNIRIO), p. 15, «Eu Hein Rosa!»: ritmo de los compases 2 y 3 del primer sistema. Las notas se simplificaron a fundamental y quinta.
 - Los otros toques son propios. Ninguna de las dos fuentes trata del pagode.
+- El usuario comparó de oído el toque «Samba» y estos dos, y eligió «Samba tradicional» para el Pagode. En las vueltas de virada ese bajo pasa a «Estilo Luizão Maia»: fue idea del usuario.
 
 ## Toque medido
 

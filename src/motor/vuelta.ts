@@ -3,7 +3,7 @@ import { modoDe } from './modos';
 import { $m } from './memoria';
 import type { Frase, Frases } from './memoria';
 import { $s } from '../estado';
-import { BRILLO, CORTES, D, FC, I, LLAMA, PT, TRESILLO, VIR } from '../datos/instrumentos';
+import { BAJO, BRILLO, CORTES, D, FC, I, LLAMA, PT, TRESILLO, VIR } from '../datos/instrumentos';
 import { PAR, VZ, frase, punteo, varia } from './armonia';
 import { LLENA, MARCA, entra, ronda } from './banda';
 import { arreglo, donde, enCan } from './cancion';
@@ -121,6 +121,10 @@ export function turnoBanda() {
   luce();
   brilla(c, callo);
   $m.F._c = azar(FC) + azar(FC);
+  if (!$m.parada && $s.S.i.baixo.k === BAJO.k && anuncia(c) === 'virada') {
+    const [n, p] = D.baixo.t[BAJO.v];
+    $m.F.baixo = { p, n };
+  }
   const lado = w ? [0, 1, 2][w.t] : $s.S.dif > 1 ? c % 8 < 4 ? 1 : 2 : 0;
   if (lado && !$s.solo && !$m.parada && $s.S.i.pandeiro.on) {
     const k = $s.S.i.pandeiro.k,

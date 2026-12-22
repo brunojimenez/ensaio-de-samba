@@ -17,8 +17,9 @@ delete LLAMA.pandeiro2;
 TRESILLO.length = 0;
 /* Y con los toques de maxixe: Entrenar sortea entre todos los del pandeiro */
 PT.splice(-MAXIXE.length);
-/* El Pagode de entonces traía banjo */
+/* El Pagode de entonces traía banjo y otro bajo */
 PRE[0][3].banjo = 0;
+PRE[0][3].baixo = 0;
 
 test('las huellas del motor son iguales a las de antes de migrar', () => {
   const H = huellas(X);

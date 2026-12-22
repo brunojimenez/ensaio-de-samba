@@ -446,6 +446,9 @@ export const NAILON = (id: string) => id === 'pandeiro' || id === 'pandeiro2';
 /* La otra mano del tantan toca en el cuerpo (Guimarães, UNIRIO, p. 29). Se suma al toque del cuero y no depende de él */
 export const CUERPO = [['La del toque', ''], ['No toca', '................'], ['Contratiempo sencillo', '..t...t...t...t.'], ['Contratiempo doble', '..tt..tt..tt..tt'], ['Como tamborim', '.t.t.tt.t.t.t..t'], ['Como tamborim lleno', 't.t.tt.t.t.t.tt.'], ['Improvisa', '']];
 
+/** Virada del contrabajo: con el toque k, en las vueltas de virada pasa al toque v, que se mueve más */
+export const BAJO = { k: 4, v: 5 };
+
 export const FC = ['..t...t.', '..tt..tt', '.t.t.tt.', 't.t.t..t', 't..t..t.', '.tt..tt.', 't.tt.t.t', '.t.t.t.t'];
 
 export const mano = (id: string): number => {
