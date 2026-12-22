@@ -99,7 +99,6 @@ export function draw() {
           modo,
           cu,
           ent,
-          real,
           vir,
           es,
           si,
@@ -117,8 +116,7 @@ export function draw() {
           mt,
           modo,
           cu,
-          ent,
-          real
+          ent
         });
         if ($s.bpm0 !== null) $s.bpm0 = $s.S.bpm;
         if (x < names.length) Object.assign($s.S, {
@@ -209,12 +207,11 @@ export function draw() {
     $('vL').hidden = !PAR[d.id];
     $<Control>('va').value = i.va ?? 0;
     $<Control>('m').value = mano('tantan') as unknown as string;
-    $('real').setAttribute('aria-pressed', $s.S.real && !(d.alt && i.z));
-    $('real2').hidden = !d.alt;
+    $('real').setAttribute('aria-pressed', !i.z);
+    $('sonL').hidden = !d.alt;
     $('real').textContent = tr(d.son?.[0] || 'Grabado');
     $('real2').textContent = tr(d.son?.[1] || 'Grabado 2');
-    $('real2').setAttribute('aria-pressed', $s.S.real && !!i.z);
-    $('sint').setAttribute('aria-pressed', !$s.S.real);
+    $('real2').setAttribute('aria-pressed', !!i.z);
     if ($('strokes').dataset.d !== d.id + $s.LG + $s.CL) {
       $('strokes').dataset.d = d.id + $s.LG + $s.CL;
       $('strokes').innerHTML = d.s.map(s => `<button data-c="${s[0]}"><b>${s[0]}</b> ${tr(s[1])}</button>`).join('');

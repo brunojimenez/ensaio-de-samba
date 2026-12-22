@@ -5,7 +5,6 @@ import type { Acorde } from './datos/armonia';
 import type { Frases, Virada } from './motor/memoria';
 
 export interface Estado {
-  B: Record<string, AudioBuffer>;
   C: AudioContext;
   CL: boolean;
   G: Record<string, GainNode>;

@@ -1,0 +1,50 @@
+# Partituras: de dónde salen y cómo agregar otra
+
+## Canciones que ya están
+
+| Canción | Autor | Partitura usada | Derechos |
+|---|---|---|---|
+| **Jura** (samba-canção, 1928) | Sinhô, José Barbosa da Silva (1888–1930) | [Musica Brasilis](https://musicabrasilis.org.br/pt-br/partituras/sinho-jura/), [PDF](https://musicabrasilis.org.br/media/js_jura.pdf). Edición de José Staneck, revisión de Bruno Bokelmann, 2017 | Obra: dominio público. Edición: CC BY-SA según la ficha; la portada del PDF dice © Musica Brasilis, 2017 |
+
+Qué se copió de «Jura»: la melodía del canto y, en la introducción, la mano derecha del piano, en Mi♭ y 2/4.
+Qué es nuestro:
+
+- Los acordes cifrados. La partitura no los trae: se redujeron desde el acompañamiento de piano, uno por compás.
+- El tempo (84). La partitura solo dice «Moderato».
+- El orden: introducción, refrão, estrofa y refrão, siguiendo las repeticiones y el «D.C. al Fine».
+- Se dejaron fuera las notas de adorno y la letra. El único tresillo quedó en dos semicorcheas.
+
+Otras ediciones de «Jura», para contrastar:
+
+- [IMSLP](https://imslp.org/wiki/Jura!_(Sinh%C3%B4)): escaneo de la edición de época (Porfirio Martins & Cia., Río de Janeiro), digitalizado por [Casa do Choro](http://acervo.casadochoro.com.br/files/uploads/scores/score_5954.pdf). IMSLP la marca como dominio público.
+- [Instituto Piano Brasileiro](https://www.institutopianobrasileiro.com.br/post/visualizar/107_partituras_de_Sinho_Jose_Barbosa_da_Silva_agora_disponiveis): PDF y MIDI.
+
+## Dónde buscar nuevas
+
+| Sitio | Qué tiene | Ojo con |
+|---|---|---|
+| [Musica Brasilis](https://musicabrasilis.org.br/pt-br/partituras/) | Partituras brasileñas con ficha: año, género y licencia. Varias páginas de Sinhô, por ejemplo [Gosto que me enrosco](https://musicabrasilis.org.br/pt-br/partituras/sinho-gosto-que-me-enrosco/) | Mirar «Direitos» en cada ficha |
+| [Instituto Piano Brasileiro](https://www.institutopianobrasileiro.com.br/partituras) | Catálogo grande. [107 partituras de Sinhô](https://www.institutopianobrasileiro.com.br/post/visualizar/107_partituras_de_Sinho_Jose_Barbosa_da_Silva_agora_disponiveis) con PDF, MIDI y MP3 | Son ediciones propias: revisar sus condiciones antes de copiar |
+| [IMSLP](https://imslp.org/wiki/Category:Sinh%C3%B4) | Escaneos de ediciones de época, con el estado de derechos de cada archivo | El estado cambia según el país |
+| [Casa do Choro](http://acervo.casadochoro.com.br/) | Acervo de choro y samba antiguo, escaneado | No todo está libre |
+
+## Cómo saber si una canción se puede usar
+
+1. **Todos los autores**, de música y letra, murieron hace más de 70 años (Brasil y Chile). El plazo parte el 1 de enero siguiente a la muerte.
+2. Para Estados Unidos: se publicó hace más de 95 años.
+3. La **edición** también tiene dueño. Conviene una de época, o una con licencia Creative Commons dando el crédito.
+4. Las **grabaciones** tienen derechos aparte. «Jura» es libre, pero la versión de Zeca Pagodinho no: no se copia su arreglo.
+
+Candidatas que faltan por revisar: «Gosto que me enrosco» (Sinhô; ojo, Heitor dos Prazeres reclamó la autoría y murió en 1966) y «Com que roupa?» (Noel Rosa, 1930).
+«Pelo telefone» no sirve todavía: Donga murió en 1974.
+
+Esto es una guía de trabajo, no una asesoría legal.
+
+## Cómo agregar una canción
+
+1. Escribirla en `src/datos/canciones.ts`, un texto por compás: `'Eb | D5:4 C5:2 r:2'` (acorde, barra, notas con su duración en semicorcheas).
+2. Cada compás suma 8 y cada sección tiene un número par de compases. Si no suma, la app avisa cuál está malo.
+3. Correr `npm test`: `pruebas/canciones.test.ts` revisa que la banda toque justo esas notas y esos acordes.
+4. Agregarla a la tabla de arriba, con su fuente y sus derechos.
+
+Límites de hoy: solo 2/4, acordes mayores, menores y de séptima, y sin tresillos.

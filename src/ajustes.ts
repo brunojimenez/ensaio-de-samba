@@ -62,7 +62,6 @@ export interface Ajustes {
   gv: number;
   t4: string[];
   tl: number;
-  real: boolean;
   ord: string[] | null;
   sel: string | null;
   i: Record<string, AjusteInstrumento>;

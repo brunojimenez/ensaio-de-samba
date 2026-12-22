@@ -7,6 +7,8 @@ export interface Cancion {
   p: [number, number][];
   /** true: al terminar vuelve a empezar */
   rep: boolean;
+  /** Canción con partitura (clave de CANCIONES) */
+  tema?: string;
 }
 
 export type IdModo = 'simple' | 'levada' | 'avanzado' | 'cancion' | 'entrenar';

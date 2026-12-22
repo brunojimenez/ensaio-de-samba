@@ -7,6 +7,7 @@ import { RASGUEO, SEC } from '../datos/armonia';
 import type { Acorde, Tonal } from '../datos/armonia';
 import { D, TIPO } from '../datos/instrumentos';
 import { CAN, donde, enCan } from './cancion';
+import { acordesTema, tema } from './tema';
 import { azar, mod } from '../util';
 
 export const vueltaDe = (c: number): Acorde[] => {
@@ -17,6 +18,8 @@ export const vueltaDe = (c: number): Acorde[] => {
     } = tonal(c);
     return [[o, m ? 'm' : 'M']];
   }
+  const at = acordesTema(c);
+  if (at) return at;
   if (!$s.S.mt || modoDe($s.S).entrena) {
     const q = SEC[$s.S.ac]?.[1] || SEC[0][1];
     return q[(c % q.length + q.length) % q.length];
@@ -40,6 +43,8 @@ export const CAC = new Map<number, Acorde[]>();
 export const OTRO: [number, boolean?][] = [null as unknown as [number], [5, true], [9, true], [2]];
 
 export function tonal(c: number): Tonal {
+  const x = tema();
+  if (x) return { o: 0, m: x.menor };
   const me = !!SEC[$s.S.ac][2],
     t = $s.S.mt;
   let si = false;

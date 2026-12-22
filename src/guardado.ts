@@ -1,6 +1,7 @@
 import type { Ajustes } from './ajustes';
 import { $s } from './estado';
 import { COMP, SEC } from './datos/armonia';
+import { CANCIONES, partesDe } from './datos/canciones';
 import { CUA, I } from './datos/instrumentos';
 import { ENSAYA, ENT, MODELO, PN, PRE, preset } from './datos/ritmos';
 
@@ -92,7 +93,7 @@ export const ajusta = (s: any): Ajustes => {
   };
   for (const q of [['ac', 0, SEC.length - 1, 8], ['tono', -6, 5, 0], ['vir', 0, 4, 0], ['es', 0, 2, 0], ['si', 0, 2, 0], ['dif', 0, 3, 0], ['bpm', 50, 160, 92], ['sw', 0, 100, 35], ['gp', -12, 12, 0], ['gv', 0, 100, 80], ['gr', 0, 12, 5]] as [string, number, number, number][]) n(...q);
   s.ac = Math.round(s.ac);
-  s.real ??= true;
+  delete s.real; /* el sonido sintetizado ya no existe */
   if (![1, 2, 4].includes(s.tl)) s.tl = 1;
   if (!Array.isArray(s.t4) || s.t4.length !== 4) s.t4 = ['repique', 'tantan', '', 'pandeiro'];
   s.modo = [0, 1, 2].includes(s.modo) ? s.modo : 0;
@@ -101,9 +102,11 @@ export const ajusta = (s: any): Ajustes => {
   s.mt = [0, 1, 2, 3].includes(s.mt) ? s.mt : 0;
   {
     const p = (Array.isArray(s.can?.p) ? s.can.p : []).filter((x: any) => Array.isArray(x) && PN[x[0]] && COMP.includes(x[1])).slice(0, 40);
+    const tema = Object.hasOwn(CANCIONES, s.can?.tema) ? s.can.tema : undefined;
     s.can = {
-      p: p.length ? p.map((x: any) => [...x]) : MODELO[0][1].map(x => [...x]),
-      rep: !!s.can?.rep
+      p: tema ? partesDe(tema) : p.length ? p.map((x: any) => [...x]) : MODELO[0][1].map(x => [...x]),
+      rep: !!s.can?.rep,
+      ...(tema && { tema })
     };
   }
   {
@@ -150,7 +153,6 @@ export function montar_Idiomas() {
   } catch {}
   $s.S = preset(PRE[0]);
   $s.S = load('roda1') || $s.S;
-  $s.S.real ??= true;
   $s.mine = load('roda1p') || [];
   $s.solo = null;
   $s.S = ajusta($s.S);

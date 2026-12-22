@@ -183,17 +183,11 @@ export function montar_Cambio() {
     draw();
   };
   $('real').onclick = () => {
-    $s.S.real = true;
     $s.S.i[$s.S.sel!].z = 0;
     draw();
   };
   $('real2').onclick = () => {
-    $s.S.real = true;
     $s.S.i[$s.S.sel!].z = 1;
-    draw();
-  };
-  $('sint').onclick = () => {
-    $s.S.real = false;
     draw();
   };
   [...$('vir').querySelectorAll('button')].forEach((b, x) => b.onclick = () => {
@@ -230,7 +224,6 @@ export function montar_Cambio() {
   $s.hot?.ready?.((d: any) => {
     if (d?.S) {
       $s.S = ajusta(d.S);
-      $s.S.real ??= true;
       $s.mine = d.mine.map(ajusta);
       $<HTMLInputElement>('nm').value = d.nm || '';
       draw();

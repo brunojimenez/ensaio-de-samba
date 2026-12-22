@@ -2,10 +2,12 @@ import type { AjusteEntreno } from '../ajustes';
 import { $s } from '../estado';
 import { toggle } from '../audio/programador';
 import { COMP } from '../datos/armonia';
+import { CANCIONES, partesDe } from '../datos/canciones';
 import { D, I } from '../datos/instrumentos';
 import { ENSAYA, MODELO, PD, PN } from '../datos/ritmos';
 import { tr } from '../i18n/traducir';
 import { largo } from '../motor/cancion';
+import { MELODIA } from '../motor/tema';
 import { audible, pat } from '../motor/patrones';
 import { draw } from './panel';
 import { $, clone } from '../util';
@@ -33,6 +35,12 @@ export function dibujaModo() {
       rep
     } = $s.S.can,
     k = JSON.stringify(p) + $s.LG + $s.CL;
+  const t = $s.S.can.tema,
+    cc = t ? CANCIONES[t] : null;
+  $('can').classList.toggle('tema', !!cc);
+  ([...$('paS').children] as HTMLElement[]).forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+  $('paI').hidden = !cc;
+  if (cc) $('paI').innerHTML = `${tr('Música de {0}, {1}. La melodía la toca el cavaquinho.', cc.autor, cc.anio)} ${tr('Partitura:')} <a href="${cc.url}">${cc.fuente}</a>`;
   $('paR').setAttribute('aria-pressed', rep);
   $('paD').textContent = tr('Dura {0}', DE(largo() * 240 / $s.S.bpm));
   if (k !== $s.canD) {
@@ -97,7 +105,20 @@ export function montar_Modos() {
   /* Canción */
 
   $('paM').innerHTML = MODELO.map(m => `<button>${m[0]}</button>`).join('');
-  ([...$('paM').children] as HTMLElement[]).forEach((b, x) => b.onclick = () => cambia(() => $s.S.can.p = clone(MODELO[x][1])));
+  ([...$('paM').children] as HTMLElement[]).forEach((b, x) => b.onclick = () => cambia(() => {
+    $s.S.can = { p: clone(MODELO[x][1]), rep: $s.S.can.rep };
+  }));
+  $('paS').innerHTML = Object.entries(CANCIONES).map(([id, c]) => `<button data-t="${id}">${c.nombre}</button>`).join('');
+  ([...$('paS').children] as HTMLElement[]).forEach(b => b.onclick = () => cambia(() => {
+    const id = b.dataset.t!,
+      c = CANCIONES[id];
+    if ($s.playing) toggle();
+    $s.S.can = { p: partesDe(id), rep: $s.S.can.rep, tema: id };
+    $s.S.tono = c.tono;
+    $s.S.bpm = c.bpm;
+    $s.solo = null;
+    for (const x of [MELODIA, 'violao']) $s.S.i[x].on = true;
+  }));
   $('paA').innerHTML = PN.map((n, x) => `<button title="${PD[x]}">${n}</button>`).join('');
   ([...$('paA').children] as HTMLElement[]).forEach((b, t) => b.onclick = () => {
     if ($s.S.can.p.length > 39) return;

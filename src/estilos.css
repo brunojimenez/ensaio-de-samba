@@ -75,6 +75,8 @@ main[data-m="0"] :is(.m1,.m2):not(.m0),main[data-m="1"] :is(.m0,.m2):not(.m1),ma
 #paL li{background:var(--hueco);border-radius:14px;padding:10px 8px 6px;display:grid;gap:4px}
 #paL li>b{padding-left:6px;font-size:17px}#paL select{background:var(--panel);width:100%}#paL li div{display:grid;grid-template-columns:repeat(3,1fr)}#paL li div button{background:none;padding:0;font-size:18px}
 #paL .ya{background:var(--sol);color:var(--tinta)}#paL .ya select{color:var(--ink)}#paL button:disabled{opacity:.3;cursor:default}
+/* canción con partitura: sus partes no se editan */
+main[data-m="1"]:has(#can.tema) label:is(:has(#mt),:has(#ac)){display:none}#can.tema :is(#paL select,#paL li div,.agrega){display:none}#paI{margin:8px 0 14px}#sonL[hidden]{display:none}
 #ent{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:16px 24px;padding-top:14px}
 .op>b{display:block;font-weight:600;margin-bottom:6px}.op:first-child{display:flex;gap:12px}.op label{flex:1;font-weight:600}.op label select{display:block;width:100%;background:var(--hueco);margin-top:6px;min-height:48px}
 #eM{margin-top:8px}#eM select{background:var(--hueco)}
