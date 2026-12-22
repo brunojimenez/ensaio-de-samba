@@ -5,6 +5,13 @@
 | Canción | Autor | Partitura usada | Derechos |
 |---|---|---|---|
 | **Jura** (samba-canção, 1928) | Sinhô, José Barbosa da Silva (1888–1930) | [Musica Brasilis](https://musicabrasilis.org.br/pt-br/partituras/sinho-jura/), [PDF](https://musicabrasilis.org.br/media/js_jura.pdf). Edición de José Staneck, revisión de Bruno Bokelmann, 2017 | Obra: dominio público. Edición: CC BY-SA según la ficha; la portada del PDF dice © Musica Brasilis, 2017 |
+| **Amar a uma só mulher** (samba, 1927) | Sinhô | [Musica Brasilis](https://musicabrasilis.org.br/pt-br/partituras/sinho-amar-a-uma-so-mulher/). Edición de Bruno Bokelmann, revisión de Cesar Bonan | Obra: dominio público. Edición: CC BY-SA |
+| **Cansei** (samba, 1929) | Sinhô | [Musica Brasilis](https://musicabrasilis.org.br/pt-br/partituras/sinho-cansei/). Edición de Bruno Bokelmann, revisión de Cesar Bonan | Obra: dominio público. Edición: CC BY-SA |
+| **Com que roupa?** (samba, 1930) | Noel Rosa (1910–1937) | [Musica Brasilis](https://musicabrasilis.org.br/pt-br/partituras/noel-rosa-com-que-roupa/). Edición de Marcílio Lopes; la ficha avisa que está en revisión | Obra: dominio público, en Estados Unidos recién desde 2026. Edición: CC BY-SA |
+
+En todas, los acordes cifrados y el tempo son nuestros: las partituras traen el acompañamiento de piano, no el cifrado. Se redujeron a un acorde por compás.
+Los acordes disminuidos quedaron como el de séptima más cercano, y los tresillos, en semicorcheas.
+La división en estrofa y refrão de las tres nuevas también es nuestra.
 
 Qué se copió de «Jura»: la melodía del canto y, en la introducción, la mano derecha del piano, en Mi♭ y 2/4.
 Qué es nuestro:
@@ -35,7 +42,13 @@ Otras ediciones de «Jura», para contrastar:
 3. La **edición** también tiene dueño. Conviene una de época, o una con licencia Creative Commons dando el crédito.
 4. Las **grabaciones** tienen derechos aparte. «Jura» es libre, pero la versión de Zeca Pagodinho no: no se copia su arreglo.
 
-Candidatas que faltan por revisar: «Gosto que me enrosco» (Sinhô; ojo, Heitor dos Prazeres reclamó la autoría y murió en 1966) y «Com que roupa?» (Noel Rosa, 1930).
+Candidatas en Musica Brasilis, todas de Sinhô y con CC BY-SA: «Quem são eles?» (1918), «Confessa, meu bem» (1919), «Fala, meu louro» (1920), «De boca em boca», «Dor de cabeça».
+
+Por ahora no:
+
+- «Gosto que me enrosco»: Heitor dos Prazeres reclamó la autoría y murió en 1966.
+- Noel Rosa después de 1930 («Fita amarela», «Palpite infeliz», «Último desejo»…): libre en Brasil, pero todavía protegido en Estados Unidos, y la página se ve en todo el mundo.
+- Lo que Noel escribió con otros (Vadico, Ismael Silva…): cuenta la muerte del último autor.
 «Pelo telefone» no sirve todavía: Donga murió en 1974.
 
 Esto es una guía de trabajo, no una asesoría legal.
@@ -47,4 +60,4 @@ Esto es una guía de trabajo, no una asesoría legal.
 3. Aparece sola en la pestaña Canciones, con su buscador y su orden. Correr `npm test`: `pruebas/canciones.test.ts` revisa que la banda toque justo esas notas y esos acordes.
 4. Agregarla a la tabla de arriba, con su fuente y sus derechos.
 
-Límites de hoy: solo 2/4, acordes mayores, menores y de séptima, y sin tresillos.
+Límites de hoy: solo 2/4, acordes mayores, menores, de séptima y semidisminuidos (`Cm7b5`), y sin tresillos.
