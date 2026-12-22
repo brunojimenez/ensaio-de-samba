@@ -51,6 +51,24 @@ export function toma(k: string, primera: AudioBuffer): AudioBuffer {
   return x === 1 ? primera : TOMAS[k + x] ??= wav(`${k}.${x}`);
 }
 
+/** De qué instrumento son las grabaciones: surdo2 y surdo3 usan las del surdo */
+const origen = (id: string): string => id.replace(/[23]$/, '');
+
+/* Un grupo de músicos con el mismo toque. Cada uno tiene su lugar, su atraso y su afinación, y todos pasan por el volumen del instrumento.
+   Números propios */
+interface Musico { sale: AudioNode; atraso: number; st: number }
+const GRUPOS: Record<string, Musico[]> = {};
+function grupo(id: string, n: number): Musico[] {
+  const g = GRUPOS[id] ??= [{ sale: $s.G[id], atraso: 0, st: 0 }];
+  while (g.length < n) {
+    const k = g.length, p = $s.C.createStereoPanner();
+    p.pan.value = (k % 2 ? -1 : 1) * Math.min(.9, .3 + .2 * k);
+    p.connect($s.G[id]);
+    g.push({ sale: p, atraso: .003 + Math.random() * .011, st: (Math.random() - .5) * .9 });
+  }
+  return g.slice(0, n);
+}
+
 /* Un poco de aire de pieza para un instrumento grabado muy de cerca */
 function sala(g: GainNode): void {
   const n = $s.C.sampleRate * .35 | 0, b = $s.C.createBuffer(1, n, $s.C.sampleRate), o = b.getChannelData(0), c = $s.C.createConvolver(), f = $s.C.createBiquadFilter(), m = $s.C.createGain();
@@ -72,11 +90,11 @@ export function init() {
   $s.master = $s.C.createGain();
   $s.eco = $s.C.createGain();
   $s.eco.gain.value = 0;
-  I.forEach((d, n) => {
+  I.forEach(d => {
     const g = $s.C.createGain();
     $s.G[d.id] = g;
     g.gain.value = 0;
-    if ($s.C.createStereoPanner && n > 1) {
+    if ($s.C.createStereoPanner && d.id in PAN) {
       const p = $s.C.createStereoPanner();
       p.pan.value = PAN[d.id] || 0;
       g.connect(p).connect($s.master);
@@ -90,9 +108,9 @@ export function init() {
         for (const [a] of Object.values(RASGUEO).flat()) for (const r of 'fsk') { const k = `${d.id}_${a}_${r}`; $s.W[k] = wav(k); }
         sala(g);
       }
-    } else for (const s of d.s) if (!s[5]) {
-      $s.W[d.id + s[0]] = wav(d.id.replace('2', '') + '_' + arch(s[0]));
-      const x = d.id.replace('2', '') + d.alt + '_' + arch(s[0]);
+    } else for (const s of d.s) if (!s[5] || s[5].de === s[0]) {
+      $s.W[d.id + s[0]] = wav(origen(d.id) + '_' + arch(s[0]));
+      const x = origen(d.id) + d.alt + '_' + arch(s[0]);
       if (MUESTRAS[x]) $s.W[d.id + s[0] + 2] = wav(x);
     }
   });
@@ -221,7 +239,20 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
       doble
     } = s[5] || {} as Detalle,
     z = $s.S.i[id].z && $s.W[id + de + 2] ? 2 : '',
-    k = id.replace('2', '') + (z && D[id].alt) + '_' + arch(de); /* golpe derivado: reusa otro sonido, transpuesto o en dos fusas */
+    k = origen(id) + (z && D[id].alt) + '_' + arch(de); /* golpe derivado: reusa otro sonido, transpuesto o en dos fusas */
+  const n = $s.S.i[id].q ?? 1;
+  if (n > 1 && out === $s.G[id]) {
+    /* sumados suenan más fuerte que uno, pero no n veces */
+    for (const m of grupo(id, n)) {
+      const b = $s.C.createBufferSource(), g = $s.C.createGain();
+      b.buffer = toma(k, $s.W[id + de + z]);
+      b.playbackRate.value = 2 ** (($s.S.i[id].p + $s.S.gp + (z ? st2 : st) + m.st + (Math.random() - .5) * .25) / 12);
+      g.gain.value = fz * s[2] * NIV[k] * (.8 + Math.random() * .4) * 1.15 / Math.sqrt(n);
+      b.connect(g).connect(m.sale);
+      b.start(t + m.atraso + Math.random() * .003);
+    }
+    return;
+  }
   for (const [dt, am] of doble ? [[0, .8], [7.5 / $s.S.bpm, 1]] : [[0, 1]]) {
     const b = $s.C.createBufferSource(),
       g = $s.C.createGain();

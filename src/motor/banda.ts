@@ -2,10 +2,11 @@ import { $m } from './memoria';
 import { $s } from '../estado';
 import { BRILLO, D, I } from '../datos/instrumentos';
 import { tr } from '../i18n/traducir';
+import { esBateria } from './modos';
 import { azar } from '../util';
 
 /* Entradas y salidas: cada 4 vueltas (8 compases) alguien descansa o vuelve. es=1: surdo y tantan nunca salen; es=2: puede salir cualquiera. Siempre suenan al menos dos */
-export const MARCA = ['surdo', 'tantan'];
+export const MARCA = ['surdo', 'tantan', 'surdo2', 'surdo3'];
 
 export const LLENA = ['pandeiro', 'pandeiro2', 'ganza', 'repique', 'repinique', 'caixa', 'reco', 'tamborim'];
 
@@ -30,7 +31,7 @@ export function ronda(c: number) {
     t = [];
   $m.NV = {};
   let q = [...$m.base];
-  if (esEstrofa(c)) {
+  if (esEstrofa(c) && !esBateria($s.S)) {
     const a = on.filter(id => ADORNO.includes(id));
     for (const id of a) if (!q.includes(id) && on.length - q.length > 3) q.push(id);
   }

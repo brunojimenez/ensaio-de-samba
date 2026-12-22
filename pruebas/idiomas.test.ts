@@ -15,7 +15,7 @@ for(const m of h.matchAll(/\b(?:tr|p|di|graT|g)\('((?:[^'\\]|\\.)+)'/g))t.add(m[
 const largos=(o:unknown):unknown=>typeof o==='string'?(o.length>=9&&t.add(o)):Object.values(o||{}).forEach(largos);largos(AY);largos(EY);
 const html=h.slice(h.indexOf('</head>'),h.indexOf('<script')).replace(/<div id="cred">[\s\S]*?<\/details>/,'');
 for(const m of html.matchAll(/>([^<>]+)</g))if(m[1].trim())t.add(m[1].trim());for(const m of html.matchAll(/(?:aria-label|title|placeholder)="([^"]+)"/g))t.add(m[1]);
-for(const x of ['Escucha','Te toca','Juntos','Mi toque','Virada','Llamada','¡Llamada!','¡Virada!','¡Brilla!','En espera','Silencio','Descansa','Baixaria','Frase','Punteo','Se luce','Suave','Va creciendo','Fuerte','Media','Estrofa','Refrão','Grabado','Grabado 2','virada','silencio','Mudo','Silenciar','Hacer sonar','Pulsa','Sigue…','Listo',...X.JUNTOS.map(j=>j[1])])t.add(x);
+for(const x of ['Escucha','Te toca','Juntos','Mi toque','Virada','Llamada','¡Llamada!','¡Virada!','¡Brilla!','En espera','Silencio','Descansa','Baixaria','Frase','Punteo','Se luce','Suave','Va creciendo','Fuerte','Media','Estrofa','Refrão','Grabado','Grabado 2','virada','silencio','diálogo','Avisa','Pregunta','Responde','Mudo','Silenciar','Hacer sonar','Pulsa','Sigue…','Listo',...X.JUNTOS.map(j=>j[1])])t.add(x);
 let mal=0;for(const s of t){if(IGUAL.has(s)||/^[\d−+.\s]+$/.test(s))continue;const d=X.DIC[s];if(!d||!d[0]||!d[1]){mal++;console.log('falta',JSON.stringify(s));continue}
  const q=(z:string)=>(z.match(/\{\d\}/g)||[]).sort().join();if(q(d[0])!==q(s)||q(d[1])!==q(s)){mal++;console.log('huecos',s)}}
 if(X.DICH.length!==3||X.DICH.some(x=>x.length!==2))mal++;

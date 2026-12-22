@@ -10,7 +10,7 @@ for(const P of X.PRE)for(const [nom,p] of X.MODELO)for(const rep of [false,true]
   if(i<T&&w.fin||i===T&&!w.fin)no(nom,i,'fin');
   if(w.fin){if(!R.golpe||R.V)no('golpe');continue}
   if(w.t===5&&(!R.parada||!R.V))no('breque sin llamada',P[0]);if(w.t!==5&&R.parada)no('silencio de más');
-  if(w.j===w.n!-1&&w.s!==5&&X.faltan(R.c)!==1&&!R.V)no('cambio sin virada',P[0],nom,i);
+  if(w.j===w.n!-1&&w.s!==5&&X.faltan(R.c)!==1&&!X.dialogo(R.c)&&!R.V)no('cambio sin virada',P[0],nom,i);
   if(w.t===4&&X.I.some(d=>d.ac&&s.i[d.id].on&&!R.fuera.has(d.id)))no('cuerdas en batucada');
   const on=X.I.filter(d=>s.i[d.id].on&&!R.fuera.has(d.id)&&!X.BRILLO.includes(d.id));if(on.length<2)no('banda vacía',nom,i);
   for(const id in R.NV)if(!R.NV[id].every(Number.isFinite))no('nivel',id)}}

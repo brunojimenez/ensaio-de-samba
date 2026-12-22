@@ -1,4 +1,5 @@
 /* Levada louca: en Banda suena como una canción sin fin (estrofa, refrão, instrumental, batucada y breque) */
+import type { Ajustes } from '../../ajustes';
 import type { Cancion, Modo } from './tipos';
 import { turnoBanda } from '../vuelta';
 
@@ -7,9 +8,18 @@ export const LOCA: Cancion = {
   rep: true,
 };
 
+/** El desfile de la bateria: sin estrofa suave, porque ahí descansan caixas y tamborins. El orden es propio */
+export const DESFILE: Cancion = {
+  p: [[4, 16], [2, 16], [4, 16], [5, 2], [2, 8]],
+  rep: true,
+};
+
+/** Toca una bateria de escola: el ritmo trae grupos de músicos */
+export const esBateria = (S: Ajustes): boolean => Object.values(S.i).some(i => (i.q ?? 1) > 1);
+
 export const levada: Modo = {
   id: 'levada',
-  cancion: () => LOCA,
+  cancion: S => esBateria(S) ? DESFILE : LOCA,
   vuelta: () => turnoBanda(),
   entrena: false,
   plano: false,

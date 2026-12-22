@@ -22,6 +22,10 @@ Cortadas, filtradas y normalizadas desde la previa MP3 (Freesound) o el WAV orig
 | cuica_A | [cuica sounds](https://freesound.org/s/728161/), Handhule90XD | CC0 |
 | cuica_B | [cuica (9).wav](https://freesound.org/s/21727/), reinsamba | CC BY 4.0 |
 
+## Sintetizado
+
+- `apito_*.wav`: propio, sin grabaciones. Lo genera `herramientas/apito.py`.
+
 ## Agregados del 2026-12-21
 
 - `violao_*.wav`: «Nylon Plucks», Freesound 833157, bangcorrupt, CC0. El número es la nota MIDI.

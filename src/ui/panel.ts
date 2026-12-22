@@ -7,7 +7,7 @@ import { ENES, NOTAS, PTBR, SEC } from '../datos/armonia';
 import { conEscala } from '../motor/patrones';
 import { D, I, VIR, mano } from '../datos/instrumentos';
 import type { Instrumento } from '../datos/instrumentos';
-import { PD, PN, PRE } from '../datos/ritmos';
+import { PD, PN, PRE, conCuerdas } from '../datos/ritmos';
 import { eligePreset, guardaAjustes, ponAjuste, ponVirada } from '../acciones';
 import { tr } from '../i18n/traducir';
 import { CAC, OTRO, PAR } from '../motor/armonia';
@@ -23,9 +23,9 @@ export const sg = (x: number) => (x > 0 ? '+' : '') + String(x).replace('.', $s.
 
 /* Color por familia: graves, peles, cordas y brilho (metales, semillas y palmas). El tono exacto está en estilos.css */
 const FAMILIA: Record<string, string> = {
-  surdo: 'graves', tantan: 'graves', baixo: 'graves',
+  surdo: 'graves', surdo2: 'graves', surdo3: 'graves', tantan: 'graves', baixo: 'graves',
   cavaquinho: 'cordas', banjo: 'cordas', violao: 'cordas',
-  ganza: 'brilho', reco: 'brilho', asalato: 'brilho', agogo: 'brilho', palmas: 'brilho', pratos: 'brilho', carrilhao: 'brilho'
+  ganza: 'brilho', reco: 'brilho', asalato: 'brilho', agogo: 'brilho', palmas: 'brilho', pratos: 'brilho', apito: 'brilho', carrilhao: 'brilho'
 };
 
 export const corto = (d: Instrumento) => tr(d.id === 'repique' ? 'Repique' : d.n);
@@ -189,7 +189,7 @@ export function draw() {
   [...$('vir').querySelectorAll('button')].forEach((b, x) => b.setAttribute('aria-pressed', (['cancion', 'temas'].includes(modoDe($s.S).id) && $s.S.vir === 4 ? 2 : $s.S.vir || 0) === x));
   $<Control>('bpm').value = $s.S.bpm;
   $<Control>('bpmO').textContent = $s.S.bpm;
-  $('combos').hidden = !PRE.some(x => x[0] === $s.S.name);
+  $('combos').hidden = !PRE.some(x => x[0] === $s.S.name && conCuerdas(x[3]));
   const combo = comboActual();
   ([...$('combos').children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', combo === x));
   ([...$('cuenta4').children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', $s.S.cu === x));

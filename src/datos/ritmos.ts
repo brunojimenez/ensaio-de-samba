@@ -2,8 +2,8 @@ import type { Ajustes } from '../ajustes';
 import { CUA, D, I, NAILON, VIR } from './instrumentos';
 
 /* la cuíca calla y aparece sola de vez en cuando */
-/** Ritmo de fábrica: [nombre, BPM, swing, toque de cada instrumento que suena] */
-export type Ritmo = [string, number, number, Record<string, number>];
+/** Ritmo de fábrica: [nombre, BPM, swing, toque de cada instrumento que suena, cuántos músicos tocan los que van en grupo] */
+export type Ritmo = [string, number, number, Record<string, number>, Record<string, number>?];
 
 export const PRE: Ritmo[] = [['Pagode', 90, 35, {
   surdo: 0,
@@ -65,6 +65,22 @@ export const PRE: Ritmo[] = [['Pagode', 90, 35, {
   ganza: 0,
   agogo: 3,
   cuica: 0
+}], /* La bateria de la escola, sin cuerdas. El tempo y el número de músicos son propios */
+['Batucada', 130, 95, {
+  surdo: 4,
+  surdo2: 0,
+  surdo3: 0,
+  caixa: 4,
+  repinique: 0,
+  tamborim: 2,
+  ganza: 0,
+  agogo: 3,
+  cuica: CUA,
+  apito: 0,
+  pratos: 0
+}, {
+  caixa: 5,
+  tamborim: 5
 }], ['Samba lento', 70, 35, {
   surdo: 0,
   tantan: 4,
@@ -85,6 +101,9 @@ export const COMBOS: [string, (delRitmo: string[]) => string[]][] = [
   ['Regional', () => ['pandeiro', 'cavaquinho', 'violao']],
   ['Percusión', r => r.filter(id => !D[id].ac)],
 ];
+
+/** La Batucada va sin cuerdas: no hay con qué armar un cuarteto, así que no usa las combinaciones */
+export const conCuerdas = (delRitmo: Record<string, number>): boolean => Object.keys(delRitmo).some(id => D[id].ac);
 
 /** Toque con que entra un instrumento que el ritmo no trae. Elección propia: los toques de roda, que calzan con cualquiera */
 export const INVITADO: Record<string, number> = { pandeiro: 2, tantan: 5 };
@@ -111,8 +130,8 @@ export const ENT = {
   no: 4
 };
 
-export const preset = ([name, bpm, sw, on]: Ritmo, old?: any): Ajustes => ({
-  ver: 15,
+export const preset = ([name, bpm, sw, on, grupo]: Ritmo, old?: any): Ajustes => ({
+  ver: 16,
   mt: old?.mt ?? 0,
   modo: old?.modo ?? 0,
   cu: old?.cu ?? 0,
@@ -149,6 +168,7 @@ export const preset = ([name, bpm, sw, on]: Ritmo, old?: any): Ajustes => ({
     k: on[d.id] ?? d.k ?? 0,
     v: old?.i[d.id]?.v ?? d.v,
     p: old?.i[d.id]?.p ?? d.p ?? 0,
+    ...(grupo?.[d.id] && { q: grupo[d.id] }),
     c: old?.i[d.id]?.c ?? null,
     ...(d.ac && { va: old?.i[d.id]?.va ?? 1 }),
     z: NAILON(d.id) ? +(name === 'Pagode') : old?.i[d.id]?.z ?? d.z ?? 0

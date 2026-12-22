@@ -184,3 +184,23 @@ Medido el 2026-12-22 en 34 solos de samba (80 BPM) y partido alto (100 BPM) de B
 - **Tomas.** Cada golpe alterna entre 2 y 5 grabaciones de la misma fuente, igualadas en volumen. Siguen con una sola toma: surdo («Grabado», salvo el golpe de mano), caixa, ganzá y agogô («Grabado»), cuíca aguda, palmas y el raspado largo del reco de madera; en el tantan, tapa y cuerpo de «Grabado». El surdo, el ganzá, la caixa y el agogô parten con «Grabado 2», de 5 tomas: el usuario comparó las dos el 2026-12-22 y eligió esa.
 - **Fuerza de las viradas nuevas.** Un dígito por golpe, en `src/datos/toque.ts`.
 - **Quedó fuera** la virada de cuíca S1-CU2-04-VSE: los golpes no calzan bien con la grilla (error de 0,22 pasos, contra 0,06 a 0,10 en las demás).
+
+## Batucada (2026-12-22)
+
+Fuente principal: Felipe Diego de Moraes, [disertación UFU, 2020](https://repositorio.ufu.br/bitstream/123456789/30100/1/CaracteristicasConducaoSamba.pdf), que reproduce partituras de otros autores.
+
+**Con fuente**
+
+- Papeles de los surdos: la primera marca el segundo tiempo, la segunda responde en el primero, y la terceira hace las síncopas. La primera nota de la terceira cae junto con la primera. Orden de alturas: primera, segunda, terceira, de grave a aguda (p. 41 y 42).
+- Surdo de terceira, cuatro toques: Salgueiro, Portela, Unidos da Tijuca y Beija-Flor (fig. 23, de Amorim 2014).
+- Caixa, Mangueira e Império Serrano (fig. 16, de Gonçalves y Costa 2000). El toque de Mangueira figura como «antiga». El rulo de Império Serrano queda como acento.
+- «Con llamada»: entradas 1 y 4 del repinique (fig. 19, de Odilon y Gonçalves 2000). La bateria cae en el segundo tiempo, igual que en la partitura.
+- Pregunta y respuesta entre un solista y todo el grupo: Reif de Paula (UNIRIO). La pregunta del repinique usa la primera mitad de sus viradas de BRID.
+
+**Propio**
+
+- El tempo (130) y el número de músicos: 5 caixas y 5 tamborins. No encontré una fuente con cifras.
+- La afinación: segunda y terceira son las grabaciones del surdo, 4 y 8 semitonos más arriba.
+- Cómo suena un grupo: cada músico extra tiene su lugar en el estéreo, un atraso de 3 a 17 ms y su propia afinación.
+- Las figuras con que responde la bateria, las viradas de la terceira, cuándo hay diálogo y el orden del desfile.
+- El apito: sonido sintetizado y frase de aviso.

@@ -13,6 +13,8 @@ export interface AjusteInstrumento {
   c: string | null;
   /** Grabación alternativa (pandeiro de nylon…) */
   z: number;
+  /** Cuántos músicos lo tocan juntos; lo trae el ritmo. Sin dato, uno */
+  q?: number;
   /** Variación de las cuerdas: 0 fija, 1 un poco, 2 mucho */
   va?: number;
   /** Mano del tantan (índice en CUERPO) */

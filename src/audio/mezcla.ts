@@ -12,7 +12,7 @@ export const graves = (): number => $s.S.gr - ($s.S.mez === ORIGINAL ? 0 : 5);
 const NIVEL = [.84, .89, 1];
 
 /* Sala común del Estudio: cuánto entra de cada instrumento. Los graves quedan fuera para que no se embarren, y el cavaquinho ya trae algo de sala */
-const SECOS = ['surdo', 'tantan', 'baixo'];
+const SECOS = ['surdo', 'surdo2', 'surdo3', 'tantan', 'baixo'];
 const envio = (id: string): number => id === 'cavaquinho' ? .12 : .3;
 
 const ganancia = (v = 1): GainNode => {

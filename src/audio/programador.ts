@@ -11,7 +11,7 @@ import { CAN, pideFinal } from '../motor/cancion';
 import { audible, cuerpo, pat, pulso } from '../motor/patrones';
 import { eligeCierre } from '../motor/vuelta';
 import { planVuelta, reiniciaMotor } from '../motor/arreglador';
-import { modoDe } from '../motor/modos';
+import { esBateria, modoDe } from '../motor/modos';
 
 /** «Con llamada»: el repique abre solo, «tracataca ta tracata», y el tantan responde PUM en el cuadro 14 y cae en el 1.
     La frase es del usuario. [cuadro, golpe, fuerza]; el cuadro 4 es el comienzo */
@@ -26,6 +26,15 @@ const abre = () => {
   if ($s.S.cu !== 2 || modoDe($s.S).entrena || !audible('repique') || !$s.S.i.repique.v) return false;
   return pareja = !pareja;
 };
+
+/** Entradas del repinique para llamar a la bateria: la 1 y la 4 de Odilon y Gonçalves (2000), citadas por Moraes (UFU, 2020, fig. 19).
+    Duran una vuelta. Después el repinique sigue solo un tiempo y la bateria cae en el 2, como en la partitura */
+const ENTRADAS: [number, string, number][][] = [
+  [...[0, 1, 3, 4, 6, 7].map((x): [number, string, number] => [x, 'O', 1.2]), [8, 'O', 1.3], [10, 'O', 1.3], [13, 'r', 1.1], [15, 'O', 1.3]],
+  [...Array.from({ length: 12 }, (_, k): [number, string, number] => [k * 2 / 3, k % 2 ? 'd' : 'O', .8 + k * .03]), [8, 'O', 1.3], [10, 'O', 1.3], [13, 'r', 1.1], [15, 'O', 1.3]],
+];
+let entrada = 0, espera = false;
+const llamaBateria = () => $s.S.cu === 2 && esBateria($s.S) && !modoDe($s.S).entrena && audible('repinique') && !!$s.S.i.repinique.v;
 
 /** La pantalla pone aquí qué hacer cuando la banda arranca o para (ui/tocar.ts) */
 export const oyentes = { arranca: () => {}, para: () => {} };
@@ -55,6 +64,7 @@ export function tick() {
       id
     } of I) {
       if ($m.fuera.has(id)) continue;
+      if (espera && $m.ciclo === 1 && $s.step < 4 && id !== 'repinique') continue;
       const vv = $m.V?.id === id ? $m.V : $m.F[id],
         en = $m.parada && $m.V && $s.step === 14 && MARCA.includes(id) && !($m.V.id === id && $m.V.x),
         tu = $m.parada && $m.corte!.t.includes($s.step);
@@ -115,7 +125,14 @@ export function toggle() {
     $s.step = 0;
     reiniciaMotor();
     $s.next = $s.C.currentTime + .1;
-    if (abre()) {
+    espera = llamaBateria();
+    if (espera) {
+      const d = 15 / $s.S.bpm, ini = $s.next;
+      entrada = (entrada + 1) % ENTRADAS.length;
+      for (const [x, l, f] of ENTRADAS[entrada]) hit('repinique', l, ini + (x + (Number.isInteger(x) ? OFF[x % 4] * $s.S.sw / 100 : 0)) * d, $s.G.repinique, f);
+      for (let k = 1; k < 5; k++) $s.Q.push({ tipo: 'cuenta', t: ini + (k - 1) * 4 * d, k });
+      $s.next = ini + 16 * d;
+    } else if (abre()) {
       const d = 15 / $s.S.bpm,
         ini = $s.next - 4 * d,
         en = (x: number) => ini + (x + (Number.isInteger(x) ? OFF[x % 4] * $s.S.sw / 100 : 0)) * d,

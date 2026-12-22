@@ -4,7 +4,7 @@ import type { AjusteEntreno, AjusteInstrumento, Ajustes } from './ajustes';
 import type { Cancion } from './motor/modos/tipos';
 import { D, I, mano } from './datos/instrumentos';
 import { CANCIONES } from './datos/canciones';
-import { COMBOS, INVITADO, PRE, preset } from './datos/ritmos';
+import { COMBOS, INVITADO, PRE, conCuerdas, preset } from './datos/ritmos';
 import { $s } from './estado';
 import { ajusta, store } from './guardado';
 import { entra } from './motor/banda';
@@ -196,7 +196,7 @@ export const eligePreset = (x: number): void => cambia(() => {
   $s.S.sel = sel;
   $s.solo = null;
   /* quien eligió una combinación la conserva, con los toques del ritmo nuevo */
-  if (fabrica && combo > 0 && modo !== TEMAS) arma(combo);
+  if (fabrica && combo > 0 && modo !== TEMAS && conCuerdas(PRE[x][3])) arma(combo);
   /* el ritmo cambia la banda, no la canción */
   if (modo === TEMAS) {
     Object.assign($s.S, { bpm, tono });
