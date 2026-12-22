@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 SALIDA = Path(__file__).resolve().parent.parent / 'public'
-FONDO, MALVA, SOL, ROSA, CREMA = '#2a0c26', '#6a3a60', '#ffd23f', '#ff5fa2', '#fff4e6'
+FONDO, VERDE, SOL, ROSA, CREMA = '#04251f', '#17604f', '#ffd23f', '#ff5fa2', '#fff4e6'
 
 
 def azulejo(lado, redondo=True, escala=1.0):
@@ -14,8 +14,8 @@ def azulejo(lado, redondo=True, escala=1.0):
     d = ImageDraw.Draw(im)
     k = lambda v: (32 + (v - 32) * escala) * n / 64
     caja = lambda *v: [k(x) for x in v]
-    d.rectangle([0, 0, n // 2 - 1, n // 2 - 1], fill=MALVA)
-    d.rectangle([n // 2, n // 2, n, n], fill=MALVA)
+    d.rectangle([0, 0, n // 2 - 1, n // 2 - 1], fill=VERDE)
+    d.rectangle([n // 2, n // 2, n, n], fill=VERDE)
     d.pieslice(caja(4, 4, 60, 60), 180, 270, fill=SOL)
     d.polygon([(k(x), k(y)) for x, y in ((48, 4), (60, 16), (48, 28), (36, 16))], fill=ROSA)
     d.ellipse(caja(5, 37, 27, 59), fill=ROSA)

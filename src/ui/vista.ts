@@ -65,12 +65,17 @@ export function estado(id: string): void {
     mu = $s.mudos && !v && on,
     q = mu || on && !sl && $s.calla.has(id),
     f = $s.frases[id];
-  let t = v ? $s.mudos ? '¡Llamada!' : '¡Virada!' : sl === id ? 'Solo' : sl && on ? 'En espera' : mu ? 'Silencio' : q ? 'Descansa' : i.k < 0 ? 'Mi toque' : D[id].t[i.k][0];
+  const fuera = !on && sl !== id,
+    espera = !!sl && sl !== id && on;
+  let t = fuera ? 'Mudo' : v ? $s.mudos ? '¡Llamada!' : '¡Virada!' : sl === id ? 'Solo' : sl && on ? 'En espera' : mu ? 'Silencio' : q ? 'Descansa' : i.k < 0 ? 'Mi toque' : D[id].t[i.k][0];
   if (on && !q && !v) t = f?.r || f?.n || t;
-  $('t-' + id).textContent = tr(t) + (D[id].ac && $s.acorde && on && !q ? ' · ' + cifra($s.acorde) : '');
+  /* el acorde va primero: si el nombre del toque no cabe, se corta el toque */
+  $('t-' + id).textContent = (D[id].ac && $s.acorde && on && !q && !espera ? cifra($s.acorde) + ' · ' : '') + tr(t);
+  $('e-' + id).title = tr(i.k < 0 ? 'Mi toque' : D[id].t[i.k][0]);
   r.classList.toggle('vira', v);
-  r.classList.toggle('calla', q);
-  r.classList.toggle('off', !on && sl !== id);
+  r.classList.toggle('calla', q || espera);
+  r.classList.toggle('solo', sl === id);
+  r.classList.toggle('off', fuera);
 }
 
 export function marca(v: Virada | null, f: Set<string> = $s.calla, m = false) {

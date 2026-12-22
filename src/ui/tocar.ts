@@ -9,16 +9,35 @@ import { apagaBrazo } from './brazo';
 import { draw } from './panel';
 import { columna, enParte, enTiempo, estado, frame, marca, pinta } from './vista';
 
+/** Lo que tapa la cabecera al bajar: en pantallas angostas el título se esconde (top negativo) */
+const altoFijo = () => {
+  const c = document.querySelector<HTMLElement>('.top')!;
+  return c.offsetHeight + parseFloat(getComputedStyle(c).top);
+};
+
+/* Aura de Tocar: una pasada al cargar y otra cada 25 s, solo mientras la banda no toca */
+function aura(): void {
+  const b = $('play'),
+    pasa = () => !$s.playing && !document.hidden && b.classList.add('aura');
+  b.onanimationend = e => { if ((e as AnimationEvent).animationName === 'asoma') b.classList.remove('aura'); };
+  setTimeout(pasa, 400);
+  setInterval(pasa, 25000);
+}
+
 export function montar_Tocar(): void {
+  aura();
   oyentes.arranca = () => {
-    $('play').textContent = tr('Parar');
+    $('playT').textContent = tr('Parar');
+    document.body.classList.add('suena');
+    $('play').classList.remove('aura');
     if (modoDe($s.S).entrena) {
-      $('fase').style.scrollMarginTop = document.querySelector<HTMLElement>('.top')!.offsetHeight + 8 + 'px';
+      $('fase').style.scrollMarginTop = altoFijo() + 8 + 'px';
       $('fase').scrollIntoView({ behavior: $s.calm.matches ? 'auto' : 'smooth', block: 'start' });
     }
     requestAnimationFrame(frame);
   };
   oyentes.para = () => {
+    document.body.classList.remove('suena');
     columna(-1);
     apagaBrazo();
     marca(null, new Set());

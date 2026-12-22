@@ -68,7 +68,25 @@ export function montar_Cambio() {
 
   /* Tempo */
   $('bpm').oninput = e => ponBpm(valor(e));
-  for (const [id, n] of [['dn', -1], ['up', 1], ['dn10', -10], ['up10', 10]] as [string, number][]) $(id).onclick = () => ponBpm($s.S.bpm + n);
+  /* un toque mueve 1 BPM; apretado, avanza rápido */
+  for (const [id, n] of [['dn', -1], ['up', 1]] as [string, number][]) {
+    let t = 0, largo = false;
+    const suelta = () => clearInterval(t);
+    $(id).onpointerdown = () => {
+      suelta();
+      largo = false;
+      t = window.setTimeout(() => {
+        largo = true;
+        t = window.setInterval(() => ponBpm($s.S.bpm + n), 60);
+      }, 400);
+    };
+    $(id).onpointerup = $(id).onpointerleave = $(id).onpointercancel = suelta;
+    $(id).oncontextmenu = e => e.preventDefault();
+    $(id).onclick = () => {
+      if (!largo) ponBpm($s.S.bpm + n);
+      largo = false;
+    };
+  }
   $s.taps = [];
   $s.tapT = undefined;
   $('tap').onclick = () => {
@@ -76,9 +94,9 @@ export function montar_Cambio() {
     if (n - $s.taps.at(-1)! > 1500) $s.taps = [];
     $s.taps = [...$s.taps, n].slice(-5);
     if ($s.taps.length > 2) ponBpm(60000 * ($s.taps.length - 1) / (n - $s.taps[0]));
-    $('tap').textContent = $s.taps.length > 2 ? tr('Listo: {0} BPM', $s.S.bpm) : tr('Sigue pulsando…');
+    $('tap').textContent = tr($s.taps.length > 2 ? 'Listo' : 'Sigue…');
     clearTimeout($s.tapT);
-    $s.tapT = setTimeout(() => $('tap').textContent = tr('Pulsa al ritmo'), 1800);
+    $s.tapT = setTimeout(() => $('tap').textContent = tr('Pulsa'), 1800);
   };
 
   /* Presets propios */

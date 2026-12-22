@@ -1,6 +1,22 @@
 
 /* ---------- Idiomas: el texto en español es la clave; [portugués, inglés] ---------- */
 export const DIC: Record<string, string[]> = {
+  "Con cuenta": ["Com contagem", "Count-in"],
+  "Entrada": ["Entrada", "Start"],
+  "Directo": ["Direto", "Straight in"],
+  "La banda parte de inmediato": ["A banda começa na hora", "The band starts right away"],
+  "Cuatro tiempos antes de partir, para entrar todos juntos": ["Quatro tempos antes de começar, para todos entrarem juntos", "Four beats before the start, so everyone comes in together"],
+  "Después del 4, el tantan hace la llamada «pum pa»: el «pa» es el inicio. Si no hay tantan, la hace el surdo": ["Depois do 4, o tantan faz a chamada «pum pa»: o «pa» é o início. Se não houver tantan, quem chama é o surdo", "After 4, the tantan plays the call «pum pa»: the «pa» is the start. If there is no tantan, the surdo plays it"],
+  "Mantén apretado para avanzar rápido": ["Segure para avançar rápido", "Hold to move faster"],
+  "Pulsa": ["Toque", "Tap"],
+  "Sigue…": ["Continue…", "Go on…"],
+  "Listo": ["Pronto", "Done"],
+  "Toca con la banda": ["Toque com a banda", "Play with the band"],
+  "Arma las partes": ["Monte as partes", "Build the parts"],
+  "Toca un samba": ["Toque um samba", "Play a samba"],
+  "Mudo": ["Mudo", "Muted"],
+  "Silenciar": ["Silenciar", "Mute"],
+  "Hacer sonar": ["Ligar", "Unmute"],
   "Cómo suena": ["Como soa", "How it sounds"],
   "Simple": ["Simples", "Simple"],
   "Avanzado": ["Avançado", "Advanced"],
@@ -9,7 +25,7 @@ export const DIC: Record<string, string[]> = {
   "Suena como una canción que no termina: estrofa, refrão, instrumental, batucada y breque, con muchas viradas.": ["Soa como uma música que não acaba: estrofe, refrão, instrumental, batucada e breque, com muitas viradas.", "Sounds like a song that never ends: verse, chorus, instrumental, batucada and break, with lots of fills."],
   "Tú ajustas cada opción.": ["Você ajusta cada opção.", "You set each option."],
   "Cada número son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1.": ["Cada número são 8 quadros. Conte 1, 2, 3, 4 e volte ao 1.", "Each number is 8 squares. Count 1, 2, 3, 4 and go back to 1."],
-  "Para contar: cada número de arriba son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1. Los números rosados avisan una virada o un silencio.": ["Para contar: cada número de cima são 8 quadros. Conte 1, 2, 3, 4 e volte ao 1. Os números cor-de-rosa avisam uma virada ou uma parada.", "To count: each number at the top is 8 squares. Count 1, 2, 3, 4 and go back to 1. Pink numbers warn of a fill or a break."],
+  "Para contar: cada número de arriba son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1. Los números con borde rosado avisan una virada o un silencio.": ["Para contar: cada número de cima são 8 quadros. Conte 1, 2, 3, 4 e volte ao 1. Os números com borda rosa avisam uma virada ou uma parada.", "To count: each number at the top is 8 squares. Count 1, 2, 3, 4 and go back to 1. Numbers with a pink border warn of a fill or a break."],
   "{0} del 1 al 4": ["{0} do 1 ao 4", "{0} from 1 to 4"],
   "{0} en el 1 y el 2": ["{0} no 1 e no 2", "{0} on 1 and 2"],
   "{0} en el 3 y el 4": ["{0} no 3 e no 4", "{0} on 3 and 4"],
@@ -38,20 +54,13 @@ export const DIC: Record<string, string[]> = {
   "Entrenar": ["Treinar", "Practice"],
   "Qué quieres hacer": ["O que você quer fazer", "What do you want to do"],
   "Idioma": ["Idioma", "Language"],
-  "Con cuenta": ["Com contagem", "Count-in"],
-  "Cuatro tiempos antes de partir, para entrar todos juntos. Púlsalo otra vez y, después del 4, el tantan hace la llamada «pum pa»: el «pa» es el inicio. Si no hay tantan, la hace el surdo. Una tercera vez queda sin cuenta.": ["Quatro tempos antes de começar, para todos entrarem juntos. Toque outra vez e, depois do 4, o tantan faz a chamada «pum pa»: o «pa» é o início. Se não houver tantan, quem chama é o surdo. Uma terceira vez fica sem contagem.", "Four beats before the start, so everyone comes in together. Press it again and, after 4, the tantan plays the call «pum pa»: the «pa» is the start. If there is no tantan, the surdo plays it. A third press turns it off."],
   "Con llamada": ["Com chamada", "With a call"],
   "Grabar": ["Gravar", "Record"],
   "Dejar de grabar": ["Parar de gravar", "Stop recording"],
   "Graba lo que suena. Si la banda está parada, parte grabando": ["Grava o que está tocando. Se a banda estiver parada, já começa gravando", "Records what is playing. If the band is stopped, it starts recording right away"],
-  "Pulsa al ritmo": ["Toque no ritmo", "Tap the beat"],
   "Pulsa este botón al ritmo de una canción y la banda toma ese tempo": ["Toque neste botão no ritmo de uma música e a banda pega esse andamento", "Tap this button along with a song and the band takes that tempo"],
-  "Sigue pulsando…": ["Continue tocando…", "Keep tapping…"],
-  "Listo: {0} BPM": ["Pronto: {0} BPM", "Done: {0} BPM"],
-  "Bajar 10 BPM": ["Diminuir 10 BPM", "Down 10 BPM"],
   "Bajar 1 BPM": ["Diminuir 1 BPM", "Down 1 BPM"],
   "Subir 1 BPM": ["Aumentar 1 BPM", "Up 1 BPM"],
-  "Subir 10 BPM": ["Aumentar 10 BPM", "Up 10 BPM"],
   "Tempo en BPM": ["Andamento em BPM", "Tempo in BPM"],
   "Preparando el MP3… {0} %": ["Preparando o MP3… {0} %", "Preparing the MP3… {0}%"],
   "Grabación lista: {0}": ["Gravação pronta: {0}", "Recording ready: {0}"],
@@ -72,7 +81,6 @@ export const DIC: Record<string, string[]> = {
   "En 4 tiempos": ["Em 4 tempos", "In 4 slots"],
   "Con base fija": ["Com base fixa", "Steady base"],
   "Libres": ["Livres", "Free"],
-  "Sin cuenta": ["Sem contagem", "No count-in"],
   "Volumen": ["Volume", "Volume"],
   "Estrofa y refrão": ["Estrofe e refrão", "Verse and chorus"],
   "Los dos": ["Os dois", "Both"],
@@ -113,8 +121,6 @@ export const DIC: Record<string, string[]> = {
   "Este navegador no permite guardar. El preset dura hasta cerrar la página.": ["Este navegador não permite salvar. O preset dura até fechar a página.", "This browser does not allow saving. The preset lasts until you close the page."],
   "Borrado: {0}.": ["Apagado: {0}.", "Deleted: {0}."],
   "De dónde salen los sonidos y los toques": ["De onde vêm os sons e os toques", "Where the sounds and patterns come from"],
-  "Suena": ["Toca", "On"],
-  "Fuera": ["Fora", "Off"],
   " (fuera)": [" (fora)", " (off)"],
   "Base": ["Base", "Groove"],
   "Al azar": ["Ao acaso", "Random"],
@@ -386,7 +392,6 @@ export const DIC: Record<string, string[]> = {
 
 /* Español de Chile: solo algunos detalles, el resto queda en español */
 export const DCL: Record<string, string> = {
-  "Pulsa al ritmo": "Aprieta al ritmo",
   "Te toca": "¡Te toca, po!",
   "Escucha": "Pon oreja",
   "Muchas": "Un montón",
@@ -399,7 +404,6 @@ export const DCL: Record<string, string> = {
   "Descansa": "Descansando",
   "Juntos": "Todos juntos, ¡dale!",
   "¡Llamada!": "¡Llamada, po!",
-  "Listo: {0} BPM": "¡Ya está! {0} BPM"
 };
 
 export const DICH = [['Os sons são batidas gravadas. O repique de mão vem dos repiques 1 e 2 do <a href="https://zenodo.org/records/14051323">BRID</a> (UFRJ, CC BY 4.0), e o pandeiro de nylon, do pandeiro 3. O repique de escola é um repinique tocado com a mão. O reco-reco também vem do BRID: um de duas molas de metal e outro de madeira. O banjo é um banjo de 5 cordas, não um banjo de samba. Se um toque não é como o seu grupo faz, corrija no editor de passos.', 'The sounds are recorded strokes. The hand repique comes from repiques 1 and 2 in <a href="https://zenodo.org/records/14051323">BRID</a> (UFRJ, CC BY 4.0), and the nylon pandeiro from its pandeiro 3. The samba school repique is a repinique played by hand. The reco-reco also comes from BRID: one with two metal springs and one made of wood. The banjo is a 5-string banjo, not a samba banjo. If a pattern is not how your group plays it, fix it in the step editor.'], ['Os toques e as viradas foram comparados com solos de percussionistas do conjunto <a href="https://zenodo.org/records/14051323">BRID</a> (UFRJ, CC BY 4.0) e com transcrições de <a href="https://www.unirio.br/cla/ivl/cursos/luizguimaraes.pdf">Luiz Augusto Guimarães</a>, <a href="https://www.unirio.br/cla/ivl/cursos/manoelarego.pdf">Manoela Rego</a> (cavaquinho), <a href="https://revistas.udesc.br/index.php/orfeu/article/view/26925">Corrêa e Mantovani</a> (violão), <a href="https://thatdrumblog.blogspot.com/2020/07/pandeiro-transcription-bira-presidente.html">Adam Osmianski</a> (o pandeiro de Bira Presidente), <a href="https://www.unirio.br/cla/ivl/cursos/eduardocosta.pdf">Eduardo Costa</a> e <a href="https://anppom.org.br/anais/anaiscongresso_anppom_2019/5629/public/5629-20667-1-PB.pdf">Leppaus</a>. As sequências de acordes vêm de <a href="https://www.unirio.br/cla%3B/ivl/cursos/luizcroset.pdf">Luiz Croset</a> e <a href="https://www.unirio.br/cla/ivl/cursos/lucianaoliveira.pdf">Luciana Oliveira</a>. As frases do cavaquinho e do banjo, as baixarias e os modelos de música são criação da página. O grão do asalato é de wasserbjorn (Freesound, CC0); a batida soma um clique de madeira da VCSL, e seus toques são próprios.', 'Patterns and fills were checked against solos by percussionists in the <a href="https://zenodo.org/records/14051323">BRID</a> set (UFRJ, CC BY 4.0) and transcriptions by <a href="https://www.unirio.br/cla/ivl/cursos/luizguimaraes.pdf">Luiz Augusto Guimarães</a>, <a href="https://www.unirio.br/cla/ivl/cursos/manoelarego.pdf">Manoela Rego</a> (cavaquinho), <a href="https://revistas.udesc.br/index.php/orfeu/article/view/26925">Corrêa and Mantovani</a> (guitar), <a href="https://thatdrumblog.blogspot.com/2020/07/pandeiro-transcription-bira-presidente.html">Adam Osmianski</a> (Bira Presidente\'s pandeiro), <a href="https://www.unirio.br/cla/ivl/cursos/eduardocosta.pdf">Eduardo Costa</a> and <a href="https://anppom.org.br/anais/anaiscongresso_anppom_2019/5629/public/5629-20667-1-PB.pdf">Leppaus</a>. The chord sequences come from <a href="https://www.unirio.br/cla%3B/ivl/cursos/luizcroset.pdf">Luiz Croset</a> and <a href="https://www.unirio.br/cla/ivl/cursos/lucianaoliveira.pdf">Luciana Oliveira</a>. The cavaquinho and banjo phrases, the bass runs and the song templates are made up by the page. The asalato shake is by wasserbjorn (Freesound, CC0); the clack adds a wood click from VCSL, and its patterns are our own.'], ['Gravações do Freesound e da VCSL, recortadas. Com licença CC BY: <a href="https://freesound.org/s/144146/">Surdo.wav</a> de Vivabarca1899 (3.0) e <a href="https://freesound.org/s/21727/">cuica (9).wav</a> de reinsamba (4.0). O resto é CC0: leinad123 e as notas soltas da VCSL (cavaquinho), bangcorrupt (violão), pflanigan e wipeoutpop (banjo), Versilian Studios (contrabaixo, pratos e palmas), loganzsound (carrilhão), gilblack1234, justinrobert, BeppeB, MeanRaccoon, mattyharm, Sassaby e Handhule90XD. O MP3 é feito com <a href="https://github.com/zhuker/lamejs">lamejs</a> (LGPL).', 'Recordings from Freesound and VCSL, trimmed. Under CC BY: <a href="https://freesound.org/s/144146/">Surdo.wav</a> by Vivabarca1899 (3.0) and <a href="https://freesound.org/s/21727/">cuica (9).wav</a> by reinsamba (4.0). The rest is CC0: leinad123 and single notes from VCSL (cavaquinho), bangcorrupt (guitar), pflanigan and wipeoutpop (banjo), Versilian Studios (double bass, cymbals and claps), loganzsound (bar chimes), gilblack1234, justinrobert, BeppeB, MeanRaccoon, mattyharm, Sassaby and Handhule90XD. MP3s are made with <a href="https://github.com/zhuker/lamejs">lamejs</a> (LGPL).']];

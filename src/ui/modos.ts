@@ -114,5 +114,5 @@ export function montar_Modos() {
   numero('eN', no => ponEntreno({ no }));
   numero('eR', r => ponEntreno({ r }));
   numero('eX', mx => ponEntreno({ mx }));
-  $('cuenta4').onclick = () => ponAjuste('cu', ($s.S.cu + 1) % 3);
+  ([...$('cuenta4').children] as HTMLElement[]).forEach((b, x) => b.onclick = () => ponAjuste('cu', x));
 }

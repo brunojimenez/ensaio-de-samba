@@ -19,27 +19,11 @@ import type { Control } from '../util';
 /* ---------- Interfaz ---------- */
 export const sg = (x: number) => (x > 0 ? '+' : '') + String(x).replace('.', $s.LG === 'en' ? '.' : ',') + ' st';
 
-export const COLOR: Record<string, string> = {
-  surdo: '#ff6a4d',
-  tantan: '#ff9a1f',
-  repique: '#ffd23f',
-  repinique: '#c9d6de',
-  cavaquinho: '#ff6fab',
-  banjo: '#e6d37b',
-  palmas: '#ffc2a1',
-  violao: '#f0b27a',
-  baixo: '#8fb0ff',
-  pandeiro: '#2fd6c3',
-  pandeiro2: '#62bbff',
-  tamborim: '#c79aff',
-  ganza: '#a5e05a',
-  reco: '#ffa184',
-  caixa: '#8ae3ff',
-  agogo: '#ffb3d1',
-  asalato: '#e8a13a',
-  cuica: '#ffdf8a',
-  pratos: '#ffe08a',
-  carrilhao: '#bfe6f5'
+/* Color por familia: graves, peles, cordas y brilho (metales, semillas y palmas). El tono exacto está en estilos.css */
+const FAMILIA: Record<string, string> = {
+  surdo: 'graves', tantan: 'graves', baixo: 'graves',
+  cavaquinho: 'cordas', banjo: 'cordas', violao: 'cordas',
+  ganza: 'brilho', reco: 'brilho', asalato: 'brilho', agogo: 'brilho', palmas: 'brilho', pratos: 'brilho', carrilhao: 'brilho'
 };
 
 export const corto = (d: Instrumento) => tr(d.id === 'repique' ? 'Repique' : d.n);
@@ -76,7 +60,7 @@ export function ayuda() {
   const g = (n: string, l: [string | null, string, boolean?][]) => `<div><b>${tr(n)}</b><ul>${l.map(([a, b, y]) => `<li${y ? ' class="ya"' : ''}><strong>${a}:</strong> ${tr(b)}</li>`).join('')}</ul></div>`,
     op = (k: string, l: string[], s: number) => l.map((t, x): [string | null, string, boolean] => [$(k).children[x].textContent, t, +(($(k).children[x] as HTMLElement).dataset.v ?? x) === s]),
     p = (s: string) => `<p>${tr(s)}</p>`;
-  $('ayuda').innerHTML = modoDe($s.S).id === 'temas' ? p('La banda sigue los acordes y las partes de la partitura.') + p('Puedes cambiar el tono, el tempo, el ritmo, las viradas y los instrumentos.') + p('Al salir de Canciones vuelven tu tempo y tu tono.') : modoDe($s.S).id === 'cancion' ? p('Antes de cada cambio de parte alguien hace una virada.') + p('El tono cambia cada 16 compases y vuelve. En Música, el tono menor va en la estrofa.') + g('Partes', PN.map((n, x) => [tr(n), PD[x]])) : modoDe($s.S).entrena ? (conEscala() ? p('La escala sube en una vuelta y baja en la otra, en corcheas. El violão toca los dos acordes de la base.') : g('Qué practicar', op('eQ', EY[0][1], $s.S.ent.q))) + g('Turnos', op('eT', EY[1][1], $s.S.ent.tu)) + p('Con Sorpresa, el tempo salta a un valor al azar entre el tuyo y el máximo.') + p('Al parar, vuelve el tempo con el que partiste.') : p('Para contar: cada número de arriba son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1. Los números rosados avisan una virada o un silencio.') + Object.entries(AY).map(([k, [n, l]]) => g(n, op(k, l, ($s.S as any)[k] || 0))).join('') + `<b>${tr('Cambio de tono')}</b>` + p('El tono cambia cada 16 compases y vuelve. En Música, el tono menor va en la estrofa.');
+  $('ayuda').innerHTML = modoDe($s.S).id === 'temas' ? p('La banda sigue los acordes y las partes de la partitura.') + p('Puedes cambiar el tono, el tempo, el ritmo, las viradas y los instrumentos.') + p('Al salir de Canciones vuelven tu tempo y tu tono.') : modoDe($s.S).id === 'cancion' ? p('Antes de cada cambio de parte alguien hace una virada.') + p('El tono cambia cada 16 compases y vuelve. En Música, el tono menor va en la estrofa.') + g('Partes', PN.map((n, x) => [tr(n), PD[x]])) : modoDe($s.S).entrena ? (conEscala() ? p('La escala sube en una vuelta y baja en la otra, en corcheas. El violão toca los dos acordes de la base.') : g('Qué practicar', op('eQ', EY[0][1], $s.S.ent.q))) + g('Turnos', op('eT', EY[1][1], $s.S.ent.tu)) + p('Con Sorpresa, el tempo salta a un valor al azar entre el tuyo y el máximo.') + p('Al parar, vuelve el tempo con el que partiste.') : p('Para contar: cada número de arriba son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1. Los números con borde rosado avisan una virada o un silencio.') + Object.entries(AY).map(([k, [n, l]]) => g(n, op(k, l, ($s.S as any)[k] || 0))).join('') + `<b>${tr('Cambio de tono')}</b>` + p('El tono cambia cada 16 compases y vuelve. En Música, el tono menor va en la estrofa.');
 }
 
 export const abre = (v: boolean) => {
@@ -89,7 +73,10 @@ export function draw() {
   const names = PRE.map(p => p[0]);
   $('presets').replaceChildren(...[...names, ...$s.mine.map((m: Ajustes) => m.name)].map((n, x) => {
     const b = document.createElement('button');
+    const bpm = document.createElement('small');
     b.textContent = x < names.length ? tr(n) : n;
+    bpm.textContent = (x < names.length ? PRE[x][1] : $s.mine[x - names.length].bpm) + ' BPM';
+    b.append(bpm);
     b.setAttribute('aria-pressed', $s.S.name === n);
     b.onclick = () => eligePreset(x);
     return b;
@@ -103,7 +90,7 @@ export function draw() {
     const b = $('d-' + id),
       on = $s.S.i[id].on;
     b.setAttribute('aria-pressed', on);
-    b.textContent = tr(on ? 'Suena' : 'Fuera');
+    b.title = tr(on ? 'Silenciar' : 'Hacer sonar');
     $<Control>('v-' + id).value = $s.S.i[id].v;
     $<Control>('vO-' + id).textContent = $s.S.i[id].v;
     $('e-' + id).setAttribute('aria-expanded', $s.S.sel === id);
@@ -180,24 +167,18 @@ export function draw() {
   $<Control>('bpm').value = $s.S.bpm;
   $<Control>('bpmO').textContent = $s.S.bpm;
   $('def').hidden = !PRE.some(x => x[0] === $s.S.name);
-  $('cuenta4').setAttribute('aria-pressed', !!$s.S.cu);
-  $('cuenta4').textContent = tr(['Sin cuenta', 'Con cuenta', 'Con llamada'][$s.S.cu]);
-  $('play').textContent = tr($s.playing ? 'Parar' : 'Tocar');
+  ([...$('cuenta4').children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', $s.S.cu === x));
+  $('playT').textContent = tr($s.playing ? 'Parar' : 'Tocar');
   mix();
   guardaAjustes();
 }
 /* ---------- Modos ---------- */
 
 export function montar_Interfaz() {
-  {
-    const A = ['#ff5fa2', '#ffd23f', '#2fd6c3', '#ff9a1f', '#62bbff'],
-      F = [(a: string, b: string) => `<circle cx="40" cy="40" r="28" fill="${a}"/><circle cx="40" cy="40" r="12" fill="${b}"/>`, (a: string, b: string) => `<path d="M0 80A80 80 0 0 1 80 0V80Z" fill="${a}"/><path d="M40 80A40 40 0 0 1 80 40V80Z" fill="${b}"/>`, (a: string, b: string) => `<path d="M0 26Q20 6 40 26T80 26V54Q60 34 40 54T0 54Z" fill="${a}"/><path d="M0 66Q20 46 40 66T80 66V80H0Z" fill="${b}"/>`, (a: string, b: string) => `<path d="M40 4L76 40L40 76L4 40Z" fill="${a}"/><path d="M40 24L56 40L40 56L24 40Z" fill="${b}"/>`];
-    const T = (x: number) => `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="${['#8f1d5c', '#5b1a66', '#c22f3f', '#0f6f7a'][(x * 3 + (x >> 2)) % 4]}"/>${F[(x + (x >> 2)) % 4](A[x % 5], A[(x + 2) % 5])}</svg>`;
-    $('cu').innerHTML = Array.from({
-      length: 4
-    }, (_, k) => `<span><b>${k + 1}</b>${[1, 2, 3, 4, 5, 6, 7].map(z => T(k * 8 + z)).join('')}</span>`).join('');
-  }
-  $('list').innerHTML = I.map(d => `<div class="fila" id="r-${d.id}" style="--c:${COLOR[d.id]}"><div class="ins"><button class="asa">⠿</button><button class="nom" id="e-${d.id}" aria-expanded="false"><svg viewBox="0 0 120 100" aria-hidden="true">${ART[d.id]}</svg><span><b>${d.n}</b><small id="t-${d.id}"></small></span></button><button class="on" id="d-${d.id}"></button><label class="vol"><span>Vol</span><input id="v-${d.id}" type="range" min="0" max="100"><output id="vO-${d.id}"></output></label></div><div class="pasos">${Array.from({
+  /* olas de calçadão: el número y 7 cuadros por cada tiempo */
+  const ola = '<svg viewBox="0 0 20 20"><path d="M-.2 6C3.500 1.500 6.500 1.500 10 6S16.500 10.500 20.200 6V13C16.500 17.500 13.500 17.500 10 13S3.500 8.500-.2 13z"/></svg>';
+  $('cu').innerHTML = [1, 2, 3, 4].map(n => `<span><b>${n}</b>${ola.repeat(7)}</span>`).join('');
+  $('list').innerHTML = I.map(d => `<div class="fila" id="r-${d.id}" style="--c:var(--${FAMILIA[d.id] || 'peles'})"><div class="ins"><button class="asa">⠿</button><button class="nom" id="e-${d.id}" aria-expanded="false"><svg viewBox="0 0 120 100" aria-hidden="true">${ART[d.id]}</svg><b>${d.n}</b><small id="t-${d.id}"></small></button><button class="on" id="d-${d.id}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="si" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><label class="vol"><input id="v-${d.id}" type="range" min="0" max="100"><output id="vO-${d.id}"></output></label></div><div class="pasos">${Array.from({
     length: 16
   }, (_, x) => `<button${x % 4 ? '' : ' class="b"'}></button>`).join('')}</div></div>`).join('');
   $('t4').innerHTML = '<div role="group" aria-labelledby="l-t4"><b id="l-t4">Quién hace cada virada</b><div class="vuelta">' + [1, 2, 3, 4].map(n => `<label class="t"><i>${n}</i><select><option value="">Base</option><option value="*">Al azar</option><option value="!">Silencio</option>${I.filter(d => VIR[d.id]).map(d => `<option value="${d.id}">${corto(d)}</option>`).join('')}</select></label>`).join('') + '</div></div><div><b id="l-tl">Compases por tiempo</b><div class="seg" id="tl" role="group" aria-labelledby="l-tl"><button>2</button><button>4</button><button>8</button></div></div>';
@@ -230,7 +211,7 @@ export function montar_Interfaz() {
         };
       while (f.previousElementSibling && y < m(f.previousElementSibling)) sube(f);
       while (f.nextElementSibling && y > m(f.nextElementSibling)) baja(f);
-      if (y < 190) scrollBy(0, -14);else if (y > innerHeight - 50) scrollBy(0, 14);
+      if (y < document.querySelector('.top')!.getBoundingClientRect().bottom + 20) scrollBy(0, -14);else if (y > innerHeight - 50) scrollBy(0, 14);
     };
     a.onpointerup = a.onpointercancel = () => {
       f.classList.remove('mueve');
