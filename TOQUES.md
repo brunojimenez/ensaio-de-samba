@@ -78,6 +78,8 @@ El sonido sale de una grabación CC0: rasgueos fuertes, suaves y ahogados en och
 
 Se midió la sonoridad (ponderación K) de cada instrumento con su toque. El pandeiro sonaba tan fuerte como el surdo. Ahora el orden es surdo y tantan; repique y cavaquinho; pandeiro; tamborim y caixa; el resto atrás. Ese orden es criterio propio, no de una fuente.
 
+El 2026-12-22 se midió de nuevo, en Pagode: el contrabajo sonaba tan fuerte como el surdo (-12,8 y -12,5 dB) y el cavaquinho, 11 dB más abajo. El contrabajo bajó de 84 a 60 y el violão de 80 a 72; el cavaquinho subió de 81 a 94 y el pandeiro de 59 a 66. El usuario comparó las dos mezclas de oído y eligió esta. Los volúmenes son comunes a todos los ritmos.
+
 ## Violão, armonía, melodías y maestros (2026-12-21)
 
 - **Violão.** Levadas citadas por Corrêa y Mantovani (Orfeu, UDESC, 2025): variante de Becker, partido alto de Pereira y levada de Baden Powell. El bajo en los tiempos fuertes sale de su figura 2. La ubicación exacta de los bajos es una adaptación propia.

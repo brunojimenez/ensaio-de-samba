@@ -24,7 +24,7 @@ export const store = (k: string, v: unknown): boolean => {
 
 /* Los toques cambiaron: los presets de fábrica guardados se vuelven a armar y los propios quedan dentro de rango */
 /* La versión 3 emparejó los volúmenes: solo cambia el que seguía en el valor antiguo */
-export const VER = 8;
+export const VER = 9;
 
 export const VIEJO: Record<string, number> = {
   surdo: 90,
@@ -39,6 +39,9 @@ export const VIEJO: Record<string, number> = {
   agogo: 38,
   cuica: 42
 };
+
+/** Volúmenes de fábrica hasta la versión 8. La 9 baja el contrabajo, que tapaba a las cuerdas, y sube cavaquinho y pandeiro */
+const VIEJO8: Record<string, number> = { baixo: 84, cavaquinho: 81, violao: 80, pandeiro: 59 };
 
 /* La versión 4 trae el tono común. Un instrumento nuevo entra sonando en los presets de fábrica y fuera en los propios */
 /* s viene del navegador o de otra versión: puede faltarle cualquier campo, por eso es any. Lo que sale ya es Ajustes */
@@ -56,7 +59,7 @@ export const migra = (s: any): any => {
       p: d.p ?? 0,
       c: null,
       z: 0
-    };else if (v < 3 && i.v === VIEJO[d.id]) i.v = d.v;
+    };else if (v < 3 && i.v === VIEJO[d.id] || v < 9 && i.v === VIEJO8[d.id]) i.v = d.v;
   }
   const q = s.i.cavaquinho;
   s.tono ??= Math.max(-6, Math.min(5, Math.round(q.p) || 0));

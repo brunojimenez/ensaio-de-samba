@@ -103,7 +103,7 @@ export const I: Instrumento[] = [{
 {
   id: 'cavaquinho',
   n: 'Cavaquinho',
-  v: 81,
+  v: 94,
   ac: 1,
   s: [['A', 'Abajo fuerte', .95,, 1, {
     r: ['f', .84]
@@ -150,7 +150,7 @@ export const I: Instrumento[] = [{
 {
   id: 'baixo',
   n: 'Contrabajo',
-  v: 84,
+  v: 60,
   ac: 1,
   s: [['B', 'Fundamental larga', 1,, 1, {
     b: 0
@@ -167,7 +167,7 @@ export const I: Instrumento[] = [{
 }, {
   id: 'violao',
   n: 'Violão',
-  v: 80,
+  v: 72,
   ac: 1,
   s: [['B', 'Bajo y acorde', 1,, 1, {
     b: 0,
@@ -191,7 +191,7 @@ export const I: Instrumento[] = [{
 }, {
   id: 'pandeiro',
   n: 'Pandeiro 1',
-  v: 59,
+  v: 66,
   alt: 'n',
   son: ['Grabado', 'Nylon'],
   s: PS,
