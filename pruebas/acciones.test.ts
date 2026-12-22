@@ -77,8 +77,16 @@ test('la mezcla no cambia con el ritmo, y un valor dañado vuelve a Estudio', ()
 
 test('Restablecer vuelve a los ajustes del ritmo y no toca la mezcla ni los instrumentos', () => {
   A.eligePreset(1);
-  Object.assign($s.S, { gp: 3, sw: 9, gv: 20, gr: 11, mez: 2 }); $s.S.i.surdo.v = 61;
+  Object.assign($s.S, { gp: 3, sw: 9, gv: 20, gr: 11, ag: 4, mez: 2, dis: 2 }); $s.S.i.surdo.v = 61;
   A.ajustesDeFabrica();
-  expect($s.S).toMatchObject({ gp: 0, sw: X.PRE[1][2], gv: 80, gr: 5, mez: 2 });
+  expect($s.S).toMatchObject({ gp: 0, sw: X.PRE[1][2], gv: 80, gr: 5, ag: 0, mez: 2, dis: 2 });
   expect($s.S.i.surdo.v).toBe(61);
+});
+
+test('el dispositivo no cambia con el ritmo, los agudos tampoco, y un valor dañado vuelve al de fábrica', () => {
+  A.ponAjuste('dis', 2); A.ponAjuste('ag', 3); A.eligePreset(1);
+  expect($s.S).toMatchObject({ dis: 2, ag: 3 });
+  const p = X.preset(X.PRE[0]);
+  expect(X.ajusta({ ...p, dis: 9, ag: 40 })).toMatchObject({ dis: 0, ag: 0 });
+  expect(X.ajusta({ ...p, dis: undefined, ag: undefined })).toMatchObject({ dis: 0, ag: 0 });
 });

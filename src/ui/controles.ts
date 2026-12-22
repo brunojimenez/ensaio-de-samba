@@ -9,7 +9,7 @@ import { store } from '../guardado';
 import { capta, di, idioma } from '../i18n/idioma';
 import { tr } from '../i18n/traducir';
 import { $ } from '../util';
-import { draw } from './panel';
+import { cuentaDispositivo, draw } from './panel';
 import { P } from './vista';
 
 const botones = (id: string) => [...$(id).children] as HTMLElement[];
@@ -78,13 +78,17 @@ export function montar_Cambio() {
   /* Ajustes de la banda */
   $('ac').innerHTML = opciones(SEC);
   for (const k of ['ac', 'mt', 'tono'] as const) $(k).onchange = e => ponAjuste(k, valor(e));
-  for (const k of ['gp', 'sw', 'gv', 'gr'] as const) $(k).oninput = e => ponAjuste(k, valor(e));
+  for (const k of ['gp', 'sw', 'gv', 'gr', 'ag'] as const) $(k).oninput = e => ponAjuste(k, valor(e));
   for (const b of $('banda').querySelectorAll<HTMLElement>('[data-k]')) {
-    const k = b.dataset.k as 'gp' | 'sw' | 'gv' | 'gr', r = $<HTMLInputElement>(k);
+    const k = b.dataset.k as 'gp' | 'sw' | 'gv' | 'gr' | 'ag', r = $<HTMLInputElement>(k);
     mantiene(b, () => ponAjuste(k, Math.max(+r.min, Math.min(+r.max, $s.S[k] + +b.dataset.d!))));
   }
   $('fab').onclick = ajustesDeFabrica;
-  for (const k of ['si', 'dif', 'mez'] as const) botones(k).forEach((b, x) => b.onclick = () => ponAjuste(k, x));
+  for (const k of ['si', 'dif', 'mez', 'dis'] as const) botones(k).forEach((b, x) => b.onclick = () => ponAjuste(k, x));
+  botones('dis').forEach((b, x) => {
+    b.onpointerenter = b.onfocus = () => cuentaDispositivo(x);
+    b.onpointerleave = b.onblur = () => cuentaDispositivo(null);
+  });
   botones('es').forEach((b, x) => b.onclick = () => ponEntradas(x));
   [...$('vir').querySelectorAll('button')].forEach((b, x) => b.onclick = () => ponAjuste('vir', x));
   if ($s.S.niv < 2) Object.assign($s.S, LEV[$s.S.niv]);

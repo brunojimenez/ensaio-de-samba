@@ -110,7 +110,7 @@ export const ajusta = (s: any): Ajustes => {
     const v = Number(s[k]);
     s[k] = s[k] != null && v >= a && v <= b ? v : d;
   };
-  for (const q of [['ac', 0, SEC.length - 1, 8], ['tono', -6, 5, 0], ['vir', 0, 4, 0], ['es', 0, 2, 0], ['si', 0, 2, 0], ['dif', 0, 3, 0], ['bpm', 50, 160, 92], ['sw', 0, 100, 35], ['gp', -12, 12, 0], ['gv', 0, 100, 80], ['gr', 0, 12, 5]] as [string, number, number, number][]) n(...q);
+  for (const q of [['ac', 0, SEC.length - 1, 8], ['tono', -6, 5, 0], ['vir', 0, 4, 0], ['es', 0, 2, 0], ['si', 0, 2, 0], ['dif', 0, 3, 0], ['bpm', 50, 160, 92], ['sw', 0, 100, 35], ['gp', -12, 12, 0], ['gv', 0, 100, 80], ['gr', 0, 12, 5], ['ag', -6, 6, 0]] as [string, number, number, number][]) n(...q);
   s.ac = Math.round(s.ac);
   delete s.real; /* el sonido sintetizado ya no existe */
   if (![1, 2, 4].includes(s.tl)) s.tl = 1;
@@ -121,6 +121,7 @@ export const ajusta = (s: any): Ajustes => {
   s.niv = [0, 1, 2].includes(s.niv) ? s.niv : 2;
   s.cu = s.cu === true ? 1 : [0, 1, 2].includes(s.cu) ? s.cu : 0;
   s.mez = [0, 1, 2].includes(s.mez) ? s.mez : 0;
+  s.dis = [0, 1, 2].includes(s.dis) ? s.dis : 0;
   s.mt = [0, 1, 2, 3].includes(s.mt) ? s.mt : 0;
   {
     const p = (Array.isArray(s.can?.p) ? s.can.p : []).filter((x: any) => Array.isArray(x) && PN[x[0]] && COMP.includes(x[1])).slice(0, 40);

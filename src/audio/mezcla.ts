@@ -67,15 +67,15 @@ let puesta: { n: number; sale: GainNode; limpia: () => void } | undefined;
 export function ponMezcla(): void {
   const n = $s.S.mez, t = $s.C.currentTime;
   if (puesta?.n === n) return;
-  const sale = ganancia(puesta ? 0 : NIVEL[n]), bajos = filtro('lowshelf', 130, graves());
+  const sale = ganancia(puesta ? 0 : NIVEL[n]), bajos = filtro('lowshelf', 130, graves()), altos = filtro('highshelf', 5000, $s.S.ag);
   let cmp: AudioNode, limpia = () => { $s.master.disconnect(cmp); };
   if (n === ORIGINAL) {
     cmp = compresor({ threshold: -14, ratio: 4 });
-    cmp.connect(bajos).connect(compresor({ threshold: -6, knee: 2, ratio: 20, attack: .002, release: .12 })).connect(sale);
+    cmp.connect(bajos).connect(altos).connect(compresor({ threshold: -6, knee: 2, ratio: 20, attack: .002, release: .12 })).connect(sale);
     $s.master.connect(cmp);
   } else {
     cmp = compresor({ threshold: -10, knee: 12, ratio: 1.6, attack: .03, release: .2 });
-    cmp.connect(bajos).connect(filtro('highshelf', 7000, 4)).connect(compresor({ threshold: -2, knee: 1, ratio: 20, attack: .002, release: .1 })).connect(sale);
+    cmp.connect(bajos).connect(altos).connect(filtro('highshelf', 7000, 4)).connect(compresor({ threshold: -2, knee: 1, ratio: 20, attack: .002, release: .1 })).connect(sale);
     if (n === ESTUDIO) {
       const boca = ganancia(), eco = filtro('highpass', 250);
       $s.master.connect(boca);
@@ -92,7 +92,51 @@ export function ponMezcla(): void {
     setTimeout(() => { v.limpia(); v.sale.disconnect(); }, 150);
   }
   $s.graves = bajos;
+  $s.agudos = altos;
   puesta = { n, sale, limpia };
+}
+
+/* Un parlante chico no puede mover los graves. Pero si oyes los armónicos de una nota grave, el oído la completa:
+   esto fabrica armónicos de lo que está bajo hz y los deja en una zona que el parlante sí alcanza */
+function insinua(entrada: AudioNode, hz: number, cuanto: number, sale: AudioNode): void {
+  const c = $s.C.createWaveShaper(), n = 1025, o = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const x = i / (n - 1) * 2 - 1;
+    o[i] = Math.tanh(4 * x) * .7 + x * x * .6;
+  }
+  c.curve = o;
+  c.oversample = '2x';
+  entrada.connect(filtro('lowpass', hz)).connect(c).connect(filtro('highpass', hz * 1.3)).connect(filtro('lowpass', 900)).connect(ganancia(cuanto)).connect(sale);
+}
+
+let oye: { n: number; limpia: () => void } | undefined;
+
+/** Adapta la salida a dónde se escucha (S.dis). Va después de $s.salida, así la grabación en MP3 no lleva esta corrección.
+    Audífonos es la referencia: suena sin cambios */
+export function ponSalida(): void {
+  const n = $s.S.dis;
+  if (oye?.n === n) return;
+  const boca = ganancia(), sale = ganancia(oye ? 0 : 1), t = $s.C.currentTime;
+  if (n === 0) boca.connect(sale);
+  else {
+    const tel = n === 2, suma = ganancia(tel ? .8 : .82), tope = compresor({ threshold: -3, knee: 1, ratio: 20, attack: .002, release: .1 });
+    /* bajo este corte el parlante no suena: solo gasta fuerza y distorsiona */
+    const corte = tel ? 150 : 75;
+    boca.connect(filtro('highpass', corte)).connect(filtro('highpass', corte)).connect(filtro('peaking', tel ? 3200 : 200, tel ? -2.5 : 2.5)).connect(suma);
+    insinua(boca, tel ? 150 : 110, tel ? .5 : .25, suma);
+    /* en el teléfono los dos lados salen casi del mismo punto */
+    (tel ? abre(suma, .4) : suma).connect(tope).connect(sale);
+  }
+  $s.salida.connect(boca);
+  sale.connect($s.C.destination);
+  if (oye) {
+    sale.gain.setTargetAtTime(1, t, .015);
+    oye.limpia();
+  }
+  oye = { n, limpia: () => {
+    sale.gain.setTargetAtTime(0, $s.C.currentTime, .015);
+    setTimeout(() => { $s.salida.disconnect(boca); sale.disconnect(); }, 150);
+  } };
 }
 
 /** Manda un instrumento a la sala del Estudio */

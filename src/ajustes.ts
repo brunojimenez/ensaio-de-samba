@@ -67,6 +67,10 @@ export interface Ajustes {
   gr: number;
   /** Mezcla: 0 estudio, 1 con golpe, 2 original */
   mez: number;
+  /** Agudos, en dB */
+  ag: number;
+  /** Dónde escucha: 0 audífonos, 1 parlantes del PC, 2 teléfono */
+  dis: number;
   gp: number;
   gv: number;
   t4: string[];

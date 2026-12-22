@@ -1,5 +1,5 @@
 import { $s } from '../estado';
-import { graves, mandaASala, ponGeneral, ponMezcla } from './mezcla';
+import { graves, mandaASala, ponGeneral, ponMezcla, ponSalida } from './mezcla';
 import { CAVACO, NYLON, alarga } from './cola';
 import { MUESTRAS } from './muestras';
 import { COLAS, COLAS_VIOLAO } from '../datos/colas';
@@ -69,7 +69,6 @@ export function init() {
   if ($s.C) return;
   $s.C = new (window.AudioContext || window.webkitAudioContext!)();
   $s.salida = $s.C.createGain();
-  $s.salida.connect($s.C.destination);
   $s.master = $s.C.createGain();
   $s.eco = $s.C.createGain();
   $s.eco.gain.value = 0;
@@ -103,7 +102,9 @@ export function init() {
 export function mix() {
   if (!$s.C) return;
   ponMezcla();
+  ponSalida();
   $s.graves.gain.setTargetAtTime(graves(), $s.C.currentTime, .02);
+  $s.agudos.gain.setTargetAtTime($s.S.ag, $s.C.currentTime, .02);
   ponGeneral($s.playing ? ($s.S.gv / 100) ** 2 : 0, .01);
   for (const d of I) $s.G[d.id].gain.setTargetAtTime(audible(d.id) ? ($s.S.i[d.id].v / 100) ** 1.6 : 0, $s.C.currentTime, .008);
 }

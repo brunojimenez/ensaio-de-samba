@@ -55,6 +55,17 @@ export const AY: Record<string, [string, string[]]> = {
   dif: ['Cambio entre rondas', ['Todas las rondas suenan igual.', 'Cada 8 tiempos cambia el volumen y se destaca otro instrumento.', '8 compases de estrofa, con menos instrumentos, y 8 de refrão con todos.', 'Estrofa suave que crece, y refrão fuerte con todos.']]
 };
 
+/* Lo bueno y lo malo de cada forma de escuchar, en el orden de los botones */
+const DIS = ['Lo bueno: se oye todo, también el fondo del surdo, y cada instrumento en su lugar. Lo malo: te tapan tu propio instrumento.',
+  'Lo bueno: te oyes a ti junto con la banda. Lo malo: los parlantes de un notebook casi no dan graves, y la app los refuerza. Si usas parlantes grandes, elige Audífonos.',
+  'Lo bueno: siempre lo tienes a mano. Lo malo: su parlante no da graves ni separa los lados. La app hace que el surdo se note igual y suaviza lo chillón.'];
+let mirado: number | null = null;
+/** Muestra el texto del dispositivo bajo el cursor o, si no hay, el del elegido */
+export function cuentaDispositivo(x: number | null = mirado): void {
+  mirado = x;
+  $('disI').textContent = tr(DIS[x ?? $s.S.dis]);
+}
+
 export const EY: [string, string[]][] = [['eQ', ['Siempre el mismo toque, el que elijas en la lista.', 'Una virada distinta en cada ronda.', 'Toques, viradas y llamadas al azar, los mismos que usa la banda.']], ['eT', ['La página toca y después calla para que repitas lo mismo con tu instrumento.', 'Escuchas, repites, y después tocan los dos a la vez.', 'La página y tú tocan todo el tiempo.']]];
 
 export function ayuda() {
@@ -159,6 +170,10 @@ export function draw() {
   $<Control>('gr').value = $s.S.gr;
   $('grO').textContent = (graves() > 0 ? '+' : '') + graves() + ' dB';
   ([...$('mez').children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', $s.S.mez === x));
+  $<Control>('ag').value = $s.S.ag;
+  $('agO').textContent = ($s.S.ag > 0 ? '+' : '') + $s.S.ag + ' dB';
+  ([...$('dis').children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', $s.S.dis === x));
+  cuentaDispositivo();
   $<Control>('gp').value = $s.S.gp;
   $('gpO').textContent = sg($s.S.gp);
   $<Control>('sw').value = $s.S.sw;

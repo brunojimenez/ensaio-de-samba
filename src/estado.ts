@@ -59,6 +59,7 @@ export interface Estado {
   fijos: (() => void)[];
   frases: Frases;
   graves: BiquadFilterNode;
+  agudos: BiquadFilterNode;
   hot: any;
   last: any;
   master: GainNode;
