@@ -113,7 +113,9 @@ export function cuenta(c: number, x: number, sec = '', w: Parte | null = null, e
     n = x < 0 ? -1 : r % 2 * 4 + (x >> 2),
     a = c - r % 2,
     l = [...$('cu').children] as HTMLElement[],
-    an = [anuncia(a), anuncia(a + 1)];
+    /* la parte termina en el 2 (el breque): el 3 y el 4 no van a sonar */
+    corta = x >= 0 && !!w && !w.fin && r % 2 === 0 && r === w.n - 1,
+    an = [anuncia(a), corta ? '' : anuncia(a + 1)];
   const g = n < 0 ? -1 : n >> 1,
     q = (n & 1) * 4 + x % 4;
   l.forEach((p, k) => {
@@ -121,6 +123,7 @@ export function cuenta(c: number, x: number, sec = '', w: Parte | null = null, e
       y = k === g;
     p.classList.toggle('ya', y);
     p.classList.toggle('vi', !!w);
+    p.classList.toggle('nada', corta && k > 1);
     ([...p.children] as HTMLElement[]).forEach((b, z) => {
       b.classList.toggle('on', y && z === q);
       b.classList.toggle('ido', k < g || y && z <= q);
