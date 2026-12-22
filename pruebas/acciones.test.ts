@@ -120,3 +120,17 @@ test('el dispositivo no cambia con el ritmo, los agudos tampoco, y un valor dañ
   expect(X.ajusta({ ...p, dis: 9, ag: 40 })).toMatchObject({ dis: 0, ag: 0 });
   expect(X.ajusta({ ...p, dis: undefined, ag: undefined })).toMatchObject({ dis: 0, ag: 0 });
 });
+
+test('el ritmo trae sus partes, salvo que el usuario las haya cambiado', () => {
+  const ritmo = (n: string) => A.eligePreset(X.PRE.findIndex(p => p[0] === n)), abre = () => $s.S.can.p[0].join();
+  $s.S = X.ajusta(X.preset(X.PRE[0])); A.ponModo(1);
+  ritmo('Partido alto'); expect($s.S.can.p).toEqual(X.MODELO[1][1]);
+  ritmo('Batucada'); expect($s.S.can.p).toEqual(X.MODELO[2][1]);
+  ritmo('Samba lento'); expect($s.S.can.p).toEqual(X.MODELO[0][1]);
+  A.largoParte(0, 32); ritmo('Batucada'); expect(abre()).toBe('0,32');
+  A.partesDeFabrica(); expect($s.S.can.p).toEqual(X.MODELO[2][1]);
+  /* editar no ensucia la estructura de fábrica */
+  A.largoParte(0, 32); expect(X.MODELO[2][1][0][1]).toBe(8);
+  /* ajustes guardados de antes: al entrar a Música, las partes sin editar pasan a las del ritmo */
+  A.ponModo(0); A.ponPartes(X.MODELO[0][1]); A.ponModo(1); expect($s.S.can.p).toEqual(X.MODELO[2][1]);
+});

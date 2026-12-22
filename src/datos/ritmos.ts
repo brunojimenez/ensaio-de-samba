@@ -113,8 +113,15 @@ export const PN = ['Intro', 'Estrofa', 'Refrão', 'Instrumental', 'Batucada', 'B
 
 export const PD = ['Los instrumentos entran de a poco.', 'Más suave y con menos adornos, para que se escuche la voz.', 'Toda la banda, fuerte.', 'Las cuerdas llevan la melodía y la cuíca se luce.', 'Solo la percusión.', 'La banda corta y alguien llama la vuelta.', 'Todos cierran juntos y la canción termina.'];
 
-/** Canciones de ejemplo: [nombre, partes [tipo, compases]] */
+/** Estructuras típicas: [nombre, partes [tipo, compases]] */
 export const MODELO: [string, [number, number][]][] = [['Pagode', [[0, 8], [1, 16], [2, 16], [3, 8], [1, 16], [2, 16], [6, 4]]], ['Partido alto', [[0, 4], [2, 8], [1, 8], [2, 8], [1, 8], [5, 2], [2, 8], [6, 4]]], ['Samba-enredo', [[4, 8], [1, 16], [2, 16], [1, 16], [5, 2], [2, 16], [6, 4]]]];
+
+/** Estructura de cada ritmo, por su lugar en MODELO. Los que no están (y los ritmos propios) usan la de Pagode. Elección propia */
+export const PARTES_DE: Record<string, number> = { 'Partido alto': 1, 'Samba de roda baiano': 1, 'Samba-enredo': 2, 'Batucada': 2 };
+export const partesDelRitmo = (nombre: string): [number, number][] => MODELO[PARTES_DE[nombre] ?? 0][1].map(([t, n]) => [t, n]);
+
+/** Las partes siguen tal como vienen con un ritmo: nadie las editó */
+export const sinEditar = (p: [number, number][]): boolean => MODELO.some(m => String(m[1]) === String(p));
 
 /* Entrenar: id instrumento; q qué (toque, viradas, de todo); tu turnos; l vueltas por turno; a acompaña; b cambio de tempo; r cada cuántas rondas; mx tope */
 export const ENT = {
@@ -136,7 +143,7 @@ export const preset = ([name, bpm, sw, on, grupo]: Ritmo, old?: any): Ajustes =>
   modo: old?.modo ?? 0,
   cu: old?.cu ?? 0,
   can: old?.can ?? {
-    p: MODELO[0][1].map(x => [...x]),
+    p: partesDelRitmo(name),
     rep: false
   },
   tema: old?.tema ?? 'jura',

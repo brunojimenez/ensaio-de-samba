@@ -4,12 +4,12 @@ import { toggle } from '../audio/programador';
 import { COMP, NOTAS } from '../datos/armonia';
 import { ESCALAS } from '../datos/escalas';
 import { D, I } from '../datos/instrumentos';
-import { ENSAYA, MODELO, PD, PN } from '../datos/ritmos';
+import { ENSAYA, PD, PN, partesDelRitmo } from '../datos/ritmos';
 import { tr } from '../i18n/traducir';
 import { largo } from '../motor/cancion';
 import { audible, conEscala, pat } from '../motor/patrones';
 import { modoDe } from '../motor/modos';
-import { agregaParte, alternaRepite, entrenaCon, largoParte, mueveParte, ponAjuste, ponEntreno, ponInstrumento, ponModo, ponPartes } from '../acciones';
+import { agregaParte, alternaRepite, entrenaCon, largoParte, mueveParte, ponAjuste, ponEntreno, ponInstrumento, ponModo, partesDeFabrica } from '../acciones';
 import { $, DE } from '../util';
 import type { Control } from '../util';
 import { dibujaBrazo } from './brazo';
@@ -38,6 +38,7 @@ export function dibujaModo() {
     } = $s.S.can,
     k = JSON.stringify(p) + $s.LG + $s.CL;
   $('paR').setAttribute('aria-pressed', rep);
+  $('paM').hidden = String(p) === String(partesDelRitmo($s.S.name));
   $('paD').textContent = tr('Dura {0}', DE(largo() * 240 / $s.S.bpm));
   if (k !== $s.canD) {
     $s.canD = k;
@@ -89,8 +90,8 @@ export function montar_Modos() {
   };
   /* Música */
 
-  $('paM').innerHTML = MODELO.map(m => `<button>${m[0]}</button>`).join('');
-  ([...$('paM').children] as HTMLElement[]).forEach((b, x) => b.onclick = () => ponPartes(MODELO[x][1]));
+  /* el botón se esconde al usarlo: el foco pasa al de al lado */
+  $('paM').onclick = () => { partesDeFabrica(); $('paR').focus(); };
   $('paA').innerHTML = PN.map((n, x) => `<button title="${PD[x]}">${n}</button>`).join('');
   ([...$('paA').children] as HTMLElement[]).forEach((b, t) => b.onclick = () => agregaParte(t));
   $('paR').onclick = alternaRepite;

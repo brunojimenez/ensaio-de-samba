@@ -68,6 +68,7 @@ test('el buscador no mira tildes ni mayúsculas, y ordena', () => {
 test('Canciones no toca las partes de Música, y al salir vuelven tempo y tono', () => {
   $s.S = X.ajusta(X.preset(X.PRE[0]));
   A.ponBpm(101); A.ponAjuste('tono', -2);
+  A.largoParte(0, 32); // partes propias: ni el ritmo ni Canciones las cambian
   const partes = JSON.stringify($s.S.can.p);
   A.ponModo(3); expect($s.S).toMatchObject({ bpm: 84, tono: 1, tema: 'jura' });
   A.eligePreset(1); expect($s.S).toMatchObject({ bpm: 84, tono: 1, modo: 3 }); expect($s.S.i.cavaquinho.on).toBe(true);

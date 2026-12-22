@@ -8,7 +8,7 @@ import oro from './oro-huellas.json';
 import { D, DOBRADAS, LEVADAS, LLAMA, MAXIXE, MEDIDA, PT, RODA, TRESILLO, VIR } from '../src/datos/instrumentos';
 import { MEZCLA, PAR } from '../src/motor/armonia';
 import { AVISAN } from '../src/motor/vuelta';
-import { PRE } from '../src/datos/ritmos';
+import { PARTES_DE, PRE } from '../src/datos/ritmos';
 import { VIRADAS_BRID } from '../src/datos/toque';
 
 /* Las viradas agregadas después de migrar cambian el sorteo: aquí se sacan, para comparar solo el motor */
@@ -43,6 +43,9 @@ PRE[0][3].banjo = 0;
 PRE[0][3].baixo = 0;
 /* El Partido alto de entonces traía otro bajo */
 PRE[1][3].baixo = 2;
+
+/* Todos los ritmos partían con la estructura de Pagode */
+for (const n of Object.keys(PARTES_DE)) delete PARTES_DE[n];
 
 /* Las canciones cerraban con una virada al azar, sin aviso ni cierre en conjunto */
 AVISAN.length = 0;

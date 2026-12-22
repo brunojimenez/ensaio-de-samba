@@ -4,7 +4,7 @@ import type { AjusteEntreno, AjusteInstrumento, Ajustes } from './ajustes';
 import type { Cancion } from './motor/modos/tipos';
 import { D, I, mano } from './datos/instrumentos';
 import { CANCIONES } from './datos/canciones';
-import { COMBOS, INVITADO, PRE, conCuerdas, preset } from './datos/ritmos';
+import { COMBOS, INVITADO, PRE, conCuerdas, preset, partesDelRitmo, sinEditar } from './datos/ritmos';
 import { $s } from './estado';
 import { ajusta, store } from './guardado';
 import { entra } from './motor/banda';
@@ -94,6 +94,7 @@ export const ponModo = (x: number): void => cambia(() => {
     $s.S = ajusta($s.S);
   }
   $s.S.modo = x;
+  if (x === 1) siguenAlRitmo();
   $s.S.sel = x === 2 ? $s.S.ent.id : null;
 });
 
@@ -163,6 +164,14 @@ export const ponSonido = (z: number): void => ponInstrumento($s.S.sel!, { z });
 
 /* ---------- Canción ---------- */
 export const ponPartes = (p: Cancion['p']): void => cambia(() => { $s.S.can.p = clone(p); });
+/** Vuelve a las partes que trae el ritmo */
+export const partesDeFabrica = (): void => ponPartes(partesDelRitmo($s.S.name));
+
+/** El ritmo trae sus partes, salvo que el usuario ya las haya cambiado */
+function siguenAlRitmo(): void {
+  if (esDeFabrica($s.S.name) && sinEditar($s.S.can.p)) $s.S.can.p = partesDelRitmo($s.S.name);
+}
+
 export const alternaRepite = (): void => cambia(() => { $s.S.can.rep = !$s.S.can.rep; });
 export const largoParte = (x: number, compases: number): void => cambia(() => { $s.S.can.p[x][1] = compases; });
 
@@ -208,6 +217,7 @@ export const eligePreset = (x: number): void => cambia(() => {
   $s.solo = null;
   /* quien eligió una combinación la conserva, con los toques del ritmo nuevo */
   if (fabrica && combo > 0 && modo !== TEMAS && conCuerdas(PRE[x][3])) arma(combo);
+  if (modo !== TEMAS) siguenAlRitmo();
   /* el ritmo cambia la banda, no la canción */
   if (modo === TEMAS) {
     Object.assign($s.S, { bpm, tono });
