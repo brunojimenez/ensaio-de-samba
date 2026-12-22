@@ -232,6 +232,8 @@ export const DIC: Record<string, string[]> = {
   "Junto al surdo": ["Junto ao surdo", "With the surdo"],
   "Fundamental y quinta": ["Fundamental e quinta", "Root and fifth"],
   "Suelto": ["Solto", "Loose"],
+  "Samba tradicional": ["Samba tradicional", "Traditional samba"],
+  "Estilo Luizão Maia": ["Estilo Luizão Maia", "Luizão Maia style"],
   "Samba con baixarias": ["Samba com baixarias", "Samba with bass runs"],
   "Estilo Baden Powell": ["Estilo Baden Powell", "Baden Powell style"],
   "Pura baixaria": ["Só baixaria", "Bass runs only"],

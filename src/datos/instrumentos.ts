@@ -151,7 +151,7 @@ export const I: Instrumento[] = [{
   }]],
   t: [['Samba 1', 'iAkuAkAiAkuAkAiA'], ['Samba 2', 'iAkAiuAkAkuAkAiA'], ['Partido alto', '.AkAu.AkukAkuAiu'], ['Pagode con frases', 'iAkuAkAiAkuAkAiA', .4], ['Improvisa', 'iAkuAkAiAkuAkAiA', 1]]
 }, /* Levadas citadas por Corrêa y Mantovani (Orfeu, UDESC, 2025): fig. 1 y 2 de Becker, fig. 3 de Pereira, fig. 10 de Marcel Powell. El pulgar marca como el surdo y los dedos hacen de tamborim */
-/* Contrabajo acústico punteado con los dedos: refuerza el tiempo del surdo con la fundamental y la quinta. Toques propios */
+/* Contrabajo acústico punteado con los dedos: refuerza el tiempo del surdo con la fundamental y la quinta. Los cuatro primeros toques son propios; de dónde salen los otros: TOQUES.md, «Contrabajo» */
 {
   id: 'baixo',
   n: 'Contrabajo',
@@ -168,7 +168,7 @@ export const I: Instrumento[] = [{
     b: -5,
     dur: .13
   }]],
-  t: [['Samba', 'b..bB..qq..qB..b'], ['Junto al surdo', 'b...B...q...B...'], ['Fundamental y quinta', 'b..bQ..qb..bB..q'], ['Suelto', 'b.....bBq..b..Bb']]
+  t: [['Samba', 'b..bB..qq..qB..b'], ['Junto al surdo', 'b...B...q...B...'], ['Fundamental y quinta', 'b..bQ..qb..bB..q'], ['Suelto', 'b.....bBq..b..Bb'], ['Samba tradicional', 'b...Q...b...Q...'], ['Estilo Luizão Maia', 'b...B..qbb..B..b']]
 }, {
   id: 'violao',
   n: 'Violão',
