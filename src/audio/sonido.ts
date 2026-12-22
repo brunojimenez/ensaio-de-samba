@@ -189,6 +189,7 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
   const {
       de = ch,
       st = 0,
+      st2 = st,
       doble
     } = s[5] || {} as Detalle,
     z = $s.S.i[id].z && $s.W[id + de + 2] ? 2 : '',
@@ -197,7 +198,7 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
     const b = $s.C.createBufferSource(),
       g = $s.C.createGain();
     b.buffer = toma(k, $s.W[id + de + z]);
-    b.playbackRate.value = 2 ** (($s.S.i[id].p + $s.S.gp + st + (Math.random() - .5) * .25) / 12);
+    b.playbackRate.value = 2 ** (($s.S.i[id].p + $s.S.gp + (z ? st2 : st) + (Math.random() - .5) * .25) / 12);
     g.gain.value = fz * am * s[2] * NIV[k] * (.92 + Math.random() * .16);
     b.connect(g).connect(out);
     if (s[4]) {

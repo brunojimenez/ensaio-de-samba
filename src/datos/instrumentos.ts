@@ -24,6 +24,8 @@ export interface Detalle {
   /** Golpe derivado: reusa el sonido de otra letra, st semitonos más arriba; doble: en dos fusas */
   de?: string;
   st?: number;
+  /** Semitonos con la segunda grabación, si son otros */
+  st2?: number;
   doble?: number;
 }
 /** Golpe: [letra, nombre, volumen, sonido, 1 si corta la resonancia anterior, detalle] */
@@ -258,6 +260,7 @@ export const I: Instrumento[] = [{
   id: 'caixa',
   n: 'Caixa',
   v: 61,
+  alt: '2',
   s: [['X', 'Acento', .9, [['t', 205, .07, .7, .3], ['n', 3300, .5, .085, 1]]], ['x', 'Suave', .33, [['t', 210, .04, .4, .2], ['n', 3800, .5, .05, 1]]]],
   t: [['Samba-enredo', 'XxxXXxxXXxxXXxxX'], ['Partido alto', 'X..Xx.X.X.X.X..X'], ['Samba', 'XxxXxxXxXxXxXxxX']]
 }, /* Dos pares, uno por mano. Mayúscula: las bolitas chocan; minúscula: suena el grano. La mano izquierda va un poco más grave. No hay fuente de asalato en samba: los toques son propios */
@@ -277,11 +280,13 @@ export const I: Instrumento[] = [{
   id: 'agogo',
   n: 'Agogô',
   v: 39,
+  alt: '2',
   s: [['A', 'Agudo', .8, [['t', 1180, .13, 1, 0], ['t', 1905, .08, .5, 0], ['t', 3120, .05, .3, 0]]], ['B', 'Grave', .85, [['t', 790, .16, 1, 0], ['t', 1275, .1, .5, 0], ['t', 2100, .06, .3, 0]]], ['1', 'Campana 1, la más grave', .85,,, {
     de: 'B'
   }], ['2', 'Campana 2', .85,,, {
     de: 'B',
-    st: 4
+    st: 4,
+    st2: 2
   }], ['3', 'Campana 3', .8,,, {
     de: 'A'
   }], ['4', 'Campana 4, la más aguda', .75,,, {
@@ -336,8 +341,12 @@ export const NIV: Record<string, number> = {
   "asalato_X": 1.3,
   "asalato_x_min": 1.3,
   "agogo_A": 2.2,
+  "agogo2_A": 1.79,
+  "agogo2_B": 1.85,
   "agogo_B": 1.76,
   "caixa_X": 1.67,
+  "caixa2_X": 1.61,
+  "caixa2_x_min": 1.46,
   "caixa_x_min": 1.49,
   "cuica_A": 1.65,
   "cuica_B": 1.05,
