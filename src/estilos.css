@@ -48,6 +48,8 @@ a{color:inherit}p{margin:6px 0;max-width:68ch;color:var(--soft)}
 #cu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#cu span{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
 #cu span>*{width:100%;aspect-ratio:1}#cu svg{overflow:visible;fill:var(--line);transition:fill .12s}#cu svg.ido{fill:var(--suena)}
 #cu b{display:grid;place-items:center;font:700 clamp(13px,1.25vw,18px)/1 Unbounded,Outfit,sans-serif}
+/* data-q: números que faltan para el golpe final. El rosado se va calentando hasta el amarillo; con el golpe vuelve a rosado */
+#cu{--rosa:var(--suena)}#cu [data-q="3"]{--suena:color-mix(in srgb,var(--sol) 30%,var(--rosa))}#cu [data-q="2"]{--suena:color-mix(in srgb,var(--sol) 65%,var(--rosa))}#cu [data-q="1"]{--suena:var(--sol)}
 #cu>span{transition:opacity .2s}#cu>.nada{opacity:.22}#cu .vi b{box-shadow:inset 0 0 0 3px var(--suena);color:var(--suena)}#cu.va .ya b{background:var(--suena);color:var(--tinta)}
 #cuI{margin-block:0;padding:6px 0 9px;min-height:37px;color:var(--ink);font-weight:600;font-size:15px;line-height:22px}
 .fila.regla{background:none;padding-block:0;margin-bottom:4px;color:var(--soft);font-size:14px}.regla .ins{justify-content:flex-end}

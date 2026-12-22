@@ -7,7 +7,7 @@ import { D, I, SUF } from '../datos/instrumentos';
 import { PN } from '../datos/ritmos';
 import { tr } from '../i18n/traducir';
 import { tonal, vueltaDe } from '../motor/armonia';
-import { donde, enCan } from '../motor/cancion';
+import { cerrando, donde, enCan } from '../motor/cancion';
 import { tema } from '../motor/tema';
 import { modoDe } from '../motor/modos';
 import { FA } from '../motor/entrenar';
@@ -115,6 +115,10 @@ export function cuenta(c: number, x: number, sec = '', w: Parte | null = null, e
     l = [...$('cu').children] as HTMLElement[],
     /* la parte termina en el 2 (el breque): el 3 y el 4 no van a sonar */
     corta = x >= 0 && !!w && !w.fin && r % 2 === 0 && r === w.n - 1,
+    /* el final avisa con color, número a número, y el golpe enciende la tira entera en su rosado de siempre.
+       hasta: cuántos números de esta tira faltan para el golpe; 0 si no viene */
+    golpe = !!w?.fin,
+    hasta = x < 0 || golpe || !(enCan() || cerrando(a)) ? 0 : donde(a + 1).fin ? 2 : donde(a + 2).fin ? 4 : 0,
     an = [anuncia(a), corta ? '' : anuncia(a + 1)];
   const g = n < 0 ? -1 : n >> 1,
     q = (n & 1) * 4 + x % 4;
@@ -124,9 +128,10 @@ export function cuenta(c: number, x: number, sec = '', w: Parte | null = null, e
     p.classList.toggle('ya', y);
     p.classList.toggle('vi', !!w);
     p.classList.toggle('nada', corta && k > 1);
+    p.dataset.q = String(Math.max(0, hasta - k));
     ([...p.children] as HTMLElement[]).forEach((b, z) => {
       b.classList.toggle('on', y && z === q);
-      b.classList.toggle('ido', k < g || y && z <= q);
+      b.classList.toggle('ido', golpe || k < g || y && z <= q);
     });
   });
   $('cu').classList.toggle('va', x >= 0);
