@@ -33,8 +33,8 @@ export function muestras(unico: boolean): Plugin {
     resolveId: id => (id === ID ? RID : null),
     load(id) {
       if (id !== RID) return null;
-      /* La página única va sin las tomas extra (nombre.2.wav…): pesaría varios MB más */
-      const fs_ = archivos().filter(f => !unico || !/\.\d\.wav$/.test(f));
+      /* La página única va sin las tomas extra (nombre.2.wav…), que pesan varios MB. Las del surdo y el ganzá sí van: son las que más se repiten */
+      const fs_ = archivos().filter(f => !unico || !/\.\d\.wav$/.test(f) || /^(surdo2|ganza2)_/.test(f));
       for (const f of fs_) this.addWatchFile(path.join(DIR, f));
       if (unico) {
         const datos = Object.fromEntries(fs_.map(f => [f.slice(0, -4), pcmDeWav(fs.readFileSync(path.join(DIR, f)), f).toString('base64')]));

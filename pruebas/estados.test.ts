@@ -3,7 +3,7 @@ import { X } from './motor';
 
 test('los estados guardados de versiones viejas se reparan', () => {
 let n=0,mal=0;const K=['niv','mt','modo','cu','can','ent','ac','tono','vir','es','si','dif','tl','t4','gp','gv','sw','real','ord','sel','ver','bpm'];
-for(const P of X.PRE)for(const ver of [undefined,2,3,4,5,7,8,9,10,11,12])for(let q=0;q<300;q++){const s=JSON.parse(JSON.stringify(X.preset(P)));s.ver=ver;for(const k of K)if(k!=='ver'&&Math.random()<.4)delete s[k];if(Math.random()<.2)s.ac=99;if(Math.random()<.2)s.can={p:[[9,3],'x',null]};if(Math.random()<.2)s.ent={id:'nada',l:7,mx:'a'};for(const d of X.I){if(Math.random()<.2)delete s.i[d.id];else if(Math.random()<.2)s.i[d.id].k=[9,-1,77][q%3]}
+for(const P of X.PRE)for(const ver of [undefined,2,3,4,5,7,8,9,10,11,12,13])for(let q=0;q<300;q++){const s=JSON.parse(JSON.stringify(X.preset(P)));s.ver=ver;for(const k of K)if(k!=='ver'&&Math.random()<.4)delete s[k];if(Math.random()<.2)s.ac=99;if(Math.random()<.2)s.can={p:[[9,3],'x',null]};if(Math.random()<.2)s.ent={id:'nada',l:7,mx:'a'};for(const d of X.I){if(Math.random()<.2)delete s.i[d.id];else if(Math.random()<.2)s.i[d.id].k=[9,-1,77][q%3]}
  n++;try{const o=X.ajusta(s);if(!X.SEC[o.ac]||!Number.isFinite(o.tono)||!Number.isFinite(o.bpm)||!o.can.p.length||!X.I.some(d=>d.id===o.ent.id)||![0,1,2,3].includes(o.modo)||!Number.isFinite(o.ent.mx)||X.I.some(d=>{const i=o.i[d.id];return !i||i.k>=d.t.length||(i.k<0&&!i.c)||!Number.isFinite(i.v)}))mal++}catch(e){mal++;if(mal<4)console.log(ver,(e as Error).message)}}
 console.log('estados antiguos',n,'malos',mal);
 expect(mal).toBe(0);
@@ -17,7 +17,7 @@ test('la mezcla nueva llega a lo guardado, sin tocar lo que el usuario movió', 
   Object.assign(viejo.i.pandeiro, { v: 59 });
   viejo.i.cavaquinho.v = 40;
   const { i, ver } = X.ajusta(viejo);
-  expect([ver, i.baixo.v, i.violao.v, i.pandeiro.v, i.cavaquinho.v]).toEqual([12, 60, 72, 66, 40]);
+  expect([ver, i.baixo.v, i.violao.v, i.pandeiro.v, i.cavaquinho.v]).toEqual([13, 60, 72, 66, 40]);
   /* ya migrado, un volumen igual al antiguo es elección del usuario */
   i.baixo.v = 84;
   expect(X.ajusta(JSON.parse(JSON.stringify({ ...viejo, i, ver }))).i.baixo.v).toBe(84);
@@ -74,4 +74,19 @@ test('el Partido alto guardado recibe el bajo sincopado, salvo que el usuario ha
     return X.ajusta(s).i.baixo.k;
   };
   expect([guardado(1, 2, 11), guardado(1, 0, 11), guardado(0, 2, 11), guardado(1, 2, 12)]).toEqual([6, 0, 2, 2]);
+});
+
+test('el surdo y el ganzá guardados pasan a las tomas nuevas una sola vez', () => {
+  const s = JSON.parse(JSON.stringify(X.preset(X.PRE[0])));
+  s.ver = 12;
+  Object.assign(s.i.surdo, { z: 0, v: 98 });
+  s.i.ganza.z = 0;
+  const o = X.ajusta(s);
+  expect([o.i.surdo.z, o.i.surdo.v, o.i.ganza.z]).toEqual([1, 80, 1]);
+  const m = JSON.parse(JSON.stringify(X.preset(X.PRE[0])));
+  m.ver = 12; m.i.surdo.v = 61;
+  expect(X.ajusta(m).i.surdo.v).toBe(61);
+  /* ya migrado, volver a «Grabado» es elección del usuario */
+  o.i.surdo.z = 0;
+  expect(X.ajusta(JSON.parse(JSON.stringify(o))).i.surdo.z).toBe(0);
 });

@@ -2,7 +2,7 @@ import type { Ajustes } from './ajustes';
 import { $s } from './estado';
 import { COMP, SEC } from './datos/armonia';
 import { CANCIONES } from './datos/canciones';
-import { CUA, I } from './datos/instrumentos';
+import { D, CUA, I } from './datos/instrumentos';
 import { NOTAS } from './datos/armonia';
 import { ENSAYA, ENT, MODELO, PN, PRE, preset } from './datos/ritmos';
 
@@ -25,7 +25,7 @@ export const store = (k: string, v: unknown): boolean => {
 
 /* Los toques cambiaron: los presets de fábrica guardados se vuelven a armar y los propios quedan dentro de rango */
 /* La versión 3 emparejó los volúmenes: solo cambia el que seguía en el valor antiguo */
-export const VER = 12;
+export const VER = 13;
 
 export const VIEJO: Record<string, number> = {
   surdo: 90,
@@ -59,7 +59,7 @@ export const migra = (s: any): any => {
       v: d.v,
       p: d.p ?? 0,
       c: null,
-      z: 0
+      z: d.z ?? 0
     };else if (v < 3 && i.v === VIEJO[d.id] || v < 9 && i.v === VIEJO8[d.id]) i.v = d.v;
   }
   const q = s.i.cavaquinho;
@@ -91,6 +91,11 @@ export const migra = (s: any): any => {
   if (v < 11 && f?.[0] === 'Pagode' && !s.i.baixo.k && !s.i.baixo.c) s.i.baixo.k = f[3].baixo;
   /* La versión 12 deja el bajo sincopado en el Partido alto */
   if (v < 12 && f?.[0] === 'Partido alto' && s.i.baixo.k === 2 && !s.i.baixo.c) s.i.baixo.k = f[3].baixo;
+  /* La versión 13 deja el surdo y el ganzá con 5 tomas por golpe. Ese surdo suena unos 3 dB más fuerte: el volumen de fábrica baja de 98 a 80 */
+  if (v < 13) {
+    s.i.surdo.z = s.i.ganza.z = 1;
+    if (s.i.surdo.v === 98) s.i.surdo.v = D.surdo.v;
+  }
   s.ver = VER;
   return s;
 };

@@ -37,6 +37,8 @@ export interface Instrumento {
   v: number;
   /** Sufijo de la segunda grabación */
   alt?: string;
+  /** 1: parte con la segunda grabación */
+  z?: number;
   /** Nombres de las dos grabaciones */
   son?: string[];
   /** 1: toca acordes */
@@ -82,8 +84,9 @@ PT.push(...RODA);
 export const I: Instrumento[] = [{
   id: 'surdo',
   n: 'Surdo',
-  v: 98,
+  v: 80,
   alt: '2',
+  z: 1,
   s: [['O', 'Abierto', 1, [['t', 58, .42, 1, .7], ['t', 98, .16, .3, .3], ['n', 300, .7, .02, .3]], 1], ['m', 'Apagado', .6, [['t', 66, .07, 1, .6], ['n', 350, .7, .02, .4]], 1], ['a', 'Mano o aro', .4, [['n', 1800, .9, .02, 1]]], ['S', 'Abierto de segunda', .9,, 1, {
     de: 'O',
     st: 4
@@ -239,6 +242,7 @@ export const I: Instrumento[] = [{
   n: 'Ganzá',
   v: 44,
   alt: '2',
+  z: 1,
   s: [['X', 'Acento', .8, [['n', 6500, .7, .045, 1]]], ['x', 'Suave', .38, [['n', 7200, .7, .03, 1]]]],
   t: [['Samba', 'XxxXXxxXXxxXXxxX'], ['Parejo', 'XxXxXxXxXxXxXxXx']]
 }, /* Grabado: dos resortes de metal. Grabado 2: madera. Cada raspado corta al anterior, como la misma mano que va y vuelve */
