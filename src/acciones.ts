@@ -9,6 +9,7 @@ import { $s } from './estado';
 import { ajusta, store } from './guardado';
 import { entra } from './motor/banda';
 import { $m } from './motor/memoria';
+import { esBateria } from './motor/modos';
 import { MELODIA } from './motor/tema';
 import { conEscala, pat } from './motor/patrones';
 import { clone } from './util';
@@ -76,11 +77,21 @@ export const ponModo = (x: number): void => cambia(() => {
   $s.solo = null;
   $s.frases = {};
   if (x === TEMAS && $s.S.modo !== TEMAS) {
-    $s.S.libre = { bpm: $s.S.bpm, tono: $s.S.tono };
+    const { bpm, tono, name, sw, i } = $s.S;
+    $s.S.libre = { bpm, tono };
+    /* en Canciones no se elige ritmo, y la bateria no acompaña una melodía: entra la banda de roda, y al salir vuelve la bateria */
+    if (esBateria($s.S)) {
+      Object.assign($s.S.libre, { name, sw, i });
+      const roda = preset(PRE.find(p => p[0] === 'Roda de samba')!, $s.S);
+      Object.assign($s.S, { name: roda.name, sw: roda.sw, i: roda.i });
+      todosVuelven();
+    }
     comoLaPartitura();
   } else if (x !== TEMAS && $s.S.modo === TEMAS && $s.S.libre) {
     Object.assign($s.S, $s.S.libre);
     delete $s.S.libre;
+    /* la banda guardada puede venir de una versión anterior */
+    $s.S = ajusta($s.S);
   }
   $s.S.modo = x;
   $s.S.sel = x === 2 ? $s.S.ent.id : null;

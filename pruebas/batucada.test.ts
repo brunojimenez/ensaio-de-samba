@@ -69,3 +69,19 @@ test('un ajuste guardado antes recibe los instrumentos nuevos apagados', () => {
   for (const id of ['surdo2', 'surdo3', 'apito']) expect([o.i[id].on, o.i[id].v]).toEqual([false, X.D[id].v]);
   expect(o.i.surdo2.z).toBe(1);
 });
+
+test('en Canciones acompaña la banda de roda, y al salir vuelve la bateria como estaba', () => {
+  $s.S = X.ajusta(X.preset(P));
+  A.ponInstrumento('surdo3', { k: 2, v: 41 });
+  const antes = JSON.stringify([$s.S.name, $s.S.sw, $s.S.bpm, $s.S.i]);
+  A.ponModo(3);
+  expect($s.S.name).toBe('Roda de samba');
+  expect([$s.S.i.surdo2.on, $s.S.i.caixa.q, $s.S.i.cavaquinho.on, $s.S.i.violao.on]).toEqual([false, undefined, true, true]);
+  $s.S = X.ajusta(JSON.parse(JSON.stringify($s.S))); // recargar la página
+  A.ponModo(0);
+  expect(JSON.stringify([$s.S.name, $s.S.sw, $s.S.bpm, $s.S.i])).toBe(antes);
+  /* con otro ritmo, la banda no cambia */
+  A.eligePreset(1); A.ponModo(3);
+  expect($s.S.name).toBe(X.PRE[1][0]);
+  A.ponModo(0);
+});
