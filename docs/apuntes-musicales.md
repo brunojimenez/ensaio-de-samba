@@ -22,7 +22,7 @@ La vuelta tiene 16 pasos. Aquí se cuentan del 1 al 16.
 
 - **La pregunta necesita espacio.** Si el solista pregunta en un compás, la respuesta parece una interrupción. Con una vuelta entera se entiende la frase.
 - **Después de la respuesta hay que volver a llamar.** El repique toca de nuevo mientras los demás responden, y así todos saben dónde entrar.
-- **Los silencios con golpes de todos juntos** son lo que mejor funcionó al escucharla. Las respuestas tienen solo 4 o 5 golpes por compás.
+- **Los silencios con golpes de todos juntos** son lo que mejor funcionó al escucharla. Las respuestas tienen solo 3 o 4 golpes por compás.
 - **Una bateria puede caer en el 2.** Tras la llamada del repique, el primer golpe grave es el de la primera, en el segundo tiempo.
 
 ## El sonido
