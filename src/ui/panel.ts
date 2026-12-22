@@ -2,6 +2,7 @@ import type { Ajustes } from '../ajustes';
 import { $s } from '../estado';
 import { mix } from '../audio/sonido';
 import { ENES, NOTAS, PTBR, SEC } from '../datos/armonia';
+import { conEscala } from '../motor/patrones';
 import { D, I, VIR, mano } from '../datos/instrumentos';
 import type { Instrumento } from '../datos/instrumentos';
 import { PD, PN, PRE } from '../datos/ritmos';
@@ -75,7 +76,7 @@ export function ayuda() {
   const g = (n: string, l: [string | null, string, boolean?][]) => `<div><b>${tr(n)}</b><ul>${l.map(([a, b, y]) => `<li${y ? ' class="ya"' : ''}><strong>${a}:</strong> ${tr(b)}</li>`).join('')}</ul></div>`,
     op = (k: string, l: string[], s: number) => l.map((t, x): [string | null, string, boolean] => [$(k).children[x].textContent, t, +(($(k).children[x] as HTMLElement).dataset.v ?? x) === s]),
     p = (s: string) => `<p>${tr(s)}</p>`;
-  $('ayuda').innerHTML = modoDe($s.S).id === 'temas' ? p('La banda sigue los acordes y las partes de la partitura.') + p('Puedes cambiar el tono, el tempo, el ritmo, las viradas y los instrumentos.') + p('Al salir de Canciones vuelven tu tempo y tu tono.') : modoDe($s.S).id === 'cancion' ? p('Antes de cada cambio de parte alguien hace una virada.') + p('El tono cambia cada 16 compases y vuelve. En Música, el tono menor va en la estrofa.') + g('Partes', PN.map((n, x) => [tr(n), PD[x]])) : modoDe($s.S).entrena ? g('Qué practicar', op('eQ', EY[0][1], $s.S.ent.q)) + g('Turnos', op('eT', EY[1][1], $s.S.ent.tu)) + p('Con Sorpresa, el tempo salta a un valor al azar entre el tuyo y el máximo.') + p('Al parar, vuelve el tempo con el que partiste.') : p('Para contar: cada número de arriba son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1. Los números rosados avisan una virada o un silencio.') + Object.entries(AY).map(([k, [n, l]]) => g(n, op(k, l, ($s.S as any)[k] || 0))).join('') + `<b>${tr('Cambio de tono')}</b>` + p('El tono cambia cada 16 compases y vuelve. En Música, el tono menor va en la estrofa.');
+  $('ayuda').innerHTML = modoDe($s.S).id === 'temas' ? p('La banda sigue los acordes y las partes de la partitura.') + p('Puedes cambiar el tono, el tempo, el ritmo, las viradas y los instrumentos.') + p('Al salir de Canciones vuelven tu tempo y tu tono.') : modoDe($s.S).id === 'cancion' ? p('Antes de cada cambio de parte alguien hace una virada.') + p('El tono cambia cada 16 compases y vuelve. En Música, el tono menor va en la estrofa.') + g('Partes', PN.map((n, x) => [tr(n), PD[x]])) : modoDe($s.S).entrena ? (conEscala() ? p('La escala sube en una vuelta y baja en la otra, en corcheas. El violão toca los dos acordes de la base.') : g('Qué practicar', op('eQ', EY[0][1], $s.S.ent.q))) + g('Turnos', op('eT', EY[1][1], $s.S.ent.tu)) + p('Con Sorpresa, el tempo salta a un valor al azar entre el tuyo y el máximo.') + p('Al parar, vuelve el tempo con el que partiste.') : p('Para contar: cada número de arriba son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1. Los números rosados avisan una virada o un silencio.') + Object.entries(AY).map(([k, [n, l]]) => g(n, op(k, l, ($s.S as any)[k] || 0))).join('') + `<b>${tr('Cambio de tono')}</b>` + p('El tono cambia cada 16 compases y vuelve. En Música, el tono menor va en la estrofa.');
 }
 
 export const abre = (v: boolean) => {
@@ -142,7 +143,7 @@ export function draw() {
   ([...$('tl').children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', $s.S.tl === 2 ** x));
   const d = D[$s.S.sel!],
     aj = $('aj');
-  aj.hidden = !d;
+  aj.hidden = !d || conEscala() && d.id === 'cavaquinho'; /* la escala no usa el toque */
   if (d) {
     const i = $s.S.i[$s.S.sel!],
       f = $('r-' + $s.S.sel);

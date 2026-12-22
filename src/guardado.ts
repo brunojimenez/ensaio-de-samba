@@ -3,6 +3,7 @@ import { $s } from './estado';
 import { COMP, SEC } from './datos/armonia';
 import { CANCIONES } from './datos/canciones';
 import { CUA, I } from './datos/instrumentos';
+import { NOTAS } from './datos/armonia';
 import { ENSAYA, ENT, MODELO, PN, PRE, preset } from './datos/ritmos';
 
 export const load = (k: string): any => {
@@ -127,6 +128,8 @@ export const ajusta = (s: any): Ajustes => {
     v('a', [0, 1, 2, 3]);
     v('b', [0, 1, 2, 3]);
     v('r', [2, 4, 8]);
+    v('es', [0, 1, 2]);
+    v('no', NOTAS.map((_, x) => x));
     if (!(e.mx >= 60 && e.mx <= 160)) e.mx = ENT.mx;
     s.ent = e;
   }

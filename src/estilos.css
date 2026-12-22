@@ -89,6 +89,7 @@ main[data-m="0"] :is(.m1,.m2,.m3):not(.m0),main[data-m="1"] :is(.m0,.m2,.m3):not
 #fase{--f:var(--soft);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;margin:24px 0 14px;scroll-margin-top:170px}
 #faT{font:700 clamp(38px,8vw,76px)/1.05 Unbounded,Outfit,sans-serif;color:var(--f)}#faI{font-size:19px;color:var(--soft)}
 #fase[data-f="0"]{--f:var(--mar)}#fase[data-f="1"]{--f:var(--sol)}#fase[data-f="2"]{--f:var(--rosa)}
+#bra{border-collapse:collapse;table-layout:fixed;width:100%;max-width:560px;margin-top:10px;text-align:center}#bra caption{caption-side:bottom;text-align:left;color:var(--soft);padding-top:8px}#bra th{color:var(--soft);font-weight:600;padding:2px 4px}#bra td{height:46px;border-right:3px solid var(--line);background:linear-gradient(var(--soft),var(--soft)) center/100% 2px no-repeat}#bra .aire{border-right-width:8px}#bra td b{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--panel);border:2px solid var(--soft)}#bra .raiz{border-color:var(--mar);color:var(--mar)}#bra b.ya{background:var(--sol);border-color:var(--sol);color:var(--tinta)}
 #ley{flex-basis:100%;max-width:none;margin:0}#ley b{color:var(--ink)}
 .fila.mia{order:-1;outline:3px solid var(--c)}.mia .pasos button{height:60px;font-size:20px}
 /* instrumentos */

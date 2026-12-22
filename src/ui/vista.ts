@@ -11,7 +11,9 @@ import { donde, enCan } from '../motor/cancion';
 import { tema } from '../motor/tema';
 import { modoDe } from '../motor/modos';
 import { FA } from '../motor/entrenar';
-import { audible, cuerpo, pat } from '../motor/patrones';
+import { audible, conEscala, cuerpo, pat } from '../motor/patrones';
+import { ESCALAS, nombresEscala } from '../datos/escalas';
+import { notaBrazo } from './brazo';
 import { anuncia } from '../motor/vuelta';
 import { $, mod } from '../util';
 import type { Control } from '../util';
@@ -19,6 +21,13 @@ import type { Control } from '../util';
 export const suena = (n: number) => mod(Math.round($s.S.tono + $s.S.gp) + n);
 
 export const cifra = ([r, t]: Acorde) => NOTAS[suena(2 + r)] + SUF[t];
+
+/** En una escala cada nota usa la letra de su grado, igual que en el dibujo del brazo */
+const nombreNota = (m: number): string => {
+  const n = suena(m), { es, no } = $s.S.ent;
+  const k = conEscala() ? ESCALAS[es].s.findIndex(x => mod(no + x) === n) : -1;
+  return k < 0 ? NOTAS[n] : nombresEscala(es, no)[k];
+};
 
 export const P: Record<string, HTMLElement[]> = {};
 
@@ -35,7 +44,7 @@ export function pinta(id: string): void {
     d = D[id];
   P[id].forEach((b, x) => {
     const c = p[x],
-      k = c === 'n' ? NOTAS[suena(w!.m![x]!)] : c;
+      k = c === 'n' ? nombreNota(w!.m![x]!) : c;
     if (b.dataset.c === k) return;
     b.dataset.c = k;
     const n = c === 'n' ? 0 : d.s.findIndex(s => s[0] === c);
@@ -224,6 +233,7 @@ export function frame(): void {
     cuenta(e.c, e.x, e.seccion, e.parte, e.E);
     if (e.parte) enParte(e.parte.fin ? -1 : e.parte.k);
     if (modoDe($s.S).entrena) fase(e.E);
+    if (conEscala()) notaBrazo(e.F.cavaquinho?.m?.[e.x]);
     if ($s.bpm0 !== null && +$('bpmO').textContent! !== e.bpm) $<Control>('bpmO').textContent = $<Control>('bpm').value = e.bpm;
     const nf = e.F !== $s.frases;
     if (nf || e.acorde !== $s.acorde) {

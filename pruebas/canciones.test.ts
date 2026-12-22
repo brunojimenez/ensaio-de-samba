@@ -31,6 +31,21 @@ for (const [id, c] of Object.entries(CANCIONES)) test(`${id}: la melodía y los 
   usarAzar(null);
 });
 
+test('el pandeiro toca maxixe donde corresponde, y «Mi toque» manda', () => {
+  const toques = (id: string, k: number) => {
+    const S = X.preset(X.PRE[0]);
+    Object.assign(S, { modo: 3, tema: id });
+    if (k < 0) Object.assign(S.i.pandeiro, { k, c: 'G...G...G...G...' });
+    X.set(X.ajusta(S)); usarAzar(semilla(7)); X.reset();
+    const q = CANCIONES[id].partes.flatMap(([t, s]) => seccion(id, s).filter((_, j) => j % 2).map(() => [t, X.run().F.pandeiro?.n]));
+    usarAzar(null);
+    return q;
+  };
+  for (const id of ['amar', 'cansei', 'quem', 'louro', 'jaca'])
+    for (const [t, n] of toques(id, 2)) expect(n).toBe(t === 2 || t === 3 ? 'Maxixe lleno' : 'Maxixe');
+  for (const [, n] of [...toques('roupa', 2), ...toques('chula', 2), ...toques('jura', 2), ...toques('amar', -1)]) expect(String(n)).not.toContain('Maxixe');
+});
+
 test('el buscador no mira tildes ni mayúsculas, y ordena', () => {
   const todas = { ...CANCIONES };
   for (const id in CANCIONES) if (id !== 'jura') delete CANCIONES[id];

@@ -12,6 +12,16 @@
 | **Samba do Matuto** (Pernambuco), el primero de los dos | Tradicional | *Ensaio*, p. 54 | Ver «Tradicionales» |
 | **Quando eu for pra cadeia** (cantiga de bebida, Araraquara, São Paulo) | Tradicional | *Ensaio*, p. 58 | Ver «Tradicionales» |
 | **Gosto da negra** (lundu, Bragança, São Paulo) | Tradicional | *Ensaio*, p. 87 | Ver «Tradicionales» |
+| **Chula da Cachaça** (Amazonia) | Tradicional | *Ensaio*, p. 58 | Ver «Tradicionales» |
+| **Quem são eles?** (samba, 1918) | Sinhô | [Musica Brasilis](https://musicabrasilis.org.br/pt-br/partituras/sinho-quem-sao-eles/). Edición de José Staneck, revisión de Cesar Bonan | Obra: dominio público. Edición: CC BY-SA |
+| **Fala, meu louro** (samba, 1920) | Sinhô | [Musica Brasilis](https://musicabrasilis.org.br/pt-br/partituras/sinho-fala-meu-louro/). Edición de José Staneck, revisión de Cesar Bonan | Obra: dominio público. Edición: CC BY-SA |
+| **Corta-jaca (Gaúcho)** (tango brasileño o maxixe, 1895) | Chiquinha Gonzaga (1847–1935) | [Musica Brasilis](https://musicabrasilis.org.br/pt-br/partituras/chiquinha-gonzaga-gaucho/), arreglo de Mateus de Castro, contrastado con el [escaneo de la partitura de piano](https://imslp.org/wiki/Ga%C3%BAcho_(Gonzaga,_Chiquinha)) | Obra: dominio público. Edición: CC BY-SA |
+
+Decisiones en estas últimas:
+
+- «Quem são eles?»: los trémolos de octava se escribieron nota por nota.
+- «Fala, meu louro»: se dejó fuera el interludio de piano (cuatro compases que se repiten), que no lleva melodía.
+- «Corta-jaca»: el orden y el ritmo son los de la partitura de piano. El canto suena una octava más abajo, como en el arreglo. No se copió la introducción de tres compases, que es del arreglador. En el batuque, el cavaquinho toca la nota de arriba de los acordes.
 
 ### Tradicionales
 
@@ -57,7 +67,7 @@ Otras ediciones de «Jura», para contrastar:
 3. La **edición** también tiene dueño. Conviene una de época, o una con licencia Creative Commons dando el crédito.
 4. Las **grabaciones** tienen derechos aparte. «Jura» es libre, pero la versión de Zeca Pagodinho no: no se copia su arreglo.
 
-Candidatas en Musica Brasilis, todas de Sinhô y con CC BY-SA: «Quem são eles?» (1918), «Confessa, meu bem» (1919), «Fala, meu louro» (1920), «De boca em boca», «Dor de cabeça».
+Candidatas en Musica Brasilis, todas de Sinhô y con CC BY-SA: «Confessa, meu bem» (1919), «De boca em boca», «Dor de cabeça».
 
 Por ahora no:
 

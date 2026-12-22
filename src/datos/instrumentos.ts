@@ -52,10 +52,15 @@ export interface Instrumento {
 export const J = (d: number, a: number): ParteSonido[] => [['m', 0, d, a], ['n', 8500, .8, d * .7, a * .8]];
 
 /* Grave suelto: el cuero vibra libre. Abafado: el dedo medio de la mano que sostiene toca el cuero, y suena más corto y más agudo (en estas grabaciones, 232 Hz contra 136) */
-export const PS: Golpe[] = [['G', 'Grave suelto', 1, [['t', 92, .2, 1, .6], ['t', 185, .08, .3, .3], ...J(.05, .12)], 1], ['s', 'Tapa', .85, [['n', 1700, .8, .03, 1.2], ['t', 330, .04, .6, .2], ...J(.07, .3)], 1], ['g', 'Grave abafado', .85, [['t', 105, .05, 1, .5], ...J(.04, .12)], 1], ['j', 'Platinela', .42, J(.055, .6)]];
+export const PS: Golpe[] = [['G', 'Grave suelto', 1, [['t', 92, .2, 1, .6], ['t', 185, .08, .3, .3], ...J(.05, .12)], 1], ['s', 'Tapa', .85, [['n', 1700, .8, .03, 1.2], ['t', 330, .04, .6, .2], ...J(.07, .3)], 1], ['g', 'Grave abafado', .85, [['t', 105, .05, 1, .5], ...J(.04, .12)], 1], ['j', 'Platinela', .42, J(.055, .6)], ['J', 'Platinela acentuada', .68,, 1, {
+  de: 'j'
+}]];
 
 /* Toques contrastados con BRID (solos grabados, Zenodo 14051323), Guimarães (UNIRIO, ej. 28 a 38), Costa (UNIRIO, fig. 9 y 10) y Leppaus (ANPPOM 2019, fig. 5 y 7). Detalle en TOQUES.md */
-export const PT: Toque[] = [['Partido alto', 'GG.sG.s.G.s.Gj.G'], ['Samba corrido', 'gjjjGjjjgjjjGjjj'], ['Roda de samba', 'gjjjGjjGgjjjGjjG'], ['Partido alto 2', '.s..G.G.G.s..G.G'], ['Bira Presidente', '.s.sG.G.g.s.sG.G'], ['Bira Presidente 2', '.s.sG.GGG.s.sG.G'], ['Partido alto de introducción', 'gg.sG.s.g.s.Gjjj'], ['Abafado y suelto', 'gjjgGjjGgjjgGjjG'], ['Partido alto abafado y suelto', 'gG.sG.s.g.s.gG.G']];
+export const PT: Toque[] = [['Partido alto', 'GG.sG.s.G.s.Gj.G'], ['Samba corrido', 'gjjjGjjjgjjjGjjj'], ['Roda de samba', 'gjjjGjjGgjjjGjjG'], ['Partido alto 2', '.s..G.G.G.s..G.G'], ['Bira Presidente', '.s.sG.G.g.s.sG.G'], ['Bira Presidente 2', '.s.sG.GGG.s.sG.G'], ['Partido alto de introducción', 'gg.sG.s.g.s.Gjjj'], ['Abafado y suelto', 'gjjgGjjGgjjgGjjG'], ['Partido alto abafado y suelto', 'gG.sG.s.g.s.gG.G'], ['Maxixe', 'gjjJGjJjgjjJGjJj'], ['Maxixe lleno', 'gjjJGGGjgjjJGjGG']];
+
+/** Pandeiro de las canciones cercanas al maxixe: con pocos graves, y lleno en el refrão */
+export const MAXIXE: Toque[] = PT.filter(t => t[0].startsWith('Maxixe'));
 
 export const I: Instrumento[] = [{
   id: 'surdo',

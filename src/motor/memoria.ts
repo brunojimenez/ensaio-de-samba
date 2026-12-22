@@ -65,7 +65,7 @@ export interface Entreno {
   key: string;
   c0: number;
   rn: number;
-  m: { p: string; n?: string; c?: string; m?: number }[];
+  m: { p: string; n?: string; c?: string; m?: number; notas?: (number | undefined)[] }[];
   f?: number;
   sig?: number;
 }

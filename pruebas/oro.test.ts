@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { X } from './motor';
 import { huellas } from './huellas';
 import oro from './oro-huellas.json';
-import { LLAMA, TRESILLO, VIR } from '../src/datos/instrumentos';
+import { LLAMA, MAXIXE, PT, TRESILLO, VIR } from '../src/datos/instrumentos';
 import { VIRADAS_BRID } from '../src/datos/toque';
 
 /* Las viradas agregadas después de migrar cambian el sorteo: aquí se sacan, para comparar solo el motor */
@@ -14,6 +14,8 @@ for (const [id, l] of Object.entries(VIRADAS_BRID)) VIR[id][1]!.splice(-l.length
 delete LLAMA.pandeiro;
 delete LLAMA.pandeiro2;
 TRESILLO.length = 0;
+/* Y con los toques de maxixe: Entrenar sortea entre todos los del pandeiro */
+PT.splice(-MAXIXE.length);
 
 test('las huellas del motor son iguales a las de antes de migrar', () => {
   const H = huellas(X);

@@ -1,16 +1,19 @@
 import type { AjusteEntreno } from '../ajustes';
 import { $s } from '../estado';
 import { toggle } from '../audio/programador';
-import { COMP } from '../datos/armonia';
+import { COMP, NOTAS } from '../datos/armonia';
+import { ESCALAS } from '../datos/escalas';
 import { D, I } from '../datos/instrumentos';
 import { ENSAYA, MODELO, PD, PN } from '../datos/ritmos';
 import { tr } from '../i18n/traducir';
 import { largo } from '../motor/cancion';
-import { audible, pat } from '../motor/patrones';
+import { audible, conEscala, pat } from '../motor/patrones';
 import { modoDe } from '../motor/modos';
 import { agregaParte, alternaRepite, entrenaCon, largoParte, mueveParte, ponAjuste, ponEntreno, ponInstrumento, ponModo, ponPartes } from '../acciones';
 import { $, DE } from '../util';
 import type { Control } from '../util';
+import { dibujaBrazo } from './brazo';
+import { nombreTono } from './vista';
 import { dibujaCanciones, montar_Canciones } from './canciones';
 
 /* ---------- Modos ---------- */
@@ -53,7 +56,15 @@ export function dibujaModo() {
   $<Control>('eI').value = e.id;
   $('eK').innerHTML = d.t.map((t, x) => /[^.]/.test(t[1]) ? opt(x, tr(t[0])) : '').join('') + (i.c ? opt(-1, tr('Mi toque')) : '');
   $<Control>('eK').value = /[^.]/.test(pat(e.id)) ? i.k : 0;
-  $('eKL').hidden = e.q === 2;
+  const escala = conEscala();
+  $('eKL').hidden = escala || e.q === 2;
+  $('eSL').hidden = $('eNL').hidden = !escala;
+  $('eQ').parentElement!.hidden = escala;
+  $('eS').innerHTML = ESCALAS.map((x, k) => opt(k, tr(x.nombre))).join('');
+  $<Control>('eS').value = e.es;
+  $('eN').innerHTML = NOTAS.map((n, x) => opt(x, $s.LG === 'en' ? n : `${nombreTono(x)} (${n})`)).join('');
+  $<Control>('eN').value = e.no;
+  dibujaBrazo();
   for (const [q, v] of [['eQ', e.q], ['eT', e.tu], ['eL', [1, 2, 4].indexOf(e.l)], ['eA', e.a], ['eB', e.b]] as [string, number][]) ([...$(q).children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', x === v));
   ([...$('eL').children] as HTMLElement[]).forEach((b, x) => b.textContent = tr('{0} compases', 2 ** (x + 1)));
   $('eM').hidden = !e.b;
@@ -63,7 +74,7 @@ export function dibujaModo() {
     length: 21
   }, (_, x) => opt(60 + x * 5, 60 + x * 5 + ' BPM')).join('');
   $<Control>('eX').value = e.mx;
-  $('ley').innerHTML = d.s.map(s => `<b>${s[0]}</b> ${tr(s[1])}`).join(' &nbsp; ');
+  $('ley').innerHTML = escala ? tr('El violão toca la base. Si te cuesta, baja el tempo.') : d.s.map(s => `<b>${s[0]}</b> ${tr(s[1])}`).join(' &nbsp; ');
 }
 
 export function montar_Modos() {
@@ -99,6 +110,8 @@ export function montar_Modos() {
   $('eI').onchange = e => entrenaCon((e.target as HTMLInputElement).value);
   numero('eK', k => ponInstrumento($s.S.ent.id, { k }));
   for (const [q, k, f] of [['eQ', 'q'], ['eT', 'tu'], ['eL', 'l', x => 2 ** x], ['eA', 'a'], ['eB', 'b']] as [string, keyof AjusteEntreno, ((x: number) => number)?][]) ([...$(q).children] as HTMLElement[]).forEach((b, x) => b.onclick = () => ponEntreno({ [k]: f ? f(x) : x }));
+  numero('eS', es => ponEntreno({ es }));
+  numero('eN', no => ponEntreno({ no }));
   numero('eR', r => ponEntreno({ r }));
   numero('eX', mx => ponEntreno({ mx }));
   $('cuenta4').onclick = () => ponAjuste('cu', ($s.S.cu + 1) % 3);

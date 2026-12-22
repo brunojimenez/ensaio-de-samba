@@ -17,6 +17,8 @@ export interface Cancionero {
   bpm: number;
   tono: number;
   menor: boolean;
+  /** El pandeiro toca maxixe: el samba de Sinhô y el tango brasileño vienen de ahí */
+  maxixe?: boolean;
   /** [tipo de parte (ver PN), sección] */
   partes: [number, string][];
   secciones: Record<string, string[]>;
@@ -84,7 +86,7 @@ export const CANCIONES: Record<string, Cancionero> = {
     url: 'https://musicabrasilis.org.br/pt-br/partituras/sinho-amar-a-uma-so-mulher/',
     bpm: 84,
     tono: -2,
-    menor: false,
+    menor: false, maxixe: true,
     partes: [[0, 'intro'], [1, 'estrofa1'], [1, 'estrofa2'], [2, 'refrao'], [2, 'refrao'], [3, 'vuelta']],
     /* los tresillos quedan en semicorcheas: la grilla no tiene tresillos */
     secciones: {
@@ -128,7 +130,7 @@ export const CANCIONES: Record<string, Cancionero> = {
     url: 'https://musicabrasilis.org.br/pt-br/partituras/sinho-cansei/',
     bpm: 84,
     tono: -4,
-    menor: false,
+    menor: false, maxixe: true,
     partes: [[0, 'intro'], [1, 'estrofa1'], [1, 'estrofa2'], [2, 'refrao'], [2, 'refrao'], [1, 'estrofa1'], [1, 'estrofa2']],
     /* los tresillos quedan en semicorcheas: la grilla no tiene tresillos */
     secciones: {
@@ -251,6 +253,149 @@ export const CANCIONES: Record<string, Cancionero> = {
       intro: ['D | r:8', 'A7 | r:3 A4 A4 A4:2 A4'],
       estrofa: [...GOSTO, 'D | D4:3 A4 A4 A4:2 A4'],
       final: [...GOSTO, 'D | D4:3 r:5'],
+    },
+  },
+  quem: {
+    nombre: 'Quem são eles?',
+    autor: 'Sinhô',
+    anio: 1918,
+    fuente: 'Musica Brasilis, CC BY-SA',
+    url: 'https://musicabrasilis.org.br/pt-br/partituras/sinho-quem-sao-eles/',
+    bpm: 88,
+    tono: -1,
+    menor: false, maxixe: true,
+    partes: [[0, 'intro'], [1, 'estrofa1'], [1, 'estrofa2'], [2, 'refrao1'], [2, 'refrao2'], [6, 'final']],
+    /* los tresillos quedan en semicorcheas: la grilla no tiene tresillos */
+    secciones: {
+      intro: [
+        'Db | r:8', 'Db | r Db5 F5 C5 Db5 Ab4 C5 Gb4', 'Ab7 | r C5 Eb5 C5 r Ab4 Bb4 Gb4', 'Db | r Db5 F5 C5 Db5 Ab4 Bb4 Gb4',
+        'Ab7 | r C5 Eb5 C5 r Ab4 Bb4 Gb4', 'Db | F4:4 r:4', 'Ab7 | r:2 Ab4:2 r:2 Ab4:2', 'Db | r Ab4:2 Ab4 Ab4 Ab4:2 Ab4',
+        'Ab7 | r:2 Ab4:2 r:2 Ab4:2', 'Db | Db5:4 r Db5:2 Db5',
+      ],
+      estrofa1: [
+        'Db | r Db5:2 Db5 Db5:2 C5:2', 'Ab7 | Bb4:2 Eb5 Bb4 Eb5:2 C5:2', 'Ab7 | Eb5:2 C5:2 Eb5 C5 Ab4:2', 'Db | r:2 F4:2 Ab4:4',
+        'Db | Db4 Db5 Db4 Db5 F4 F5 F4 F5', 'Ab7 | Bb4 Bb5 Bb4 Bb5 r F4 Ab4 F4', 'Ab7 | Ab4 Gb4:2 F4 Eb4:2 F4:2', 'Db | Eb4 F4 Db4:6',
+        'Db | Db4 Db5 Db4 Db5 F4 F5 F4 F5', 'Ab7 | Bb4 Bb5 Bb4 Bb5 r F4 Ab4 F4', 'Ab7 | Ab4 Gb4:2 F4 Eb4:2 F4:2', 'Db | Eb4 F4 Db4:2 r Db5:2 Db5',
+      ],
+      estrofa2: [
+        'Db | r Db5:2 Db5 Db5:2 C5:2', 'Ab7 | Bb4:2 Eb5 Bb4 Eb5:2 C5:2', 'Ab7 | Eb5:2 C5:2 Eb5 C5 Ab4:2', 'Db | r:2 F4:2 Ab4:4',
+        'Db | Db4 Db5 Db4 Db5 F4 F5 F4 F5', 'Ab7 | Bb4 Bb5 Bb4 Bb5 r F4 Ab4 F4', 'Ab7 | Ab4 Gb4:2 F4 Eb4:2 F4:2', 'Db | Eb4 F4 Db4:6',
+        'Db | Db4 Db5 Db4 Db5 F4 F5 F4 F5', 'Ab7 | Bb4 Bb5 Bb4 Bb5 r F4 Ab4 F4', 'Ab7 | Ab4 Gb4:2 F4 Eb4:2 F4:2', 'Db | Eb4 F4 Db4:6',
+        'Ab7 | r:2 Ab4:2 r:2 Ab4:2', 'Db | r Ab4:2 Ab4 Ab4 Ab4:2 Ab4', 'Ab7 | r:2 Ab4:2 r:2 Ab4:2', 'Db | Ab4:4 r Db5:2 Db5',
+      ],
+      refrao1: [
+        'Db | Db5 Db5:2 F5 Bb5:3 F5', 'Ab7 | Ab5:3 Eb5:4 F5', 'Ab7 | Ab5:2 Ab5 F5 Ab5:2 Ab5 F5', 'Db | Eb5 Eb5:2 Db5:2 Db5:2 Db5',
+        'Db | Db5 Db5:2 F5 Bb5:3 F5', 'Ab7 | Ab5:3 Eb5:4 F5', 'Ab7 | Ab5:2 Ab5 F5 Ab5:2 Ab5 F5', 'Db | Eb5 Eb5 Db5:4 Ab5:2',
+      ],
+      refrao2: [
+        'Ab7 | Ab5 Ab5:2 Ab5 Gb5 Gb5:2 Gb5', 'Db | F5:3 F5:3 Ab5:2', 'Ab7 | r Ab5:2 Ab5 Gb5 Gb5:2 Gb5', 'Db | F5:3 Db6:2 Db6:2 Db6',
+        'Ab7 | r C6:2 C6 C6 Bb5:2 Bb5', 'Db | Bb5 F5 Ab5:6', 'Ab7 | r Ab5:2 Ab5 Gb5 Gb5:2 Gb5', 'Db | F5 F5 Ab5:6',
+        'Ab7 | r Ab5:2 Ab5 Gb5 Gb5:2 Gb5', 'Db | F5 Db5 F5 C5 Db5 Ab4 C5 Gb4',
+      ],
+      final: [
+        'Ab7 | r C5 Eb5 C5 r Ab4 Bb4 Gb4', 'Db | r Db5 F5 C5 Db5 Ab4 Bb4 Gb4', 'Ab7 | r C5 Eb5 C5 r Ab4 Bb4 Gb4', 'Db | F4:4 r:4',
+        'Ab7 | r:2 Ab4:2 r:2 Ab4:2', 'Db | Db5:4 r:4',
+      ],
+    },
+  },
+  louro: {
+    nombre: 'Fala, meu louro',
+    autor: 'Sinhô',
+    anio: 1920,
+    fuente: 'Musica Brasilis, CC BY-SA',
+    url: 'https://musicabrasilis.org.br/pt-br/partituras/sinho-fala-meu-louro/',
+    bpm: 84,
+    tono: -6,
+    menor: false, maxixe: true,
+    partes: [[0, 'intro'], [1, 'estrofa1'], [2, 'refrao1'], [2, 'refrao2'], [1, 'estrofa2'], [6, 'final']],
+    /* los tresillos quedan en semicorcheas: la grilla no tiene tresillos */
+    secciones: {
+      intro: [
+        'Ab | r:8', 'Ab | r:5 C6 Bb5 Ab5', 'Bbm | Bb5:3 F5:2 Bb5 Ab5 G5', 'Ab | Ab5:3 Eb5:2 Ab5 G5 F5',
+        'Eb7 | G5:4 r:4', 'Ab | r:5 C6 Bb5 Ab5', 'Bbm | Bb5:3 F5:2 Bb5 Ab5 G5', 'Ab | Ab5:3 Eb5:2 Ab5 G5 F5',
+        'Eb7 | Eb5 Eb5:2 F5 G5 Ab5:2 Bb5', 'Ab | Ab5:5 Eb5:2 Eb5',
+      ],
+      estrofa1: [
+        'Ab | Ab5 G5:2 F5 Eb5 D5:2 Db5', 'Eb7 | r:3 Db5 Ab5:3 Ab5', 'Eb7 | G5:3 G5 F5:3 F5', 'Ab | C5:5 Eb5:2 E5',
+        'Ab | Ab5 G5:2 F5 Eb5 D5:2 Db5', 'Eb7 | r:3 Db5 Ab5:3 Ab5', 'Eb7 | G5:3 G5 F5:3 F5', 'Ab | C5:5 Eb5:2 E5',
+        'F7 | F5:3 F5 C5:3 C5', 'Bbm | Db5:3 Db5 Ab5:3 Ab5', 'Eb7 | G5:3 G5 F5:3 F5', 'Ab | C5:5 Eb5:2 E5',
+        'F7 | F5:3 F5 C5:3 C5', 'Bbm | Db5:3 Db5 Ab5:3 Ab5', 'Eb7 | G5:3 G5 F5:3 F5', 'Ab | C5:8',
+      ],
+      refrao1: [
+        'Ab | r C5:2 C5 C5 C5 Eb5:2', 'Eb7 | r:4 Db5:4', 'Eb7 | r Bb4:2 Bb4 Bb4 C5 Ab4:2', 'Ab | r:8',
+        'Ab | C5 C5:2 C5 C5 C5 Eb5:2', 'Eb7 | r:4 Db5:4', 'Eb7 | r Bb4:2 Bb4 Bb4 C5 Ab4:2', 'Ab | r:8',
+      ],
+      refrao2: [
+        'Ab | r C5:2 C5 C5:2 Bb4:2', 'Bbm | Db5 Db5:2 C5 Bb4 Ab4 G4:2', 'Eb7 | r G4:2 Bb4 F4:3 G4', 'Ab | Eb4:4 C4:4',
+        'Ab | Ab4 C5:2 C5 C5:2 Bb4:2', 'Bbm | Db5 Db5:2 C5 Bb4 Ab4 G4:2', 'Eb7 | r G4:2 Bb4 F4:3 G4', 'Ab | Ab4:4 r:4',
+      ],
+      estrofa2: [
+        'C7 | r:2 C5:2 C5:2 C5:2', 'C7 | Bb4:3 Ab4 G4:4', 'C7 | r E4:2 F4 G4:2 Ab4:2', 'Fm | G4 Ab4 F4:6',
+        'C7 | r:2 C5:2 C5:2 C5:2', 'C7 | Bb4:3 Ab4 G4:4', 'C7 | r E4:2 F4 G4:2 Ab4:2', 'Fm | G4 Ab4 F4:4 Ab4:2',
+        'Eb7 | G4:3 G4 F4 F4 Eb4:2', 'Ab | r:4 C5:2 Ab4:2', 'Eb7 | Bb4:3 F4 G4 G4 Eb4:2', 'Ab | r:4 Eb4:2 Ab4:2',
+        'Eb7 | G4:3 G4 F4 F4 Eb4:2', 'Ab | r:4 C5:2 Ab4:2', 'Eb7 | Bb4:3 F4 G4 Eb4 Ab4:2', 'Ab | r:5 C6 Bb5 Ab5',
+      ],
+      final: [
+        'Bbm | Bb5:3 F5:2 Bb5 Ab5 G5', 'Ab | Ab5:3 Eb5:2 Ab5 G5 F5', 'Eb7 | G5:4 r:4', 'Ab | r:5 C6 Bb5 Ab5',
+        'Bbm | Bb5:3 F5:2 Bb5 Ab5 G5', 'Ab | Ab5:3 Eb5:2 Ab5 G5 F5', 'Eb7 | Eb5 Eb5:2 F5 G5 Ab5:2 Bb5', 'Ab | Ab5:8',
+      ],
+    },
+  },
+  jaca: {
+    nombre: 'Corta-jaca (Gaúcho)',
+    autor: 'Chiquinha Gonzaga',
+    anio: 1895,
+    fuente: 'Musica Brasilis, CC BY-SA',
+    url: 'https://musicabrasilis.org.br/pt-br/partituras/chiquinha-gonzaga-gaucho/',
+    bpm: 88,
+    tono: 0,
+    menor: true, maxixe: true,
+    partes: [[0, 'batuque'], [1, 'canto1'], [3, 'batuque'], [1, 'canto2'], [3, 'puente'], [2, 'coro'], [1, 'canto2'], [6, 'puente']],
+    secciones: {
+      batuque: [
+        'Dm | r D5 D5 D5 r:2 D5:2', 'A7 | r C#5 C#5 C#5 r:2 C#5:2', 'Dm | r A4 A4 A4 r:2 A4:2', 'A7 | r G4 G4 G4 r:2 G4:2',
+      ],
+      canto1: [
+        'Dm | r D4:2 E4 F4 G4 A4 Bb4', 'A7 | A4 G#4 A4 C#5 E5:2 F5:2', 'Dm | E5 D5:2 A4 C5 Bb4:2 E4', 'A7 | A4:3 E4 A4:4',
+      ],
+      canto2: [
+        'D7 | r D4:2 Eb4 D4 C#4 D4 A4', 'Gm | G4 F#4 G4 Bb4 D5:2 D5:2', 'A7 | r A4:2 Bb4 A4 G#4 A4 C#5', 'Dm | E5 D5 A4 F4 D4:2 D4:2',
+        'D7 | r D4:2 Eb4 D4 C#4 D4 A4', 'Gm | G4 F#4 G4 Bb4 D5:2 D5:2', 'A7 | r A4:2 Bb4 A4 G#4 A4 E5', 'Dm | D5 D5 D5 D5 r:2 D5:2',
+      ],
+      puente: [
+        'A7 | r C#5 C#5 C#5 r:2 C#5:2', 'Dm | r A4 A4 A4 r:2 A4:2', 'A7 | r G4 G4 G4 r:2 G4:2', 'Dm | D5:4 D6:4',
+      ],
+      coro: [
+        'C7 | C5:4 D6:4', 'C7 | r C6:2 B5 Bb5:2 D5:2', 'F | C5:4 C6:4', 'F | r A5:2 F5 C5:2 A4:2',
+        'C7 | Bb4:4 G5:4', 'C7 | C5:4 G5:4', 'F | F5:2 G5:2 A5:2 Bb5:2', 'F | B5 C6:2 F6 D6 C6 A5 F5',
+        'C7 | C5:4 D6:4', 'C7 | r C6:2 B5 Bb5:2 D5:2', 'F | C5:4 C6:4', 'F | r A5:2 F5 C5:2 A4:2',
+        'Dm | F4:4 F5:4', 'Dm | r E5:2 D5 C#5:2 D5:2', 'A7 | A5:6 E5:2', 'A7 | A5:4 r:4',
+        'C7 | C5:4 D6:4', 'C7 | r C6:2 B5 Bb5:2 D5:2', 'F | C5:4 C6:4', 'F | r A5:2 F5 C5:2 A4:2',
+        'C7 | Bb4:4 G5:4', 'C7 | C5:4 G5:4', 'F | F5:2 G5:2 A5:2 Bb5:2', 'F | B5 C6:2 F6 D6 C6 A5 F5',
+        'C7 | C5:4 D6:4', 'C7 | r C6:2 B5 Bb5:2 D5:2', 'F | C5:4 C6:4', 'F | r A5:2 F5 C5:2 A4:2',
+        'Gm | Bb4:4 G5:4', 'C7 | C5:4 C6:4', 'F | F5:8', 'F | F5:2 r:6',
+      ],
+    },
+  },
+  chula: {
+    ...ENSAIO,
+    nombre: 'Chula da Cachaça',
+    bpm: 88,
+    tono: 0,
+    menor: true,
+    partes: [[0, 'intro'], [1, 'estrofa'], [1, 'estrofa'], [1, 'estrofa'], [1, 'final']],
+    secciones: {
+      intro: [
+        'Dm | r:8', 'A7 | r:5 D4 D4 F4',
+      ],
+      estrofa: [
+        'Dm | A4 A4 D4 F4 G4 G4 F4 E4', 'Dm | A4:4 r A4 A4 G4', 'D7 | F#4 F#4 F#4 A4 C5 C5 Bb4 A4', 'Gm | Bb4:4 r G4 G4 A4',
+        'C7 | C5 Bb4 Bb4 G4 G4 E4 F4 G4', 'Dm | Bb4:2 A4:2 r D4 E4 F4', 'A7 | A4 F4 G4 F4 E4 E4 D4 C#4', 'Dm | D4:2 D4:2 r D4 D4 F4',
+      ],
+      final: [
+        'Dm | A4 A4 D4 F4 G4 G4 F4 E4', 'Dm | A4:4 r A4 A4 G4', 'D7 | F#4 F#4 F#4 A4 C5 C5 Bb4 A4', 'Gm | Bb4:4 r G4 G4 A4',
+        'C7 | C5 Bb4 Bb4 G4 G4 E4 F4 G4', 'Dm | Bb4:2 A4:2 r D4 E4 F4', 'A7 | A4 F4 G4 F4 E4 E4 D4 C#4', 'Dm | D4:2 D4:2 r:4',
+      ],
     },
   },
 };

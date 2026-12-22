@@ -10,7 +10,7 @@ import { ajusta, store } from './guardado';
 import { entra } from './motor/banda';
 import { $m } from './motor/memoria';
 import { MELODIA } from './motor/tema';
-import { pat } from './motor/patrones';
+import { conEscala, pat } from './motor/patrones';
 import { clone } from './util';
 
 let aviso = (): void => {};
@@ -110,6 +110,7 @@ export function suenanDelRitmo(): void {
 
 /** Un cuadro de la fila: pasa al golpe que sigue, y el toque queda como «Mi toque» */
 export const giraPaso = (id: string, x: number): void => cambia(() => {
+  if (conEscala() && id === 'cavaquinho') return; // la escala no se edita, y el toque de la banda queda intacto
   const i = $s.S.i[id],
     o = '.' + D[id].s.map(s => s[0]).join(''),
     a = [...pat(id)];
