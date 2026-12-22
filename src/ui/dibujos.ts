@@ -10,7 +10,7 @@ export const lateral = (x: number, y: number, w: number, h: number, c: string) =
 export const ART: Record<string, string> = {
   surdo: barrel(18, 22, 84, 56, '#0a56c2'),
   tantan: lateral(22, 24, 80, 52, '#8a4a1e'),
-  repique: lateral(30, 32, 64, 36, '#c91f16'),
+  repique: lateral(42, 28, 34, 46, '#c91f16'),
   repinique: barrel(30, 22, 60, 52, '#8fa3b0'),
   caixa: barrel(22, 36, 76, 26, '#b9bec4', '<path d="M50 32L98 4M66 34L112 12" stroke="#8a4a1e" stroke-width="5" stroke-linecap="round"/>'),
   cuica: barrel(30, 24, 60, 52, '#118a7e', '<path d="M60 24V2" stroke="#8a4a1e" stroke-width="5" stroke-linecap="round"/>'),
