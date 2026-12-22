@@ -1,4 +1,5 @@
 import type { Ajustes } from '../ajustes';
+import { comboActual } from '../acciones';
 import { $s } from '../estado';
 import { graves } from '../audio/mezcla';
 import { mix } from '../audio/sonido';
@@ -183,7 +184,9 @@ export function draw() {
   [...$('vir').querySelectorAll('button')].forEach((b, x) => b.setAttribute('aria-pressed', (['cancion', 'temas'].includes(modoDe($s.S).id) && $s.S.vir === 4 ? 2 : $s.S.vir || 0) === x));
   $<Control>('bpm').value = $s.S.bpm;
   $<Control>('bpmO').textContent = $s.S.bpm;
-  $('def').hidden = !PRE.some(x => x[0] === $s.S.name);
+  $('combos').hidden = !PRE.some(x => x[0] === $s.S.name);
+  const combo = comboActual();
+  ([...$('combos').children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', combo === x));
   ([...$('cuenta4').children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', $s.S.cu === x));
   $('playT').textContent = tr($s.playing ? 'Parar' : 'Tocar');
   mix();
