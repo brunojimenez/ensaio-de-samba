@@ -99,3 +99,21 @@ export function seccion(id: string, s: string): Compas[] {
 /** Partes en el formato de Canción: [tipo, compases] */
 export const partesDe = (id: string): [number, number][] =>
   CANCIONES[id].partes.map(([t, s]) => [t, CANCIONES[id].secciones[s].length]);
+
+export type Orden = 'nombre' | 'autor' | 'anio';
+
+const llano = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/** Canciones que tienen todas las palabras buscadas (nombre, autor o año; sin importar tildes), en orden */
+export function buscaCanciones(texto: string, orden: Orden): string[] {
+  const palabras = llano(texto).split(/\s+/).filter(Boolean);
+  return Object.keys(CANCIONES)
+    .filter(id => {
+      const c = CANCIONES[id], t = llano(`${c.nombre} ${c.autor} ${c.anio}`);
+      return palabras.every(p => t.includes(p));
+    })
+    .sort((x, y) => {
+      const a = CANCIONES[x], b = CANCIONES[y];
+      return (orden === 'anio' ? a.anio - b.anio : a[orden].localeCompare(b[orden], 'pt')) || a.nombre.localeCompare(b.nombre, 'pt');
+    });
+}

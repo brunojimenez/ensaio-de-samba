@@ -1,0 +1,67 @@
+/* Acciones: cada cambio deja el estado como corresponde y avisa a la pantalla una sola vez. */
+import { beforeEach, expect, test } from 'vitest';
+import { X } from './motor';
+import * as A from '../src/acciones';
+import { $s } from '../src/estado';
+import { $m } from '../src/motor/memoria';
+
+let avisos = 0;
+A.alCambiar(() => { avisos++; });
+beforeEach(() => {
+  X.set(X.ajusta(X.preset(X.PRE[0])));
+  $s.solo = null; $s.bpm0 = null; $s.mine = []; avisos = 0;
+});
+
+test('el tempo queda entre 50 y 160', () => {
+  A.ponBpm(20); expect($s.S.bpm).toBe(50);
+  A.ponBpm(999); expect($s.S.bpm).toBe(160);
+  A.ponBpm(91.4); expect($s.S.bpm).toBe(91);
+  expect(avisos).toBe(3);
+});
+
+test('Simple y Levada louca fijan sus opciones; Avanzado las deja', () => {
+  A.ponNivel(0); expect($s.S).toMatchObject({ niv: 0, vir: 0, es: 0, si: 0, dif: 0, mt: 0, ac: 0 });
+  A.ponNivel(1); expect($s.S).toMatchObject({ niv: 1, vir: 4, es: 2, si: 1, dif: 3 });
+  A.ponNivel(2); expect($s.S).toMatchObject({ niv: 2, vir: 4, es: 2, si: 1, dif: 3 });
+  $m.fuera = new Set(['caixa']); A.ponEntradas(0); expect($m.fuera.size).toBe(0);
+});
+
+test('Entrenar: elegir otro instrumento cambia la práctica', () => {
+  A.ponModo(2); expect($s.S.sel).toBe($s.S.ent.id);
+  for (const id of X.ENSAYA) {
+    A.entrenaCon(id);
+    expect($s.S.ent.id).toBe(id); expect($s.S.sel).toBe(id);
+    expect(X.pat(id)).toMatch(/[^.]/);
+  }
+});
+
+test('un cuadro recorre los golpes, vuelve al silencio y deja Mi toque', () => {
+  const n = X.D.surdo.s.length + 1, antes = X.pat('surdo');
+  for (let k = 0; k < n; k++) A.giraPaso('surdo', 3);
+  expect($s.S.i.surdo.k).toBe(-1);
+  expect(X.pat('surdo')).toBe(antes);
+});
+
+test('Todos, Ninguno y Del ritmo', () => {
+  const on = () => X.I.filter(d => $s.S.i[d.id].on).map(d => d.id), ritmo = on();
+  A.suenanTodos(); expect(on().length).toBe(X.I.length);
+  A.suenaNinguno(); expect(on()).toEqual([]);
+  A.suenanDelRitmo(); expect(on()).toEqual(ritmo);
+});
+
+test('Canción: agregar entra antes del Final, mover y quitar', () => {
+  A.ponPartes([[1, 8], [2, 8], [6, 4]]);
+  A.agregaParte(3); expect($s.S.can.p.map(p => p[0])).toEqual([1, 2, 3, 6]);
+  A.mueveParte(0, 1); expect($s.S.can.p.map(p => p[0])).toEqual([2, 1, 3, 6]);
+  A.mueveParte(1, 0); expect($s.S.can.p.map(p => p[0])).toEqual([2, 3, 6]);
+  A.largoParte(0, 16); expect($s.S.can.p[0]).toEqual([2, 16]);
+  A.ponPartes(X.MODELO[0][1]); A.largoParte(0, 32); expect(X.MODELO[0][1][0][1]).not.toBe(32);
+});
+
+test('presets: guardar, elegir y borrar; el modo no cambia con el preset', () => {
+  A.ponBpm(77); A.guardaPreset('mío'); expect($s.mine.length).toBe(1);
+  A.ponModo(1); A.eligePreset(1); expect($s.S).toMatchObject({ name: X.PRE[1][0], modo: 1 });
+  A.eligePreset(X.PRE.length); expect($s.S).toMatchObject({ name: 'mío', bpm: 77, modo: 1 });
+  A.borraPreset(); expect($s.mine).toEqual([]);
+  expect(A.esDeFabrica('Pagode')).toBe(true);
+});

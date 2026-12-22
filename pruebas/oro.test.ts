@@ -8,7 +8,7 @@ import oro from './oro-huellas.json';
 
 test('las huellas del motor son iguales a las de antes de migrar', () => {
   const H = huellas(X);
-  const mias = Object.fromEntries(Object.entries(H).map(([k, v]) => [k, createHash('sha256').update((v as string[]).join('\n')).digest('hex').slice(0, 24)]));
+  const mias = Object.fromEntries(Object.entries(H).map(([k, v]) => [k, createHash('sha256').update(v.join('\n')).digest('hex').slice(0, 24)]));
   expect(Object.keys(mias).length).toBe(40);
   expect(mias).toEqual(oro);
 });

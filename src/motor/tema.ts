@@ -11,15 +11,14 @@ export const MELODIA = 'cavaquinho';
 
 /** La canción con partitura que suena, o null si se toca libre */
 export function tema(): Cancionero | null {
-  const id = modoDe($s.S).cancion($s.S)?.tema;
-  return id ? CANCIONES[id] : null;
+  return modoDe($s.S).id === 'temas' ? CANCIONES[$s.S.tema] : null;
 }
 
 /** Los dos compases de la vuelta c; null si no hay partitura o la canción ya cerró */
 function compases(c: number): Compas[] | null {
   const t = tema(), w = t && donde(c);
   if (!t || !w || w.fin) return null;
-  return seccion($s.S.can.tema!, t.partes[w.k][1]).slice(w.j * 2, w.j * 2 + 2);
+  return seccion($s.S.tema, t.partes[w.k][1]).slice(w.j * 2, w.j * 2 + 2);
 }
 
 /** Acordes de la vuelta: uno si los dos compases comparten acorde */

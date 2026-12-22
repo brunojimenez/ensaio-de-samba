@@ -16,7 +16,7 @@ test('modoDe elige el mismo modo que las condiciones viejas de S.modo y S.niv', 
     expect(m.plano).toBe(!modo && !niv);
     expect(m.banda).toBe(!modo);
   }
-  expect(Object.keys(MODOS)).toEqual(['simple', 'levada', 'avanzado', 'cancion', 'entrenar']);
+  expect(Object.keys(MODOS)).toEqual(['simple', 'levada', 'avanzado', 'cancion', 'entrenar', 'temas']);
 });
 
 const ensayo = (n: number, cfg: object) => {

@@ -99,6 +99,7 @@ export const preset = ([name, bpm, sw, on]: Ritmo, old?: any): Ajustes => ({
     p: MODELO[0][1].map(x => [...x]),
     rep: false
   },
+  tema: old?.tema ?? 'jura',
   ent: old?.ent ?? {
     ...ENT
   },

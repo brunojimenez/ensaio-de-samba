@@ -1,7 +1,7 @@
 import type { Ajustes } from './ajustes';
 import { $s } from './estado';
 import { COMP, SEC } from './datos/armonia';
-import { CANCIONES, partesDe } from './datos/canciones';
+import { CANCIONES } from './datos/canciones';
 import { CUA, I } from './datos/instrumentos';
 import { ENSAYA, ENT, MODELO, PN, PRE, preset } from './datos/ritmos';
 
@@ -96,17 +96,17 @@ export const ajusta = (s: any): Ajustes => {
   delete s.real; /* el sonido sintetizado ya no existe */
   if (![1, 2, 4].includes(s.tl)) s.tl = 1;
   if (!Array.isArray(s.t4) || s.t4.length !== 4) s.t4 = ['repique', 'tantan', '', 'pandeiro'];
-  s.modo = [0, 1, 2].includes(s.modo) ? s.modo : 0;
+  s.modo = [0, 1, 2, 3].includes(s.modo) ? s.modo : 0;
+  s.tema = Object.hasOwn(CANCIONES, s.tema) ? s.tema : 'jura';
+  if (s.modo !== 3 || !(s.libre?.bpm >= 50 && s.libre.bpm <= 160 && s.libre.tono >= -6 && s.libre.tono <= 5)) delete s.libre;
   s.niv = [0, 1, 2].includes(s.niv) ? s.niv : 2;
   s.cu = s.cu === true ? 1 : [0, 1, 2].includes(s.cu) ? s.cu : 0;
   s.mt = [0, 1, 2, 3].includes(s.mt) ? s.mt : 0;
   {
     const p = (Array.isArray(s.can?.p) ? s.can.p : []).filter((x: any) => Array.isArray(x) && PN[x[0]] && COMP.includes(x[1])).slice(0, 40);
-    const tema = Object.hasOwn(CANCIONES, s.can?.tema) ? s.can.tema : undefined;
     s.can = {
-      p: tema ? partesDe(tema) : p.length ? p.map((x: any) => [...x]) : MODELO[0][1].map(x => [...x]),
-      rep: !!s.can?.rep,
-      ...(tema && { tema })
+      p: p.length ? p.map((x: any) => [...x]) : MODELO[0][1].map(x => [...x]),
+      rep: !!s.can?.rep
     };
   }
   {
