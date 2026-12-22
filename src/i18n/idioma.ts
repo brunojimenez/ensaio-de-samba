@@ -1,5 +1,5 @@
 import { $s } from '../estado';
-import { botonRec, graT } from '../audio/grabar';
+import { botonRec, graT } from '../ui/grabar';
 import { I } from '../datos/instrumentos';
 import { DICH } from './textos';
 import { tr } from './traducir';

@@ -7,7 +7,8 @@ import { montar_Cancion } from './motor/cancion';
 import { montar_Entrenar } from './audio/programador';
 import { montar_Interfaz } from './ui/panel';
 import { montar_Modos } from './ui/modos';
-import { montar_Grabar } from './audio/grabar';
+import { montar_Grabar } from './ui/grabar';
+import { montar_Tocar } from './ui/tocar';
 import { montar_Cambio } from './ui/controles';
 
 export function arrancar(): void {
@@ -17,6 +18,7 @@ export function arrancar(): void {
   montar_Armonia();
   montar_Cancion();
   montar_Entrenar();
+  montar_Tocar();
   montar_Interfaz();
   montar_Modos();
   montar_Grabar();
