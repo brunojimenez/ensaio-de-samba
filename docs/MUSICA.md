@@ -43,7 +43,7 @@ Un mismo instrumento puede tener más de un papel.
 
 | Papel | Qué hace | Quiénes |
 |---|---|---|
-| **Marca** | Da el pulso grave. | Surdo, tantan |
+| **Marca** | Da el pulso grave. | Surdo, tantan; en la Batucada, los tres surdos |
 | **Llena** | Mantiene el movimiento continuo. | Pandeiros, ganzá, repiques, caixa, reco-reco, tamborim |
 | **Llama** | Avisa que la banda vuelve o que va a cerrar. | Repiques primero; ver «Llamada» |
 | **Acompaña** | Lleva los acordes y las frases. | Cavaquinho, banjo, violão, contrabajo |
@@ -163,6 +163,8 @@ Las dos partidas de «Con llamada»:
 
 Sin repique, y al entrenar, se usa siempre la segunda. Sin tantan, responde el surdo. La frase es de *oído*; el reparto en los cuadros es *propio*.
 
+**En la Batucada** la partida es otra: llama el repique de escola solo. Ver «La Batucada».
+
 **Diferencia con la vuelta de un silencio:** la partida refuerza el 1. El silencio no.
 
 ### Cierre
@@ -218,6 +220,16 @@ El surdo y el contrabajo simplifican los golpes seguidos. La cuíca calla en la 
 
 El surdo y el tantan cambian menos de volumen que el resto. En la estrofa el pandeiro lleva semicorcheas corridas, y en el refrão, el partido alto. Ese cambio de pandeiro tiene *fuente*. Lo demás es *propio*.
 
+**Qué partes trae cada ritmo en Música.** El número son compases.
+
+| Ritmos | Partes | La idea |
+|---|---|---|
+| Pagode, Roda de samba, Samba lento | Intro 8, Estrofa 16, Refrão 16, Instrumental 8, Estrofa 16, Refrão 16, Final 4 | Forma de canción: partes largas y un instrumental al medio. |
+| Partido alto, Samba de roda baiano | Intro 4, Refrão 8, Estrofa 8, Refrão 8, Estrofa 8, Silencio 2, Refrão 8, Final 4 | El refrão parte y vuelve seguido, con estrofas cortas para improvisar versos. |
+| Samba-enredo, Batucada | Batucada 8, Estrofa 16, Refrão 16, Estrofa 16, Silencio 2, Refrão 16, Final 4 | Abre la percusión sola, y un silencio prepara el último refrão. |
+
+Las tres formas son *propias*. Que cada ritmo traiga la suya lo acordamos con el autor de la app. Si el usuario cambia las partes, el ritmo ya no las toca.
+
 ### Brillo
 
 **Qué hace la app:**
@@ -240,7 +252,46 @@ El surdo y el tantan cambian menos de volumen que el resto. En la estrofa el pan
 | Roda de samba | 96 | 40 % | Con mano | Pum pa doble con swing | Roda de samba |
 | Samba de roda baiano | 100 | 45 % | Samba de roda | Timbal del samba de roda | Samba de roda de Paulinho |
 | Samba-enredo | 120 | 95 % | Primera y segunda | no trae | no trae |
+| Batucada | 120 | 95 % | Tres surdos separados | no trae | no trae |
 | Samba lento | 70 | 35 % | Marcación | Pum pa | Samba corrido |
+
+### La Batucada
+
+**Qué es:** la bateria de una escola de samba, sin cuerdas. Lo que la distingue es la conversación: entre los surdos, y entre el repique de escola y todos los demás.
+
+**Los tres surdos son un solo instrumento repartido:**
+
+| Surdo | Altura | Qué hace |
+|---|---|---|
+| Primera | El más grave | Marca el segundo tiempo de cada compás. |
+| Segunda | Al medio | Responde en el primer tiempo. |
+| Terceira | El más agudo | Hace las síncopas entre los otros dos. Su primera nota cae junto con la primera. |
+
+Por eso ninguno descansa: si falta uno, se corta la conversación. Los papeles y el orden de alturas tienen *fuente*. Que no descansen es *propio*.
+
+**Los grupos:** suenan 5 caixas y 5 tamborins. Cada músico toca apenas atrasado y con su propia afinación. Ese desorden pequeño es lo que hace que suene a grupo y no a un golpe más fuerte. *Propio.*
+
+**La partida:** el repique de escola llama solo una vuelta entera y sigue solo un tiempo más. La bateria cae en el 2, no en el 1. Se alternan dos llamadas con el mismo ritmo, una limpia y otra con adornos. *Fuente.*
+
+**El diálogo,** al final de cada parte Batucada:
+
+1. El apito avisa.
+2. El repique de escola pregunta solo, una vuelta entera.
+3. Todos responden juntos. En esa misma vuelta el repique vuelve a llamar.
+4. Entra la bateria completa.
+
+Tocando libre, el diálogo vuelve cada 32 compases. En Simple no hay.
+
+**Origen del diálogo:** la pregunta y respuesta entre un solista y el grupo tiene *fuente*, y la pregunta es una virada medida de un músico. Las respuestas, el aviso del apito y cuándo ocurre son *propios*.
+
+**Lo que se decidió de oído:**
+
+- El tempo es 120.
+- La pregunta dura una vuelta entera. Con un solo compás se sentía corta: «se queda corto el repique y ya entran todos».
+- Se sacó una llamada de partida en seisillos, porque no convenció.
+- Se quedaron los silencios con golpes de todos juntos: es lo que mejor funciona.
+
+**En Levada louca** sigue el orden de un desfile: Batucada 16, Refrão 16, Batucada 16, Silencio 2, Refrão 8. No hay estrofa, porque ahí descansarían las caixas y los tamborins. *Propio.*
 
 ### Combinaciones
 
@@ -251,7 +302,7 @@ El surdo y el tantan cambian menos de volumen que el resto. En la estrofa el pan
 | **Regional** | Pandeiro, cavaquinho, violão | Siempre llama el pandeiro. El PUM lo da el bajo del violão. En la batucada queda el pandeiro solo. |
 | **Percusión** | Los del ritmo, sin cuerdas ni contrabajo | No hay acordes. |
 
-- Cualquier combinación se puede usar con cualquier ritmo, aunque no sea la habitual. «Banda completa» devuelve los instrumentos propios del ritmo.
+- Cualquier combinación se puede usar con cualquier ritmo, aunque no sea la habitual. La excepción es la Batucada: no trae cuerdas, así que no las usa. «Banda completa» devuelve los instrumentos propios del ritmo.
 - La combinación se mantiene al cambiar de ritmo.
 - Si el ritmo no trae el pandeiro o el tantan, entran con un toque de roda: «Roda de samba» y «Pum pa doble».
 
@@ -268,6 +319,10 @@ El surdo y el tantan cambian menos de volumen que el resto. En la estrofa el pan
 | **Canciones** | La partitura | El usuario elige | Si una parte es Silencio | Según la parte, pero la melodía y el violão no descansan |
 | **Entrenar** | Turnos: Escucha, Te toca, Juntos | Solo las que se practican | No | No |
 
+**Simple en Música y Canciones:** viradas normales (cada 8 compases) y sin cambio de tono. En Música usa los acordes que van cambiando. En Canciones, la canción suena una vez. El tono es siempre el del usuario.
+
+**Quién acompaña una canción:** la banda del ritmo elegido. Si era la Batucada, acompaña la de Roda de samba, porque una melodía necesita cuerdas. *Propio.*
+
 Levada louca y Música son *propias*: resumen cómo se mueve una canción, no copian una en particular.
 
 ## 6. Dudas abiertas
@@ -275,7 +330,8 @@ Levada louca y Música son *propias*: resumen cómo se mueve una canción, no co
 1. **El 1 después de un silencio.** ¿Le falta peso? La partida lo refuerza y el silencio no.
 2. **Batucada con pocos instrumentos.** En Regional queda el pandeiro solo durante 8 compases. ¿Es un solo, o suena a error?
 3. **«Con llamada» nombra dos cosas:** una partida y un tipo de silencio.
-4. **El pandeiro que llama solo.** TOQUES.md todavía dice que se quitó y que sin repique llama el tamborim. La app ya no hace eso. Hay que corregirlo.
+4. **El tamaño de la bateria.** 5 caixas y 5 tamborins es una elección nuestra: no encontramos una fuente con cifras.
+5. **El pandeiro que llama solo.** TOQUES.md todavía dice que se quitó y que sin repique llama el tamborim. La app ya no hace eso. Hay que corregirlo.
 
 ## 7. Dónde vive cada regla
 
@@ -288,6 +344,9 @@ Para quien cambia el código:
 | Cuándo cae el PUM, el remate y la partida | `src/audio/programador.ts` |
 | Quién marca y quién llena, rondas | `src/motor/banda.ts` |
 | Partes de una canción | `src/motor/cancion.ts` |
+| Partes que trae cada ritmo | `src/datos/ritmos.ts`, `MODELO` |
+| Diálogo de la Batucada | `src/motor/vuelta.ts`, `dialogo` y `conversa` |
+| Partida de la Batucada | `src/audio/programador.ts`, `ENTRADAS` |
 | Modos | `src/motor/modos/` |
 | Ritmos y combinaciones | `src/datos/ritmos.ts` |
 | Toques, llamadas y cortes | `src/datos/instrumentos.ts` |
