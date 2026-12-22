@@ -25,7 +25,7 @@ export const store = (k: string, v: unknown): boolean => {
 
 /* Los toques cambiaron: los presets de fábrica guardados se vuelven a armar y los propios quedan dentro de rango */
 /* La versión 3 emparejó los volúmenes: solo cambia el que seguía en el valor antiguo */
-export const VER = 9;
+export const VER = 10;
 
 export const VIEJO: Record<string, number> = {
   surdo: 90,
@@ -85,6 +85,8 @@ export const migra = (s: any): any => {
     k: CUA
   });
   if (v < 8 && f?.[0] === 'Pagode') s.i.pandeiro.z = s.i.pandeiro2.z = 1;
+  /* La versión 10 saca el banjo del Pagode: doblaba al cavaquinho. Si el usuario le cambió el toque, se queda */
+  if (v < 10 && f?.[0] === 'Pagode' && !s.i.banjo.k && !s.i.banjo.c) s.i.banjo.on = false;
   s.ver = VER;
   return s;
 };
