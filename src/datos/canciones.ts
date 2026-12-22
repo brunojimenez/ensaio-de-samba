@@ -17,6 +17,8 @@ export interface Cancionero {
   bpm: number;
   tono: number;
   menor: boolean;
+  /** El pandeiro toca maxixe: el samba de Sinhô y el tango brasileño vienen de ahí */
+  maxixe?: boolean;
   /** [tipo de parte (ver PN), sección] */
   partes: [number, string][];
   secciones: Record<string, string[]>;
@@ -55,7 +57,7 @@ export const CANCIONES: Record<string, Cancionero> = {
     url: 'https://musicabrasilis.org.br/pt-br/partituras/sinho-jura/',
     bpm: 84,
     tono: 1,
-    menor: false,
+    menor: false, maxixe: true,
     partes: [[0, 'intro'], [2, 'refrao1'], [2, 'refrao2'], [1, 'estrofa'], [2, 'refrao1'], [2, 'final']],
     secciones: {
       intro: [
@@ -84,7 +86,7 @@ export const CANCIONES: Record<string, Cancionero> = {
     url: 'https://musicabrasilis.org.br/pt-br/partituras/sinho-amar-a-uma-so-mulher/',
     bpm: 84,
     tono: -2,
-    menor: false,
+    menor: false, maxixe: true,
     partes: [[0, 'intro'], [1, 'estrofa1'], [1, 'estrofa2'], [2, 'refrao'], [2, 'refrao'], [3, 'vuelta']],
     /* los tresillos quedan en semicorcheas: la grilla no tiene tresillos */
     secciones: {
@@ -128,7 +130,7 @@ export const CANCIONES: Record<string, Cancionero> = {
     url: 'https://musicabrasilis.org.br/pt-br/partituras/sinho-cansei/',
     bpm: 84,
     tono: -4,
-    menor: false,
+    menor: false, maxixe: true,
     partes: [[0, 'intro'], [1, 'estrofa1'], [1, 'estrofa2'], [2, 'refrao'], [2, 'refrao'], [1, 'estrofa1'], [1, 'estrofa2']],
     /* los tresillos quedan en semicorcheas: la grilla no tiene tresillos */
     secciones: {
@@ -261,7 +263,7 @@ export const CANCIONES: Record<string, Cancionero> = {
     url: 'https://musicabrasilis.org.br/pt-br/partituras/sinho-quem-sao-eles/',
     bpm: 88,
     tono: -1,
-    menor: false,
+    menor: false, maxixe: true,
     partes: [[0, 'intro'], [1, 'estrofa1'], [1, 'estrofa2'], [2, 'refrao1'], [2, 'refrao2'], [6, 'final']],
     /* los tresillos quedan en semicorcheas: la grilla no tiene tresillos */
     secciones: {
@@ -304,7 +306,7 @@ export const CANCIONES: Record<string, Cancionero> = {
     url: 'https://musicabrasilis.org.br/pt-br/partituras/sinho-fala-meu-louro/',
     bpm: 84,
     tono: -6,
-    menor: false,
+    menor: false, maxixe: true,
     partes: [[0, 'intro'], [1, 'estrofa1'], [2, 'refrao1'], [2, 'refrao2'], [1, 'estrofa2'], [6, 'final']],
     /* los tresillos quedan en semicorcheas: la grilla no tiene tresillos */
     secciones: {
@@ -347,7 +349,7 @@ export const CANCIONES: Record<string, Cancionero> = {
     url: 'https://musicabrasilis.org.br/pt-br/partituras/chiquinha-gonzaga-gaucho/',
     bpm: 88,
     tono: 0,
-    menor: true,
+    menor: true, maxixe: true,
     partes: [[0, 'batuque'], [1, 'canto1'], [3, 'batuque'], [1, 'canto2'], [3, 'puente'], [2, 'coro'], [1, 'canto2'], [6, 'puente']],
     secciones: {
       batuque: [

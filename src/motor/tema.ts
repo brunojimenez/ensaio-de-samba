@@ -4,6 +4,7 @@ import { $m } from './memoria';
 import type { Acorde } from '../datos/armonia';
 import { CANCIONES, seccion } from '../datos/canciones';
 import type { Cancionero, Compas } from '../datos/canciones';
+import { MAXIXE } from '../datos/instrumentos';
 import { donde } from './cancion';
 import { modoDe } from './modos';
 
@@ -41,4 +42,9 @@ export function ponMelodia(c: number): void {
   if ($m.fuera.has(MELODIA) || $m.fuera.has('violao')) $m.fuera = new Set([...$m.fuera].filter(id => id !== MELODIA && id !== 'violao'));
   $m.F[MELODIA] = { p: Array.from(m, n => n === undefined ? '.' : 'n').join(''), m, r: 'Melodía', luz: 1.3 };
   $m.NV[MELODIA] = [1.1, 1.1];
+  /* «Mi toque» manda sobre el de la canción. Refrão (2) e instrumental (3) van llenos */
+  if (t.maxixe && $s.S.i.pandeiro.k >= 0) {
+    const [n, p] = MAXIXE[+[2, 3].includes($m.parte?.t ?? 0)];
+    $m.F.pandeiro = { p, n };
+  }
 }
