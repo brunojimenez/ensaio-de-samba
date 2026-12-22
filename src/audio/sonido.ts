@@ -1,6 +1,8 @@
 import { $s } from '../estado';
 import { graves, mandaASala, ponGeneral, ponMezcla } from './mezcla';
+import { alarga } from './cola';
 import { MUESTRAS } from './muestras';
+import { COLAS } from '../datos/colas';
 import { CUERDA, RASGUEO } from '../datos/armonia';
 import type { Acorde } from '../datos/armonia';
 import { D, I, NIV, PAN } from '../datos/instrumentos';
@@ -19,7 +21,21 @@ export function wav(k: string): AudioBuffer {
   for (let i = 0; i < n; i++) o[i] = m[i] / 32768;
   const b = $s.C.createBuffer(1, n, 44100);
   b.copyToChannel(o, 0);
+  NOMBRE.set(b, k);
   return b;
+}
+const NOMBRE = new WeakMap<AudioBuffer, string>();
+/* El mismo rasgueo, con el acorde que sigue sonando. Se calcula la primera vez que se usa */
+const LARGOS: Record<string, AudioBuffer> = {};
+function conCola(b: AudioBuffer): AudioBuffer {
+  const k = NOMBRE.get(b)!, p = COLAS[k.replace('cavaquinho_', '')];
+  if (!p) return b;
+  if (!LARGOS[k]) {
+    const o = alarga(b.getChannelData(0), p);
+    LARGOS[k] = $s.C.createBuffer(1, o.length, 44100);
+    LARGOS[k].copyToChannel(o, 0);
+  }
+  return LARGOS[k];
 }
 
 /* Otras tomas del mismo golpe (muestras/<nombre>.2.wav, .3…). Se alternan sin repetir la última, para que el golpe no suene calcado */
@@ -169,6 +185,8 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
     }
     /* Rasgueos de un músico, con varias tomas de cada uno, sin notas agregadas. Al subir el tono también sube la caja del instrumento: el filtro lo compensa */
     const [a, st] = rasgueo(ac),
+      /* «Acorde largo»: el acorde sigue sonando hasta que la mano lo apaga o llega el golpe siguiente */
+      largo = !!$s.S.i[id].z,
       k = `${id}_${a}_${r![0]}`,
       b = $s.C.createBufferSource(),
       g = $s.C.createGain(),
@@ -176,13 +194,22 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
     f.type = 'highshelf';
     f.frequency.value = 1800;
     f.gain.value = -st;
-    b.buffer = toma(k, $s.W[k]);
+    b.buffer = largo ? conCola(toma(k, $s.W[k])) : toma(k, $s.W[k]);
     b.playbackRate.value = 2 ** (st / 12);
     g.gain.value = r![1] * fz * (.92 + Math.random() * .16);
-    if (dur) g.gain.setTargetAtTime(0, t + dur, .01);
-    $s.last[id]?.gain.setTargetAtTime(0, t, .006);
+    if (dur) g.gain.setTargetAtTime(0, t + dur, largo ? .02 : .01);
+    $s.last[id]?.gain.setTargetAtTime(0, t, largo ? .012 : .006);
     $s.last[id] = g;
     b.connect(f).connect(g).connect(out);
+    if (largo && r![0] === 's') {
+      /* Hacia arriba la palheta toca sobre todo las cuerdas agudas */
+      const h = $s.C.createBiquadFilter();
+      h.type = 'lowshelf';
+      h.frequency.value = 600;
+      h.gain.value = -5;
+      f.disconnect();
+      f.connect(h).connect(g);
+    }
     b.start(t);
     return;
   }

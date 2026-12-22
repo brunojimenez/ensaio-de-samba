@@ -4,6 +4,8 @@ export const DIC: Record<string, string[]> = {
   "Con cuenta": ["Com contagem", "Count-in"],
   "Entrada": ["Entrada", "Start"],
   "Directo": ["Direto", "Straight in"],
+  "Acorde corto": ["Acorde curto", "Short chord"],
+  "Acorde largo": ["Acorde longo", "Ringing chord"],
   "La banda parte de inmediato": ["A banda começa na hora", "The band starts right away"],
   "Cuatro tiempos antes de partir, para entrar todos juntos": ["Quatro tempos antes de começar, para todos entrarem juntos", "Four beats before the start, so everyone comes in together"],
   "Alterna dos partidas: el repique abre y el tantan responde, o cuatro tiempos y la llamada del tantan. Sin repique, siempre la segunda": ["Alterna duas entradas: o repique abre e o tantan responde, ou quatro tempos e a chamada do tantan. Sem repique, sempre a segunda", "Alternates two starts: the repique opens and the tantan answers, or four beats and the tantan call. Without a repique, always the second"],

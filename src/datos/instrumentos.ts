@@ -131,6 +131,9 @@ export const I: Instrumento[] = [{
   id: 'cavaquinho',
   n: 'Cavaquinho',
   v: 94,
+  alt: '2',
+  z: 1,
+  son: ['Acorde corto', 'Acorde largo'],
   ac: 1,
   s: [['A', 'Abajo fuerte', .95,, 1, {
     r: ['f', .84]
