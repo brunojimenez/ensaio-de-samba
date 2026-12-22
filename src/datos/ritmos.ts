@@ -65,8 +65,8 @@ export const PRE: Ritmo[] = [['Pagode', 90, 35, {
   ganza: 0,
   agogo: 3,
   cuica: 0
-}], /* La bateria de la escola, sin cuerdas. El tempo y el número de músicos son propios */
-['Batucada', 130, 95, {
+}], /* La bateria de la escola, sin cuerdas. El tempo lo eligió el usuario; el número de músicos es propio */
+['Batucada', 120, 95, {
   surdo: 4,
   surdo2: 0,
   surdo3: 0,

@@ -199,7 +199,7 @@ Fuente principal: Felipe Diego de Moraes, [disertación UFU, 2020](https://repos
 
 **Propio**
 
-- El tempo (130) y el número de músicos: 5 caixas y 5 tamborins. No encontré una fuente con cifras.
+- El tempo (120), elegido de oído por el usuario, y el número de músicos: 5 caixas y 5 tamborins. No encontré una fuente con cifras.
 - La afinación: segunda y terceira son las grabaciones del surdo, 4 y 8 semitonos más arriba.
 - Cómo suena un grupo: cada músico extra tiene su lugar en el estéreo, un atraso de 3 a 17 ms y su propia afinación.
 - Las figuras con que responde la bateria, las viradas de la terceira, cuándo hay diálogo y el orden del desfile.
