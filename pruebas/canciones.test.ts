@@ -41,9 +41,9 @@ test('el pandeiro toca maxixe donde corresponde, y «Mi toque» manda', () => {
     usarAzar(null);
     return q;
   };
-  for (const id of ['jura', 'amar', 'cansei', 'quem', 'louro', 'jaca'])
+  for (const id of ['amar', 'cansei', 'quem', 'louro', 'jaca'])
     for (const [t, n] of toques(id, 2)) expect(n).toBe(t === 2 || t === 3 ? 'Maxixe lleno' : 'Maxixe');
-  for (const [, n] of [...toques('roupa', 2), ...toques('chula', 2), ...toques('jura', -1)]) expect(String(n)).not.toContain('Maxixe');
+  for (const [, n] of [...toques('roupa', 2), ...toques('chula', 2), ...toques('jura', 2), ...toques('amar', -1)]) expect(String(n)).not.toContain('Maxixe');
 });
 
 test('el buscador no mira tildes ni mayúsculas, y ordena', () => {

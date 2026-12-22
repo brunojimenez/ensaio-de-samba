@@ -7,7 +7,7 @@ Fuentes:
 - **G**: Luiz Augusto Guimarães, [tesis UNIRIO](https://www.unirio.br/cla/ivl/cursos/luizguimaraes.pdf), ejemplos 28 a 38.
 - **C**: Eduardo Costa, [tesis UNIRIO](https://www.unirio.br/cla/ivl/cursos/eduardocosta.pdf), figuras 9 y 10.
 - **L**: Leppaus, [ANPPOM 2019](https://anppom.org.br/anais/anaiscongresso_anppom_2019/5629/public/5629-20667-1-PB.pdf), figuras 5 y 7 (adaptación a otro tambor).
-- **M**: levadas de maxixe de Celsinho Silva, [ANPPOM 2024](https://anppom.org.br/anais/anaiscongresso_anppom_2024/papers/2683/public/2683-10675-1-PB.pdf). La figura 4 es la levada básica; el toque lleno junta dos compases de la figura 5. Las canciones de Sinhô y «Corta-jaca» lo usan por criterio propio: no hay una fuente que diga qué toca el pandeiro en la grabación de «Jura» de Zeca Pagodinho.
+- **M**: levadas de maxixe de Celsinho Silva, [ANPPOM 2024](https://anppom.org.br/anais/anaiscongresso_anppom_2024/papers/2683/public/2683-10675-1-PB.pdf). La figura 4 es la levada básica; el toque lleno junta dos compases de la figura 5. Las canciones de Sinhô (salvo «Jura») y «Corta-jaca» lo usan por criterio propio. En «Jura» se probó y se quitó: el usuario oye otro toque en la grabación de Zeca Pagodinho.
 
 | Instrumento | Toque | Fuente | Confianza |
 |---|---|---|---|

@@ -57,7 +57,7 @@ export const CANCIONES: Record<string, Cancionero> = {
     url: 'https://musicabrasilis.org.br/pt-br/partituras/sinho-jura/',
     bpm: 84,
     tono: 1,
-    menor: false, maxixe: true,
+    menor: false,
     partes: [[0, 'intro'], [2, 'refrao1'], [2, 'refrao2'], [1, 'estrofa'], [2, 'refrao1'], [2, 'final']],
     secciones: {
       intro: [
