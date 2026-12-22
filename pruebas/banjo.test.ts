@@ -1,6 +1,8 @@
 /* El banjo no se repite: cambia de posición y de toque, y siempre da el acorde. */
 import { test, expect } from 'vitest';
 import { X } from './motor';
+import * as A from '../src/acciones';
+import { $s } from '../src/estado';
 import { usarAzar, semilla } from '../src/motor/azar';
 
 test('cada forma cabe en la mano y tiene fundamental y tercera', () => {
@@ -12,6 +14,12 @@ test('cada forma cabe en la mano y tiene fundamental y tercera', () => {
     const tr = m.map((n, x) => n - [62, 67, 71, 74][x]).filter(x => x > 0);
     expect(Math.max(...tr) - Math.min(...tr), `${r}${t} traste ${f}: ${m}`).toBeLessThanOrEqual(5);
   }
+});
+
+test('elegir un ritmo no apaga la variación de las cuerdas ni pierde la elegida', () => {
+  $s.S = X.ajusta(X.preset(X.PRE[0])); A.ponInstrumento('violao', { va: 2 });
+  A.eligePreset(1);
+  expect(['banjo', 'cavaquinho', 'violao'].map(id => $s.S.i[id].va)).toEqual([1, 1, 2]);
 });
 
 test('en 32 vueltas el banjo cambia de posición y casi no repite', () => {

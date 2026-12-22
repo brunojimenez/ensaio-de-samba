@@ -128,6 +128,7 @@ export const preset = ([name, bpm, sw, on]: Ritmo, old?: any): Ajustes => ({
     v: old?.i[d.id]?.v ?? d.v,
     p: old?.i[d.id]?.p ?? d.p ?? 0,
     c: old?.i[d.id]?.c ?? null,
+    ...(d.ac && { va: old?.i[d.id]?.va ?? 1 }),
     z: NAILON(d.id) ? +(name === 'Pagode') : old?.i[d.id]?.z ?? 0
   }]))
 });
