@@ -27,13 +27,14 @@ const abre = () => {
   return pareja = !pareja;
 };
 
-/** Entradas del repinique para llamar a la bateria: la 1 y la 4 de Odilon y Gonçalves (2000), citadas por Moraes (UFU, 2020, fig. 19).
-    Duran una vuelta. Después el repinique sigue solo un tiempo y la bateria cae en el 2, como en la partitura */
+/** Entradas del repinique para llamar a la bateria: la 1 y la 2 de Odilon y Gonçalves (2000), citadas por Moraes (UFU, 2020, fig. 19).
+    La 4, en seisillos, se sacó: al usuario no le cerró. Duran una vuelta. Después el repinique sigue solo un tiempo y la bateria cae en el 2, como en la partitura */
 const ENTRADAS: [number, string, number][][] = [
   [...[0, 1, 3, 4, 6, 7].map((x): [number, string, number] => [x, 'O', 1.2]), [8, 'O', 1.3], [10, 'O', 1.3], [13, 'r', 1.1], [15, 'O', 1.3]],
-  [...Array.from({ length: 12 }, (_, k): [number, string, number] => [k * 2 / 3, k % 2 ? 'd' : 'O', .8 + k * .03]), [8, 'O', 1.3], [10, 'O', 1.3], [13, 'r', 1.1], [15, 'O', 1.3]],
+  /* el mismo ritmo, con adornos: un golpe suave justo antes de tres de las notas */
+  [...[0, 3, 4].map((x): [number, string, number] => [x - .22, 'd', .8]), ...[0, 1, 3, 4, 6, 7].map((x): [number, string, number] => [x, 'O', x % 3 === 1 ? 1.3 : .95]), [8, 'O', 1.3], [10, 'O', 1.3], [13, 'r', 1.1], [15, 'O', 1.3]],
 ];
-let entrada = 0, espera = false;
+let entrada = -1, espera = false;
 const llamaBateria = () => $s.S.cu === 2 && esBateria($s.S) && !modoDe($s.S).entrena && audible('repinique') && !!$s.S.i.repinique.v;
 
 /** La pantalla pone aquí qué hacer cuando la banda arranca o para (ui/tocar.ts) */

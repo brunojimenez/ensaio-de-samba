@@ -194,8 +194,8 @@ Fuente principal: Felipe Diego de Moraes, [disertación UFU, 2020](https://repos
 - Papeles de los surdos: la primera marca el segundo tiempo, la segunda responde en el primero, y la terceira hace las síncopas. La primera nota de la terceira cae junto con la primera. Orden de alturas: primera, segunda, terceira, de grave a aguda (p. 41 y 42).
 - Surdo de terceira, cuatro toques: Salgueiro, Portela, Unidos da Tijuca y Beija-Flor (fig. 23, de Amorim 2014).
 - Caixa, Mangueira e Império Serrano (fig. 16, de Gonçalves y Costa 2000). El toque de Mangueira figura como «antiga». El rulo de Império Serrano queda como acento.
-- «Con llamada»: entradas 1 y 4 del repinique (fig. 19, de Odilon y Gonçalves 2000). La bateria cae en el segundo tiempo, igual que en la partitura.
-- Pregunta y respuesta entre un solista y todo el grupo: Reif de Paula (UNIRIO). La pregunta del repinique usa la primera mitad de sus viradas de BRID.
+- «Con llamada»: entradas 1 y 2 del repinique (fig. 19, de Odilon y Gonçalves 2000). La 4, en seisillos, se probó y se sacó: al usuario no le cerró. La bateria cae en el segundo tiempo, igual que en la partitura.
+- Pregunta y respuesta entre un solista y todo el grupo: Reif de Paula (UNIRIO). La pregunta del repinique es una virada suya de BRID, entera (dos compases). El usuario encontró corta la versión de un compás.
 
 **Propio**
 

@@ -22,16 +22,17 @@ for (const [nom, cambios] of [['Levada louca', { niv: 1 }], ['Avanzado', { niv: 
     const r = X.run(), d = X.dialogo(r.c);
     for (const id of ['surdo', 'surdo2', 'surdo3']) expect(r.fuera.has(id), id).toBe(false);
     if (d === 1) { avisos++; expect(r.F.apito.r).toBe('Avisa'); }
-    if (d !== 2) continue;
+    if (d < 2) continue;
     preguntas++;
     expect(X.anuncia(r.c)).toBe('diálogo');
     expect([r.V, r.parada, r.fuera.has('repinique')]).toEqual([null, false, false]);
-    expect(r.F.repinique.p.slice(0, 8)).toMatch(/[^.]/);
+    /* la pregunta va entera: hay golpes en las dos mitades, y nadie más toca */
+    for (const m of [0, 8]) expect(r.F.repinique.p.slice(m, m + 8)).toMatch(/[^.]/);
     for (const { id, s } of X.I) if (id !== 'repinique' && $s.S.i[id].on) {
-      expect(r.F[id].p.slice(0, 8), id).toBe('........');
+      expect(r.F[id].p.slice(d === 2 ? 0 : 8), id).toMatch(/^\.+$/);
       for (const z of r.F[id].p) expect(z === '.' || s.some(x => x[0] === z), id + ' ' + z).toBe(true);
     }
-    expect(r.F.surdo.p).toMatch(/O/);
+    if (d === 3) expect(r.F.surdo.p).toMatch(/O/);
   }
   expect(avisos).toBeGreaterThan(5);
   expect(preguntas).toBe(avisos * 2);

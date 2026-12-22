@@ -21,9 +21,9 @@ export function faltan(c: number): 0 | 1 | 2 {
   return donde(c + 2).fin && !breque(c + 1) ? 2 : 0;
 }
 
-/** Diálogo de la bateria: 1 el apito avisa, 2 el repinique pregunta y todos responden, 0 nada.
+/** Diálogo de la bateria: 1 el apito avisa, 2 el repinique pregunta solo, 3 todos responden, 0 nada.
     Con partes, cierra cada «Batucada»; tocando libre, vuelve cada 16 vueltas */
-export function dialogo(c: number): 0 | 1 | 2 {
+export function dialogo(c: number): 0 | 1 | 2 | 3 {
   if (!esBateria($s.S) || modoDe($s.S).entrena || modoDe($s.S).plano || $s.solo || !audible('repinique') || faltan(c)) return 0;
   let x: number;
   if (enCan() || cerrando(c)) {
@@ -31,13 +31,13 @@ export function dialogo(c: number): 0 | 1 | 2 {
     if (w.fin || w.t !== 4 || w.n < 4) return 0;
     x = w.n - w.j;
   } else x = 8 - c % 16;
-  return x === 3 ? 1 : x === 2 || x === 1 ? 2 : 0;
+  return x === 3 ? 1 : x === 2 ? 2 : x === 1 ? 3 : 0;
 }
 
 /* Vueltas en que ya se sabe que habrá virada o silencio */
 export function anuncia(c: number): '' | 'virada' | 'silencio' | 'diálogo' {
   if (modoDe($s.S).entrena) return '';
-  if (dialogo(c) === 2) return 'diálogo';
+  if (dialogo(c) > 1) return 'diálogo';
   if (enCan() || cerrando(c)) {
     const w = donde(c),
       n = FRASE[$s.S.vir === 4 ? 2 : $s.S.vir];
@@ -172,24 +172,26 @@ export function turnoBanda() {
   if (di) conversa(di);
 }
 
-/** Lo que responde la bateria en la segunda mitad. Las figuras son propias, distintas de las del cierre */
+/** Lo que responde la bateria. Las figuras son propias, distintas de las del cierre */
 export const RESPONDEN = ['X..X.X..', 'X.X..X..', '..X.X.X.', 'X..XX.X.'];
 
-/* El repinique pregunta solo y todos responden (Reif de Paula, UNIRIO). La pregunta es la primera mitad de una virada medida en BRID */
-function conversa(di: 1 | 2): void {
+/* El repinique pregunta solo y todos responden (Reif de Paula, UNIRIO). La pregunta es una virada medida en BRID, entera: ocupa la vuelta.
+   En la vuelta que sigue responden todos, y el repinique llama de nuevo para que vuelva la bateria */
+function conversa(di: 1 | 2 | 3): void {
   if (di === 1) {
     if (audible('apito')) $m.F.apito = { p: '........c.c.L...', r: 'Avisa' };
     return;
   }
-  const q = VIR.repinique[1]!.filter(p => p !== $m.usada.repinique && [...p.slice(0, 8)].filter(z => z !== '.').length > 4),
+  const nada = '.'.repeat(8), llena = (p: string, n: number) => [...p].filter(z => z !== '.').length >= n,
+    q = VIR.repinique[1]!.filter(p => p !== $m.usada.repinique && (di === 2 ? llena(p.slice(0, 8), 4) && llena(p.slice(8), 4) : llena(p.slice(8), 5))),
     v = $m.usada.repinique = azar(q),
     j = azar(RESPONDEN);
   entra('repinique');
   $m.F = { _m: 1 } as Frases;
   for (const { id, s } of I) if (audible(id)) {
-    const calla = BRILLO.includes(id) || id === 'cuica' || id === 'apito',
-      r = calla ? '.'.repeat(8) : (GRAVES.includes(id) ? j.replace(/XX/g, 'X.') : j).replace(/X/g, s[0][0]);
-    $m.F[id] = id === 'repinique' ? { p: v.slice(0, 8) + r, r: 'Pregunta', luz: 1.35 } : { p: '.'.repeat(8) + r, ...(!calla && { r: 'Responde' }) };
+    const calla = di === 2 || BRILLO.includes(id) || id === 'cuica' || id === 'apito',
+      r = calla ? nada : (GRAVES.includes(id) ? j.replace(/XX/g, 'X.') : j).replace(/X/g, s[0][0]);
+    $m.F[id] = id === 'repinique' ? { p: di === 2 ? v : r + v.slice(8), r: di === 2 ? 'Pregunta' : 'Responde', luz: 1.35 } : { p: r + nada, ...(!calla && { r: 'Responde' }) };
   }
 }
 
