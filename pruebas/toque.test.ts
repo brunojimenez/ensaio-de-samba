@@ -71,7 +71,7 @@ test('los tresillos no pisan pasos escritos y terminan antes del 1', () => {
 
 test('las llamadas medidas del repique caben en la vuelta y usan sus golpes', () => {
   const letras = new Set(D.repique.s.map(s => s[0]));
-  expect(new Set(MEDIDA.repique.map(z => z.p)).size).toBe(3);
+  expect(new Set(MEDIDA.repique.map(z => z.p)).size).toBe(4);
   for (const { p, x } of MEDIDA.repique) {
     expect(p).toHaveLength(16);
     expect(p).toContain('O');

@@ -204,8 +204,8 @@ export function llamada(c: number): void {
   } else if (!corta && MEDIDA[id] && rnd() < .6) {
     /* llamada medida: corte simple, para que la banda no la pise, y sin repetir la anterior */
     $m.corte = CORTES[0];
-    const z = azar(MEDIDA[id].filter(z => '-' + z.p.slice(1) !== $m.ultimaLlamada));
-    v = { p: '-' + z.p.slice(1), x: z.x, tum: true };
+    const z = azar(MEDIDA[id].filter(z => z.p.replace(/^\./, '-') !== $m.ultimaLlamada));
+    v = { p: z.p.replace(/^\./, '-'), x: z.x, tum: true };
   } else if (TRESILLO.length && LLAMA[id]?.length > 1 && rnd() < .35) {
     /* tresillo: solo con el corte simple, para que la banda no lo pise. La llamada corta usa el que cabe en el último tiempo */
     $m.corte = CORTES[0];

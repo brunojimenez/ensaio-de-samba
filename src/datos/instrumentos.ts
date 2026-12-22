@@ -429,7 +429,9 @@ export const MEDIDA: Record<string, { p: string; x: Suelto[] }[]> = {
   repique: [
     { p: '..MdOMdMOsOOO.M.', x: [[3.43, 'M', .85], [10.43, 'O', 1.1], [11.29, 'O', 1.05]] },
     { p: '.OOO.OdMOO.OO.O.', x: [[1.5, 'M', .95], [3.79, 'O', 1.2], [9.41, 'O', 1.2], [9.75, 'O', 1.2]] },
-    { p: '..OOOMdMsMOOO.O.', x: [[2.53, 'M', 1.2], [3.43, 'O', 1.1]] }
+    { p: '..OOOMdMsMOOO.O.', x: [[2.53, 'M', 1.2], [3.43, 'O', 1.1]] },
+    /* «Virada de repique de mão!», del mismo canal: parte con una tapa en el 1 */
+    { p: 'sOsOsOOOsOsOM.O.', x: [[1.33, 'O', 1], [3.33, 'O', 1], [5.33, 'O', 1], [5.67, 'O', 1.05], [9.33, 'O', 1.05], [9.67, 'O', 1.1]] }
   ]
 };
 
