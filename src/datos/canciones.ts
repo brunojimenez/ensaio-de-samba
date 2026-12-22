@@ -8,6 +8,7 @@ import type { Acorde } from './armonia';
 
 export interface Cancionero {
   nombre: string;
+  /** TRADICIONAL si nadie sabe quién la hizo; el año es entonces el del libro que la recogió */
   autor: string;
   anio: number;
   /** Partitura de la que se copió, para el crédito */
@@ -21,6 +22,10 @@ export interface Cancionero {
   secciones: Record<string, string[]>;
 }
 
+export const TRADICIONAL = 'Tradicional';
+/** Mário de Andrade, Ensaio sobre a Música Brasileira, 1928: melodías recogidas del pueblo, sin acompañamiento */
+const ENSAIO = { autor: TRADICIONAL, anio: 1928, fuente: 'Mário de Andrade, Ensaio sobre a Música Brasileira', url: 'https://digital.bbm.usp.br/handle/bbm/7652', menor: false };
+
 const JURA_A = [
   'Eb | D5:4 C5:2 r:2', 'Eb | r:8', 'Bb7 | D5:4 C5:2 r:2', 'Bb7 | r:8',
   'Bb7 | D5:4 C5:2 r:2', 'Bb7 | r:2 D4:2 F4:2 D4:2', 'Eb | C4 r:7', 'Eb | r:8',
@@ -30,6 +35,16 @@ const JURA_CASA2 = [
   'Eb | r Bb4:2 D5 C5:2 r:2', 'Bb7 | Ab4:2 Bb4:2 Ab4 F4:3', 'Eb | Eb4 r:7',
 ];
 const JURA_B = ['Bb7 | Ab5:6 r:2', 'Bb7 | r Bb4 Bb4:2 Ab5:2 Bb4:2', 'Eb | G5:6 r:2', 'C7 | r D5:3 F5 C5:3', 'Fm | Eb5 Eb5 Ab4:2 D5:2 Ab4:2'];
+
+const MATUTO = [
+  'G | G4:2 A4 B4 C5 C5 B4 A4', 'C7 | G4:2 Bb4:2 Bb4:2 A4:2', 'C | G4:2 A4 G4 F4 E4 D4 C4', 'G | G4:4 r E4 E4 F4',
+  'G | G4 G4 A4 B4 C5 D5 B4 A4', 'C7 | G4 G4 Bb4:2 Bb4:2 Bb4 A4', 'C | G4 G4 A4 G4 F4 E4 D4 C4',
+];
+const CADEIA = ['Eb | Eb4 Eb4 Eb4 Eb4 Eb4:2 F4:2', 'Eb | G4:2 G4 G4 G4:2 G4:2', 'Bb7 | F4:2 F4 F4 F4:2 G4:2'];
+const GOSTO = [
+  'D | D5:3 F#4 F#4 F#4:2 G4', 'D | A4:3 A4 A4 A4:2 B4', 'A7 | A4:3 G4 F#4 F#4:2 E4', 'D | D4:3 A4 D5:2 D5:2',
+  'A7 | C#5 C#5:2 B4 A4 A4:2 G4', 'D | F#4:3 F#4 F#4 F#4:2 G4', 'A7 | A4:3 G4 F#4:2 E4:2',
+];
 
 export const CANCIONES: Record<string, Cancionero> = {
   jura: {
@@ -178,6 +193,64 @@ export const CANCIONES: Record<string, Cancionero> = {
         'Gm | Bb4:4 r:4', 'G7 | r:4 B4:4', 'F | C5:4 A4:2 G#4 G4', 'D7 | F#4:4 C5:4',
         'G7 | B4:2 B4:2 D5:2 Db5:2', 'C7 | C5:2 Bb4:2 G4 A4:3', 'F | F4:8', 'F | r:8',
       ],
+    },
+  },
+  sambalele: {
+    ...ENSAIO,
+    nombre: 'Sambalelê',
+    bpm: 100,
+    tono: 0,
+    partes: [[0, 'intro'], [1, 'estrofa'], [2, 'refrao'], [1, 'estrofa'], [2, 'refrao'], [1, 'estrofa'], [2, 'refrao']],
+    /* los tresillos quedan como semicorchea, corchea y semicorchea, que es lo más cercano */
+    secciones: {
+      intro: ['D | r:8', 'A7 | r:8'],
+      estrofa: [
+        'D | D4 D4:2 F#4 A4 F#4:2 D4', 'A7 | E4:4 G4:4', 'A7 | C#4 C#4:2 E4 G4 E4:2 C#4', 'D | D4:4 F#4:4',
+        'D | D4 D4:2 F#4 A4 F#4:2 D4', 'A7 | E4:4 G4:4', 'A7 | C#4 C#4:2 E4 G4 E4:2 C#4', 'D | D4:4 D4:4',
+      ],
+      refrao: [
+        'D | D4:2 D4:2 F#4:2 F#4:2', 'A7 | E4 G4:2 E4 G4:2 E4:2', 'A7 | C#4 C#4:2 C#4 E4 E4:2 E4', 'D | D4 F#4:2 D4 F#4:2 F#4:2',
+        'D | D4:2 D4:2 F#4:2 F#4:2', 'A7 | E4 G4:2 E4 G4:2 E4:2', 'A7 | C#4 C#4:2 C#4 E4 E4:2 E4', 'D | D4:2 F#4 E4 D4:2 D4:2',
+      ],
+    },
+  },
+  matuto: {
+    ...ENSAIO,
+    nombre: 'Samba do Matuto',
+    bpm: 72,
+    tono: 5,
+    partes: [[0, 'intro'], [2, 'refrao'], [2, 'refrao'], [2, 'refrao'], [2, 'final']],
+    secciones: {
+      intro: ['G | r:8', 'G | r:5 E4 E4 F4'],
+      refrao: [...MATUTO, 'G | G4:4 r E4 E4 F4'],
+      final: [...MATUTO, 'G | G4:4 r:4'],
+    },
+  },
+  cadeia: {
+    ...ENSAIO,
+    nombre: 'Quando eu for pra cadeia',
+    bpm: 116,
+    tono: 1,
+    partes: [[0, 'intro'], [2, 'refrao'], [1, 'estrofa'], [2, 'refrao'], [1, 'estrofa'], [2, 'refrao']],
+    secciones: {
+      intro: ['Eb | r:8', 'Bb7 | r:6 Bb3:2'],
+      refrao: [...CADEIA, 'Eb | Eb4:6 Bb3:2', ...CADEIA, 'Eb | Eb4:8'],
+      estrofa: [
+        'Ab | Ab4:6 G4:2', 'Bb7 | G4:2 F4:2 r:2 F4:2', 'Eb | G4:6 F4:2', 'Cm | F4:2 Eb4:2 r:2 Eb4:2',
+        'Bb7 | F4:6 Eb4:2', 'Eb7 | Eb4:2 Db4:2 r:2 Db4:2', 'Eb7 | Eb4:4 Db4:4', 'Ab | C4:6 Bb3:2',
+      ],
+    },
+  },
+  gosto: {
+    ...ENSAIO,
+    nombre: 'Gosto da negra',
+    bpm: 100,
+    tono: 0,
+    partes: [[0, 'intro'], [1, 'estrofa'], [1, 'estrofa'], [1, 'estrofa'], [1, 'final']],
+    secciones: {
+      intro: ['D | r:8', 'A7 | r:3 A4 A4 A4:2 A4'],
+      estrofa: [...GOSTO, 'D | D4:3 A4 A4 A4:2 A4'],
+      final: [...GOSTO, 'D | D4:3 r:5'],
     },
   },
 };

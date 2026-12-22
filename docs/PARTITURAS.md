@@ -8,10 +8,25 @@
 | **Amar a uma só mulher** (samba, 1927) | Sinhô | [Musica Brasilis](https://musicabrasilis.org.br/pt-br/partituras/sinho-amar-a-uma-so-mulher/). Edición de Bruno Bokelmann, revisión de Cesar Bonan | Obra: dominio público. Edición: CC BY-SA |
 | **Cansei** (samba, 1929) | Sinhô | [Musica Brasilis](https://musicabrasilis.org.br/pt-br/partituras/sinho-cansei/). Edición de Bruno Bokelmann, revisión de Cesar Bonan | Obra: dominio público. Edición: CC BY-SA |
 | **Com que roupa?** (samba, 1930) | Noel Rosa (1910–1937) | [Musica Brasilis](https://musicabrasilis.org.br/pt-br/partituras/noel-rosa-com-que-roupa/). Edición de Marcílio Lopes; la ficha avisa que está en revisión | Obra: dominio público, en Estados Unidos recién desde 2026. Edición: CC BY-SA |
+| **Sambalelê** (roda, Laranjal, São Paulo) | Tradicional | *Ensaio*, p. 38 ([IMSLP](https://imslp.org/wiki/Sambalel%C3%AA_(Folk_Songs,_Brazilian))) | Ver «Tradicionales» |
+| **Samba do Matuto** (Pernambuco), el primero de los dos | Tradicional | *Ensaio*, p. 54 | Ver «Tradicionales» |
+| **Quando eu for pra cadeia** (cantiga de bebida, Araraquara, São Paulo) | Tradicional | *Ensaio*, p. 58 | Ver «Tradicionales» |
+| **Gosto da negra** (lundu, Bragança, São Paulo) | Tradicional | *Ensaio*, p. 87 | Ver «Tradicionales» |
 
-En todas, los acordes cifrados y el tempo son nuestros: las partituras traen el acompañamiento de piano, no el cifrado. Se redujeron a un acorde por compás.
+### Tradicionales
+
+Salen de Mário de Andrade (1893–1945), *Ensaio sobre a Música Brasileira*, São Paulo, I. Chiarato & Cia., 1928. Escaneo de la [BBM/USP](https://digital.bbm.usp.br/handle/bbm/7652); IMSLP tiene las páginas sueltas y las marca como dominio público.
+
+- El libro trae solo la melodía. Los acordes, la introducción de dos compases y las repeticiones son nuestros.
+- El tempo es el del libro.
+- El año que muestra la app (1928) es el del libro, no el de la canción.
+- Se leyeron a ojo desde el escaneo, sin comparación automática.
+- «Quando eu for pra cadeia»: la segunda parte termina en La♭, como en el libro; nosotros volvemos al refrão para cerrar.
+- «Pandeiro vai, pandeiro vem» quedó fuera: la edición de IMSLP es de Fábio Cavalcante, 2010, con licencia CC BY-NC-SA.
+
+En todas las de Musica Brasilis, los acordes cifrados y el tempo son nuestros: las partituras traen el acompañamiento de piano, no el cifrado. Se redujeron a un acorde por compás.
 Los acordes disminuidos quedaron como el de séptima más cercano, y los tresillos, en semicorcheas.
-La división en estrofa y refrão de las tres nuevas también es nuestra.
+La división en estrofa y refrão de «Amar a uma só mulher», «Cansei» y «Com que roupa?» también es nuestra.
 
 Qué se copió de «Jura»: la melodía del canto y, en la introducción, la mano derecha del piano, en Mi♭ y 2/4.
 Qué es nuestro:
