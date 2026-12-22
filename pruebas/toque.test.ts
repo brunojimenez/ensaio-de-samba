@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import './entorno';
 import fs from 'node:fs';
 import { D, VIR } from '../src/datos/instrumentos';
-import { VIRADAS_BRID, fuerza } from '../src/datos/toque';
+import { VARIA, VIRADAS_BRID, fuerza } from '../src/datos/toque';
 import { corre, pulsa } from '../src/audio/toque';
 
 test('cada virada nueva tiene 16 pasos, letras del instrumento y una fuerza por golpe', () => {
@@ -35,13 +35,13 @@ test('las tomas extra parten en 2, van seguidas y tienen su toma base', () => {
   }
 });
 
-test('el desvío no pasa de 14 ms y va por oleadas', () => {
+test('el desvío es el elegido, tiene tope y va por oleadas', () => {
   const v = Array.from({ length: 20000 }, () => corre('x') * 1000), m = v.reduce((a, b) => a + b) / v.length;
   const s2 = v.reduce((a, b) => a + (b - m) ** 2, 0) / v.length;
   let c = 0;
   for (let i = 1; i < v.length; i++) c += (v[i] - m) * (v[i - 1] - m);
-  expect(Math.max(...v.map(Math.abs))).toBeLessThan(14);
-  expect(Math.sqrt(s2)).toBeGreaterThan(4.5);
+  expect(Math.max(...v.map(Math.abs))).toBeLessThan(VARIA.ms * 2.3);
+  expect(Math.sqrt(s2)).toBeGreaterThan(VARIA.ms * .75);
   expect(c / v.length / s2).toBeGreaterThan(.55);
   for (let i = 0; i < 500; i++) { const g = pulsa('tamborim', i); expect(g).toBeGreaterThan(.6); expect(g).toBeLessThan(1.5); }
 });
