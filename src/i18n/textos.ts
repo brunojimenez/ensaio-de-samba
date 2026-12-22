@@ -290,6 +290,8 @@ export const DIC: Record<string, string[]> = {
   "Partes": ["Partes", "Sections"],
   "Canciones": ["Canções", "Songs"],
   "Melodía": ["Melodia", "Melody"],
+  "Tradicional": ["Tradicional", "Traditional"],
+  "Música tradicional, sin autor conocido. Se publicó en {0}. La melodía la toca el cavaquinho.": ["Música tradicional, sem autor conhecido. Publicada em {0}. O cavaquinho toca a melodia.", "Traditional music, author unknown. Published in {0}. The cavaquinho plays the melody."],
   "Música de {0}, {1}. La melodía la toca el cavaquinho.": ["Música de {0}, {1}. O cavaquinho toca a melodia.", "Music by {0}, {1}. The cavaquinho plays the melody."],
   "Partitura:": ["Partitura:", "Score:"],
   "Modelos": ["Modelos", "Templates"],
