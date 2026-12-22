@@ -63,6 +63,6 @@ Los conceptos musicales y las reglas de la banda están en [`docs/MUSICA.md`](do
 
 ## Licencia
 
-El código es MIT (ver `LICENSE`). Los sonidos mantienen su propia licencia (CC0, CC BY 3.0 o CC BY 4.0, detalle en `muestras/CREDITOS.md`). La grabación en MP3 usa [lamejs](https://github.com/zhuker/lamejs) 1.2.1 (LGPL), en `src/audio/lame.js`.
+El código es MIT (ver `LICENSE`). Los sonidos mantienen su propia licencia (CC0, CC BY 3.0, CC BY 4.0 o permiso de quien grabó, detalle en `muestras/CREDITOS.md`). La grabación en MP3 usa [lamejs](https://github.com/zhuker/lamejs) 1.2.1 (LGPL), en `src/audio/lame.js`.
 
 Las canciones con partitura, sus fuentes y cómo agregar otra: [docs/PARTITURAS.md](docs/PARTITURAS.md).

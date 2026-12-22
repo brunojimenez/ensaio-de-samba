@@ -108,7 +108,8 @@ export function mix() {
   ponGeneral($s.playing ? ($s.S.gv / 100) ** 2 : 0, .01);
   for (const d of I) $s.G[d.id].gain.setTargetAtTime(audible(d.id) ? ($s.S.i[d.id].v / 100) ** 1.6 : 0, $s.C.currentTime, .008);
 }
-/* Una nota suelta: usa la grabada más cercana. voz separa el bajo de los dedos para que uno no corte al otro */
+/** Segundos en que se apaga la nota anterior al llegar la siguiente. En el cavaquinho se cruzan un poco, para que el punteo no suene a teclado */
+const SUELTA: Record<string, number> = { cavaquinho: .03 };
 
 /* Una nota suelta: usa la grabada más cercana. voz separa el bajo de los dedos para que uno no corte al otro */
 export function nota(id: string, m: number, t: number, am: number, out: AudioNode, dur?: number, voz: string | null = ''): GainNode {
@@ -116,12 +117,12 @@ export function nota(id: string, m: number, t: number, am: number, out: AudioNod
     s = CUERDA[id].reduce((a, b) => Math.abs(b - q) < Math.abs(a - q) ? b : a),
     b = $s.C.createBufferSource(),
     g = $s.C.createGain();
-  b.buffer = conCola($s.W[id + s]);
+  b.buffer = conCola(toma(id + '_' + s, $s.W[id + s]));
   b.playbackRate.value = 2 ** ((q - s) / 12);
   g.gain.value = am * (.94 + Math.random() * .12);
   if (dur) g.gain.setTargetAtTime(0, t + dur, .012);
   if (voz !== null) {
-    $s.last[id + voz]?.gain.setTargetAtTime(0, t, .008);
+    $s.last[id + voz]?.gain.setTargetAtTime(0, t, SUELTA[id] ?? .008);
     $s.last[id + voz] = g;
   }
   b.connect(g).connect(out);
@@ -135,7 +136,7 @@ export function calla2(id: string, voz: string, t: number): void {
 
 export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id], fz = 1, ac: Acorde = [0, 'M'], mel = 0): void {
   if (ch === 'n') {
-    $s.last[id]?.gain?.setTargetAtTime(0, t, .008);
+    $s.last[id]?.gain?.setTargetAtTime(0, t, SUELTA[id] ?? .008);
     if (id === 'violao' || id === 'banjo') calla2(id, 'd', t);
     nota(id, mel, t, id === 'violao' ? 1.05 * fz : .9 * fz, out, 0, id === 'violao' ? 'b' : '');
     return;
