@@ -42,6 +42,9 @@ Una virada dura una vuelta completa (dos compases) y reemplaza el toque base. Es
 | Surdo | 11 | BRID, S1-SU2-04-VPA y S2-SU3-05-VPA |
 | Tantan | 13 | BRID, S1-TT2-04-VPA y S3-TT1-04-VPA |
 | Repique | 15 | BRID, S1-RP1-04-VPA y S3-RP2-04-VPA. BRID no dice si es repique de mão |
+| Repique, con fuerza medida | 12 | BRID, S1-RP3-04-VSA y S3-RP1-04-VPA |
+| Tamborim, con fuerza medida | 6 | BRID, S3-TB2-04-VPA |
+| Agogô, con fuerza medida | 7 | BRID, S1-AG1-04-VPA |
 | Pandeiro | 16 | BRID, S1-PD1-06-VPA, S1-PD2-06-VPA y S1-PD3-07-VSA |
 | Tamborim | 6 | BRID, S2-TB2-04-VPA, y G, ejemplo 32 |
 | Caixa | 6 | BRID, S2-CX2-05-VSE |
@@ -128,3 +131,15 @@ Se midió la sonoridad (ponderación K) de cada instrumento con su toque. El pan
 - Modo Canción: los modelos, el arreglo de cada parte y el golpe final.
 - Cambio de tono: cada 16 compases, con la dominante del tono nuevo antes. En Canción, el tono menor va en la estrofa. La pareja Re y Sol menor la propuso el usuario; no encontré una fuente que diga cuáles son los tonos más usados.
 - Modo Entrenar: solo usa toques, viradas y llamadas que la banda ya toca.
+
+## Toque medido
+
+Medido el 2026-12-22 en 34 solos de samba (80 BPM) y partido alto (100 BPM) de BRID. Cada golpe se compara con la grilla de semicorcheas de su pista.
+
+- **Swing.** A 80 BPM la mayoría queda entre 18 % y 37 %; a 100 BPM, entre 40 % y 60 %. Calza con el swing que la app ya usaba, así que no cambió.
+- **Variación en el tiempo.** Cada golpe se desvía unos 12 ms (desviación estándar, incluye el error del detector). El desvío se parece al del golpe anterior: correlación de 0,33 a 0,80. La app usa 6 ms y 0,65. Bajarlo a la mitad es una decisión propia: los músicos de BRID tocan solos con metrónomo.
+- **Variación de volumen.** Entre 0,9 y 1,9 dB según el instrumento. La app usa 1,1 dB.
+- **Acento por semicorchea.** La segunda suena más débil en pandeiro (0,9 dB), tamborim (1 dB) y reco-reco (1,7 dB). En tantan, repique, surdo y ganzá la medida mezcla golpes distintos, y no se usa.
+- **Tomas.** Cada golpe alterna entre 2 y 5 grabaciones de la misma fuente, igualadas en volumen. Siguen con una sola toma: surdo («Grabado»), caixa, ganzá, agogô, cuíca aguda, palmas y el raspado largo del reco de madera; en el tantan, tapa y cuerpo de «Grabado», y tapa de «Grabado 2».
+- **Fuerza de las viradas nuevas.** Un dígito por golpe, en `src/datos/toque.ts`.
+- **Quedó fuera** la virada de cuíca S1-CU2-04-VSE: los golpes no calzan bien con la grilla (error de 0,22 pasos, contra 0,06 a 0,10 en las demás).

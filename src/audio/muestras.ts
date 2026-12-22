@@ -27,9 +27,13 @@ export async function cargar(base = import.meta.env.BASE_URL + 'muestras/'): Pro
     for (const [k, b64] of Object.entries(INCRUSTADAS as Record<string, string>)) MUESTRAS[k] = desdeBase64(b64);
     return;
   }
-  await Promise.all(NOMBRES.map(async k => {
+  const baja = (l: string[]) => Promise.all(l.map(async k => {
     const r = await fetch(base + k + '.wav');
     if (!r.ok) throw new Error(`No se pudo bajar la muestra ${k}: ${r.status}`);
     MUESTRAS[k] = pcmDeWav(await r.arrayBuffer());
   }));
+  /* Las tomas extra (nombre.2, .3…) llegan después: la app parte sin esperarlas */
+  const extra = (k: string) => /\.\d$/.test(k);
+  await baja(NOMBRES.filter(k => !extra(k)));
+  baja(NOMBRES.filter(extra)).catch(e => console.warn('Faltan tomas extra', e));
 }

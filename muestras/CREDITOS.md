@@ -35,3 +35,10 @@ Cortadas, filtradas y normalizadas desde la previa MP3 (Freesound) o el WAV orig
 - `pandeiron_*.wav`: pandeiro 3 de BRID (11", nylon), pistas S1-PD3-02-PA y S1-PD3-07-VSA, CC BY 4.0.
 - `banjo_59, 62, 64.wav`: «070714 banjo», Freesound 390309, pflanigan, CC0. `banjo_76, 77.wav`: «Banjo 1», Freesound 671464, wipeoutpop, CC0. Son banjos de 5 cuerdas, no de samba.
 - `palmas_*.wav`: palmas de VCSL (Versilian Studios), CC0.
+
+## Tomas extra del 2026-12-22
+
+`<muestra>.2.wav` a `<muestra>.5.wav` son otros golpes del mismo instrumento. Salen de la misma fuente y tienen la misma licencia que su muestra base:
+
+- `pandeiro_*`, `tamborim_*`, `tantan_*`, `repinique_*`, `cuica_B`: las mismas páginas de Freesound de la tabla.
+- `pandeiron_*`: BRID, S1-PD3-01, 02, 03 y 07. `tantan2_*`: BRID, S1-TT2-01 a 04. `repique_*`: BRID, S1-RP1-01, 02 y 04. `surdo2_*`: BRID, S1-SU2-01 a 04. `reco_*`: BRID, S1-RR2-02 y 03. `reco2_*`: BRID, S2-RR4-01 a 03. Todas CC BY 4.0.

@@ -33,7 +33,8 @@ export function muestras(unico: boolean): Plugin {
     resolveId: id => (id === ID ? RID : null),
     load(id) {
       if (id !== RID) return null;
-      const fs_ = archivos();
+      /* La página única va sin las tomas extra (nombre.2.wav…): pesaría varios MB más */
+      const fs_ = archivos().filter(f => !unico || !/\.\d\.wav$/.test(f));
       for (const f of fs_) this.addWatchFile(path.join(DIR, f));
       if (unico) {
         const datos = Object.fromEntries(fs_.map(f => [f.slice(0, -4), pcmDeWav(fs.readFileSync(path.join(DIR, f)), f).toString('base64')]));

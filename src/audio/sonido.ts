@@ -105,6 +105,19 @@ export function wav(k: string): AudioBuffer {
   return b;
 }
 
+/* Otras tomas del mismo golpe (muestras/<nombre>.2.wav, .3…). Se alternan sin repetir la última, para que el golpe no suene calcado */
+const TOMAS: Record<string, AudioBuffer> = {};
+const usada: Record<string, number> = {};
+export function toma(k: string, primera: AudioBuffer): AudioBuffer {
+  let n = 1;
+  while (MUESTRAS[`${k}.${n + 1}`]) n++;
+  if (n < 2) return primera;
+  let x = 1 + (Math.random() * (n - 1) | 0);
+  if (x >= (usada[k] ?? n)) x++;
+  usada[k] = x;
+  return x === 1 ? primera : TOMAS[k + x] ??= wav(`${k}.${x}`);
+}
+
 export function init() {
   if ($s.C) return;
   $s.C = new (window.AudioContext || window.webkitAudioContext!)();
@@ -264,13 +277,14 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
       st = 0,
       doble
     } = s[5] || {} as Detalle,
-    z = $s.S.i[id].z && $s.W[id + de + 2] ? 2 : ''; /* golpe derivado: reusa otro sonido, transpuesto o en dos fusas */
+    z = $s.S.i[id].z && $s.W[id + de + 2] ? 2 : '',
+    k = id.replace('2', '') + (z && D[id].alt) + '_' + arch(de); /* golpe derivado: reusa otro sonido, transpuesto o en dos fusas */
   for (const [dt, am] of doble ? [[0, .8], [7.5 / $s.S.bpm, 1]] : [[0, 1]]) {
     const b = $s.C.createBufferSource(),
       g = $s.C.createGain();
-    b.buffer = $s.S.real ? $s.W[id + de + z] : $s.B[id + de];
+    b.buffer = $s.S.real ? toma(k, $s.W[id + de + z]) : $s.B[id + de];
     b.playbackRate.value = 2 ** (($s.S.i[id].p + $s.S.gp + st + (Math.random() - .5) * .25) / 12);
-    g.gain.value = fz * am * s[2] * ($s.S.real ? NIV[id.replace('2', '') + (z && D[id].alt) + '_' + arch(de)] : 1) * (.92 + Math.random() * .16);
+    g.gain.value = fz * am * s[2] * ($s.S.real ? NIV[k] : 1) * (.92 + Math.random() * .16);
     b.connect(g).connect(out);
     if (s[4]) {
       $s.last[id]?.gain.setTargetAtTime(0, t + dt, .012);

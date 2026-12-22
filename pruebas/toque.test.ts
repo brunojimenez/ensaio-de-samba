@@ -1,0 +1,47 @@
+/* Viradas medidas en BRID, tomas extra y variación del toque */
+import { expect, test } from 'vitest';
+import './entorno';
+import fs from 'node:fs';
+import { D, VIR } from '../src/datos/instrumentos';
+import { VIRADAS_BRID, fuerza } from '../src/datos/toque';
+import { corre, pulsa } from '../src/audio/toque';
+
+test('cada virada nueva tiene 16 pasos, letras del instrumento y una fuerza por golpe', () => {
+  for (const [id, l] of Object.entries(VIRADAS_BRID)) {
+    const letras = new Set(D[id].s.map(s => s[0]));
+    expect(new Set(VIR[id][1]).size, id + ' repite una virada').toBe(VIR[id][1]!.length);
+    for (const [p, f] of l) {
+      expect(p.length).toBe(16);
+      expect(f.length).toBe(16);
+      for (let x = 0; x < 16; x++) {
+        expect(p[x] === '.').toBe(f[x] === '.');
+        if (p[x] !== '.') expect(letras.has(p[x]), `${id} ${p}`).toBe(true);
+        expect(fuerza(id, p, x)).toBeGreaterThanOrEqual(.6 - (p[x] === '.' ? 0 : 1e-9));
+        expect(fuerza(id, p, x)).toBeLessThanOrEqual(1.4 + 1e-9);
+      }
+    }
+  }
+  expect(fuerza('surdo', 'm...O...m...O...', 4)).toBe(1);
+});
+
+test('las tomas extra parten en 2, van seguidas y tienen su toma base', () => {
+  const T = fs.readdirSync('muestras').filter(f => f.endsWith('.wav')).map(f => f.slice(0, -4)), S = new Set(T);
+  const extra = T.filter(k => /\.\d$/.test(k));
+  expect(extra.length).toBeGreaterThan(80);
+  for (const k of extra) {
+    const [b, n] = k.split('.');
+    expect(S.has(b), k).toBe(true);
+    if (+n > 2) expect(S.has(`${b}.${+n - 1}`), k).toBe(true);
+  }
+});
+
+test('el desvío no pasa de 14 ms y va por oleadas', () => {
+  const v = Array.from({ length: 20000 }, () => corre('x') * 1000), m = v.reduce((a, b) => a + b) / v.length;
+  const s2 = v.reduce((a, b) => a + (b - m) ** 2, 0) / v.length;
+  let c = 0;
+  for (let i = 1; i < v.length; i++) c += (v[i] - m) * (v[i - 1] - m);
+  expect(Math.max(...v.map(Math.abs))).toBeLessThan(14);
+  expect(Math.sqrt(s2)).toBeGreaterThan(4.5);
+  expect(c / v.length / s2).toBeGreaterThan(.55);
+  for (let i = 0; i < 500; i++) { const g = pulsa('tamborim', i); expect(g).toBeGreaterThan(.6); expect(g).toBeLessThan(1.5); }
+});

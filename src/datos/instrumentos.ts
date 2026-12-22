@@ -1,4 +1,5 @@
 import { $s } from '../estado';
+import { VIRADAS_BRID } from './toque';
 import type { Corte } from '../motor/memoria';
 
 /** Parte de un sonido sintetizado: [tipo, y sus números]; ver «Golpes» abajo */
@@ -362,6 +363,8 @@ export const VIR: Record<string, [number, string[]?]> = {
   asalato: [1.5, ['XYxyXYxyXYXYX.X.', 'XyxYxyXyxYxyXYXY', 'xYXyxYXyxYXyX.X.', 'X.X.XYX.X.X.XYXY', 'XyYyXyYyXYXYX.Y.', 'x.x.X.X.xyxyXYXY']],
   agogo: [1.5, ['B..AA..BB..AABBB', '.AABBB.BBBB.AABB', 'BB.A.A.ABBB.AA.B', 'B.AA.BB.ABB.ABB.', 'ABB.ABB.ABB.AA.B', 'BB.A.AA.BBB.ABA.', '.BBBBAB..B.BBA.A']]
 };
+
+for (const [id, l] of Object.entries(VIRADAS_BRID)) VIR[id][1]!.push(...l.map(v => v[0]));
 
 VIR.pandeiro2 = VIR.pandeiro;
 /* Armonía. Todo está escrito en Re, como la grabación del cavaquinho, y S.tono lo transpone. Acorde: [semitonos desde Re, tipo]; M mayor, 7, m menor, h semidisminuido. Una vuelta con dos acordes cambia a la mitad.

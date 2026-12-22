@@ -1,6 +1,8 @@
 import { $m } from '../motor/memoria';
 import { $s } from '../estado';
 import { clic, hit, init, mix } from './sonido';
+import { corre, pulsa } from './toque';
+import { fuerza } from '../datos/toque';
 import { BRILLO, D, I } from '../datos/instrumentos';
 import { tr } from '../i18n/traducir';
 import { acordeEn } from '../motor/armonia';
@@ -45,12 +47,12 @@ export function tick() {
         continue;
       }
       if (c !== '.') {
-        hit(id, c, Math.max($s.C.currentTime, t + (Math.random() - .5) * .005), $s.G[id], ($m.V?.id === id && v ? 1.2 : 1) * nivel(id, $m.ciclo - 1, $s.step), ac, vv?.m?.[$s.step]);
+        hit(id, c, Math.max($s.C.currentTime, t + corre(id)), $s.G[id], ($m.V?.id === id && v ? 1.2 * fuerza(id, vv.p, $s.step) : 1) * pulsa(id, $s.step) * nivel(id, $m.ciclo - 1, $s.step), ac, vv?.m?.[$s.step]);
         if (audible(id)) hits.push(id);
       }
     }
     if (cuerpo($m.F)[$s.step] === 't' && !$m.parada && $m.V?.id !== 'tantan' && !$m.fuera.has('tantan') && !(calladoYo && $s.S.ent.id === 'tantan')) {
-      hit('tantan', 't', Math.max($s.C.currentTime, t + (Math.random() - .5) * .006), $s.G.tantan, 1.4 * nivel('tantan', $m.ciclo - 1, $s.step));
+      hit('tantan', 't', Math.max($s.C.currentTime, t + corre('tantan_t')), $s.G.tantan, 1.4 * pulsa('tantan', $s.step) * nivel('tantan', $m.ciclo - 1, $s.step));
       if (audible('tantan') && !hits.includes('tantan')) hits.push('tantan');
     }
     $s.Q.push([t, $s.step, hits, $m.V, $m.fuera, $m.tiempo, $m.parada, ac, $m.F, $m.ciclo - 1, $m.seccion, $m.parte, modoDe($s.S).entrena ? $m.E : null, $s.S.bpm]);
