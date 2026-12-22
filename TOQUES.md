@@ -138,6 +138,14 @@ El 2026-12-22 se midió de nuevo, en Pagode: el contrabajo sonaba tan fuerte com
 - Cambio de tono: cada 16 compases, con la dominante del tono nuevo antes. En Canción, el tono menor va en la estrofa. La pareja Re y Sol menor la propuso el usuario; no encontré una fuente que diga cuáles son los tonos más usados.
 - Modo Entrenar: solo usa toques, viradas y llamadas que la banda ya toca.
 
+## Contrabajo (2026-12-22)
+
+- **Samba tradicional.** Felipe Portinho, [Ritmos Brasileiros no Contrabaixo](https://promus.musica.ufrj.br/wp-content/uploads/2022/07/Felipe-Portinho-Ritmos-Brasileiros-no-Contrabaixo.pdf) (UFRJ), fig. 13, p. 28: dos negras cortas por compás, fundamental y quinta, con acento en el segundo tiempo. Aquí la quinta suena larga, para marcar ese acento. No se copió el paso en corcheas del tercer compás.
+- **Lo que esa página pide evitar** (fig. 12): corchea con puntillo y semicorchea, repetidas. El motivo es que congestiona, porque otros instrumentos ya hacen esa figura. Habla del choro y el samba antiguos; en la bossa nova sí se usa. El toque «Samba» de la app es casi esa figura.
+- **Estilo Luizão Maia.** Neil Teixeira, [monografía](https://www.unirio.br/cla/ivl/cursos/neilteixeira.pdf) (UNIRIO), p. 15, «Eu Hein Rosa!»: ritmo de los compases 2 y 3 del primer sistema. Las notas se simplificaron a fundamental y quinta.
+- Los otros toques son propios. Ninguna de las dos fuentes trata del pagode.
+- El usuario comparó de oído el toque «Samba» y estos dos, y eligió «Samba tradicional» para el Pagode. En las vueltas de virada ese bajo pasa a «Estilo Luizão Maia»: fue idea del usuario.
+
 ## Toque medido
 
 Medido el 2026-12-22 en 34 solos de samba (80 BPM) y partido alto (100 BPM) de BRID. Cada golpe se compara con la grilla de semicorcheas de su pista.

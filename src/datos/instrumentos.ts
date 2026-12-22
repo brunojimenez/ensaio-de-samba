@@ -151,7 +151,7 @@ export const I: Instrumento[] = [{
   }]],
   t: [['Samba 1', 'iAkuAkAiAkuAkAiA'], ['Samba 2', 'iAkAiuAkAkuAkAiA'], ['Partido alto', '.AkAu.AkukAkuAiu'], ['Pagode con frases', 'iAkuAkAiAkuAkAiA', .4], ['Improvisa', 'iAkuAkAiAkuAkAiA', 1]]
 }, /* Levadas citadas por Corrêa y Mantovani (Orfeu, UDESC, 2025): fig. 1 y 2 de Becker, fig. 3 de Pereira, fig. 10 de Marcel Powell. El pulgar marca como el surdo y los dedos hacen de tamborim */
-/* Contrabajo acústico punteado con los dedos: refuerza el tiempo del surdo con la fundamental y la quinta. Toques propios */
+/* Contrabajo acústico punteado con los dedos: refuerza el tiempo del surdo con la fundamental y la quinta. Los cuatro primeros toques son propios; de dónde salen los otros: TOQUES.md, «Contrabajo» */
 {
   id: 'baixo',
   n: 'Contrabajo',
@@ -168,7 +168,7 @@ export const I: Instrumento[] = [{
     b: -5,
     dur: .13
   }]],
-  t: [['Samba', 'b..bB..qq..qB..b'], ['Junto al surdo', 'b...B...q...B...'], ['Fundamental y quinta', 'b..bQ..qb..bB..q'], ['Suelto', 'b.....bBq..b..Bb']]
+  t: [['Samba', 'b..bB..qq..qB..b'], ['Junto al surdo', 'b...B...q...B...'], ['Fundamental y quinta', 'b..bQ..qb..bB..q'], ['Suelto', 'b.....bBq..b..Bb'], ['Samba tradicional', 'b...Q...b...Q...'], ['Estilo Luizão Maia', 'b...B..qbb..B..b']]
 }, {
   id: 'violao',
   n: 'Violão',
@@ -462,6 +462,9 @@ export const NAILON = (id: string) => id === 'pandeiro' || id === 'pandeiro2';
 
 /* La otra mano del tantan toca en el cuerpo (Guimarães, UNIRIO, p. 29). Se suma al toque del cuero y no depende de él */
 export const CUERPO = [['La del toque', ''], ['No toca', '................'], ['Contratiempo sencillo', '..t...t...t...t.'], ['Contratiempo doble', '..tt..tt..tt..tt'], ['Como tamborim', '.t.t.tt.t.t.t..t'], ['Como tamborim lleno', 't.t.tt.t.t.t.tt.'], ['Improvisa', '']];
+
+/** Virada del contrabajo: con el toque k, en las vueltas de virada pasa al toque v, que se mueve más */
+export const BAJO = { k: 4, v: 5 };
 
 export const FC = ['..t...t.', '..tt..tt', '.t.t.tt.', 't.t.t..t', 't..t..t.', '.tt..tt.', 't.tt.t.t', '.t.t.t.t'];
 
