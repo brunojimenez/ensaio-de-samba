@@ -59,11 +59,15 @@ export const AY: Record<string, [string, string[]]> = {
 const DIS = ['Lo bueno: se oye todo, también el fondo del surdo, y cada instrumento en su lugar. Lo malo: te tapan tu propio instrumento.',
   'Lo bueno: te oyes a ti junto con la banda. Lo malo: los parlantes de un notebook casi no dan graves, y la app los refuerza. Si usas parlantes grandes, elige Audífonos.',
   'Lo bueno: siempre lo tienes a mano. Lo malo: su parlante no da graves ni separa los lados. La app hace que el surdo se note igual y suaviza lo chillón.'];
-let mirado: number | null = null;
-/** Muestra el texto del dispositivo bajo el cursor o, si no hay, el del elegido */
-export function cuentaDispositivo(x: number | null = mirado): void {
-  mirado = x;
-  $('disI').textContent = tr(DIS[x ?? $s.S.dis]);
+/* Lo mismo para cada mezcla */
+const MEZ = ['Lo bueno: la más natural, abierta a los lados y con un poco de eco de sala. Lo malo: los golpes resaltan menos que en Con golpe.',
+  'Lo bueno: los golpes salen nítidos y al frente, sin eco. Lo malo: suena más seca, y los agudos pueden cansar.',
+  'Lo bueno: pareja y con mucho grave, para que el surdo empuje. Lo malo: aplasta los golpes fuertes y suena menos natural.'];
+const TEXTOS = { dis: DIS, mez: MEZ }, mirado: { dis: number | null; mez: number | null } = { dis: null, mez: null };
+/** Muestra el texto del botón bajo el cursor o, si no hay, el del elegido */
+export function explica(k: 'dis' | 'mez', x: number | null = mirado[k]): void {
+  mirado[k] = x;
+  $(k + 'I').textContent = tr(TEXTOS[k][x ?? $s.S[k]]);
 }
 
 export const EY: [string, string[]][] = [['eQ', ['Siempre el mismo toque, el que elijas en la lista.', 'Una virada distinta en cada ronda.', 'Toques, viradas y llamadas al azar, los mismos que usa la banda.']], ['eT', ['La página toca y después calla para que repitas lo mismo con tu instrumento.', 'Escuchas, repites, y después tocan los dos a la vez.', 'La página y tú tocan todo el tiempo.']]];
@@ -173,7 +177,8 @@ export function draw() {
   $<Control>('ag').value = $s.S.ag;
   $('agO').textContent = ($s.S.ag > 0 ? '+' : '') + $s.S.ag + ' dB';
   ([...$('dis').children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', $s.S.dis === x));
-  cuentaDispositivo();
+  explica('dis');
+  explica('mez');
   $<Control>('gp').value = $s.S.gp;
   $('gpO').textContent = sg($s.S.gp);
   $<Control>('sw').value = $s.S.sw;

@@ -9,7 +9,7 @@ import { store } from '../guardado';
 import { capta, di, idioma } from '../i18n/idioma';
 import { tr } from '../i18n/traducir';
 import { $ } from '../util';
-import { cuentaDispositivo, draw } from './panel';
+import { draw, explica } from './panel';
 import { P } from './vista';
 
 const botones = (id: string) => [...$(id).children] as HTMLElement[];
@@ -85,9 +85,9 @@ export function montar_Cambio() {
   }
   $('fab').onclick = ajustesDeFabrica;
   for (const k of ['si', 'dif', 'mez', 'dis'] as const) botones(k).forEach((b, x) => b.onclick = () => ponAjuste(k, x));
-  botones('dis').forEach((b, x) => {
-    b.onpointerenter = b.onfocus = () => cuentaDispositivo(x);
-    b.onpointerleave = b.onblur = () => cuentaDispositivo(null);
+  for (const k of ['dis', 'mez'] as const) botones(k).forEach((b, x) => {
+    b.onpointerenter = b.onfocus = () => explica(k, x);
+    b.onpointerleave = b.onblur = () => explica(k, null);
   });
   botones('es').forEach((b, x) => b.onclick = () => ponEntradas(x));
   [...$('vir').querySelectorAll('button')].forEach((b, x) => b.onclick = () => ponAjuste('vir', x));
