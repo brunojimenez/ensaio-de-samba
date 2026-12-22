@@ -3,7 +3,7 @@ import { modoDe } from './modos';
 import { $m } from './memoria';
 import type { Frase, Frases } from './memoria';
 import { $s } from '../estado';
-import { BAJO, BRILLO, CORTES, D, FC, I, LLAMA, MEDIDA, PT, TRESILLO, VIR } from '../datos/instrumentos';
+import { BAJO, BRILLO, CORTES, D, DOBRADAS, FC, I, LLAMA, MEDIDA, PT, TRESILLO, VIR } from '../datos/instrumentos';
 import { PAR, VZ, frase, punteo, varia } from './armonia';
 import { LLENA, MARCA, entra, ronda } from './banda';
 import { arreglo, donde, enCan } from './cancion';
@@ -293,6 +293,10 @@ export function virada(id: string): void {
       id,
       ...frase(id, $m.ciclo - 1)
     };
+    return;
+  }
+  if (DOBRADAS[id] && rnd() < .3) {
+    $m.V = { id, ...azar(DOBRADAS[id]) };
     return;
   }
   let f = VIR[id][1]!;

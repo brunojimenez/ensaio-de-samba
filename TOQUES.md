@@ -13,6 +13,8 @@ Fuentes:
 |---|---|---|---|
 | Pandeiro | Partido alto | BRID, 3 pistas del mismo músico | Alta |
 | Pandeiro | Partido alto 2 | L | Media |
+| Pandeiro | Partido alto lleno / abierto | «4 levadas de Partido Alto!», de Aprendendo Percussão (Mkg_GEHBEXE), medidas del audio. Las otras dos levadas del video son «Partido alto», casi igual, y «Bira Presidente 2» | Media: el 1 se dedujo comparando con «Bira Presidente 2» |
+| Pandeiro | Pagode continuo / con variación | «2 variações para a levada de pagode no pandeiro!», del mismo canal (6bATo75q9K0), medidas del audio | Media: el 1 se dedujo igual |
 | Pandeiro | Samba corrido | BRID + primer tiempo apagado de G | Alta |
 | Pandeiro | Roda de samba | G | Alta |
 | Pandeiro | Maxixe / Maxixe lleno | M, figuras 4 y 5 | Alta |
@@ -43,6 +45,7 @@ Una virada dura una vuelta completa (dos compases) y reemplaza el toque base. Es
 |---|---|---|
 | Surdo | 11 | BRID, S1-SU2-04-VPA y S2-SU3-05-VPA |
 | Tantan | 13 | BRID, S1-TT2-04-VPA y S3-TT1-04-VPA |
+| Surdo, dobradas medidas | 2 | «2 viradas utilizando as dobradas no Surdo!», del mismo canal (i71hJTNFDzo). Están en `DOBRADAS` |
 | Tantan, cortes medidos | 3 | «3 cortes para o Tantan/Rebolo!», de Aprendendo Percussão (youtube.com/shorts/bP9OD7BxXuM), a 77 BPM. Se midió el ritmo; el audio no se usa. Están en `MEDIDA`; el 1 y el 3 también son viradas |
 | Repique | 15 | BRID, S1-RP1-04-VPA y S3-RP2-04-VPA. BRID no dice si es repique de mão |
 | Repique, con fuerza medida | 12 | BRID, S1-RP3-04-VSA y S3-RP1-04-VPA |

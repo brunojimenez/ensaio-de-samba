@@ -2,7 +2,7 @@
 import { expect, test } from 'vitest';
 import './entorno';
 import fs from 'node:fs';
-import { CORTES, D, LLAMA, MEDIDA, TRESILLO, VIR } from '../src/datos/instrumentos';
+import { CORTES, D, DOBRADAS, LEVADAS, LLAMA, MEDIDA, PT, TRESILLO, VIR } from '../src/datos/instrumentos';
 import { VARIA, VIRADAS_BRID, fuerza } from '../src/datos/toque';
 import { corre, pulsa } from '../src/audio/toque';
 
@@ -89,4 +89,24 @@ test('las llamadas medidas caben en la vuelta y usan los golpes de su instrument
 
 test('la fuerza medida se mantiene al alternar grave y medio', () => {
   for (const [p] of VIRADAS_BRID.repique) for (let x = 0; x < 16; x++) expect(fuerza('repique', p.replace(/OO/g, 'OM'), x)).toBe(fuerza('repique', p, x));
+});
+
+test('las levadas medidas son toques nuevos del pandeiro', () => {
+  const letras = new Set(D.pandeiro.s.map(s => s[0]));
+  for (const [n, p] of LEVADAS) {
+    expect(p, n).toHaveLength(16);
+    expect(PT.filter(t => t[1] === p), n).toHaveLength(1);
+    for (const c of p) expect(c === '.' || letras.has(c), n).toBe(true);
+  }
+});
+
+test('las dobradas del surdo no enciman golpes', () => {
+  const letras = new Set(D.surdo.s.map(s => s[0]));
+  for (const { p, x } of DOBRADAS.surdo) {
+    expect(p).toHaveLength(16);
+    for (const c of p) expect(c === '.' || letras.has(c)).toBe(true);
+    const g = [...[...p].flatMap((c, k) => c === '.' ? [] : [k]), ...x.map(z => z[0])].sort((a, b) => a - b);
+    for (let i = 1; i < g.length; i++) expect(g[i] - g[i - 1]).toBeGreaterThan(.28);
+    for (const [k, c] of x) { expect(letras.has(c)).toBe(true); expect(k).toBeLessThan(16); }
+  }
 });

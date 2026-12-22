@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { X } from './motor';
 import { huellas } from './huellas';
 import oro from './oro-huellas.json';
-import { D, LLAMA, MAXIXE, MEDIDA, PT, TRESILLO, VIR } from '../src/datos/instrumentos';
+import { D, DOBRADAS, LEVADAS, LLAMA, MAXIXE, MEDIDA, PT, TRESILLO, VIR } from '../src/datos/instrumentos';
 import { PRE } from '../src/datos/ritmos';
 import { VIRADAS_BRID } from '../src/datos/toque';
 
@@ -25,7 +25,10 @@ for (const t of D.repique.t) t[1] = uno(t[1]);
 VIR.repique[1] = VIR.repique[1]!.map(uno);
 LLAMA.repique = LLAMA.repique.map(uno);
 /* Y con los toques de maxixe: Entrenar sortea entre todos los del pandeiro */
+PT.splice(-LEVADAS.length);
 PT.splice(-MAXIXE.length);
+/* El surdo ganó viradas con dobradas */
+delete DOBRADAS.surdo;
 /* El Pagode de entonces traía banjo y otro bajo */
 PRE[0][3].banjo = 0;
 PRE[0][3].baixo = 0;

@@ -62,6 +62,15 @@ export const PT: Toque[] = [['Partido alto', 'GG.sG.s.G.s.Gj.G'], ['Samba corrid
 /** Pandeiro de las canciones cercanas al maxixe: con pocos graves, y lleno en el refrão */
 export const MAXIXE: Toque[] = PT.filter(t => t[0].startsWith('Maxixe'));
 
+/** Levadas de pandeiro medidas de dos videos de Aprendendo Percussão. El 1 queda en silencio o con platinela, como en «Bira Presidente 2», que es la misma levada que toca el músico. Van al final: los ajustes guardados usan la posición */
+export const LEVADAS: Toque[] = [
+  ['Partido alto lleno', 'js.sGjGGGjsjsGjG'],
+  ['Partido alto abierto', '.s.sG..GG..s.G.G'],
+  ['Pagode continuo', 'jsGGjsGGjsGGjsGG'],
+  ['Pagode con variación', 'jsGGjGjsjsGGjGjG']
+];
+PT.push(...LEVADAS);
+
 export const I: Instrumento[] = [{
   id: 'surdo',
   n: 'Surdo',
@@ -442,6 +451,15 @@ export const MEDIDA: Record<string, { p: string; x: Suelto[] }[]> = {
 };
 /* Los cortes que caben en la grilla también sirven de virada con la banda tocando */
 VIR.tantan[1]!.push(...MEDIDA.tantan.filter(z => !z.x.length).map(z => z.p));
+
+/** Viradas con golpes entre pasos, para tocar con la banda. Surdo: «2 viradas utilizando as dobradas no Surdo!», de Aprendendo Percussão.
+    Parten con una dobrada y terminan en tresillos; en la primera la mano marca uno de cada tres */
+export const DOBRADAS: Record<string, { p: string; x: Suelto[] }[]> = {
+  surdo: ['a', 'O'].map(m => ({
+    p: 'OOOOaOOaO.O.O.O.',
+    x: [[1.33, 'O', .8], [1.67, 'O', .9], ...[8.67, 9.33, 10.67, 11.33, 12.67, 13.33].map((k, i): Suelto => [k, i % 2 ? 'O' : m, i % 2 || m === 'O' ? 1.15 : 1])]
+  }))
+};
 
 export const CORTES: Corte[] = [{
   t: [0],
