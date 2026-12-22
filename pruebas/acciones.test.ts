@@ -42,11 +42,40 @@ test('un cuadro recorre los golpes, vuelve al silencio y deja Mi toque', () => {
   expect(X.pat('surdo')).toBe(antes);
 });
 
-test('Todos, Ninguno y Del ritmo', () => {
+test('Todos, Ninguno y Banda completa', () => {
   const on = () => X.I.filter(d => $s.S.i[d.id].on).map(d => d.id), ritmo = on();
   A.suenanTodos(); expect(on().length).toBe(X.I.length);
   A.suenaNinguno(); expect(on()).toEqual([]);
-  A.suenanDelRitmo(); expect(on()).toEqual(ritmo);
+  A.ponCombo(0); expect(on()).toEqual(ritmo);
+});
+
+test('las combinaciones se marcan solas, siguen al cambiar de ritmo y se desmarcan al mover un instrumento', () => {
+  const on = () => X.I.filter(d => $s.S.i[d.id].on).map(d => d.id).sort();
+  expect(A.comboActual()).toBe(0);
+  for (let c = 0; c < X.COMBOS.length; c++) {
+    A.eligePreset(0); A.ponCombo(c); expect(A.comboActual()).toBe(c);
+    for (let r = X.PRE.length; r--;) {
+      A.eligePreset(r);
+      expect(on()).toEqual([...X.COMBOS[c][1](Object.keys(X.PRE[r][3]))].sort());
+      expect(A.comboActual()).toBe(c);
+      for (const id of on()) expect(X.pat(id), X.PRE[r][0] + ' ' + id).toMatch(/\S/);
+    }
+  }
+  A.ponCombo(1); A.alterna('ganza'); expect(A.comboActual()).toBe(-1);
+  A.ponInstrumento('pandeiro', { on: false, k: 7 }); A.eligePreset(4);
+  expect(on()).toEqual(Object.keys(X.PRE[4][3]).sort());
+});
+
+test('en Samba-enredo el cuarteto entra con toques de roda, y respeta el que eligió el usuario', () => {
+  A.eligePreset(4); A.ponCombo(1);
+  expect([$s.S.i.pandeiro.k, $s.S.i.tantan.k]).toEqual([2, 5]);
+  A.ponCombo(0); A.ponInstrumento('pandeiro', { k: 7 }); A.ponCombo(1);
+  expect($s.S.i.pandeiro.k).toBe(7);
+});
+
+test('en el cuarteto no descansa nadie, ni con entradas y salidas libres', () => {
+  A.ponCombo(1); A.ponNivel(1); X.reset();
+  for (let c = 0; c < 200; c++) { X.run(); expect($m.base.size).toBe(0); }
 });
 
 test('Canción: agregar entra antes del Final, mover y quitar', () => {

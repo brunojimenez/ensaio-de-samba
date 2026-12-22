@@ -111,6 +111,7 @@ main[data-m="0"] :is(.m1,.m2,.m3):not(.m0),main[data-m="1"] :is(.m0,.m2,.m3):not
 #ley{flex-basis:100%;max-width:none;margin:0}#ley b{color:var(--ink)}
 .fila.mia{order:-1;outline:3px solid var(--c)}.mia .pasos button{height:60px;font-size:20px}
 /* instrumentos */
+#combos[hidden]{display:none}#combos [aria-pressed=true]{background:var(--sol);color:var(--tinta)}#combos~button{background:none;color:var(--soft)}
 .lista{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:28px 0 12px}
 #list{display:grid;gap:6px}
 .fila{--c:var(--peles);display:grid;grid-template-columns:330px minmax(0,1fr);gap:8px 16px;align-items:center;background:var(--panel);border-radius:16px;padding:8px 12px 8px 4px}

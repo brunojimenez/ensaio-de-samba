@@ -1,5 +1,5 @@
 /* Conecta cada control de la página con su acción (src/acciones.ts) */
-import { LEV, abreInstrumento, ajustesDeFabrica, ajustesPropios, alCambiar, alterna, alternaSolo, borraPreset, esDeFabrica, giraPaso, guardaPreset, ponAjuste, ponBpm, ponEntradas, ponInstrumento, ponNivel, ponSonido, restaura, suenaNinguno, suenanDelRitmo, suenanTodos } from '../acciones';
+import { LEV, abreInstrumento, ajustesDeFabrica, ajustesPropios, alCambiar, alterna, alternaSolo, borraPreset, esDeFabrica, giraPaso, guardaPreset, ponAjuste, ponBpm, ponCombo, ponEntradas, ponInstrumento, ponNivel, ponSonido, restaura, suenaNinguno, suenanTodos } from '../acciones';
 import { toggle } from '../audio/programador';
 import { prueba } from '../audio/sonido';
 import { SEC } from '../datos/armonia';
@@ -57,7 +57,7 @@ export function montar_Cambio() {
     $('e-' + id).onclick = () => abreInstrumento(id);
     $('v-' + id).oninput = e => ponInstrumento(id, { v: valor(e) });
   }
-  $('def').onclick = suenanDelRitmo;
+  ([...$('combos').children] as HTMLElement[]).forEach((b, x) => b.onclick = () => ponCombo(x));
   $('all').onclick = suenanTodos;
   $('none').onclick = suenaNinguno;
 

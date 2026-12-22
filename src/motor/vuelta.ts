@@ -41,7 +41,7 @@ export function anuncia(c: number): '' | 'virada' | 'silencio' {
 
 export function relevo(c: number): void {
   const on = I.map(d => d.id).filter(id => $s.S.i[id].on && !BRILLO.includes(id));
-  if (!$s.S.es || $s.solo || on.length < 3) {
+  if (!$s.S.es || $s.solo || on.length < 5) /* en un grupo de cuatro o menos no descansa nadie */ {
     if ($m.base.size) $m.base = new Set();
     return;
   }

@@ -4,7 +4,7 @@ import type { AjusteEntreno, AjusteInstrumento, Ajustes } from './ajustes';
 import type { Cancion } from './motor/modos/tipos';
 import { D, I, mano } from './datos/instrumentos';
 import { CANCIONES } from './datos/canciones';
-import { PRE, preset } from './datos/ritmos';
+import { COMBOS, INVITADO, PRE, preset } from './datos/ritmos';
 import { $s } from './estado';
 import { ajusta, store } from './guardado';
 import { entra } from './motor/banda';
@@ -103,10 +103,31 @@ export const alternaSolo = (): void => cambia(() => { $s.solo = $s.solo === $s.S
 const suenan = (f: (id: string) => boolean): void => I.forEach(d => { $s.S.i[d.id].on = f(d.id); });
 export const suenanTodos = (): void => cambia(() => suenan(() => true));
 export const suenaNinguno = (): void => cambia(() => { suenan(() => false); $s.solo = null; });
-export function suenanDelRitmo(): void {
-  const p = PRE.find(x => x[0] === $s.S.name);
-  if (p) cambia(() => { suenan(id => id in p[3]); $s.solo = null; });
+
+const delRitmo = () => PRE.find(x => x[0] === $s.S.name)?.[3];
+
+/** Qué combinación suena ahora (índice en COMBOS), o -1 si es una mezcla propia. Se deduce de los instrumentos prendidos: no se guarda */
+export function comboActual(): number {
+  const r = delRitmo();
+  if (!r) return -1;
+  const on = I.map(d => d.id).filter(id => $s.S.i[id].on);
+  return COMBOS.findIndex(([, f]) => { const q = f(Object.keys(r)); return q.length === on.length && q.every(id => on.includes(id)); });
 }
+
+function arma(x: number): void {
+  const r = delRitmo();
+  if (!r) return;
+  const q = COMBOS[x][1](Object.keys(r));
+  for (const id of q) {
+    const i = $s.S.i[id];
+    /* solo si sigue en el toque de partida: lo que eligió el usuario se respeta */
+    if (!i.on && !(id in r) && !i.c && i.k === (D[id].k ?? 0)) i.k = INVITADO[id] ?? i.k;
+  }
+  suenan(id => q.includes(id));
+  $s.solo = null;
+  todosVuelven();
+}
+export const ponCombo = (x: number): void => cambia(() => arma(x));
 
 /** Afinación, swing, volumen, graves y agudos como vienen con el ritmo elegido. La mezcla y el dispositivo no cambian */
 export const ajustesDeFabrica = (): void => cambia(() => {
@@ -165,7 +186,8 @@ export function entrenaCon(id: string): void {
 /** x: primero los de fábrica, después los propios. Modo, cuenta, tono y Entrenar no cambian con el preset */
 export const eligePreset = (x: number): void => cambia(() => {
   const { mt, modo, cu, ent, tema, libre, mez, dis, bpm, vir, es, si, dif, t4, tl, ac, tono, gr, ag, ord, sel } = $s.S,
-    fabrica = x < PRE.length;
+    fabrica = x < PRE.length,
+    combo = comboActual();
   $s.S = fabrica ? preset(PRE[x], $s.S) : clone($s.mine[x - PRE.length]);
   Object.assign($s.S, { mt, modo, cu, ent, tema, libre, mez, dis });
   if ($s.bpm0 !== null) $s.bpm0 = $s.S.bpm;
@@ -173,6 +195,8 @@ export const eligePreset = (x: number): void => cambia(() => {
   $s.S.ord = $s.S.ord || ord;
   $s.S.sel = sel;
   $s.solo = null;
+  /* quien eligió una combinación la conserva, con los toques del ritmo nuevo */
+  if (fabrica && combo > 0 && modo !== TEMAS) arma(combo);
   /* el ritmo cambia la banda, no la canción */
   if (modo === TEMAS) {
     Object.assign($s.S, { bpm, tono });

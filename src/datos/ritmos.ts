@@ -78,6 +78,17 @@ export const PRE: Ritmo[] = [['Pagode', 90, 35, {
   carrilhao: 0
 }]];
 
+/* Combinaciones para tocar con menos gente: qué instrumentos suenan, según los que trae el ritmo. La primera es la de fábrica */
+export const COMBOS: [string, (delRitmo: string[]) => string[]][] = [
+  ['Banda completa', r => r],
+  ['Cuarteto', () => ['pandeiro', 'tantan', 'repique', 'cavaquinho']],
+  ['Regional', () => ['pandeiro', 'cavaquinho', 'violao']],
+  ['Percusión', r => r.filter(id => !D[id].ac)],
+];
+
+/** Toque con que entra un instrumento que el ritmo no trae. Elección propia: los toques de roda, que calzan con cualquiera */
+export const INVITADO: Record<string, number> = { pandeiro: 2, tantan: 5 };
+
 /* Canción: partes [tipo, compases]. Los modelos y el arreglo de cada parte son propios */
 export const PN = ['Intro', 'Estrofa', 'Refrão', 'Instrumental', 'Batucada', 'Breque', 'Final'];
 
