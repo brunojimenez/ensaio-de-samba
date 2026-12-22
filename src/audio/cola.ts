@@ -1,17 +1,19 @@
-/* Alarga un rasgueo grabado: conserva el ataque del músico y sigue el acorde con sus propios parciales, que se apagan más rápido mientras más agudos */
-const SR = 44100, CRUCE = Math.round(SR * .03), LARGO = Math.round(SR * 1.15), FIN = Math.round(SR * .25);
-/* Cuántos dB por segundo pierde cada frecuencia. Medido en los acordes que más duran en la grabación original y redondeado */
-const HZ = [250, 1000, 2300, 4500, 9000], DB = [18, 24, 34, 46, 62];
-export function apaga(f: number): number {
+/* Alarga una grabación de cuerda que se corta antes de apagarse: conserva el ataque del músico y la sigue con sus propios parciales, que se apagan más rápido mientras más agudos */
+const SR = 44100, CRUCE = Math.round(SR * .03), FIN = Math.round(SR * .25);
+/* Cuerda: cuánto dura en segundos, y cuántos dB por segundo pierde cada frecuencia. Medido en las grabaciones y redondeado */
+export interface Cuerda { dura: number; hz: number[]; db: number[] }
+export const CAVACO: Cuerda = { dura: 1.15, hz: [250, 1000, 2300, 4500, 9000], db: [18, 24, 34, 46, 62] };
+export const NYLON: Cuerda = { dura: 2.2, hz: [80, 250, 1000, 3000, 9000], db: [7, 12, 18, 35, 60] };
+function apaga(f: number, { hz: HZ, db: DB }: Cuerda): number {
   if (f <= HZ[0]) return DB[0];
   for (let i = 1; i < HZ.length; i++) if (f <= HZ[i]) return DB[i - 1] + (DB[i] - DB[i - 1]) * Math.log(f / HZ[i - 1]) / Math.log(HZ[i] / HZ[i - 1]);
   return DB[DB.length - 1];
 }
 
-export function alarga(x: Float32Array, p: number[]): Float32Array<ArrayBuffer> {
-  const a = p[0], n = LARGO - a, y = new Float32Array(n), o = new Float32Array(LARGO);
+export function alarga(x: Float32Array, p: number[], q = CAVACO): Float32Array<ArrayBuffer> {
+  const LARGO = Math.round(SR * q.dura), a = p[0], n = LARGO - a, y = new Float32Array(n), o = new Float32Array(LARGO);
   for (let k = 1; k < p.length; k += 3) {
-    const w = 2 * Math.PI * p[k] / SR, d = 10 ** (-apaga(p[k]) / 20 / SR), c = Math.cos(w) * d, s = Math.sin(w) * d;
+    const w = 2 * Math.PI * p[k] / SR, d = 10 ** (-apaga(p[k], q) / 20 / SR), c = Math.cos(w) * d, s = Math.sin(w) * d;
     let re = p[k + 1], im = p[k + 2];
     for (let i = 0; i < n; i++) {
       y[i] += re;
@@ -26,8 +28,8 @@ export function alarga(x: Float32Array, p: number[]): Float32Array<ArrayBuffer> 
   const g = ey ? Math.sqrt(ex / ey) : 0;
   o.set(x.subarray(0, a));
   for (let i = 0; i < n; i++) {
-    const m = Math.min(1, i / CRUCE), q = Math.min(1, (n - 1 - i) / FIN);
-    o[a + i] = (m < 1 ? x[a + i] * (1 - m) : 0) + y[i] * g * m * Math.sin(q * Math.PI / 2) ** 2;
+    const m = Math.min(1, i / CRUCE), s = Math.min(1, (n - 1 - i) / FIN);
+    o[a + i] = (m < 1 ? x[a + i] * (1 - m) : 0) + y[i] * g * m * Math.sin(s * Math.PI / 2) ** 2;
   }
   return o;
 }

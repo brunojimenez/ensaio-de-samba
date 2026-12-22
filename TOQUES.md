@@ -82,7 +82,9 @@ G documenta el diálogo entre el repique de mão y el tantan de corte en el Caci
 ## Cavaquinho
 
 Las seis batidas vienen de Manoela Rego, [A parte rítmica do cavaquinho](https://www.unirio.br/cla/ivl/cursos/manoelarego.pdf) (UNIRIO, 2010), páginas 29 y 30. Letras: A = TA, I = KI, u = TU, i = KO, k = (ta) o (ko), ahogado.
-El sonido sale de una grabación CC0: rasgueos fuertes, suaves y ahogados en ocho acordes (D, Eb, G, A7, B7, D7, Em y Am), con hasta 5 tomas de cada uno. Las grabaciones se cortan entre 0,13 y 0,27 s. Con «Acorde largo», de fábrica desde el 2026-12-22, la app conserva el ataque y calcula cómo sigue el acorde con los parciales del final de la misma toma (`src/datos/colas.ts`); los golpes hacia arriba pierden graves. La cola es calculada, no grabada: el usuario comparó las dos de oído y eligió esta. Suenan con un poco de sala. La app usa el acorde grabado más cercano y lo mueve 3 semitonos como máximo. El pitch cambia el tono. La última semicorchea de cada vuelta ya toca el acorde siguiente.
+El sonido sale de una grabación CC0: rasgueos fuertes, suaves y ahogados en ocho acordes (D, Eb, G, A7, B7, D7, Em y Am), con hasta 5 tomas de cada uno. Las grabaciones se cortan entre 0,13 y 0,27 s. Con «Acorde largo», de fábrica desde el 2026-12-22, la app conserva el ataque y calcula cómo sigue el acorde con los parciales del final de la misma toma (`src/datos/colas.ts`); los golpes hacia arriba pierden graves. La cola es calculada, no grabada: el usuario comparó las dos de oído y eligió esta. Suenan con un poco de sala.
+
+Las tres notas graves del violão (Fa, Do y Mi) usan la misma técnica: la grabación se cortaba a los 0,85 s, y ahora se apagan hasta los 2,2 s. Se nota en tempos lentos. El usuario comparó las dos el 2026-12-22 y eligió esta. La app usa el acorde grabado más cercano y lo mueve 3 semitonos como máximo. El pitch cambia el tono. La última semicorchea de cada vuelta ya toca el acorde siguiente.
 
 ## Volúmenes
 

@@ -1,8 +1,8 @@
 import { $s } from '../estado';
 import { graves, mandaASala, ponGeneral, ponMezcla } from './mezcla';
-import { alarga } from './cola';
+import { CAVACO, NYLON, alarga } from './cola';
 import { MUESTRAS } from './muestras';
-import { COLAS } from '../datos/colas';
+import { COLAS, COLAS_VIOLAO } from '../datos/colas';
 import { CUERDA, RASGUEO } from '../datos/armonia';
 import type { Acorde } from '../datos/armonia';
 import { D, I, NIV, PAN } from '../datos/instrumentos';
@@ -25,13 +25,13 @@ export function wav(k: string): AudioBuffer {
   return b;
 }
 const NOMBRE = new WeakMap<AudioBuffer, string>();
-/* El mismo rasgueo, con el acorde que sigue sonando. Se calcula la primera vez que se usa */
+/* La misma grabación, con la cuerda que sigue sonando. Se calcula la primera vez que se usa */
 const LARGOS: Record<string, AudioBuffer> = {};
 function conCola(b: AudioBuffer): AudioBuffer {
-  const k = NOMBRE.get(b)!, p = COLAS[k.replace('cavaquinho_', '')];
+  const k = NOMBRE.get(b)!, v = COLAS_VIOLAO[k], p = v || COLAS[k.replace('cavaquinho_', '')];
   if (!p) return b;
   if (!LARGOS[k]) {
-    const o = alarga(b.getChannelData(0), p);
+    const o = alarga(b.getChannelData(0), p, v ? NYLON : CAVACO);
     LARGOS[k] = $s.C.createBuffer(1, o.length, 44100);
     LARGOS[k].copyToChannel(o, 0);
   }
@@ -115,7 +115,7 @@ export function nota(id: string, m: number, t: number, am: number, out: AudioNod
     s = CUERDA[id].reduce((a, b) => Math.abs(b - q) < Math.abs(a - q) ? b : a),
     b = $s.C.createBufferSource(),
     g = $s.C.createGain();
-  b.buffer = $s.W[id + s];
+  b.buffer = conCola($s.W[id + s]);
   b.playbackRate.value = 2 ** ((q - s) / 12);
   g.gain.value = am * (.94 + Math.random() * .12);
   if (dur) g.gain.setTargetAtTime(0, t + dur, .012);

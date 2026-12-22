@@ -1,10 +1,10 @@
 import fs from 'node:fs';
 import { test, expect } from 'vitest';
-import { alarga } from '../src/audio/cola';
-import { COLAS } from '../src/datos/colas';
+import { NYLON, alarga } from '../src/audio/cola';
+import { COLAS, COLAS_VIOLAO } from '../src/datos/colas';
 import { pcmDeWav } from '../herramientas/muestras';
 
-const lee = (k: string) => { const b = pcmDeWav(fs.readFileSync(`muestras/cavaquinho_${k}.wav`), k); return Float32Array.from({ length: b.length / 2 }, (_, i) => b.readInt16LE(i * 2) / 32768); };
+const lee = (k: string) => { const b = pcmDeWav(fs.readFileSync(`muestras/${k.startsWith('violao') ? '' : 'cavaquinho_'}${k}.wav`), k); return Float32Array.from({ length: b.length / 2 }, (_, i) => b.readInt16LE(i * 2) / 32768); };
 const rms = (o: Float32Array, a: number, n: number) => Math.sqrt(o.subarray(a, a + n).reduce((s, v) => s + v * v, 0) / n);
 
 test('cada rasgueo grabado tiene su cola: ataque intacto, unión pareja, y se apaga sin saltos', () => {
@@ -20,5 +20,17 @@ test('cada rasgueo grabado tiene su cola: ataque intacto, unión pareja, y se ap
     expect(rms(o, 26000, 2000), k).toBeGreaterThan(rms(o, a, 2000) * .03);
     expect(Math.abs(o[o.length - 1])).toBeLessThan(1e-4);
     expect(o.every(v => Math.abs(v) <= 1.05), k).toBe(true);
+  }
+});
+
+test('las notas graves del violão siguen sonando después del corte', () => {
+  for (const k of Object.keys(COLAS_VIOLAO)) {
+    const x = lee(k), o = alarga(x, COLAS_VIOLAO[k], NYLON), a = COLAS_VIOLAO[k][0], s = 44100;
+    expect(o.subarray(0, a)).toEqual(x.subarray(0, a));
+    expect(Math.abs(20 * Math.log10(rms(o, a, 1300) / rms(x, a, 1300))), k).toBeLessThan(1.5);
+    const cae = 20 * Math.log10(rms(o, 1.2 * s, 4000) / rms(o, a, 4000));
+    expect(cae, k).toBeLessThan(0);
+    expect(cae, k).toBeGreaterThan(-12);
+    expect(Math.abs(o[o.length - 1])).toBeLessThan(1e-4);
   }
 });
