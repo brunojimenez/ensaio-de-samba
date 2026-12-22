@@ -43,6 +43,7 @@ Una virada dura una vuelta completa (dos compases) y reemplaza el toque base. Es
 |---|---|---|
 | Surdo | 11 | BRID, S1-SU2-04-VPA y S2-SU3-05-VPA |
 | Tantan | 13 | BRID, S1-TT2-04-VPA y S3-TT1-04-VPA |
+| Tantan, cortes medidos | 3 | «3 cortes para o Tantan/Rebolo!», de Aprendendo Percussão (youtube.com/shorts/bP9OD7BxXuM), a 77 BPM. Se midió el ritmo; el audio no se usa. Están en `MEDIDA`; el 1 y el 3 también son viradas |
 | Repique | 15 | BRID, S1-RP1-04-VPA y S3-RP2-04-VPA. BRID no dice si es repique de mão |
 | Repique, con fuerza medida | 12 | BRID, S1-RP3-04-VSA y S3-RP1-04-VPA |
 | Repique, llamadas medidas | 4 | De Aprendendo Percussão: «3 viradas simples para o repique de mão!» (youtube.com/shorts/nEsk1Mp7hms), a 90 BPM, y «Virada de repique de mão!» (85zkDHazv-0), a unos 95 BPM. Se midió el ritmo; el audio no se usa. Están en `MEDIDA` |

@@ -345,7 +345,7 @@ export const NIV: Record<string, number> = {
   "tamborim_x_min": 1.35,
   "tantan_O": 1.14,
   "tantan_m_min": 1.39,
-  "tantan_p_min": 0.83,
+  "tantan_p_min": 1.84,
   "tantan2_p_min": 1.4,
   "tantan_t_min": 1.92,
   "tantan2_O": 0.88,
@@ -423,7 +423,7 @@ export const TRESILLO: { p: string; x: Suelto[] }[] = [
   { p: '..sG..s.G.sG....', x: [1.7, 1.2, 1.2, 1.9, 1.35, 1.35].map((f, i) => [12 + 2 / 3 * i, 'GsG'[i % 3], f]) }
 ];
 
-/** Llamadas medidas de un músico: «3 viradas simples para o repique de mão!», de Aprendendo Percussão, a 90 BPM.
+/** Llamadas medidas de músicos del canal Aprendendo Percussão. Las tres primeras del repique: «3 viradas simples para o repique de mão!», a 90 BPM.
     Duran una vuelta y cierran con una tapa en el 1, junto con la banda */
 export const MEDIDA: Record<string, { p: string; x: Suelto[] }[]> = {
   repique: [
@@ -432,8 +432,16 @@ export const MEDIDA: Record<string, { p: string; x: Suelto[] }[]> = {
     { p: '..OOOMdMsMOOO.O.', x: [[2.53, 'M', 1.2], [3.43, 'O', 1.1]] },
     /* «Virada de repique de mão!», del mismo canal: parte con una tapa en el 1 */
     { p: 'sOsOsOOOsOsOM.O.', x: [[1.33, 'O', 1], [3.33, 'O', 1], [5.33, 'O', 1], [5.67, 'O', 1.05], [9.33, 'O', 1.05], [9.67, 'O', 1.1]] }
+  ],
+  /* «3 cortes para o Tantan/Rebolo!», a 77 BPM. El músico toca dos veces cada uno. En el segundo, los graves van con aire de tresillo */
+  tantan: [
+    { p: 'p.tpOOOOOOOOOOOO', x: [] },
+    { p: 'p.tpO...O...O...', x: [[5.18, 'O', 1.1], [5.87, 'O', 0.95], [6.67, 'O', 1.2], [9.18, 'O', 1.1], [9.87, 'O', 0.95], [10.67, 'O', 1.2], [13.18, 'O', 1.1], [13.87, 'O', 0.95], [14.67, 'O', 1.2]] },
+    { p: 'p.tpOOOpOOOpOOOO', x: [] }
   ]
 };
+/* Los cortes que caben en la grilla también sirven de virada con la banda tocando */
+VIR.tantan[1]!.push(...MEDIDA.tantan.filter(z => !z.x.length).map(z => z.p));
 
 export const CORTES: Corte[] = [{
   t: [0],

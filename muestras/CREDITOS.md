@@ -27,7 +27,7 @@ Cortadas, filtradas y normalizadas desde la previa MP3 (Freesound) o el WAV orig
 - `violao_*.wav`: «Nylon Plucks», Freesound 833157, bangcorrupt, CC0. El número es la nota MIDI.
 - `cavaquinho_<número>.wav`: Strumstick de VCSL (Versilian Studios), CC0. Es un instrumento de cuerdas de acero parecido, no un cavaquinho.
 - `tantan2_p_min*.wav`: tapas reales del mismo tantan, de BRID, pista S1-TT2-04-VPA.
-- `tantan_p_min.wav`: el tapa del repinique (`repinique_s_min.wav`) bajado 5 semitonos. No es un tapa de tantan grabado.
+- `tantan_p_min*.wav`: tapas reales de otro tantan, de BRID, pista S1-TT2-04-VPA (CC BY 4.0). El tantan de Freesound no trae tapas.
 - `asalato_x_min.wav`: «Asalato shake 4», Freesound 761130, wasserbjorn, CC0.
 - `asalato_X.wav`: mezcla de esa misma grabación con «wood_click3_vl2» de VCSL (CC0). El choque de las bolitas no es una grabación directa.
 - `baixo_<nota>.wav`: contrabajo solista punteado, VSCO 2 CE (Versilian Studios), CC0.

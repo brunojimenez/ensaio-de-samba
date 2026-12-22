@@ -69,18 +69,21 @@ test('los tresillos no pisan pasos escritos y terminan antes del 1', () => {
   }
 });
 
-test('las llamadas medidas del repique caben en la vuelta y usan sus golpes', () => {
-  const letras = new Set(D.repique.s.map(s => s[0]));
-  expect(new Set(MEDIDA.repique.map(z => z.p)).size).toBe(4);
-  for (const { p, x } of MEDIDA.repique) {
-    expect(p).toHaveLength(16);
-    expect(p).toContain('O');
-    expect(p).toContain('M');
-    /* dos golpes casi juntos suenan a error: el más apretado del músico deja 0,29 pasos */
-    const g = [...[...p].flatMap((c, k) => c === '.' ? [] : [k]), ...x.map(z => z[0])].sort((a, b) => a - b);
-    for (let i = 1; i < g.length; i++) expect(g[i] - g[i - 1], p).toBeGreaterThan(.28);
-    for (const c of p) expect(c === '.' || letras.has(c), p).toBe(true);
-    for (const [k, l] of x) { expect(letras.has(l)).toBe(true); expect(k).toBeGreaterThan(1); expect(k).toBeLessThan(16); expect(k % 1).toBeGreaterThan(0); }
+test('las llamadas medidas caben en la vuelta y usan los golpes de su instrumento', () => {
+  expect(MEDIDA.repique.length).toBe(4);
+  expect(MEDIDA.tantan.length).toBe(3);
+  for (const [id, l] of Object.entries(MEDIDA)) {
+    const letras = new Set(D[id].s.map(s => s[0]));
+    expect(new Set(l.map(z => z.p)).size, id).toBe(l.length);
+    for (const { p, x } of l) {
+      expect(p).toHaveLength(16);
+      expect(p).toContain('O');
+      /* dos golpes casi juntos suenan a error: el más apretado de los músicos deja 0,29 pasos */
+      const g = [...[...p].flatMap((c, k) => c === '.' ? [] : [k]), ...x.map(z => z[0])].sort((a, b) => a - b);
+      for (let i = 1; i < g.length; i++) expect(g[i] - g[i - 1], p).toBeGreaterThan(.28);
+      for (const c of p) expect(c === '.' || letras.has(c), p).toBe(true);
+      for (const [k, c] of x) { expect(letras.has(c)).toBe(true); expect(k).toBeGreaterThan(1); expect(k).toBeLessThan(16); expect(k % 1).toBeGreaterThan(0); }
+    }
   }
 });
 

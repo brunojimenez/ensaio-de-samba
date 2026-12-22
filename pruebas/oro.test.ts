@@ -17,6 +17,9 @@ delete LLAMA.pandeiro2;
 TRESILLO.length = 0;
 /* El repique ganó un abierto medio y llamadas medidas: aquí vuelve a tener un solo abierto */
 delete MEDIDA.repique;
+/* El tantan ganó cortes medidos: dos entraron también como viradas */
+VIR.tantan[1]!.splice(-2);
+delete MEDIDA.tantan;
 const uno = (p: string) => p.replace(/M/g, 'O');
 for (const t of D.repique.t) t[1] = uno(t[1]);
 VIR.repique[1] = VIR.repique[1]!.map(uno);
