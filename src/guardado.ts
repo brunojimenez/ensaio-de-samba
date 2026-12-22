@@ -120,6 +120,12 @@ export const ajusta = (s: any): Ajustes => {
   s.tema = Object.hasOwn(CANCIONES, s.tema) ? s.tema : 'jura';
   if (s.modo !== 3 || !(s.libre?.bpm >= 50 && s.libre.bpm <= 160 && s.libre.tono >= -6 && s.libre.tono <= 5)) delete s.libre;
   s.niv = [0, 1, 2].includes(s.niv) ? s.niv : 2;
+  /* Simple de Música y Canciones siempre guarda lo que fijó; sin eso, los ajustes a mano quedan a la vista */
+  {
+    const q = s.guar, conNivel = s.modo === 1 || s.modo === 3, sirve = q && [0, 1, 2, 3, 4].includes(q.vir) && [0, 1, 2, 3].includes(q.mt) && SEC[q.ac];
+    s.nm = s.nm === 1 || (conNivel && !sirve) ? 1 : 0;
+    if (!conNivel || s.nm || !sirve) delete s.guar;
+  }
   s.cu = s.cu === true ? 1 : [0, 1, 2].includes(s.cu) ? s.cu : 0;
   s.mez = [0, 1, 2].includes(s.mez) ? s.mez : 0;
   s.dis = [0, 1, 2].includes(s.dis) ? s.dis : 0;

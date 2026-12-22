@@ -7,7 +7,8 @@ import { turnoBanda } from '../vuelta';
 
 export const temas: Modo = {
   id: 'temas',
-  cancion: S => ({ p: partesDe(S.tema), rep: S.can.rep }),
+  /* en Simple el botón de repetir no se ve: la canción toca una vez */
+  cancion: S => ({ p: partesDe(S.tema), rep: !!S.nm && S.can.rep }),
   vuelta: () => {
     turnoBanda();
     ponMelodia($m.ciclo - 1);

@@ -9,7 +9,7 @@ import { tr } from '../i18n/traducir';
 import { largo } from '../motor/cancion';
 import { audible, conEscala, pat } from '../motor/patrones';
 import { modoDe } from '../motor/modos';
-import { agregaParte, alternaRepite, entrenaCon, ponAjuste, ponEntreno, ponInstrumento, ponModo } from '../acciones';
+import { agregaParte, alternaRepite, entrenaCon, ponAjuste, ponEntreno, ponInstrumento, ponModo, ponNivelMusica } from '../acciones';
 import { $, DE } from '../util';
 import type { Control } from '../util';
 import { dibujaBrazo } from './brazo';
@@ -24,6 +24,7 @@ export function dibujaModo() {
   const entrena = modoDe($s.S).entrena;
   document.querySelector('main')!.dataset.m = $s.S.modo as unknown as string;
   document.querySelector('main')!.dataset.n = $s.S.niv as unknown as string;
+  document.querySelector('main')!.dataset.nm = String($s.S.nm);
   ([...$('niv').children] as HTMLElement[]).forEach(b => b.setAttribute('aria-pressed', $s.S.niv === +b.dataset.v!));
   ([...$('modo').children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', $s.S.modo === [0, 2, 1, 3][x]));
   for (const {
@@ -37,6 +38,7 @@ export function dibujaModo() {
   $('paR').setAttribute('aria-pressed', rep);
   $('paD').textContent = tr('Dura {0}', DE(largo() * 240 / $s.S.bpm));
   dibujaPartes();
+  ([...$('nm').children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', String($s.S.nm === x)));
   dibujaCanciones();
   const e = $s.S.ent,
     d = D[e.id],
@@ -80,6 +82,7 @@ export function montar_Modos() {
   ([...$('paA').children] as HTMLElement[]).forEach((b, t) => b.onclick = () => agregaParte(t));
   $('paR').onclick = alternaRepite;
   montar_Partes();
+  ([...$('nm').children] as HTMLElement[]).forEach((b, x) => b.onclick = () => ponNivelMusica(x));
   montar_Canciones();
   /* Entrenar */
 

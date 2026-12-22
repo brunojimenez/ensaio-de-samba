@@ -84,19 +84,19 @@ a{color:inherit}p{margin:6px 0;max-width:68ch;color:var(--soft)}
 #cifras{grid-column:1/-1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
 #cifras span,#cifras b{flex:1 0 auto;text-align:center;background:var(--hueco);border-radius:8px;padding:8px 9px;font-weight:600;font-size:15px;white-space:nowrap}#cifras b{flex:0 0 auto;background:none;color:var(--sol);padding-left:0}
 #cifras .ya{background:var(--suena);color:var(--tinta)}
-main[data-m="0"]:not([data-n="2"]) .adv{display:none!important}.niv{grid-column:1/-1;order:-2}
+main[data-m="0"]:not([data-n="2"]) .adv,main:is([data-m="1"],[data-m="3"])[data-nm="0"] .adv{display:none!important}.niv,.niv.m1{grid-column:1/-1;order:-2}
 /* modos: m0 Tocar, m1 Música, m2 Entrenar, m3 Canciones */
 main[data-m="0"] :is(.m1,.m2,.m3):not(.m0),main[data-m="1"] :is(.m0,.m2,.m3):not(.m1),main[data-m="2"] :is(.m0,.m1,.m3):not(.m2),main[data-m="3"] :is(.m0,.m1,.m2):not(.m3),main[data-m="3"] label:is(:has(#mt),:has(#ac)),main:is([data-m="1"],[data-m="3"]) #vir button:last-child,main[data-m="2"] :is(#solo,.mia .on){display:none!important}
 #can,#ent{grid-column:1/-1}#can b{font-weight:600}#can .row button{background:var(--hueco)}#can .row [aria-pressed=true]{background:var(--sol);color:var(--tinta)}
 #paD{color:var(--soft)}
-#paI{margin:14px 0 6px;color:var(--soft);font-size:14px}
+#paT{min-height:34px;margin-bottom:4px}#paI{margin:0;color:var(--soft);font-size:14px}#paT button{margin-left:auto;min-height:32px;padding:2px 12px;font-size:14px}.fin{margin-left:auto}
 #paL{list-style:none;margin:0 0 14px;padding:0 0 6px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 #paL li{position:relative;flex:var(--n) 0 98px;min-width:0;background:var(--hueco);border-radius:8px;overflow:hidden;padding-bottom:4px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#paL li:first-child{border-radius:14px 8px 8px 14px}#paL li:last-child{border-radius:8px 14px 14px 8px}#paL li.lleva{cursor:grabbing;opacity:.6;outline:2px solid var(--sol);outline-offset:-2px}
 #paL li button{background:none;padding:0;min-height:36px}#paL .no{display:block;width:100%;padding:4px 8px 0;font-size:14px;font-weight:600;white-space:nowrap;cursor:inherit;border-radius:8px}#paL li div{display:flex;align-items:center;justify-content:center}#paL li div button{width:32px;font-size:18px}#paL li div b{min-width:24px;text-align:center;font-size:15px}
 #paL [data-a=quita]{position:absolute;top:2px;right:2px;width:28px;min-height:28px;font-size:13px;border-radius:50%;background:var(--panel);color:var(--ink);opacity:0;pointer-events:none}#paL li:is(.el,:has(:focus-visible)) [data-a=quita]{opacity:1;pointer-events:auto}@media(hover:hover){#paL li:hover [data-a=quita]{opacity:1;pointer-events:auto}}#paL li:only-child [data-a=quita],#paL .lleva [data-a=quita]{display:none}
 #paL .ya{background:var(--suena);color:var(--tinta)}#paL button:disabled{opacity:.3;cursor:default}
 /* Canciones: lista, buscador y partes */
-#tem{grid-column:1/-1;order:-2}#tem>.row:first-child{padding-right:44px}#tem .row button{background:var(--hueco)}#tem [aria-pressed=true]{background:var(--sol);color:var(--tinta)}
+#tem,#temA{grid-column:1/-1;order:-2}#tem>.row:first-child{padding-right:44px}:is(#tem,#temA) .row button{background:var(--hueco)}:is(#tem,#temA) [aria-pressed=true]{background:var(--sol);color:var(--tinta)}
 #teB{flex:1 1 220px;min-width:0;min-height:48px;background:var(--hueco);color:var(--ink);border:0;border-radius:14px;padding:0 14px;font:inherit}#teB::placeholder{color:var(--soft);opacity:1}#teO{background:var(--hueco);min-height:48px}
 #teL{list-style:none;margin:14px 0;padding:0;display:grid;gap:6px;max-height:340px;overflow-y:auto}
 #teL button{width:100%;background:var(--hueco);display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;text-align:left;padding:12px 16px;min-height:52px}#teL b{font-size:18px}#teL span:last-child{margin-left:auto}#teL [aria-pressed=true]{background:var(--sol)}

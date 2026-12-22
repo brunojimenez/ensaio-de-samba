@@ -47,6 +47,23 @@ export const ponNivel = (x: number): void => cambia(() => {
   todosVuelven();
 });
 
+/** Simple de Música y Canciones fija lo que esconde: viradas normales, sin cambio de tono y los acordes que van cambiando. El tono es del usuario */
+const LEVM = { vir: 2, mt: 0, ac: 8 };
+function entraSimple(): void {
+  const { vir, mt, ac } = $s.S;
+  Object.assign($s.S, LEVM, { guar: { vir, mt, ac } });
+}
+function saleSimple(): void {
+  Object.assign($s.S, $s.S.guar);
+  delete $s.S.guar;
+}
+
+export const ponNivelMusica = (x: number): void => cambia(() => {
+  if (x === $s.S.nm) return;
+  $s.S.nm = x;
+  if (x) saleSimple(); else entraSimple();
+});
+
 /** Entradas y salidas */
 export const ponEntradas = (x: number): void => cambia(() => {
   $s.S.es = x;
@@ -76,6 +93,7 @@ export const eligeTema = (id: string): void => cambia(() => {
 export const ponModo = (x: number): void => cambia(() => {
   $s.solo = null;
   $s.frases = {};
+  if ($s.S.guar) saleSimple();
   if (x === TEMAS && $s.S.modo !== TEMAS) {
     const { bpm, tono, name, sw, i } = $s.S;
     $s.S.libre = { bpm, tono };
@@ -91,10 +109,11 @@ export const ponModo = (x: number): void => cambia(() => {
     Object.assign($s.S, $s.S.libre);
     delete $s.S.libre;
     /* la banda guardada puede venir de una versión anterior */
-    $s.S = ajusta($s.S);
+    $s.S = ajusta({ ...$s.S, modo: 0 }); // en 0, para que no lea a medio camino el nivel de Música y Canciones
   }
   $s.S.modo = x;
   if (x === 1) siguenAlRitmo();
+  if ((x === 1 || x === TEMAS) && !$s.S.nm) entraSimple();
   $s.S.sel = x === 2 ? $s.S.ent.id : null;
 });
 
@@ -205,13 +224,16 @@ export function entrenaCon(id: string): void {
 /* ---------- Presets ---------- */
 /** x: primero los de fábrica, después los propios. Modo, cuenta, tono y Entrenar no cambian con el preset */
 export const eligePreset = (x: number): void => cambia(() => {
-  const { mt, modo, cu, ent, tema, libre, mez, dis, bpm, vir, es, si, dif, t4, tl, ac, tono, gr, ag, ord, sel } = $s.S,
+  const { mt, modo, nm, guar, cu, ent, tema, libre, mez, dis, bpm, vir, es, si, dif, t4, tl, ac, tono, gr, ag, ord, sel } = $s.S,
     fabrica = x < PRE.length,
     combo = comboActual();
   $s.S = fabrica ? preset(PRE[x], $s.S) : clone($s.mine[x - PRE.length]);
-  Object.assign($s.S, { mt, modo, cu, ent, tema, libre, mez, dis });
+  Object.assign($s.S, { mt, modo, nm, cu, ent, tema, libre, mez, dis });
+  delete $s.S.guar;
   if ($s.bpm0 !== null) $s.bpm0 = $s.S.bpm;
   if (fabrica) Object.assign($s.S, { vir, es, si, dif, t4, tl, ac, tono, gr, ag });
+  /* un ritmo propio trae sus viradas y acordes: Simple los guarda y pone los suyos */
+  if (guar) { if (fabrica) $s.S.guar = guar; else entraSimple(); }
   $s.S.ord = $s.S.ord || ord;
   $s.S.sel = sel;
   $s.solo = null;

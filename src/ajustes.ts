@@ -45,6 +45,10 @@ export interface Ajustes {
   modo: number;
   /** En Banda: 0 Simple, 1 Levada louca, 2 Avanzado */
   niv: number;
+  /** En Música y Canciones: 0 Simple, 1 Avanzado */
+  nm: number;
+  /** Lo que tenía el usuario antes de que Simple de Música o Canciones lo fijara. Vuelve con Avanzado o al salir */
+  guar?: { vir: number; mt: number; ac: number };
   /** Cuenta: 0 sin cuenta, 1 con cuenta, 2 con llamada */
   cu: number;
   can: Cancion;

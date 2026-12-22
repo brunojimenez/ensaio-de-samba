@@ -1,6 +1,7 @@
 /* Acciones: cada cambio deja el estado como corresponde y avisa a la pantalla una sola vez. */
 import { beforeEach, expect, test } from 'vitest';
 import { X } from './motor';
+import { modoDe } from '../src/motor/modos';
 import * as A from '../src/acciones';
 import { $s } from '../src/estado';
 import { $m } from '../src/motor/memoria';
@@ -133,4 +134,22 @@ test('el ritmo trae sus partes, salvo que el usuario las haya cambiado', () => {
   A.largoParte(0, 32); expect(X.MODELO[2][1][0][1]).toBe(8);
   /* ajustes guardados de antes: al entrar a Música, las partes sin editar pasan a las del ritmo */
   A.ponModo(0); A.ponPartes(X.MODELO[0][1]); A.ponModo(1); expect($s.S.can.p).toEqual(X.MODELO[2][1]);
+});
+
+test('Música: Simple fija viradas y acordes, y lo del usuario vuelve con Avanzado o al salir', () => {
+  const v = () => [$s.S.vir, $s.S.mt, $s.S.ac], mio = [1, 2, 3], simple = [2, 0, 8];
+  $s.S = X.ajusta(X.preset(X.PRE[0])); A.ponNivel(2);
+  Object.assign($s.S, { vir: 1, mt: 2, ac: 3, tono: -2 });
+  A.ponModo(1); expect(v()).toEqual(simple); expect($s.S.tono).toBe(-2);
+  A.eligePreset(1); expect(v()).toEqual(simple);
+  $s.S = X.ajusta(JSON.parse(JSON.stringify($s.S))); // recargar la página
+  A.ponNivelMusica(1); expect(v()).toEqual(mio);
+  A.ponNivelMusica(0); expect(v()).toEqual(simple);
+  /* Canciones comparte el selector, y en Simple toca una vez */
+  A.ponModo(3); expect(v()).toEqual(simple); $s.S.can.rep = true; expect(modoDe($s.S).cancion($s.S)!.rep).toBe(false);
+  A.ponNivelMusica(1); expect(v()).toEqual(mio); expect(modoDe($s.S).cancion($s.S)!.rep).toBe(true); A.ponNivelMusica(0);
+  A.ponModo(1); expect(v()).toEqual(simple); A.ponModo(0); expect(v()).toEqual(mio); expect($s.S.guar).toBeUndefined();
+  /* ajustes de antes, guardados en Música: nada cambia y quedan a la vista */
+  const viejo: any = X.ajusta({ ...$s.S, modo: 1, nm: undefined, guar: undefined });
+  expect([viejo.nm, viejo.vir, viejo.mt, viejo.ac]).toEqual([1, ...mio]);
 });
