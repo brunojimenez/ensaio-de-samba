@@ -1,4 +1,4 @@
-/* Levada louca: en Banda suena como una canción sin fin (estrofa, refrão, instrumental, batucada y breque) */
+/* Levada louca: en Banda suena como una canción sin fin (estrofa, refrão, instrumental, batucada y silencio) */
 import type { Cancion, Modo } from './tipos';
 import { turnoBanda } from '../vuelta';
 

@@ -298,6 +298,23 @@ export function llamada(c: number): void {
   $m.cadena = 3;
 }
 
+/** Quién da el PUM si no hay surdo ni tantan, en orden, y con qué golpe */
+const PUM: [string, string][] = [['baixo', 'b'], ['violao', 'b'], ['pandeiro', 'G'], ['pandeiro2', 'G']];
+
+/** El PUM que trae a la banda de vuelta de un silencio: [instrumento, golpe]. Lo dan el surdo y el tantan;
+    si no hay ninguno, el primer grave que no esté llamando. Si solo queda el pandeiro que llama, lo da él mismo */
+export function pum(): [string, string][] {
+  const V = $m.V;
+  if (!$m.parada || !V) return [];
+  const suena = (id: string) => $s.S.i[id].on && $s.S.i[id].v > 0 && !$m.fuera.has(id),
+    marca = MARCA.filter(suena);
+  /* quien llama con una frase medida o en tresillo la toca entera */
+  if (marca.length) return marca.filter(id => V.id !== id || !V.x).map(id => [id, 'O']);
+  const graves = PUM.filter(([id]) => suena(id)),
+    otro = graves.find(([id]) => id !== V.id) ?? graves.find(([id]) => !D[id].ac && !V.x);
+  return otro ? [otro] : [];
+}
+
 export function eligeVirada() {
   const n = enCan() && $s.S.vir === 4 ? 2 : $s.S.vir,
     sigue = $m.V && $m.cadena < 3 && rnd() < RESP[n],

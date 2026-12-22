@@ -90,7 +90,7 @@ export const COMBOS: [string, (delRitmo: string[]) => string[]][] = [
 export const INVITADO: Record<string, number> = { pandeiro: 2, tantan: 5 };
 
 /* Canción: partes [tipo, compases]. Los modelos y el arreglo de cada parte son propios */
-export const PN = ['Intro', 'Estrofa', 'Refrão', 'Instrumental', 'Batucada', 'Breque', 'Final'];
+export const PN = ['Intro', 'Estrofa', 'Refrão', 'Instrumental', 'Batucada', 'Silencio', 'Final'];
 
 export const PD = ['Los instrumentos entran de a poco.', 'Más suave y con menos adornos, para que se escuche la voz.', 'Toda la banda, fuerte.', 'Las cuerdas llevan la melodía y la cuíca se luce.', 'Solo la percusión.', 'La banda corta y alguien llama la vuelta.', 'Todos cierran juntos y la canción termina.'];
 

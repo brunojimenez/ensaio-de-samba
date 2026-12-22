@@ -59,7 +59,7 @@ Para cambiar un sonido, reemplaza su WAV en `muestras/` con el mismo nombre. El 
 
 El texto en español es la clave del diccionario `DIC` (`src/i18n/textos.ts`). Si cambias un texto, cambia también su entrada.
 
-La arquitectura y los pasos que siguen están en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md). De dónde sale cada toque: [`TOQUES.md`](TOQUES.md).
+Los conceptos musicales y las reglas de la banda están en [`docs/MUSICA.md`](docs/MUSICA.md). La arquitectura y los pasos que siguen están en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md). De dónde sale cada toque: [`TOQUES.md`](TOQUES.md).
 
 ## Licencia
 

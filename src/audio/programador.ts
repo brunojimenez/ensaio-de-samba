@@ -6,10 +6,10 @@ import { corre, pulsa } from './toque';
 import { crece, fuerza } from '../datos/toque';
 import { BRILLO, D, I } from '../datos/instrumentos';
 import { CAC, acordeEn } from '../motor/armonia';
-import { MARCA, nivel } from '../motor/banda';
+import { nivel } from '../motor/banda';
 import { CAN, pideFinal } from '../motor/cancion';
 import { audible, cuerpo, pat, pulso } from '../motor/patrones';
-import { eligeCierre } from '../motor/vuelta';
+import { eligeCierre, pum } from '../motor/vuelta';
 import { planVuelta, reiniciaMotor } from '../motor/arreglador';
 import { modoDe } from '../motor/modos';
 
@@ -50,17 +50,19 @@ export function tick() {
       ac = acordeEn($m.ciclo - 1, $s.step),
       t = Math.max($s.C.currentTime, $s.next + OFF[$s.step % 4] * d * $s.S.sw / 100),
       hits = [];
+    /* el PUM cae en la «y» del 4 */
+    const empuja = $s.step === 14 ? pum() : [];
     const calladoYo = modoDe($s.S).entrena && $m.E?.f === 1;
     for (const {
       id
     } of I) {
       if ($m.fuera.has(id)) continue;
       const vv = $m.V?.id === id ? $m.V : $m.F[id],
-        en = $m.parada && $m.V && $s.step === 14 && MARCA.includes(id) && !($m.V.id === id && $m.V.x),
+        en = empuja.find(x => x[0] === id)?.[1],
         tu = $m.parada && $m.corte!.t.includes($s.step);
       if ($m.parada && ($m.V?.id !== id && !en && !tu || BRILLO.includes(id)) && !($m.golpe && $m.F[id])) continue;
       const v = vv && vv.p[$s.step] !== '-',
-        c = tum === id && !$m.parada ? CIERRE[id] || 'G' : en ? 'O' : v ? vv.p[$s.step] : $m.parada && ($m.golpe || $m.corte!.t.length > 1) ? D[id].s[0][0] : pat(id)[$s.step];
+        c = tum === id && !$m.parada ? CIERRE[id] || 'G' : en ? en : v ? vv.p[$s.step] : $m.parada && ($m.golpe || $m.corte!.t.length > 1) ? D[id].s[0][0] : pat(id)[$s.step];
       if (c !== '.' && calladoYo && id === $s.S.ent.id) {
         hits.push(id);
         continue;
