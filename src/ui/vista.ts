@@ -161,12 +161,11 @@ export function entrada(k: number): void {
   }
 }
 
-/** Marca la parte k; av: cuánto va de ella, de 0 a 1 */
-export function enParte(k: number, av = 0): void {
+/** Marca la parte k, la que suena */
+export function enParte(k: number): void {
   ([...$(modoDe($s.S).id === 'temas' ? 'teP' : 'paL').children] as HTMLElement[]).forEach((b, x) => {
     const nueva = x === k && !b.classList.contains('ya'), l = b.parentElement!;
     b.classList.toggle('ya', x === k);
-    b.querySelector<HTMLElement>('i')?.style.setProperty('--av', String(x < k ? 1 : x === k ? av : 0));
     /* la parte que suena queda a la vista, sin mover la página */
     if (nueva && l.scrollWidth > l.clientWidth) l.scrollTo({ left: b.offsetLeft - l.offsetLeft - 20, behavior: $s.calm.matches ? 'auto' : 'smooth' });
   });
@@ -251,7 +250,7 @@ export function frame(): void {
     marca(e.V, e.fuera, e.parada);
     enTiempo(e.tiempo);
     cuenta(e.c, e.x, e.seccion, e.parte, e.E);
-    if (e.parte) enParte(e.parte.fin ? -1 : e.parte.k, e.parte.fin ? 0 : (e.parte.j + (e.x + 1) / 16) / e.parte.n);
+    if (e.parte) enParte(e.parte.fin ? -1 : e.parte.k);
     if (modoDe($s.S).entrena) fase(e.E);
     if (conEscala()) notaBrazo(e.F.cavaquinho?.m?.[e.x]);
     if ($s.bpm0 !== null && +$('bpmO').textContent! !== e.bpm) $<Control>('bpmO').textContent = $<Control>('bpm').value = e.bpm;

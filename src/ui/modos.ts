@@ -1,19 +1,20 @@
 import type { AjusteEntreno } from '../ajustes';
 import { $s } from '../estado';
 import { toggle } from '../audio/programador';
-import { COMP, NOTAS } from '../datos/armonia';
+import { NOTAS } from '../datos/armonia';
 import { ESCALAS } from '../datos/escalas';
 import { D, I } from '../datos/instrumentos';
-import { ENSAYA, PD, PN, partesDelRitmo } from '../datos/ritmos';
+import { ENSAYA, PD, PN } from '../datos/ritmos';
 import { tr } from '../i18n/traducir';
 import { largo } from '../motor/cancion';
 import { audible, conEscala, pat } from '../motor/patrones';
 import { modoDe } from '../motor/modos';
-import { agregaParte, alternaRepite, entrenaCon, largoParte, mueveParte, ponAjuste, ponEntreno, ponInstrumento, ponModo, partesDeFabrica } from '../acciones';
+import { agregaParte, alternaRepite, entrenaCon, ponAjuste, ponEntreno, ponInstrumento, ponModo } from '../acciones';
 import { $, DE } from '../util';
 import type { Control } from '../util';
 import { dibujaBrazo } from './brazo';
 import { nombreTono } from './vista';
+import { dibujaPartes, montar_Partes } from './partes';
 import { dibujaCanciones, montar_Canciones } from './canciones';
 
 /* ---------- Modos ---------- */
@@ -32,25 +33,10 @@ export function dibujaModo() {
     r.hidden = entrena && !audible(id);
     r.classList.toggle('mia', entrena && id === $s.S.ent.id);
   }
-  const {
-      p,
-      rep
-    } = $s.S.can,
-    k = JSON.stringify(p) + $s.LG + $s.CL;
+  const { rep } = $s.S.can;
   $('paR').setAttribute('aria-pressed', rep);
-  $('paM').hidden = String(p) === String(partesDelRitmo($s.S.name));
   $('paD').textContent = tr('Dura {0}', DE(largo() * 240 / $s.S.bpm));
-  if (k !== $s.canD) {
-    $s.canD = k;
-    /* línea de tiempo: el ancho y las marcas siguen los compases (una marca cada dos) */
-    const mueve = (a: number, t: string, z: string, ok: boolean) => `<button data-a="${a}" title="${t}" aria-label="${t}"${ok ? '' : ' disabled'}>${z}</button>`;
-    $('paL').innerHTML = p.map(([t, n]: [number, number], x: number) => `<li title="${tr(PD[t])}" style="--n:${n}"><div><b>${tr(PN[t])}</b>${mueve(0, tr('Quitar'), '✕', p.length > 1)}</div><div><select aria-label="${tr('Compases de la parte {0}', x + 1)}">${(t === 5 ? [2, 4] : COMP).map(c => opt(c, String(c))).join('')}</select>${mueve(-1, tr('Mover antes'), '◀', x > 0)}${mueve(1, tr('Mover después'), '▶', x < p.length - 1)}</div><i></i></li>`).join('');
-    ([...$('paL').children] as HTMLElement[]).forEach((l, x) => {
-      const s = l.querySelector('select')!;
-      s.value = p[x][1] as unknown as string;
-      s.onchange = () => largoParte(x, +s.value);
-    });
-  }
+  dibujaPartes();
   dibujaCanciones();
   const e = $s.S.ent,
     d = D[e.id],
@@ -90,22 +76,10 @@ export function montar_Modos() {
   };
   /* Música */
 
-  /* el botón se esconde al usarlo: el foco pasa al de al lado */
-  $('paM').onclick = () => { partesDeFabrica(); $('paR').focus(); };
   $('paA').innerHTML = PN.map((n, x) => `<button title="${PD[x]}">${n}</button>`).join('');
   ([...$('paA').children] as HTMLElement[]).forEach((b, t) => b.onclick = () => agregaParte(t));
   $('paR').onclick = alternaRepite;
-  $('paL').onclick = e => {
-    const b = (e.target as HTMLElement).closest('button');
-    if (!b) return;
-    const x = ([...$('paL').children] as HTMLElement[]).indexOf(b.closest('li')!),
-      a = +b.dataset.a!;
-    mueveParte(x, a);
-    /* la lista se dibujó de nuevo: el foco sigue a la parte que se movió */
-    const l = $('paL').children[Math.min($s.S.can.p.length - 1, x + a)],
-      q = l.querySelector<HTMLButtonElement>(`[data-a="${a}"]`)!;
-    (q.disabled ? l.querySelector('select')! : q).focus();
-  };
+  montar_Partes();
   montar_Canciones();
   /* Entrenar */
 
