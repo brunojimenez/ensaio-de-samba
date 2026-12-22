@@ -105,17 +105,21 @@ export const dedos = ([r, t]: Acorde, lo = 50) => TIPO[t].slice(1).map(x => lo +
 
 export const grado = ([r, t]: Acorde, g: number) => 62 + r + (g < 4 ? TIPO[t][g] : 12);
 
+/** Qué acorde grabado usar y cuántos semitonos moverlo. Sin VZ.alto, el que menos se mueve; con VZ.alto, la posición con la nota aguda más cercana a esa, hasta 5 semitonos */
 export const rasgueo = ([r, t]: Acorde): [string, number] => {
   if (t === 'h') {
     r += 3;
     t = 'm';
   }
   const q = $s.S.tono + $s.S.gp;
-  return RASGUEO[t].map(([a, b]): [string, number] => {
+  const l = RASGUEO[t].map(([a, b, n]): [string, number, number] => {
     let s = mod(r - b + q);
     if (s > 6) s -= 12;
-    return [a, s];
-  }).sort((a, b) => Math.abs(a[1]) - Math.abs(b[1]))[0];
+    return [a, s, n + s - q];
+  }).sort((a, b) => Math.abs(a[1]) - Math.abs(b[1]));
+  const costo = ([, s, n]: [string, number, number]) => Math.abs(n - VZ.alto) + Math.abs(s) * .4,
+    [a, s] = VZ.alto ? l.filter((x, k) => !k || Math.abs(x[1]) <= 5).sort((x, y) => costo(x) - costo(y))[0] : l[0];
+  return [a, s];
 };
 
 /* Notas de la escala entre a y b; las notas del acorde reemplazan a sus vecinas */

@@ -154,6 +154,10 @@ El 2026-12-22 se midió de nuevo, en Pagode: el contrabajo sonaba tan fuerte com
 - El usuario comparó de oído el toque «Samba» y estos dos, y eligió «Samba tradicional» para el Pagode. En las vueltas de virada ese bajo pasa a «Estilo Luizão Maia»: fue idea del usuario.
 - En el Partido alto, el usuario comparó de oído «Fundamental y quinta» y los dos de partido alto, y eligió «Partido alto sincopado».
 
+## Posiciones del cavaquinho (2026-12-22)
+
+Cada acorde sonaba siempre con la misma grabación, y la vuelta Re, Si7, Mi menor, La7 repetía la misma subida aguda (La4, Re♯5, Sol5 y cae a Do♯5; medida en todas las tomas). Ahora, con variación, el rasgueo elige entre los acordes grabados el que deja la nota aguda más cerca de la posición de esa vuelta, y mueve la grabación hasta 5 semitonos. En 640 ruedas simuladas, la subida pasó del 100 % al 28 %. En «Simple» la posición queda fija. Las posiciones son una adaptación propia.
+
 ## Toque medido
 
 Medido el 2026-12-22 en 34 solos de samba (80 BPM) y partido alto (100 BPM) de BRID. Cada golpe se compara con la grilla de semicorcheas de su pista.

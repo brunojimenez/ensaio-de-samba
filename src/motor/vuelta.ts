@@ -87,6 +87,7 @@ export function turnoBanda() {
   if (w) $m.parada = w.t === 5;else if ($s.S.si && !$s.solo && c % 8 === 7 && rnd() < .6) $m.parada = true;
   if ($m.parada) llamada(c);
   if (modoDe($s.S).plano) {
+    VZ.alto = 0;
     $m.F = {
       _c: $m.FIJO || ($m.FIJO = azar(FC) + azar(FC))
     } as Frases;

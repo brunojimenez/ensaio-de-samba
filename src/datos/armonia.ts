@@ -19,11 +19,11 @@ export const ENES = ['Do', 'Do#', 'Re', 'Mi♭', 'Mi', 'Fa', 'Fa#', 'Sol', 'La�
 
 export const PTBR = ['Dó', 'Dó#', 'Ré', 'Mi♭', 'Mi', 'Fá', 'Fá#', 'Sol', 'Lá♭', 'Lá', 'Si♭', 'Si'];
 
-/* Dónde está cada acorde grabado del cavaquinho, y notas sueltas grabadas de cada instrumento */
-export const RASGUEO: Record<string, [string, number][]> = {
-  M: [['D', 0], ['Eb', 1], ['G', 5]],
-  7: [['B7', 9], ['A7', 7], ['D7', 0]],
-  m: [['Em', 2], ['Am', 7]]
+/* Dónde está cada acorde grabado del cavaquinho y qué nota aguda se le oye (MIDI, medida en todas sus tomas), y notas sueltas grabadas de cada instrumento */
+export const RASGUEO: Record<string, [string, number, number][]> = {
+  M: [['D', 0, 69], ['Eb', 1, 79], ['G', 5, 74]],
+  7: [['B7', 9, 75], ['A7', 7, 73], ['D7', 0, 81]],
+  m: [['Em', 2, 79], ['Am', 7, 76]]
 };
 
 export const CUERDA: Record<string, number[]> = {
