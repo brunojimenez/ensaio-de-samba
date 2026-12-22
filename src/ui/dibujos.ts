@@ -4,10 +4,13 @@ export const barrel = (x: number, y: number, w: number, h: number, c: string, ro
 
 export const pand = (c: string) => `<circle cx="60" cy="50" r="44" fill="${c}"/><circle cx="60" cy="50" r="35" fill="#fff6e0"/><path d="M85 26A35 35 0 0 1 36 75A44 44 0 0 0 85 26" fill="#0001"/>${[0, 72, 144, 216, 288].map(a => `<g transform="rotate(${a} 60 50)"><rect x="50" y="4" width="20" height="9" rx="2" fill="#24110c"/><path d="M52 7h16M52 10h16" stroke="#e8e8e8" stroke-width="2"/></g>`).join('')}`;
 
+/** Tambor de lado, como se toca con la mano: el parche mira a la izquierda. */
+export const lateral = (x: number, y: number, w: number, h: number, c: string) => `<g transform="rotate(-14 60 50)"><path d="M${x} ${y}h${w}a${h / 7} ${h / 2} 0 0 1 0 ${h}h-${w}z" fill="${c}"/><path d="M${x} ${y + h * .72}h${w + h / 9}a${h / 7} ${h / 2} 0 0 1 -${h / 9} ${h * .28}h-${w}z" fill="#0003"/>${[.12, .38, .64, .88].map(k => `<path d="M${x + 6} ${y + h * k}h${w}" stroke="#eee" stroke-width="2"/>`).join('')}<ellipse cx="${x}" cy="${y + h / 2}" rx="${h / 7}" ry="${h / 2}" fill="#fff6e0" stroke="#24110c" stroke-width="3"/></g>`;
+
 export const ART: Record<string, string> = {
   surdo: barrel(18, 22, 84, 56, '#0a56c2'),
-  tantan: barrel(32, 16, 56, 70, '#8a4a1e'),
-  repique: barrel(35, 26, 50, 44, '#c91f16'),
+  tantan: lateral(22, 24, 80, 52, '#8a4a1e'),
+  repique: lateral(30, 32, 64, 36, '#c91f16'),
   repinique: barrel(30, 22, 60, 52, '#8fa3b0'),
   caixa: barrel(22, 36, 76, 26, '#b9bec4', '<path d="M50 32L98 4M66 34L112 12" stroke="#8a4a1e" stroke-width="5" stroke-linecap="round"/>'),
   cuica: barrel(30, 24, 60, 52, '#118a7e', '<path d="M60 24V2" stroke="#8a4a1e" stroke-width="5" stroke-linecap="round"/>'),
