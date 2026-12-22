@@ -4,16 +4,15 @@ import { clic, hit, init, mix } from './sonido';
 import { corre, pulsa } from './toque';
 import { fuerza } from '../datos/toque';
 import { BRILLO, D, I } from '../datos/instrumentos';
-import { tr } from '../i18n/traducir';
 import { acordeEn } from '../motor/armonia';
 import { MARCA, nivel } from '../motor/banda';
 import { CAN } from '../motor/cancion';
 import { audible, cuerpo, pat, pulso } from '../motor/patrones';
 import { planVuelta, reiniciaMotor } from '../motor/arreglador';
 import { modoDe } from '../motor/modos';
-import { draw } from '../ui/panel';
-import { columna, enParte, enTiempo, estado, frame, marca, pinta } from '../ui/vista';
-import { $ } from '../util';
+
+/** La pantalla pone aquí qué hacer cuando la banda arranca o para (ui/tocar.ts) */
+export const oyentes = { arranca: () => {}, para: () => {} };
 
 export const OFF = [0, .1, -.28, -.26];
 
@@ -55,7 +54,10 @@ export function tick() {
       hit('tantan', 't', Math.max($s.C.currentTime, t + corre('tantan_t')), $s.G.tantan, 1.4 * pulsa('tantan', $s.step) * nivel('tantan', $m.ciclo - 1, $s.step));
       if (audible('tantan') && !hits.includes('tantan')) hits.push('tantan');
     }
-    $s.Q.push([t, $s.step, hits, $m.V, $m.fuera, $m.tiempo, $m.parada, ac, $m.F, $m.ciclo - 1, $m.seccion, $m.parte, modoDe($s.S).entrena ? $m.E : null, $s.S.bpm]);
+    $s.Q.push({
+      tipo: 'paso', t, x: $s.step, c: $m.ciclo - 1, golpean: hits, V: $m.V, F: $m.F, fuera: $m.fuera, parada: $m.parada, tiempo: $m.tiempo,
+      acorde: ac, seccion: $m.seccion, parte: $m.parte, E: modoDe($s.S).entrena ? $m.E : null, bpm: $s.S.bpm
+    });
     if (pulso() && $s.step % 4 === 0) clic(t, $s.step ? .45 : .8);
     if ($m.golpe && !$s.step && !CAN().rep) $s.acaba = t + 2.6;
     $s.next += d;
@@ -67,7 +69,6 @@ export function toggle() {
   init();
   $s.C.resume();
   $s.playing = !$s.playing;
-  $('play').textContent = tr($s.playing ? 'Parar' : 'Tocar');
   clearInterval($s.timer);
   $s.Q = [];
   $s.acaba = 0;
@@ -75,14 +76,7 @@ export function toggle() {
   $m.golpe = false;
   if ($s.playing) {
     mix();
-    if ($s.S.modo === 2) {
-      $s.bpm0 = $s.S.bpm;
-      $('fase').style.scrollMarginTop = document.querySelector<HTMLElement>('.top')!.offsetHeight + 8 + 'px';
-      $('fase').scrollIntoView({
-        behavior: $s.calm.matches ? 'auto' : 'smooth',
-        block: 'start'
-      });
-    }
+    if (modoDe($s.S).entrena) $s.bpm0 = $s.S.bpm;
     $s.step = 0;
     reiniciaMotor();
     $s.next = $s.C.currentTime + .1;
@@ -91,34 +85,26 @@ export function toggle() {
       for (let k = 1; k < 5; k++) {
         clic($s.next, k === 1 ? 1 : .7);
         if ($s.S.cu === 2 && k === 4) hit(id, 'O', $s.next + 30 / $s.S.bpm, $s.master, 1.1);
-        $s.Q.push([$s.next, -1, k]);
+        $s.Q.push({ tipo: 'cuenta', t: $s.next, k });
         $s.next += 60 / $s.S.bpm;
       }
       if ($s.S.cu === 2) hit(id, id === 'tantan' ? 'p' : 'a', $s.next, $s.master, 1.15);
     }
     tick();
     $s.timer = setInterval(tick, 25);
-    requestAnimationFrame(frame);
+    oyentes.arranca();
   } else {
     $s.master.gain.cancelScheduledValues($s.C.currentTime);
     $s.master.gain.setTargetAtTime(0, $s.C.currentTime, .02);
-    columna(-1);
     $s.acorde = null;
     $s.frases = {};
-    marca(null, new Set());
-    for (const d of I) if (d.ac || ['pandeiro', 'cuica', ...BRILLO].includes(d.id)) {
-      pinta(d.id);
-      estado(d.id);
-    }
     if ($s.bpm0 !== null) {
       $s.S.bpm = $s.bpm0;
       $s.bpm0 = null;
     }
     $s.ultC = 0;
-    enTiempo(-1);
-    enParte(-1);
     if ($s.rec) setTimeout(() => $s.rec?.stop(), 150);
-    draw();
+    oyentes.para();
   }
 }
 

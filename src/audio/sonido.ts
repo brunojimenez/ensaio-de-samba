@@ -4,7 +4,7 @@ import { CUERDA } from '../datos/armonia';
 import type { Acorde } from '../datos/armonia';
 import { D, I, NIV, PAN, TIPO } from '../datos/instrumentos';
 import type { Detalle, ParteSonido } from '../datos/instrumentos';
-import { VZ, bajo, cerca, dedos, delAcorde, grado, rasgueo } from '../motor/armonia';
+import { VZ, acordeEn, bajo, cerca, dedos, delAcorde, grado, rasgueo } from '../motor/armonia';
 import { audible } from '../motor/patrones';
 import { mod } from '../util';
 
@@ -293,7 +293,15 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
     b.start(t + dt);
   }
 }
-/* Golpe corto para la cuenta de entrada y el pulso */
+/** Un golpe suelto, para escucharlo desde los ajustes aunque la banda esté parada */
+export function prueba(id: string, ch: string): void {
+  init();
+  $s.C.resume();
+  const g = $s.C.createGain();
+  g.gain.value = .7;
+  g.connect($s.C.destination);
+  hit(id, ch, $s.C.currentTime + .02, g, 1, acordeEn(0, 0));
+}
 
 /* Golpe corto para la cuenta de entrada y el pulso */
 export function clic(t: number, am = 1) {

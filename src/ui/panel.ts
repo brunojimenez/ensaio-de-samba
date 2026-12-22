@@ -4,10 +4,11 @@ import { mix } from '../audio/sonido';
 import { ENES, NOTAS, PTBR, SEC } from '../datos/armonia';
 import { D, I, VIR, mano } from '../datos/instrumentos';
 import type { Instrumento } from '../datos/instrumentos';
-import { PD, PN, PRE, preset } from '../datos/ritmos';
-import { store } from '../guardado';
+import { PD, PN, PRE } from '../datos/ritmos';
+import { eligePreset, guardaAjustes, ponAjuste, ponVirada } from '../acciones';
 import { tr } from '../i18n/traducir';
 import { CAC, OTRO, PAR } from '../motor/armonia';
+import { modoDe } from '../motor/modos';
 import { ART } from './dibujos';
 import { dibujaModo } from './modos';
 import { P, cifras, cuenta, estado, fase, pinta, tonoDe } from './vista';
@@ -47,10 +48,7 @@ export const filas = () => [...$('list').children] as HTMLElement[];
 
 export const guarda = () => {
   $s.S.ord = filas().map(f => f.id.slice(2));
-  store('roda1', {
-    ...$s.S,
-    bpm: $s.bpm0 ?? $s.S.bpm
-  });
+  guardaAjustes();
 };
 
 export function ordena() {
@@ -77,7 +75,7 @@ export function ayuda() {
   const g = (n: string, l: [string | null, string, boolean?][]) => `<div><b>${tr(n)}</b><ul>${l.map(([a, b, y]) => `<li${y ? ' class="ya"' : ''}><strong>${a}:</strong> ${tr(b)}</li>`).join('')}</ul></div>`,
     op = (k: string, l: string[], s: number) => l.map((t, x): [string | null, string, boolean] => [$(k).children[x].textContent, t, +(($(k).children[x] as HTMLElement).dataset.v ?? x) === s]),
     p = (s: string) => `<p>${tr(s)}</p>`;
-  $('ayuda').innerHTML = $s.S.modo === 1 ? p('Antes de cada cambio de parte alguien hace una virada.') + p('El tono cambia cada 16 compases y vuelve. En Canción, el tono menor va en la estrofa.') + g('Partes', PN.map((n, x) => [tr(n), PD[x]])) : $s.S.modo === 2 ? g('Qué practicar', op('eQ', EY[0][1], $s.S.ent.q)) + g('Turnos', op('eT', EY[1][1], $s.S.ent.tu)) + p('Con Sorpresa, el tempo salta a un valor al azar entre el tuyo y el máximo.') + p('Al parar, vuelve el tempo con el que partiste.') : p('Para contar: cada número de arriba son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1. Los números rosados avisan una virada o un silencio.') + Object.entries(AY).map(([k, [n, l]]) => g(n, op(k, l, ($s.S as any)[k] || 0))).join('') + `<b>${tr('Cambio de tono')}</b>` + p('El tono cambia cada 16 compases y vuelve. En Canción, el tono menor va en la estrofa.');
+  $('ayuda').innerHTML = modoDe($s.S).id === 'cancion' ? p('Antes de cada cambio de parte alguien hace una virada.') + p('El tono cambia cada 16 compases y vuelve. En Canción, el tono menor va en la estrofa.') + g('Partes', PN.map((n, x) => [tr(n), PD[x]])) : modoDe($s.S).entrena ? g('Qué practicar', op('eQ', EY[0][1], $s.S.ent.q)) + g('Turnos', op('eT', EY[1][1], $s.S.ent.tu)) + p('Con Sorpresa, el tempo salta a un valor al azar entre el tuyo y el máximo.') + p('Al parar, vuelve el tempo con el que partiste.') : p('Para contar: cada número de arriba son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1. Los números rosados avisan una virada o un silencio.') + Object.entries(AY).map(([k, [n, l]]) => g(n, op(k, l, ($s.S as any)[k] || 0))).join('') + `<b>${tr('Cambio de tono')}</b>` + p('El tono cambia cada 16 compases y vuelve. En Canción, el tono menor va en la estrofa.');
 }
 
 export const abre = (v: boolean) => {
@@ -92,52 +90,7 @@ export function draw() {
     const b = document.createElement('button');
     b.textContent = x < names.length ? tr(n) : n;
     b.setAttribute('aria-pressed', $s.S.name === n);
-    b.onclick = () => {
-      {
-        const {
-          mt,
-          modo,
-          cu,
-          ent,
-          real,
-          vir,
-          es,
-          si,
-          dif,
-          t4,
-          tl,
-          ac,
-          tono,
-          gr,
-          ord,
-          sel
-        } = $s.S;
-        $s.S = x < names.length ? preset(PRE[x], $s.S) : clone($s.mine[x - names.length]);
-        Object.assign($s.S, {
-          mt,
-          modo,
-          cu,
-          ent,
-          real
-        });
-        if ($s.bpm0 !== null) $s.bpm0 = $s.S.bpm;
-        if (x < names.length) Object.assign($s.S, {
-          vir,
-          es,
-          si,
-          dif,
-          t4,
-          tl,
-          ac,
-          tono,
-          gr
-        });
-        $s.S.ord = $s.S.ord || ord;
-        $s.S.sel = sel;
-      }
-      $s.solo = null;
-      draw();
-    };
+    b.onclick = () => eligePreset(x);
     return b;
   }));
   $('del').hidden = !$s.mine.some((m: Ajustes) => m.name === $s.S.name);
@@ -173,17 +126,12 @@ export function draw() {
   })].map((t, x) => `<option value="${x}">${t}</option>`).join('');
   $<Control>('mt').value = $s.S.mt;
   cifras($s.ultC);
-  $s.S.es = +$s.S.es || 0;
-  $s.S.si = +$s.S.si || 0;
-  $s.S.dif = +$s.S.dif || 0;
   if (!$s.playing) {
     cuenta(0, -1);
     fase();
   }
   for (const k of ['es', 'si', 'dif'] as const) ([...$(k).children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', $s.S[k] === x));
   if (!$('ayuda').hidden) ayuda();
-  $s.S.t4 ??= ['repique', 'tantan', '', 'pandeiro'];
-  $s.S.tl ??= 1;
   $('t4').hidden = $s.S.vir !== 4;
   [...$('t4').querySelectorAll<HTMLSelectElement>('.t select')].forEach((s, x) => {
     [...s.options].forEach(o => {
@@ -228,7 +176,7 @@ export function draw() {
   $<Control>('swO').textContent = $s.S.sw + ' %';
   $<Control>('gv').value = $s.S.gv;
   $<Control>('gvO').textContent = $s.S.gv + ' %';
-  [...$('vir').querySelectorAll('button')].forEach((b, x) => b.setAttribute('aria-pressed', ($s.S.modo === 1 && $s.S.vir === 4 ? 2 : $s.S.vir || 0) === x));
+  [...$('vir').querySelectorAll('button')].forEach((b, x) => b.setAttribute('aria-pressed', (modoDe($s.S).id === 'cancion' && $s.S.vir === 4 ? 2 : $s.S.vir || 0) === x));
   $<Control>('bpm').value = $s.S.bpm;
   $<Control>('bpmO').textContent = $s.S.bpm;
   $('def').hidden = !PRE.some(x => x[0] === $s.S.name);
@@ -236,10 +184,7 @@ export function draw() {
   $('cuenta4').textContent = tr(['Sin cuenta', 'Con cuenta', 'Con llamada'][$s.S.cu]);
   $('play').textContent = tr($s.playing ? 'Parar' : 'Tocar');
   mix();
-  store('roda1', {
-    ...$s.S,
-    bpm: $s.bpm0 ?? $s.S.bpm
-  });
+  guardaAjustes();
 }
 /* ---------- Modos ---------- */
 
@@ -256,14 +201,8 @@ export function montar_Interfaz() {
     length: 16
   }, (_, x) => `<button${x % 4 ? '' : ' class="b"'}></button>`).join('')}</div></div>`).join('');
   $('t4').innerHTML = '<div role="group" aria-labelledby="l-t4"><b id="l-t4">Quién hace cada virada</b><div class="vuelta">' + [1, 2, 3, 4].map(n => `<label class="t"><i>${n}</i><select><option value="">Base</option><option value="*">Al azar</option><option value="!">Silencio</option>${I.filter(d => VIR[d.id]).map(d => `<option value="${d.id}">${corto(d)}</option>`).join('')}</select></label>`).join('') + '</div></div><div><b id="l-tl">Compases por tiempo</b><div class="seg" id="tl" role="group" aria-labelledby="l-tl"><button>2</button><button>4</button><button>8</button></div></div>';
-  [...$('t4').querySelectorAll<HTMLSelectElement>('.t select')].forEach((s, x) => s.onchange = () => {
-    $s.S.t4 = $s.S.t4.map((v: string, y: number) => y === x ? s.value : v);
-    draw();
-  });
-  ([...$('tl').children] as HTMLElement[]).forEach((b, x) => b.onclick = () => {
-    $s.S.tl = 2 ** x;
-    draw();
-  });
+  [...$('t4').querySelectorAll<HTMLSelectElement>('.t select')].forEach((s, x) => s.onchange = () => ponVirada(x, s.value));
+  ([...$('tl').children] as HTMLElement[]).forEach((b, x) => b.onclick = () => ponAjuste('tl', 2 ** x));
   for (const {
     id
   } of I) P[id] = [...$('r-' + id).querySelector('.pasos')!.children] as HTMLElement[];

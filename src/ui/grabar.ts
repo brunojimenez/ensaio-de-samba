@@ -1,10 +1,9 @@
 import { $s } from '../estado';
-import { lamejs } from './lame';
-import { toggle } from './programador';
-import { init } from './sonido';
+import { aMp3 } from '../audio/mp3';
+import { toggle } from '../audio/programador';
+import { init } from '../audio/sonido';
 import { tr } from '../i18n/traducir';
-import { DE } from '../ui/modos';
-import { $ } from '../util';
+import { $, DE } from '../util';
 
 export const graT = (s: string, ...a: unknown[]) => {
   $('grab').hidden = !s;
@@ -22,36 +21,14 @@ export function botonRec(s: number | null) {
   $('recT').textContent = s != null ? DE(s) : tr('Grabar');
 }
 
-export async function aMp3(b: Blob) {
+async function prepara(b: Blob) {
   $<HTMLButtonElement>('rec').disabled = true;
   listo(false);
   graT('Preparando el MP3… {0} %', 0);
   try {
-    const a = await new OfflineAudioContext(2, 1, 44100).decodeAudioData(await b.arrayBuffer()),
-      k = new (lamejs as any).Mp3Encoder(2, 44100, 192),
-      o: BlobPart[] = [],
-      N = 1152 * 16,
-      L = a.getChannelData(0),
-      R = a.getChannelData(a.numberOfChannels > 1 ? 1 : 0),
-      q = (x: Float32Array) => {
-        const y = new Int16Array(x.length);
-        for (let i = 0; i < x.length; i++) y[i] = Math.max(-1, Math.min(1, x[i])) * 32767;
-        return y;
-      };
-    for (let i = 0, t = performance.now(); i < L.length; i += N) {
-      const m = k.encodeBuffer(q(L.subarray(i, i + N)), q(R.subarray(i, i + N)));
-      if (m.length) o.push(m);
-      if (performance.now() - t > 12) {
-        graT('Preparando el MP3… {0} %', Math.round(100 * i / L.length));
-        await new Promise(r => setTimeout(r));
-        t = performance.now();
-      }
-    }
-    o.push(k.flush());
-    $s.mp3 = new Blob(o, {
-      type: 'audio/mpeg'
-    });
-    $s.dura = DE(a.duration);
+    const { mp3, segundos } = await aMp3(b, p => graT('Preparando el MP3… {0} %', p));
+    $s.mp3 = mp3;
+    $s.dura = DE(segundos);
     graT('Grabación lista: {0}', $s.dura);
     listo(true);
   } catch (e) {
@@ -104,7 +81,7 @@ export function montar_Grabar() {
       clearInterval($s.recI);
       $s.rec = null;
       botonRec(null);
-      aMp3(new Blob(z, {
+      prepara(new Blob(z, {
         type: tipo
       }));
     };

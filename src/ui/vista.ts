@@ -1,5 +1,6 @@
 import type { Acorde } from '../datos/armonia';
 import { $s } from '../estado';
+import type { Evento } from '../estado';
 import type { Entreno, Parte, Virada } from '../motor/memoria';
 import { ENES, NOTAS, PTBR, SEC } from '../datos/armonia';
 import { D, I, SUF } from '../datos/instrumentos';
@@ -7,6 +8,7 @@ import { PN } from '../datos/ritmos';
 import { tr } from '../i18n/traducir';
 import { tonal, vueltaDe } from '../motor/armonia';
 import { donde, enCan } from '../motor/cancion';
+import { modoDe } from '../motor/modos';
 import { FA } from '../motor/entrenar';
 import { audible, cuerpo, pat } from '../motor/patrones';
 import { anuncia } from '../motor/vuelta';
@@ -45,7 +47,7 @@ export function pinta(id: string): void {
 
 export function estado(id: string): void {
   const i = $s.S.i[id],
-    tren = $s.S.modo === 2,
+    tren = modoDe($s.S).entrena,
     on = tren ? audible(id) : i.on,
     sl = tren ? null : $s.solo,
     v = $s.vira?.id === id,
@@ -130,7 +132,7 @@ export function entrada(k: number): void {
   });
   $('cu').classList.add('va');
   $('cuI').textContent = tr('Entrada: {0}', k);
-  if ($s.S.modo === 2) {
+  if (modoDe($s.S).entrena) {
     $('faT').textContent = k as unknown as string;
     $('fase').dataset.f = '';
   }
@@ -198,13 +200,14 @@ export function columna(x: number): void {
   $s.col = x;
 }
 
-export function frame() {
+/* Cada cuadro de pantalla: saca de la cola lo que ya sonó y muestra lo último */
+export function frame(): void {
   if (!$s.playing) return;
-  let e;
-  while ($s.Q.length && $s.Q[0][0] <= $s.C.currentTime) {
-    e = $s.Q.shift();
-    if (e[1] < 0) continue;
-    if (!$s.calm.matches) for (const id of e[2]) $('e-' + id).firstElementChild!.animate([{
+  let e: Evento | undefined;
+  while ($s.Q.length && $s.Q[0].t <= $s.C.currentTime) {
+    e = $s.Q.shift()!;
+    if (e.tipo === 'cuenta') continue;
+    if (!$s.calm.matches) for (const id of e.golpean) $('e-' + id).firstElementChild!.animate([{
       transform: 'scale(1.09)'
     }, {
       transform: 'none'
@@ -212,28 +215,27 @@ export function frame() {
       duration: 130
     });
   }
-  if (e?.[1] < 0) entrada(e[2]);else if (e) {
-    columna(e[1]);
-    marca(e[3], e[4], e[6]);
-    enTiempo(e[5]);
-    cuenta(e[9], e[1], e[10], e[11], e[12]);
-    if (e[11]) enParte(e[11].fin ? -1 : e[11].k);
-    if ($s.S.modo === 2) fase(e[12]);
-    if ($s.bpm0 !== null && +$('bpmO').textContent !== e[13]) $('bpmO').textContent = $<Control>('bpm').value = e[13];
-    const nf = e[8] !== $s.frases;
-    if (nf || e[7] !== $s.acorde) {
+  if (e?.tipo === 'cuenta') entrada(e.k);else if (e) {
+    columna(e.x);
+    marca(e.V, e.fuera, e.parada);
+    enTiempo(e.tiempo);
+    cuenta(e.c, e.x, e.seccion, e.parte, e.E);
+    if (e.parte) enParte(e.parte.fin ? -1 : e.parte.k);
+    if (modoDe($s.S).entrena) fase(e.E);
+    if ($s.bpm0 !== null && +$('bpmO').textContent! !== e.bpm) $<Control>('bpmO').textContent = $<Control>('bpm').value = e.bpm;
+    const nf = e.F !== $s.frases;
+    if (nf || e.acorde !== $s.acorde) {
       const a = $s.frases;
-      $s.frases = e[8];
-      $s.acorde = e[7];
+      $s.frases = e.F;
+      $s.acorde = e.acorde;
       if (a._c !== $s.frases._c || a._m !== $s.frases._m) pinta('tantan');
       for (const d of I) if (d.ac || a[d.id] || $s.frases[d.id]) {
         if (a[d.id] || $s.frases[d.id]) pinta(d.id);
         estado(d.id);
       }
-      $s.ultC = e[9];
-      cifras($s.ultC, e[9] + +(e[1] > 14));
+      $s.ultC = e.c;
+      cifras($s.ultC, e.c + +(e.x > 14));
     }
   }
   requestAnimationFrame(frame);
 }
-

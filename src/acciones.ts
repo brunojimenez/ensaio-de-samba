@@ -1,0 +1,168 @@
+/* Acciones: todo lo que el usuario puede cambiar. Solo tocan el estado, no la pantalla ni el audio.
+   La pantalla las llama y se vuelve a dibujar cuando avisan (ver alCambiar). Corren en Node: pruebas/acciones.test.ts */
+import type { AjusteEntreno, AjusteInstrumento, Ajustes } from './ajustes';
+import type { Cancion } from './motor/modos/tipos';
+import { D, I, mano } from './datos/instrumentos';
+import { PRE, preset } from './datos/ritmos';
+import { $s } from './estado';
+import { ajusta, store } from './guardado';
+import { entra } from './motor/banda';
+import { $m } from './motor/memoria';
+import { pat } from './motor/patrones';
+import { clone } from './util';
+
+let aviso = (): void => {};
+/** Quién se entera de los cambios: la pantalla */
+export const alCambiar = (f: () => void): void => { aviso = f; };
+
+/** Hace un cambio y avisa. Todas las acciones pasan por aquí */
+const cambia = (f: () => void): void => { f(); aviso(); };
+
+/** Los ajustes con el tempo del usuario: en Entrenar, el tempo puede ir subiendo solo */
+export const ajustesPropios = (): Ajustes => ({ ...$s.S, bpm: $s.bpm0 ?? $s.S.bpm });
+export const guardaAjustes = (): boolean => store('roda1', ajustesPropios());
+
+/* ---------- Ajustes de la banda ---------- */
+export const ponAjuste = <K extends keyof Ajustes>(k: K, v: Ajustes[K]): void => cambia(() => { $s.S[k] = v; });
+
+export const ponBpm = (x: number): void => cambia(() => {
+  $s.S.bpm = Math.max(50, Math.min(160, Math.round(x)));
+  if ($s.bpm0 !== null) $s.bpm0 = $s.S.bpm;
+});
+
+/** Lo que fijan Simple (0) y Levada louca (1); Avanzado deja todo como está */
+export const LEV: Partial<Ajustes>[] = [
+  { vir: 0, es: 0, si: 0, dif: 0, mt: 0, ac: 0 },
+  { vir: 4, es: 2, si: 1, dif: 3 },
+];
+
+const todosVuelven = (): void => { $m.fuera = $m.base = new Set(); };
+
+export const ponNivel = (x: number): void => cambia(() => {
+  $s.S.niv = x;
+  if (x < 2) Object.assign($s.S, LEV[x]);
+  todosVuelven();
+});
+
+/** Entradas y salidas */
+export const ponEntradas = (x: number): void => cambia(() => {
+  $s.S.es = x;
+  todosVuelven();
+});
+
+export const ponVirada = (tiempo: number, id: string): void => ponAjuste('t4', $s.S.t4.map((v, y) => y === tiempo ? id : v));
+
+export const ponModo = (x: number): void => cambia(() => {
+  $s.solo = null;
+  $s.frases = {};
+  $s.S.modo = x;
+  $s.S.sel = x === 2 ? $s.S.ent.id : null;
+});
+
+/* ---------- Instrumentos ---------- */
+export const ponInstrumento = (id: string, x: Partial<AjusteInstrumento>): void => cambia(() => { Object.assign($s.S.i[id], x); });
+
+export const alterna = (id: string): void => cambia(() => {
+  $s.S.i[id].on = !$s.S.i[id].on;
+  if ($m.fuera.has(id)) entra(id);
+});
+
+/** Abre o cierra los ajustes de un instrumento */
+export const abreInstrumento = (id: string): void => ponAjuste('sel', $s.S.sel === id ? null : id);
+
+export const alternaSolo = (): void => cambia(() => { $s.solo = $s.solo === $s.S.sel ? null : $s.S.sel; });
+
+/** Deja sonando a los que cumplen. Todos no quita el solo; los otros dos sí */
+const suenan = (f: (id: string) => boolean): void => I.forEach(d => { $s.S.i[d.id].on = f(d.id); });
+export const suenanTodos = (): void => cambia(() => suenan(() => true));
+export const suenaNinguno = (): void => cambia(() => { suenan(() => false); $s.solo = null; });
+export function suenanDelRitmo(): void {
+  const p = PRE.find(x => x[0] === $s.S.name);
+  if (p) cambia(() => { suenan(id => id in p[3]); $s.solo = null; });
+}
+
+/** Un cuadro de la fila: pasa al golpe que sigue, y el toque queda como «Mi toque» */
+export const giraPaso = (id: string, x: number): void => cambia(() => {
+  const i = $s.S.i[id],
+    o = '.' + D[id].s.map(s => s[0]).join(''),
+    a = [...pat(id)];
+  a[x] = o[(o.indexOf(a[x]) + 1) % o.length];
+  if (id === 'tantan') i.m = mano(id);
+  i.c = a.join('');
+  i.k = -1;
+});
+
+/** Grabado (0), segunda grabación (1) o sintetizado (null) */
+export const ponSonido = (z: number | null): void => cambia(() => {
+  $s.S.real = z !== null;
+  if (z !== null) $s.S.i[$s.S.sel!].z = z;
+});
+
+/* ---------- Canción ---------- */
+export const ponPartes = (p: Cancion['p']): void => cambia(() => { $s.S.can.p = clone(p); });
+export const alternaRepite = (): void => cambia(() => { $s.S.can.rep = !$s.S.can.rep; });
+export const largoParte = (x: number, compases: number): void => cambia(() => { $s.S.can.p[x][1] = compases; });
+
+/** Agrega una parte; si la canción ya tiene Final, entra antes */
+export function agregaParte(t: number): void {
+  const p = $s.S.can.p;
+  if (p.length > 39) return;
+  cambia(() => {
+    const z: [number, number] = [t, [8, 16, 16, 8, 8, 2, 4][t]];
+    if (p.at(-1)![0] === 6 && t !== 6) p.splice(-1, 0, z);else p.push(z);
+  });
+}
+
+/** a: -1 la adelanta, 1 la atrasa, 0 la quita */
+export const mueveParte = (x: number, a: number): void => cambia(() => {
+  const p = $s.S.can.p,
+    [z] = p.splice(x, 1);
+  if (a) p.splice(x + a, 0, z);
+});
+
+/* ---------- Entrenar ---------- */
+export const ponEntreno = (x: Partial<AjusteEntreno>): void => cambia(() => { $s.S.ent = { ...$s.S.ent, ...x }; });
+
+export function entrenaCon(id: string): void {
+  $s.S.sel = id;
+  if (!/[^.]/.test(pat(id))) $s.S.i[id].k = 0;
+  $s.frases = {};
+  ponEntreno({ id });
+}
+
+/* ---------- Presets ---------- */
+/** x: primero los de fábrica, después los propios. Modo, cuenta, tono y Entrenar no cambian con el preset */
+export const eligePreset = (x: number): void => cambia(() => {
+  const { mt, modo, cu, ent, real, vir, es, si, dif, t4, tl, ac, tono, gr, ord, sel } = $s.S,
+    fabrica = x < PRE.length;
+  $s.S = fabrica ? preset(PRE[x], $s.S) : clone($s.mine[x - PRE.length]);
+  Object.assign($s.S, { mt, modo, cu, ent, real });
+  if ($s.bpm0 !== null) $s.bpm0 = $s.S.bpm;
+  if (fabrica) Object.assign($s.S, { vir, es, si, dif, t4, tl, ac, tono, gr });
+  $s.S.ord = $s.S.ord || ord;
+  $s.S.sel = sel;
+  $s.solo = null;
+});
+
+export const esDeFabrica = (n: string): boolean => PRE.some(p => p[0] === n);
+
+/** Devuelve false si el navegador no deja guardar */
+export function guardaPreset(n: string): boolean {
+  $s.S.name = n;
+  $s.mine = [...$s.mine.filter(m => m.name !== n), clone(ajustesPropios())];
+  const ok = store('roda1p', $s.mine);
+  aviso();
+  return ok;
+}
+
+export const borraPreset = (): void => cambia(() => {
+  $s.mine = $s.mine.filter(m => m.name !== $s.S.name);
+  store('roda1p', $s.mine);
+  $s.S.name = '';
+});
+
+/** Vuelve a un estado que guardó claude.ai al recargar la página */
+export const restaura = (S: unknown, mine: unknown[]): void => cambia(() => {
+  $s.S = ajusta(S);
+  $s.mine = mine.map(ajusta);
+});
