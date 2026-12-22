@@ -23,8 +23,8 @@ for (const [id, c] of Object.entries(CANCIONES)) test(`${id}: la melodía y los 
       expect(r.fuera.has('cavaquinho')).toBe(false);
       expect(notas.map((_, x) => r.F.cavaquinho.m![x] === undefined ? undefined : r.F.cavaquinho.m![x] + c.tono)).toEqual(notas);
       expect([...r.F.cavaquinho.p].map(z => z === 'n')).toEqual(notas.map(n => n !== undefined));
-      expect([(r.ch[0][0] + c.tono) % 12, r.ch[0][1]]).toEqual(q[j].ac);
-      expect([(r.ch[2][0] + c.tono) % 12, r.ch[2][1]]).toEqual(q[j + 1].ac);
+      expect([(r.ch[0][0] + c.tono + 12) % 12, r.ch[0][1]]).toEqual(q[j].ac);
+      expect([(r.ch[2][0] + c.tono + 12) % 12, r.ch[2][1]]).toEqual(q[j + 1].ac);
     }
   }
   expect(X.run().golpe).toBe(true);
@@ -32,6 +32,8 @@ for (const [id, c] of Object.entries(CANCIONES)) test(`${id}: la melodía y los 
 });
 
 test('el buscador no mira tildes ni mayúsculas, y ordena', () => {
+  const todas = { ...CANCIONES };
+  for (const id in CANCIONES) if (id !== 'jura') delete CANCIONES[id];
   const extra = { ...CANCIONES.jura, nombre: 'Água', autor: 'Zé', anio: 1910 };
   CANCIONES.prueba = extra;
   try {
@@ -42,7 +44,10 @@ test('el buscador no mira tildes ni mayúsculas, y ordena', () => {
     expect(buscaCanciones('agua', 'nombre')).toEqual(['prueba']);
     expect(buscaCanciones('1928', 'nombre')).toEqual(['jura']);
     expect(buscaCanciones('nada', 'nombre')).toEqual([]);
-  } finally { delete CANCIONES.prueba; }
+  } finally {
+    for (const id in CANCIONES) delete CANCIONES[id];
+    Object.assign(CANCIONES, todas);
+  }
 });
 
 test('Canciones no toca las partes de Música, y al salir vuelven tempo y tono', () => {
