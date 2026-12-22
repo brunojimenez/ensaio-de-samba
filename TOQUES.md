@@ -130,7 +130,7 @@ El 2026-12-22 se midió de nuevo, en Pagode: el contrabajo sonaba tan fuerte com
 
 **Propio, sin fuente**
 
-- Toques del banjo: adaptados de los del cavaquinho, con el que comparte afinación.
+- Toques del banjo: adaptados de los del cavaquinho, con el que comparte afinación. «Con aire», «Cortado» y «Partido alto 2», el cambio de posición cada dos vueltas y la fuerza de cada golpe son propios.
 - Los demás toques de palmas.
 - Modo Canción: los modelos, el arreglo de cada parte y el golpe final.
 - Cambio de tono: cada 16 compases, con la dominante del tono nuevo antes. En Canción, el tono menor va en la estrofa. La pareja Re y Sol menor la propuso el usuario; no encontré una fuente que diga cuáles son los tonos más usados.

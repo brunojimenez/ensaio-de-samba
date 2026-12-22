@@ -4,7 +4,7 @@ import { $m } from './memoria';
 import type { Frase, Frases } from './memoria';
 import { $s } from '../estado';
 import { BRILLO, CORTES, D, FC, I, LLAMA, PT, TRESILLO, VIR } from '../datos/instrumentos';
-import { PAR, VZ, frase, punteo, varia } from './armonia';
+import { MANO_BANJO, MEZCLA, PAR, VZ, frase, punteo, varia } from './armonia';
 import { LLENA, MARCA, entra, ronda } from './banda';
 import { arreglo, donde, enCan } from './cancion';
 import { audible, pat } from './patrones';
@@ -68,6 +68,7 @@ export function turnoBanda() {
   eligeVirada();
   const c = $m.ciclo - 1,
     w = $m.parte;
+  VZ.banjo = modoDe($s.S).plano || !$s.S.i.banjo.va ? 0 : MANO_BANJO[(c >> 1) % MANO_BANJO.length];
   if (w?.fin) {
     $m.golpe = $m.parada = true;
     $m.V = null;
@@ -112,7 +113,7 @@ export function turnoBanda() {
       va
     } = $s.S.i[d.id];
     if (!(va && k >= 0)) continue;
-    const p = rnd() < [0, .65, .95][va] ? varia(d.id, va === 2 ? 4 : 2) : pat(d.id),
+    const p = rnd() < [0, MEZCLA[d.id]?.[0] ?? .65, .95][va] ? varia(d.id, va === 2 ? 4 : 2) : pat(d.id),
       f = !hay() && rnd() < [0, .28, .5][va] && punteo(d.id, c, p);
     if (f) $m.F[d.id] = f;else if (p !== pat(d.id)) $m.F[d.id] = {
       p

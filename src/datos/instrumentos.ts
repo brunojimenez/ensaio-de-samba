@@ -149,7 +149,7 @@ export const I: Instrumento[] = [{
   }], ['k', 'Ahogado', .5,, 1, {
     dur: .02
   }]],
-  t: [['Samba 1', 'iAkuAkAiAkuAkAiA'], ['Samba 2', 'iAkAiuAkAkuAkAiA'], ['Partido alto', '.AkAu.AkukAkuAiu'], ['Pagode con frases', 'iAkuAkAiAkuAkAiA', .4], ['Improvisa', 'iAkuAkAiAkuAkAiA', 1]]
+  t: [['Samba 1', 'iAkuAkAiAkuAkAiA'], ['Samba 2', 'iAkAiuAkAkuAkAiA'], ['Partido alto', '.AkAu.AkukAkuAiu'], ['Pagode con frases', 'iAkuAkAiAkuAkAiA', .4], ['Improvisa', 'iAkuAkAiAkuAkAiA', 1], ['Con aire', 'iA.uA.A.A.uA.AiA'], ['Cortado', 'ukAuk.A.ukAukAiA'], ['Partido alto 2', '.A.A..A.ukAk.A.u']]
 }, /* Levadas citadas por Corrêa y Mantovani (Orfeu, UDESC, 2025): fig. 1 y 2 de Becker, fig. 3 de Pereira, fig. 10 de Marcel Powell. El pulgar marca como el surdo y los dedos hacen de tamborim */
 /* Contrabajo acústico punteado con los dedos: refuerza el tiempo del surdo con la fundamental y la quinta. Toques propios */
 {
