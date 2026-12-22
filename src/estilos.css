@@ -89,9 +89,11 @@ main[data-m="0"]:not([data-n="2"]) .adv{display:none!important}.niv{grid-column:
 main[data-m="0"] :is(.m1,.m2,.m3):not(.m0),main[data-m="1"] :is(.m0,.m2,.m3):not(.m1),main[data-m="2"] :is(.m0,.m1,.m3):not(.m2),main[data-m="3"] :is(.m0,.m1,.m2):not(.m3),main[data-m="3"] label:is(:has(#mt),:has(#ac)),main:is([data-m="1"],[data-m="3"]) #vir button:last-child,main[data-m="2"] :is(#solo,.mia .on){display:none!important}
 #can,#ent{grid-column:1/-1}#can b{font-weight:600}#can .row button{background:var(--hueco)}#can .row [aria-pressed=true]{background:var(--sol);color:var(--tinta)}
 #paD{color:var(--soft)}
-#paL{list-style:none;margin:14px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
-#paL li{background:var(--hueco);border-radius:14px;padding:10px 8px 6px;display:grid;gap:4px}
-#paL li>b{padding-left:6px;font-size:17px}#paL select{background:var(--panel);width:100%}#paL li div{display:grid;grid-template-columns:repeat(3,1fr)}#paL li div button{background:none;padding:0;font-size:18px}
+#paI{margin:14px 0 6px;color:var(--soft);font-size:14px}
+#paL{list-style:none;margin:0 0 14px;padding:0 0 6px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#paL li{flex:var(--n) 0 134px;min-width:0;background:var(--hueco);border-radius:8px;padding:6px 6px 0;overflow:hidden}#paL li:first-child{border-radius:14px 8px 8px 14px}#paL li:last-child{border-radius:8px 14px 14px 8px}
+#paL li div{display:flex;align-items:center}#paL li b{flex:1;padding-left:5px;font-size:15px;white-space:nowrap}#paL select{background:var(--panel);width:62px;min-height:38px;padding:4px 6px 4px 10px;font-size:18px;font-weight:700;margin-right:auto}#paL li button{background:none;padding:0;width:30px;min-height:36px;font-size:15px}
+#paL li i{--av:0;display:block;height:8px;margin:6px -6px 0;background:repeating-linear-gradient(90deg,transparent 0 calc(200%/var(--n) - 2px),var(--hueco) 0 calc(200%/var(--n))),linear-gradient(var(--sol),var(--sol)) 0/calc(var(--av)*100%) 100% no-repeat,var(--line)}
 #paL .ya{background:var(--suena);color:var(--tinta)}#paL .ya select{color:var(--ink)}#paL button:disabled{opacity:.3;cursor:default}
 /* Canciones: lista, buscador y partes */
 #tem{grid-column:1/-1;order:-2}#tem>.row:first-child{padding-right:44px}#tem .row button{background:var(--hueco)}#tem [aria-pressed=true]{background:var(--sol);color:var(--tinta)}

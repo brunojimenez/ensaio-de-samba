@@ -392,6 +392,7 @@ export const DIC: Record<string, string[]> = {
   "Agregar parte": ["Adicionar parte", "Add section"],
   "Dura {0}": ["Dura {0}", "Lasts {0}"],
   "Parte {0}": ["Parte {0}", "Section {0}"],
+  "Línea de tiempo: el número dice cuántos compases dura cada parte.": ["Linha do tempo: o número diz quantos compassos dura cada parte.", "Timeline: the number is how many bars each section lasts."],
   "Compases de la parte {0}": ["Compassos da parte {0}", "Bars in section {0}"],
   "{0} compases": ["{0} compassos", "{0} bars"],
   "Mover antes": ["Mover para antes", "Move earlier"],
