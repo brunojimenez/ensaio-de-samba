@@ -458,7 +458,13 @@ export const DOBRADAS: Record<string, { p: string; x: Suelto[] }[]> = {
   surdo: ['a', 'O'].map(m => ({
     p: 'OOOOaOOaO.O.O.O.',
     x: [[1.33, 'O', .8], [1.67, 'O', .9], ...[8.67, 9.33, 10.67, 11.33, 12.67, 13.33].map((k, i): Suelto => [k, i % 2 ? 'O' : m, i % 2 || m === 'O' ? 1.15 : 1])]
-  }))
+  })),
+  /* «3 viradas para o Repique de mão!», del mismo canal: cortas, en la segunda mitad de la vuelta. En la primera sigue su toque */
+  repique: [
+    { p: '--------O.s.s.O.', x: [[10.55, 'O', .9], [10.88, 'O', 1], [11.21, 'O', 1.1]] },
+    { p: '--------O.M.M.O.', x: [[10.4, 'O', .9], [10.8, 'O', 1.1]] },
+    { p: '--------s.s.sMO.', x: [[8.8, 'O', .9], [9.15, 'O', 1], [9.5, 'O', 1.1], [10.8, 'O', 1], [11.15, 'O', 1.1], [11.5, 'O', 1.2]] }
+  ]
 };
 
 export const CORTES: Corte[] = [{
@@ -489,7 +495,7 @@ export const CUA = I.find(d => d.id === 'cuica')!.t.length - 1;
 export const NAILON = (id: string) => id === 'pandeiro' || id === 'pandeiro2';
 
 /* La otra mano del tantan toca en el cuerpo (Guimarães, UNIRIO, p. 29). Se suma al toque del cuero y no depende de él */
-export const CUERPO = [['La del toque', ''], ['No toca', '................'], ['Contratiempo sencillo', '..t...t...t...t.'], ['Contratiempo doble', '..tt..tt..tt..tt'], ['Como tamborim', '.t.t.tt.t.t.t..t'], ['Como tamborim lleno', 't.t.tt.t.t.t.tt.'], ['Improvisa', '']];
+export const CUERPO = [['La del toque', ''], ['No toca', '................'], ['Contratiempo sencillo', '..t...t...t...t.'], ['Contratiempo doble', '..tt..tt..tt..tt'], ['Como tamborim', '.t.t.tt.t.t.t..t'], ['Como tamborim lleno', 't.t.tt.t.t.t.tt.'], ['Improvisa', ''], /* Medidas de «3 levadas diferentes pra você usar na lata do Tantan de marcação!», de Aprendendo Percussão. Van al final: Improvisa es la 6 */ ['Tres y tres', '...t..t....t..t.'], ['Tres y tres con doble', '...t..t...tt..t.']];
 
 /** Virada del contrabajo: con el toque k, en las vueltas de virada pasa al toque v, que se mueve más */
 export const BAJO = { k: 4, v: 5 };

@@ -100,13 +100,15 @@ test('las levadas medidas son toques nuevos del pandeiro', () => {
   }
 });
 
-test('las dobradas del surdo no enciman golpes', () => {
-  const letras = new Set(D.surdo.s.map(s => s[0]));
-  for (const { p, x } of DOBRADAS.surdo) {
-    expect(p).toHaveLength(16);
-    for (const c of p) expect(c === '.' || letras.has(c)).toBe(true);
-    const g = [...[...p].flatMap((c, k) => c === '.' ? [] : [k]), ...x.map(z => z[0])].sort((a, b) => a - b);
-    for (let i = 1; i < g.length; i++) expect(g[i] - g[i - 1]).toBeGreaterThan(.28);
-    for (const [k, c] of x) { expect(letras.has(c)).toBe(true); expect(k).toBeLessThan(16); }
+test('las viradas con golpes entre pasos no enciman golpes', () => {
+  for (const [id, l] of Object.entries(DOBRADAS)) {
+    const letras = new Set(D[id].s.map(s => s[0]));
+    for (const { p, x } of l) {
+      expect(p, id).toHaveLength(16);
+      for (const c of p) expect('.-'.includes(c) || letras.has(c), id).toBe(true);
+      const g = [...[...p].flatMap((c, k) => '.-'.includes(c) ? [] : [k]), ...x.map(z => z[0])].sort((a, b) => a - b);
+      for (let i = 1; i < g.length; i++) expect(g[i] - g[i - 1], p).toBeGreaterThan(.28);
+      for (const [k, c] of x) { expect(letras.has(c)).toBe(true); expect(k).toBeLessThan(16); expect(p[k | 0]).not.toBe('-'); }
+    }
   }
 });

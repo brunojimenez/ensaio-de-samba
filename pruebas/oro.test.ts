@@ -27,8 +27,8 @@ LLAMA.repique = LLAMA.repique.map(uno);
 /* Y con los toques de maxixe: Entrenar sortea entre todos los del pandeiro */
 PT.splice(-LEVADAS.length);
 PT.splice(-MAXIXE.length);
-/* El surdo ganó viradas con dobradas */
-delete DOBRADAS.surdo;
+/* El surdo y el repique ganaron viradas con golpes entre pasos */
+for (const id of Object.keys(DOBRADAS)) delete DOBRADAS[id];
 /* El Pagode de entonces traía banjo y otro bajo */
 PRE[0][3].banjo = 0;
 PRE[0][3].baixo = 0;

@@ -229,6 +229,8 @@ export const DIC: Record<string, string[]> = {
   "Base y respuesta": ["Base e resposta", "Groove and answer"],
   "Melodía en la clave": ["Melodia na clave", "Melody on the clave"],
   "Melodía seguida": ["Melodia corrida", "Flowing melody"],
+  "Tres y tres": ["Três e três", "Three and three"],
+  "Tres y tres con doble": ["Três e três com dobra", "Three and three with a double"],
   "Improvisa": ["Improvisa", "Improvise"],
   "Junto al surdo": ["Junto ao surdo", "With the surdo"],
   "Fundamental y quinta": ["Fundamental e quinta", "Root and fifth"],
