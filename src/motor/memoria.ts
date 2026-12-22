@@ -29,9 +29,26 @@ export interface Corte {
 }
 
 /** Dónde va la vuelta dentro de la canción. */
-export type Parte =
-  | { fin: true }
-  | { fin?: false; k: number; j: number; n: number; t: number; s?: number };
+export interface EnCurso {
+  fin?: false;
+  /** Parte, vuelta dentro de ella, vueltas que dura */
+  k: number;
+  j: number;
+  n: number;
+  /** Tipo de esta parte y de la que sigue */
+  t: number;
+  s?: number;
+}
+/** El golpe que cierra la canción. No tiene parte ni vuelta. */
+export interface Cierre {
+  fin: true;
+  k?: undefined;
+  j?: undefined;
+  n?: undefined;
+  t?: undefined;
+  s?: undefined;
+}
+export type Parte = EnCurso | Cierre;
 
 /** Niveles por instrumento: [inicio, fin] de la vuelta; r: sube de a poco. */
 export type Niveles = Record<string, number[]> & { r?: boolean };

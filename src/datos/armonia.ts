@@ -1,6 +1,11 @@
 
+/** Tono de un tramo. o: semitonos desde el tono elegido; m: menor */
+export interface Tonal {
+  o: number;
+  m: boolean;
+}
 /** Acorde: [semitonos desde el tono, tipo ('M', 'm', 7…), y a veces el tono de donde viene] */
-export type Acorde = [number, string | number, ...unknown[]];
+export type Acorde = [number, string | number, Tonal?];
 /** Secuencia de acordes: [nombre, vueltas (cada una con sus acordes), 1 si es menor] */
 export type Secuencia = [string, Acorde[][], (1 | boolean)?];
 
@@ -15,13 +20,13 @@ export const ENES = ['Do', 'Do#', 'Re', 'Mi♭', 'Mi', 'Fa', 'Fa#', 'Sol', 'La�
 export const PTBR = ['Dó', 'Dó#', 'Ré', 'Mi♭', 'Mi', 'Fá', 'Fá#', 'Sol', 'Lá♭', 'Lá', 'Si♭', 'Si'];
 
 /* Dónde está cada acorde grabado del cavaquinho, y notas sueltas grabadas de cada instrumento */
-export const RASGUEO = {
+export const RASGUEO: Record<string, [string, number][]> = {
   M: [['D', 0]],
   7: [['B7', 9], ['A7', 7]],
   m: [['Em', 2]]
 };
 
-export const CUERDA = {
+export const CUERDA: Record<string, number[]> = {
   cavaquinho: [62, 67, 71, 74, 78, 81],
   banjo: [59, 62, 64, 76, 77],
   violao: [41, 45, 48, 52, 55, 59, 62],

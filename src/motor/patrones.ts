@@ -9,7 +9,7 @@ export const cuerpo = (f: Frases): string => {
 };
 
 export const pat = (id: string): string => {
-  const p = $s.S.i[id].k < 0 ? $s.S.i[id].c : D[id].t[$s.S.i[id].k][1];
+  const p = $s.S.i[id].k < 0 ? $s.S.i[id].c! : D[id].t[$s.S.i[id].k][1];
   return mano(id) ? p.replace(/t/g, '.') : p;
 };
 

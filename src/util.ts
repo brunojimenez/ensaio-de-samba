@@ -1,6 +1,10 @@
 import { rnd } from './motor/azar';
 
-export const $ = (i: string) => document.getElementById(i) as HTMLElement;
+/** Control al que se le puede escribir un número: el navegador lo pasa a texto */
+export type Control = Omit<HTMLInputElement, 'value' | 'textContent'> & { value: any; textContent: any };
+
+/** Elemento por id. Para un control: $<HTMLInputElement>('bpm').value */
+export const $ = <T extends HTMLElement = HTMLElement>(i: string) => document.getElementById(i) as T;
 
 export const clone = <T>(o: T): T => JSON.parse(JSON.stringify(o));
 

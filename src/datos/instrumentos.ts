@@ -1,16 +1,60 @@
 import { $s } from '../estado';
+import type { Corte } from '../motor/memoria';
+
+/** Parte de un sonido sintetizado: [tipo, y sus números]; ver «Golpes» abajo */
+export type ParteSonido = [string, number, number, number, number?];
+/** Detalle de un golpe que no se sintetiza solo */
+export interface Detalle {
+  /** Nota del acorde (cavaquinho): 0 fundamental … 4 octava */
+  g?: number;
+  /** Filtros, en Hz */
+  hp?: number;
+  lp?: number;
+  /** Duración en segundos */
+  dur?: number;
+  /** Bajo: semitonos desde la fundamental */
+  b?: number;
+  /** 1: suena el acorde con los dedos */
+  c?: number;
+  /** 1: palhetada hacia arriba */
+  up?: number;
+  /** Golpe derivado: reusa el sonido de otra letra, st semitonos más arriba; doble: en dos fusas */
+  de?: string;
+  st?: number;
+  doble?: number;
+}
+/** Golpe: [letra, nombre, volumen, sonido, 1 si corta la resonancia anterior, detalle] */
+export type Golpe = [string, string, number, ParteSonido[]?, number?, Detalle?];
+/** Toque: [nombre, 16 pasos, probabilidad de frasear, mano del tantan] */
+export type Toque = [string, string, number?, number?];
+export interface Instrumento {
+  id: string;
+  n: string;
+  /** Volumen de fábrica */
+  v: number;
+  /** Sufijo de la segunda grabación */
+  alt?: string;
+  /** Nombres de las dos grabaciones */
+  son?: string[];
+  /** 1: toca acordes */
+  ac?: number;
+  s: Golpe[];
+  t: Toque[];
+  p?: number;
+  k?: number;
+}
 
 /* ---------- Golpes: [letra, nombre, volumen, sonido, corta la resonancia anterior]
    t: tono [t,Hz,caída s,nivel,barrido]; n: ruido [n,Hz,Q,caída,nivel]; m: platinelas; r: raspado; q: cuíca ---------- */
-export const J = (d: number, a: number) => [['m', 0, d, a], ['n', 8500, .8, d * .7, a * .8]];
+export const J = (d: number, a: number): ParteSonido[] => [['m', 0, d, a], ['n', 8500, .8, d * .7, a * .8]];
 
 /* Grave suelto: el cuero vibra libre. Abafado: el dedo medio de la mano que sostiene toca el cuero, y suena más corto y más agudo (en estas grabaciones, 232 Hz contra 136) */
-export const PS = [['G', 'Grave suelto', 1, [['t', 92, .2, 1, .6], ['t', 185, .08, .3, .3], ...J(.05, .12)], 1], ['s', 'Tapa', .85, [['n', 1700, .8, .03, 1.2], ['t', 330, .04, .6, .2], ...J(.07, .3)], 1], ['g', 'Grave abafado', .85, [['t', 105, .05, 1, .5], ...J(.04, .12)], 1], ['j', 'Platinela', .42, J(.055, .6)]];
+export const PS: Golpe[] = [['G', 'Grave suelto', 1, [['t', 92, .2, 1, .6], ['t', 185, .08, .3, .3], ...J(.05, .12)], 1], ['s', 'Tapa', .85, [['n', 1700, .8, .03, 1.2], ['t', 330, .04, .6, .2], ...J(.07, .3)], 1], ['g', 'Grave abafado', .85, [['t', 105, .05, 1, .5], ...J(.04, .12)], 1], ['j', 'Platinela', .42, J(.055, .6)]];
 
 /* Toques contrastados con BRID (solos grabados, Zenodo 14051323), Guimarães (UNIRIO, ej. 28 a 38), Costa (UNIRIO, fig. 9 y 10) y Leppaus (ANPPOM 2019, fig. 5 y 7). Detalle en TOQUES.md */
-export const PT = [['Partido alto', 'GG.sG.s.G.s.Gj.G'], ['Samba corrido', 'gjjjGjjjgjjjGjjj'], ['Roda de samba', 'gjjjGjjGgjjjGjjG'], ['Partido alto 2', '.s..G.G.G.s..G.G'], ['Bira Presidente', '.s.sG.G.g.s.sG.G'], ['Bira Presidente 2', '.s.sG.GGG.s.sG.G'], ['Partido alto de introducción', 'gg.sG.s.g.s.Gjjj'], ['Abafado y suelto', 'gjjgGjjGgjjgGjjG'], ['Partido alto abafado y suelto', 'gG.sG.s.g.s.gG.G']];
+export const PT: Toque[] = [['Partido alto', 'GG.sG.s.G.s.Gj.G'], ['Samba corrido', 'gjjjGjjjgjjjGjjj'], ['Roda de samba', 'gjjjGjjGgjjjGjjG'], ['Partido alto 2', '.s..G.G.G.s..G.G'], ['Bira Presidente', '.s.sG.G.g.s.sG.G'], ['Bira Presidente 2', '.s.sG.GGG.s.sG.G'], ['Partido alto de introducción', 'gg.sG.s.g.s.Gjjj'], ['Abafado y suelto', 'gjjgGjjGgjjgGjjG'], ['Partido alto abafado y suelto', 'gG.sG.s.g.s.gG.G']];
 
-export const I = [{
+export const I: Instrumento[] = [{
   id: 'surdo',
   n: 'Surdo',
   v: 98,
@@ -246,7 +290,7 @@ export const I = [{
 export const BRILLO = ['pratos', 'carrilhao'];
 
 /* Volumen de cada grabación para que se perciba como su par sintetizado */
-export const NIV = {
+export const NIV: Record<string, number> = {
   "pandeiron_G": 0.85,
   "pandeiron_g_min": 0.97,
   "pandeiron_j_min": 1.78,
@@ -325,14 +369,14 @@ VIR.pandeiro2 = VIR.pandeiro;
 
 /* Armonía. Todo está escrito en Re, como la grabación del cavaquinho, y S.tono lo transpone. Acorde: [semitonos desde Re, tipo]; M mayor, 7, m menor, h semidisminuido. Una vuelta con dos acordes cambia a la mitad.
    Secuencias: Croset (UNIRIO, fig. 22 a 24) y método Índio para cavaquinho, citado por Oliveira (UNIRIO) */
-export const TIPO = {
+export const TIPO: Record<string, number[]> = {
   M: [0, 4, 7, 9],
   7: [0, 4, 7, 10],
   m: [0, 3, 7, 10],
   h: [0, 3, 6, 10]
 };
 
-export const SUF = {
+export const SUF: Record<string, string> = {
   M: '',
   7: '7',
   m: 'm',
@@ -340,13 +384,13 @@ export const SUF = {
 };
 
 /* Vuelta de un silencio: la llamada del repique según Guimarães (UNIRIO, ej. 29, p. 61), y mitades de viradas reales combinadas al azar. t: pasos donde pega toda la banda; s: desde dónde toca el que llama */
-export const LLAMA = {
+export const LLAMA: Record<string, string[]> = {
   repique: ['.rOtstOstrOOO.O.'],
   tamborim: ['.X.X.XX.X.X.XXXX'],
   repinique: ['.rOtstOstrOOO.O.']
 };
 
-export const CORTES = [{
+export const CORTES: Corte[] = [{
   t: [0],
   s: 1
 }, {
@@ -384,7 +428,7 @@ export const mano = (id: string): number => {
   return i.m ?? (i.k < 0 ? 0 : D[id].t[i.k][3] || 0);
 };
 
-export const PAN = {
+export const PAN: Record<string, number> = {
   repique: -.35,
   repinique: .4,
   cavaquinho: .25,

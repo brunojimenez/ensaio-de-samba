@@ -1,4 +1,3 @@
-// @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
 import { $s } from '../estado';
 import { lamejs } from './lame';
 import { toggle } from './programador';
@@ -7,34 +6,34 @@ import { tr } from '../i18n/traducir';
 import { DE } from '../ui/modos';
 import { $ } from '../util';
 
-export const graT = (s, ...a) => {
+export const graT = (s: string, ...a: unknown[]) => {
   $('grab').hidden = !s;
   $('grabT').textContent = s ? tr(s, ...a) : '';
 };
 
-export const listo = v => {
+export const listo = (v: boolean) => {
   $('baja').hidden = $('bota').hidden = !v;
 };
 
-export function botonRec(s) {
+export function botonRec(s: number | null) {
   const b = $('rec');
   b.classList.toggle('va', s != null);
   b.setAttribute('aria-label', tr(s != null ? 'Dejar de grabar' : 'Grabar'));
   $('recT').textContent = s != null ? DE(s) : tr('Grabar');
 }
 
-export async function aMp3(b) {
-  $('rec').disabled = true;
+export async function aMp3(b: Blob) {
+  $<HTMLButtonElement>('rec').disabled = true;
   listo(false);
   graT('Preparando el MP3… {0} %', 0);
   try {
     const a = await new OfflineAudioContext(2, 1, 44100).decodeAudioData(await b.arrayBuffer()),
-      k = new lamejs.Mp3Encoder(2, 44100, 192),
-      o = [],
+      k = new (lamejs as any).Mp3Encoder(2, 44100, 192),
+      o: BlobPart[] = [],
       N = 1152 * 16,
       L = a.getChannelData(0),
       R = a.getChannelData(a.numberOfChannels > 1 ? 1 : 0),
-      q = x => {
+      q = (x: Float32Array) => {
         const y = new Int16Array(x.length);
         for (let i = 0; i < x.length; i++) y[i] = Math.max(-1, Math.min(1, x[i])) * 32767;
         return y;
@@ -59,7 +58,7 @@ export async function aMp3(b) {
     console.error(e);
     graT('No se pudo preparar la grabación.');
   }
-  $('rec').disabled = false;
+  $<HTMLButtonElement>('rec').disabled = false;
 }
 
 export function montar_Grabar() {
@@ -83,7 +82,7 @@ export function montar_Grabar() {
       $s.lim.connect($s.dst);
     }
     const tipo = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported(t)),
-      z = [],
+      z: Blob[] = [],
       t0 = performance.now();
     try {
       $s.rec = new MediaRecorder($s.dst.stream, {
@@ -100,7 +99,7 @@ export function montar_Grabar() {
     }
     $s.mp3 = null;
     graT('');
-    $s.rec.ondataavailable = e => e.data.size && z.push(e.data);
+    $s.rec.ondataavailable = (e: BlobEvent) => e.data.size && z.push(e.data);
     $s.rec.onstop = () => {
       clearInterval($s.recI);
       $s.rec = null;
@@ -118,7 +117,7 @@ export function montar_Grabar() {
   $('baja').onclick = async () => {
     if (!$s.mp3) return;
     const d = new Date(),
-      f = x => String(x).padStart(2, '0'),
+      f = (x: number) => String(x).padStart(2, '0'),
       filename = `ensaio-de-samba-${d.getFullYear()}-${f(d.getMonth() + 1)}-${f(d.getDate())}-${f(d.getHours())}${f(d.getMinutes())}.mp3`,
       no = 'Aquí no se puede guardar. Abre la página en claude.ai desde un computador.';
     if ($s.baja0) try {
@@ -128,7 +127,7 @@ export function montar_Grabar() {
       });
       graT('Guardado.');
     } catch (e) {
-      graT(['declined', 'rate_limited'].includes(e?.code) ? 'No se guardó. Puedes intentarlo otra vez.' : no);
+      graT(['declined', 'rate_limited'].includes((e as { code: string } | undefined)?.code!) ? 'No se guardó. Puedes intentarlo otra vez.' : no);
     } else if (!window.claude) {
       const a = document.createElement('a');
       a.href = URL.createObjectURL($s.mp3);

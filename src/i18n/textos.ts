@@ -1,7 +1,6 @@
-// @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
 
 /* ---------- Idiomas: el texto en español es la clave; [portugués, inglés] ---------- */
-export const DIC = {
+export const DIC: Record<string, string[]> = {
   "Cómo suena": ["Como soa", "How it sounds"],
   "Simple": ["Simples", "Simple"],
   "Avanzado": ["Avançado", "Advanced"],
@@ -65,7 +64,6 @@ export const DIC = {
   "Con base fija": ["Com base fixa", "Steady base"],
   "Libres": ["Livres", "Free"],
   "Sin cuenta": ["Sem contagem", "No count-in"],
-  "Con llamada": ["Com chamada", "With a call"],
   "Volumen": ["Volume", "Volume"],
   "Estrofa y refrão": ["Estrofe e refrão", "Verse and chorus"],
   "Los dos": ["Os dois", "Both"],
@@ -211,7 +209,6 @@ export const DIC = {
   "Solo el dos": ["Só o dois", "Only on two"],
   "Con remate": ["Com arremate", "With an ending"],
   "Clave en el cuerpo": ["Clave no corpo", "Clave on the shell"],
-  "Simple": ["Simples", "Simple"],
   "Pum pa doble": ["Pum pa duplo", "Double pum pa"],
   "Pum pa doble con swing": ["Pum pa duplo com suingue", "Double pum pa with swing"],
   "Lleno": ["Cheio", "Full"],
@@ -341,7 +338,7 @@ export const DIC = {
 };
 
 /* Español de Chile: solo algunos detalles, el resto queda en español */
-export const DCL = {
+export const DCL: Record<string, string> = {
   "Pulsa al ritmo": "Aprieta al ritmo",
   "Te toca": "¡Te toca, po!",
   "Escucha": "Pon oreja",

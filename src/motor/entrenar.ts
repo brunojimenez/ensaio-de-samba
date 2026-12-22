@@ -1,6 +1,6 @@
-// @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
 import { rnd } from './azar';
 import { $m } from './memoria';
+import type { Entreno, Frases } from './memoria';
 import { $s } from '../estado';
 import { D, FC, LLAMA, VIR } from '../datos/instrumentos';
 import { pat } from './patrones';
@@ -12,7 +12,7 @@ export const FASES = [[0, 1], [0, 1, 2], [2]];
 export const FA = ['Escucha', 'Te toca', 'Juntos'];
 
 /* El toque elegido; si está vacío, como «Solo apariciones» de la cuíca, el primero */
-export const baseE = id => {
+export const baseE = (id: string) => {
   const k = $s.S.i[id].k,
     v = /[^.]/.test(pat(id));
   return {
@@ -21,7 +21,7 @@ export const baseE = id => {
   };
 };
 
-export function modelo() {
+export function modelo(): Entreno['m'] {
   const {
       id,
       q,
@@ -32,7 +32,7 @@ export function modelo() {
     base = baseE(id),
     c = azar(FC) + azar(FC),
     u = rnd();
-  let a;
+  let a: Entreno['m'];
   if (!q) a = Array(l).fill(base);else if (q === 2 && u < .45) {
     const o = d.t.filter(t => /[^.]/.test(t[1]) && t[0] !== $m.E?.m[0].n),
       t = azar(o.length ? o : d.t),
@@ -43,16 +43,16 @@ export function modelo() {
       m
     });
   } else {
-    const f = VIR[id][1],
+    const f = VIR[id][1]!,
       l0 = LLAMA[id]?.[0],
       ll = q === 2 && u > .8 && LLAMAN.some(x => x[0] === id);
-    let p;
+    let p!: string;
     if (ll) for (let n = 0; n < 40; n++) {
       p = l0 && rnd() < .3 ? l0 : azar(f).slice(0, 8) + azar(f).slice(8);
       if ([...p].filter(z => !'.-'.includes(z)).length > 5) break;
     } else {
       virada(id);
-      p = $m.V.p;
+      p = $m.V!.p;
       $m.V = null;
     }
     p = [...p].map((z, x) => z === '-' ? base.p[x] : z).join('');
@@ -68,7 +68,7 @@ export function modelo() {
   }));
 }
 
-export function entrena(c) {
+export function entrena(c: number): void {
   const e = $s.S.ent,
     fs = FASES[e.tu],
     key = [e.id, e.q, e.tu, e.l].join();
@@ -111,7 +111,7 @@ export function entrena(c) {
       n: m.n
     },
     _c: m.c
-  };
+  } as Frases;
   if (m.m !== undefined) $m.F._m = m.m;
 }
 /* Vueltas en que ya se sabe que habrá virada o silencio */

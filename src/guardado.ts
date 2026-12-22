@@ -1,18 +1,18 @@
-// @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
+import type { Ajustes } from './ajustes';
 import { $s } from './estado';
 import { COMP, SEC } from './datos/armonia';
 import { CUA, I } from './datos/instrumentos';
 import { ENSAYA, ENT, MODELO, PN, PRE, preset } from './datos/ritmos';
 
-export const load = k => {
+export const load = (k: string): any => {
   try {
-    return JSON.parse(localStorage.getItem(k));
+    return JSON.parse(localStorage.getItem(k)!);
   } catch {
     return null;
   }
 };
 
-export const store = (k, v) => {
+export const store = (k: string, v: unknown): boolean => {
   try {
     localStorage.setItem(k, JSON.stringify(v));
     return true;
@@ -25,7 +25,7 @@ export const store = (k, v) => {
 /* La versión 3 emparejó los volúmenes: solo cambia el que seguía en el valor antiguo */
 export const VER = 8;
 
-export const VIEJO = {
+export const VIEJO: Record<string, number> = {
   surdo: 90,
   tantan: 85,
   repique: 72,
@@ -40,7 +40,8 @@ export const VIEJO = {
 };
 
 /* La versión 4 trae el tono común. Un instrumento nuevo entra sonando en los presets de fábrica y fuera en los propios */
-export const migra = s => {
+/* s viene del navegador o de otra versión: puede faltarle cualquier campo, por eso es any. Lo que sale ya es Ajustes */
+export const migra = (s: any): any => {
   if (s.ver === VER) return s;
   const v = s.ver || 1;
   if (s.name === 'Samba de roda') s.name = 'Roda de samba';
@@ -83,13 +84,13 @@ export const migra = s => {
   return s;
 };
 
-export const ajusta = s => {
+export const ajusta = (s: any): Ajustes => {
   s = migra(s);
-  const n = (k, a, b, d) => {
+  const n = (k: string, a: number, b: number, d: number) => {
     const v = Number(s[k]);
     s[k] = s[k] != null && v >= a && v <= b ? v : d;
   };
-  for (const q of [['ac', 0, SEC.length - 1, 8], ['tono', -6, 5, 0], ['vir', 0, 4, 0], ['es', 0, 2, 0], ['si', 0, 2, 0], ['dif', 0, 3, 0], ['bpm', 50, 160, 92], ['sw', 0, 100, 35], ['gp', -12, 12, 0], ['gv', 0, 100, 80], ['gr', 0, 12, 5]]) n(...q);
+  for (const q of [['ac', 0, SEC.length - 1, 8], ['tono', -6, 5, 0], ['vir', 0, 4, 0], ['es', 0, 2, 0], ['si', 0, 2, 0], ['dif', 0, 3, 0], ['bpm', 50, 160, 92], ['sw', 0, 100, 35], ['gp', -12, 12, 0], ['gv', 0, 100, 80], ['gr', 0, 12, 5]] as [string, number, number, number][]) n(...q);
   s.ac = Math.round(s.ac);
   s.real ??= true;
   if (![1, 2, 4].includes(s.tl)) s.tl = 1;
@@ -99,18 +100,18 @@ export const ajusta = s => {
   s.cu = s.cu === true ? 1 : [0, 1, 2].includes(s.cu) ? s.cu : 0;
   s.mt = [0, 1, 2, 3].includes(s.mt) ? s.mt : 0;
   {
-    const p = (Array.isArray(s.can?.p) ? s.can.p : []).filter(x => Array.isArray(x) && PN[x[0]] && COMP.includes(x[1])).slice(0, 40);
+    const p = (Array.isArray(s.can?.p) ? s.can.p : []).filter((x: any) => Array.isArray(x) && PN[x[0]] && COMP.includes(x[1])).slice(0, 40);
     s.can = {
-      p: p.length ? p.map(x => [...x]) : MODELO[0][1].map(x => [...x]),
+      p: p.length ? p.map((x: any) => [...x]) : MODELO[0][1].map(x => [...x]),
       rep: !!s.can?.rep
     };
   }
   {
-    const e = {
+    const e: any = {
         ...ENT,
         ...s.ent
       },
-      v = (k, a) => {
+      v = (k: keyof typeof ENT, a: readonly unknown[]) => {
         if (!a.includes(e[k])) e[k] = ENT[k];
       };
     v('id', ENSAYA);
@@ -144,7 +145,7 @@ export function montar_Idiomas() {
   $s.LG = 'pt';
   $s.CL = false;
   try {
-    const l = JSON.parse(localStorage.getItem('rodaIdioma')) || 'pt';
+    const l = JSON.parse(localStorage.getItem('rodaIdioma')!) || 'pt';
     $s.LG = ['es', 'pt', 'en', 'cl'].includes(l) ? l : 'pt';
   } catch {}
   $s.S = preset(PRE[0]);
@@ -154,7 +155,7 @@ export function montar_Idiomas() {
   $s.solo = null;
   $s.S = ajusta($s.S);
   $s.S.sel = null;
-  $s.mine = $s.mine.map(m => PRE.some(p => p[0] === m.name) ? {
+  $s.mine = $s.mine.map((m: Ajustes) => PRE.some(p => p[0] === m.name) ? {
     ...m,
     name: m.name + ' (mío)'
   } : m).map(ajusta);

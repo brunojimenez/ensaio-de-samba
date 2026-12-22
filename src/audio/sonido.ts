@@ -1,20 +1,21 @@
-// @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
 import { $s } from '../estado';
 import { MUESTRAS } from './muestras';
 import { CUERDA } from '../datos/armonia';
+import type { Acorde } from '../datos/armonia';
 import { D, I, NIV, PAN, TIPO } from '../datos/instrumentos';
+import type { Detalle, ParteSonido } from '../datos/instrumentos';
 import { VZ, bajo, cerca, dedos, delAcorde, grado, rasgueo } from '../motor/armonia';
 import { audible } from '../motor/patrones';
 import { mod } from '../util';
 
-export function render(parts) {
+export function render(parts: ParteSonido[]): AudioBuffer {
   const sr = $s.C.sampleRate,
     T = 2 * Math.PI,
     dur = Math.min(2, Math.max(...parts.map(p => p[0] === 'n' ? p[3] : p[2])) * 6 + .02),
     n = dur * sr | 0,
     o = new Float32Array(n);
   for (const p of parts) {
-    const [k, f, a, b, c] = p;
+    const [k, f, a, b, c] = p as [string, number, number, number, number];
     if (k === 't') {
       let ph = 0;
       for (let i = 0; i < n; i++) {
@@ -71,7 +72,7 @@ export function render(parts) {
 /* Cuatro cuerdas pulsadas (Karplus-Strong), para el cavaquinho sintetizado */
 
 /* Cuatro cuerdas pulsadas (Karplus-Strong), para el cavaquinho sintetizado */
-export function cuerdas(notas) {
+export function cuerdas(notas: number[]): AudioBuffer {
   const sr = $s.C.sampleRate,
     n = sr * .6 | 0,
     o = new Float32Array(n);
@@ -91,10 +92,10 @@ export function cuerdas(notas) {
   return b;
 }
 
-export const arch = c => c === c.toUpperCase() ? c : c + "_min";
+export const arch = (c: string) => c === c.toUpperCase() ? c : c + "_min";
 
 /* Windows no distingue G de g en los archivos */
-export function wav(k) {
+export function wav(k: string): AudioBuffer {
   const m = MUESTRAS[k],
     n = m.length,
     o = new Float32Array(n);
@@ -106,7 +107,7 @@ export function wav(k) {
 
 export function init() {
   if ($s.C) return;
-  $s.C = new (window.AudioContext || window.webkitAudioContext)();
+  $s.C = new (window.AudioContext || window.webkitAudioContext!)();
   const cmp = $s.C.createDynamicsCompressor();
   cmp.threshold.value = -14;
   cmp.ratio.value = 4;
@@ -137,7 +138,7 @@ export function init() {
       }
       if (d.id === 'cavaquinho') for (const a of ['D', 'B7', 'Em', 'A7']) $s.W[d.id + a] = wav(d.id + '_' + a);
     } else for (const s of d.s) if (!s[5]) {
-      $s.B[d.id + s[0]] = render(s[3]);
+      $s.B[d.id + s[0]] = render(s[3]!);
       $s.W[d.id + s[0]] = wav(d.id.replace('2', '') + '_' + arch(s[0]));
       const x = d.id.replace('2', '') + d.alt + '_' + arch(s[0]);
       if (MUESTRAS[x]) $s.W[d.id + s[0] + 2] = wav(x);
@@ -155,7 +156,7 @@ export function mix() {
 /* Una nota suelta: usa la grabada más cercana. voz separa el bajo de los dedos para que uno no corte al otro */
 
 /* Una nota suelta: usa la grabada más cercana. voz separa el bajo de los dedos para que uno no corte al otro */
-export function nota(id, m, t, am, out, dur, voz = '') {
+export function nota(id: string, m: number, t: number, am: number, out: AudioNode, dur?: number, voz: string | null = ''): GainNode {
   const q = m + $s.S.tono + $s.S.gp,
     s = CUERDA[id].reduce((a, b) => Math.abs(b - q) < Math.abs(a - q) ? b : a),
     b = $s.C.createBufferSource(),
@@ -173,11 +174,11 @@ export function nota(id, m, t, am, out, dur, voz = '') {
   return g;
 }
 
-export function calla2(id, voz, t) {
-  ($s.last[id + voz] || []).forEach?.(g => g.gain.setTargetAtTime(0, t, .008));
+export function calla2(id: string, voz: string, t: number): void {
+  ($s.last[id + voz] || []).forEach?.((g: GainNode) => g.gain.setTargetAtTime(0, t, .008));
 }
 
-export function hit(id, ch, t, out = $s.G[id], fz = 1, ac = [0, 'M'], mel = 0) {
+export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id], fz = 1, ac: Acorde = [0, 'M'], mel = 0): void {
   if (ch === 'n') {
     $s.last[id]?.gain?.setTargetAtTime(0, t, .008);
     if (id === 'violao' || id === 'banjo') calla2(id, 'd', t);
@@ -191,7 +192,7 @@ export function hit(id, ch, t, out = $s.G[id], fz = 1, ac = [0, 'M'], mel = 0) {
       {
         b,
         dur
-      } = s[5];
+      } = s[5] as { b: number; dur?: number };
     nota(id, m + (b && ac[1] === 'h' ? -6 : b) + (b && m < 36 ? 12 : 0), t, s[2] * 1.8 * fz, out, dur);
     return;
   }
@@ -200,7 +201,7 @@ export function hit(id, ch, t, out = $s.G[id], fz = 1, ac = [0, 'M'], mel = 0) {
       b,
       c,
       dur
-    } = s[5];
+    } = s[5]!;
     if (b !== undefined) nota(id, bajo(ac) + (b && (ac[1] === 'h' ? 6 : 7) - (bajo(ac) > 45 ? 12 : 0)), t, s[2] * fz, out, 0, 'b');
     if (c) {
       calla2(id, 'd', t);
@@ -212,7 +213,7 @@ export function hit(id, ch, t, out = $s.G[id], fz = 1, ac = [0, 'M'], mel = 0) {
     const {
       up,
       dur = .3
-    } = s[5];
+    } = s[5]!;
     let n = TIPO[ac[1]].map(x => 62 + mod(ac[0] + x)).sort((a, b) => a - b);
     if (up) n = n.slice(1).reverse();
     $s.last[id]?.gain?.setTargetAtTime(0, t, .008);
@@ -226,14 +227,14 @@ export function hit(id, ch, t, out = $s.G[id], fz = 1, ac = [0, 'M'], mel = 0) {
       lp,
       dur,
       g: gr
-    } = s[5];
+    } = s[5]!;
     if (gr !== undefined) {
       nota(id, grado(ac, gr), t, s[2] * fz, out);
       return;
     }
     const g = $s.C.createGain(),
       f = $s.C.createBiquadFilter(),
-      pon = (buf, st, am) => {
+      pon = (buf: AudioBuffer, st: number, am: number) => {
         const b = $s.C.createBufferSource();
         b.buffer = buf;
         b.playbackRate.value = 2 ** (st / 12);
@@ -262,7 +263,7 @@ export function hit(id, ch, t, out = $s.G[id], fz = 1, ac = [0, 'M'], mel = 0) {
       de = ch,
       st = 0,
       doble
-    } = s[5] || {},
+    } = s[5] || {} as Detalle,
     z = $s.S.i[id].z && $s.W[id + de + 2] ? 2 : ''; /* golpe derivado: reusa otro sonido, transpuesto o en dos fusas */
   for (const [dt, am] of doble ? [[0, .8], [7.5 / $s.S.bpm, 1]] : [[0, 1]]) {
     const b = $s.C.createBufferSource(),
@@ -281,7 +282,7 @@ export function hit(id, ch, t, out = $s.G[id], fz = 1, ac = [0, 'M'], mel = 0) {
 /* Golpe corto para la cuenta de entrada y el pulso */
 
 /* Golpe corto para la cuenta de entrada y el pulso */
-export function clic(t, am = 1) {
+export function clic(t: number, am = 1) {
   for (const [f, a] of [[1750, .5], [2600, .25]]) {
     const o = $s.C.createOscillator(),
       g = $s.C.createGain();
@@ -297,10 +298,10 @@ export function clic(t, am = 1) {
 
 export function montar_Audio() {
   /* ---------- Audio ---------- */
-  $s.C = undefined;
-  $s.master = undefined;
-  $s.graves = undefined;
-  $s.lim = undefined;
+  $s.C = undefined!;
+  $s.master = undefined!;
+  $s.graves = undefined!;
+  $s.lim = undefined!;
   $s.G = {};
   $s.B = {};
   $s.W = {};

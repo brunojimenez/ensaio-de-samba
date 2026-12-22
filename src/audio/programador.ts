@@ -1,4 +1,3 @@
-// @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
 import { $m } from '../motor/memoria';
 import { $s } from '../estado';
 import { clic, hit, init, mix } from './sonido';
@@ -37,10 +36,10 @@ export function tick() {
       if ($m.fuera.has(id)) continue;
       const vv = $m.V?.id === id ? $m.V : $m.F[id],
         en = $m.parada && $m.V && $s.step === 14 && MARCA.includes(id),
-        tu = $m.parada && $m.corte.t.includes($s.step);
+        tu = $m.parada && $m.corte!.t.includes($s.step);
       if ($m.parada && ($m.V?.id !== id && !en && !tu || BRILLO.includes(id)) && !($m.golpe && $m.F[id])) continue;
       const v = vv && vv.p[$s.step] !== '-',
-        c = en ? 'O' : v ? vv.p[$s.step] : $m.parada && ($m.golpe || $m.corte.t.length > 1) ? D[id].s[0][0] : pat(id)[$s.step];
+        c = en ? 'O' : v ? vv.p[$s.step] : $m.parada && ($m.golpe || $m.corte!.t.length > 1) ? D[id].s[0][0] : pat(id)[$s.step];
       if (c !== '.' && calladoYo && id === $s.S.ent.id) {
         hits.push(id);
         continue;
@@ -76,7 +75,7 @@ export function toggle() {
     mix();
     if ($s.S.modo === 2) {
       $s.bpm0 = $s.S.bpm;
-      $('fase').style.scrollMarginTop = document.querySelector('.top').offsetHeight + 8 + 'px';
+      $('fase').style.scrollMarginTop = document.querySelector<HTMLElement>('.top')!.offsetHeight + 8 + 'px';
       $('fase').scrollIntoView({
         behavior: $s.calm.matches ? 'auto' : 'smooth',
         block: 'start'

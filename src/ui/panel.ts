@@ -1,8 +1,9 @@
-// @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
+import type { Ajustes } from '../ajustes';
 import { $s } from '../estado';
 import { mix } from '../audio/sonido';
 import { ENES, NOTAS, PTBR, SEC } from '../datos/armonia';
 import { D, I, VIR, mano } from '../datos/instrumentos';
+import type { Instrumento } from '../datos/instrumentos';
 import { PD, PN, PRE, preset } from '../datos/ritmos';
 import { store } from '../guardado';
 import { tr } from '../i18n/traducir';
@@ -11,11 +12,12 @@ import { ART } from './dibujos';
 import { dibujaModo } from './modos';
 import { P, cifras, cuenta, estado, fase, pinta, tonoDe } from './vista';
 import { $, clone, mod } from '../util';
+import type { Control } from '../util';
 
 /* ---------- Interfaz ---------- */
-export const sg = x => (x > 0 ? '+' : '') + String(x).replace('.', $s.LG === 'en' ? '.' : ',') + ' st';
+export const sg = (x: number) => (x > 0 ? '+' : '') + String(x).replace('.', $s.LG === 'en' ? '.' : ',') + ' st';
 
-export const COLOR = {
+export const COLOR: Record<string, string> = {
   surdo: '#ff6a4d',
   tantan: '#ff9a1f',
   repique: '#ffd23f',
@@ -38,10 +40,10 @@ export const COLOR = {
   carrilhao: '#bfe6f5'
 };
 
-export const corto = d => tr(d.id === 'repique' ? 'Repique' : d.n);
+export const corto = (d: Instrumento) => tr(d.id === 'repique' ? 'Repique' : d.n);
 
 /* Orden de la lista: se mueve la fila vecina, así la fila tomada nunca sale de la página y no se corta el arrastre */
-export const filas = () => [...$('list').children];
+export const filas = () => [...$('list').children] as HTMLElement[];
 
 export const guarda = () => {
   $s.S.ord = filas().map(f => f.id.slice(2));
@@ -52,16 +54,16 @@ export const guarda = () => {
 };
 
 export function ordena() {
-  const o = [...($s.S.ord || []).filter(id => D[id]), ...I.map(d => d.id)].filter((id, x, a) => a.indexOf(id) === x);
+  const o = [...($s.S.ord || []).filter((id: string) => D[id]), ...I.map(d => d.id)].filter((id, x, a) => a.indexOf(id) === x);
   if (o.join() !== filas().map(f => f.id.slice(2)).join()) $('list').append(...o.map(id => $('r-' + id)));
 }
 
-export const sube = f => f.previousElementSibling && f.after(f.previousElementSibling);
+export const sube = (f: Element) => f.previousElementSibling && f.after(f.previousElementSibling);
 
-export const baja = f => f.nextElementSibling && f.before(f.nextElementSibling);
+export const baja = (f: Element) => f.nextElementSibling && f.before(f.nextElementSibling);
 
 /* Explicación de cada opción: al pasar el mouse por el botón, o todas juntas en el botón ? */
-export const AY = {
+export const AY: Record<string, [string, string[]]> = {
   niv: ['Cómo suena', /* en el orden de los botones: Levada louca, Simple, Avanzado */ ['Suena como una canción que no termina: estrofa, refrão, instrumental, batucada y breque, con muchas viradas.', 'Un loop parejo de 4 acordes, uno por número: siempre el mismo toque, sin viradas, frases, adornos ni silencios.', 'Tú ajustas cada opción.']],
   vir: ['Viradas', ['Nadie hace viradas.', 'De vez en cuando alguien hace una virada.', 'Cada 8 compases alguien hace una virada, y a veces otro responde.', 'Casi siempre hay alguien haciendo una virada.', 'Tú eliges quién hace la virada en cada uno de los cuatro tiempos, que se repiten en orden.']],
   es: ['Entradas y salidas', ['Todos tocan siempre.', 'El surdo y el tantan no salen nunca; los demás descansan por turnos.', 'Cualquiera puede descansar, también el surdo y el tantan.']],
@@ -69,16 +71,16 @@ export const AY = {
   dif: ['Cambio entre rondas', ['Todas las rondas suenan igual.', 'Cada 8 tiempos cambia el volumen y se destaca otro instrumento.', '8 compases de estrofa, con menos instrumentos, y 8 de refrão con todos.', 'Estrofa suave que crece, y refrão fuerte con todos.']]
 };
 
-export const EY = [['eQ', ['Siempre el mismo toque, el que elijas en la lista.', 'Una virada distinta en cada ronda.', 'Toques, viradas y llamadas al azar, los mismos que usa la banda.']], ['eT', ['La página toca y después calla para que repitas lo mismo con tu instrumento.', 'Escuchas, repites, y después tocan los dos a la vez.', 'La página y tú tocan todo el tiempo.']]];
+export const EY: [string, string[]][] = [['eQ', ['Siempre el mismo toque, el que elijas en la lista.', 'Una virada distinta en cada ronda.', 'Toques, viradas y llamadas al azar, los mismos que usa la banda.']], ['eT', ['La página toca y después calla para que repitas lo mismo con tu instrumento.', 'Escuchas, repites, y después tocan los dos a la vez.', 'La página y tú tocan todo el tiempo.']]];
 
 export function ayuda() {
-  const g = (n, l) => `<div><b>${tr(n)}</b><ul>${l.map(([a, b, y]) => `<li${y ? ' class="ya"' : ''}><strong>${a}:</strong> ${tr(b)}</li>`).join('')}</ul></div>`,
-    op = (k, l, s) => l.map((t, x) => [$(k).children[x].textContent, t, +($(k).children[x].dataset.v ?? x) === s]),
-    p = s => `<p>${tr(s)}</p>`;
-  $('ayuda').innerHTML = $s.S.modo === 1 ? p('Antes de cada cambio de parte alguien hace una virada.') + p('El tono cambia cada 16 compases y vuelve. En Canción, el tono menor va en la estrofa.') + g('Partes', PN.map((n, x) => [tr(n), PD[x]])) : $s.S.modo === 2 ? g('Qué practicar', op('eQ', EY[0][1], $s.S.ent.q)) + g('Turnos', op('eT', EY[1][1], $s.S.ent.tu)) + p('Con Sorpresa, el tempo salta a un valor al azar entre el tuyo y el máximo.') + p('Al parar, vuelve el tempo con el que partiste.') : p('Para contar: cada número de arriba son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1. Los números rosados avisan una virada o un silencio.') + Object.entries(AY).map(([k, [n, l]]) => g(n, op(k, l, $s.S[k] || 0))).join('') + `<b>${tr('Cambio de tono')}</b>` + p('El tono cambia cada 16 compases y vuelve. En Canción, el tono menor va en la estrofa.');
+  const g = (n: string, l: [string | null, string, boolean?][]) => `<div><b>${tr(n)}</b><ul>${l.map(([a, b, y]) => `<li${y ? ' class="ya"' : ''}><strong>${a}:</strong> ${tr(b)}</li>`).join('')}</ul></div>`,
+    op = (k: string, l: string[], s: number) => l.map((t, x): [string | null, string, boolean] => [$(k).children[x].textContent, t, +(($(k).children[x] as HTMLElement).dataset.v ?? x) === s]),
+    p = (s: string) => `<p>${tr(s)}</p>`;
+  $('ayuda').innerHTML = $s.S.modo === 1 ? p('Antes de cada cambio de parte alguien hace una virada.') + p('El tono cambia cada 16 compases y vuelve. En Canción, el tono menor va en la estrofa.') + g('Partes', PN.map((n, x) => [tr(n), PD[x]])) : $s.S.modo === 2 ? g('Qué practicar', op('eQ', EY[0][1], $s.S.ent.q)) + g('Turnos', op('eT', EY[1][1], $s.S.ent.tu)) + p('Con Sorpresa, el tempo salta a un valor al azar entre el tuyo y el máximo.') + p('Al parar, vuelve el tempo con el que partiste.') : p('Para contar: cada número de arriba son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1. Los números rosados avisan una virada o un silencio.') + Object.entries(AY).map(([k, [n, l]]) => g(n, op(k, l, ($s.S as any)[k] || 0))).join('') + `<b>${tr('Cambio de tono')}</b>` + p('El tono cambia cada 16 compases y vuelve. En Canción, el tono menor va en la estrofa.');
 }
 
-export const abre = v => {
+export const abre = (v: boolean) => {
   $('ayuda').hidden = !v;
   $('duda').setAttribute('aria-expanded', v);
   if (v) ayuda();
@@ -86,7 +88,7 @@ export const abre = v => {
 
 export function draw() {
   const names = PRE.map(p => p[0]);
-  $('presets').replaceChildren(...[...names, ...$s.mine.map(m => m.name)].map((n, x) => {
+  $('presets').replaceChildren(...[...names, ...$s.mine.map((m: Ajustes) => m.name)].map((n, x) => {
     const b = document.createElement('button');
     b.textContent = x < names.length ? tr(n) : n;
     b.setAttribute('aria-pressed', $s.S.name === n);
@@ -138,7 +140,7 @@ export function draw() {
     };
     return b;
   }));
-  $('del').hidden = !$s.mine.some(m => m.name === $s.S.name);
+  $('del').hidden = !$s.mine.some((m: Ajustes) => m.name === $s.S.name);
   ordena();
   dibujaModo();
   for (const {
@@ -148,28 +150,28 @@ export function draw() {
       on = $s.S.i[id].on;
     b.setAttribute('aria-pressed', on);
     b.textContent = tr(on ? 'Suena' : 'Fuera');
-    $('v-' + id).value = $s.S.i[id].v;
-    $('vO-' + id).textContent = $s.S.i[id].v;
+    $<Control>('v-' + id).value = $s.S.i[id].v;
+    $<Control>('vO-' + id).textContent = $s.S.i[id].v;
     $('e-' + id).setAttribute('aria-expanded', $s.S.sel === id);
     $('r-' + id).classList.toggle('abre', $s.S.sel === id);
     pinta(id);
     estado(id);
   }
-  $('ac').value = $s.S.ac;
+  $<Control>('ac').value = $s.S.ac;
   $('tono').innerHTML = Array.from({
     length: 12
   }, (_, x) => {
     const n = mod(x + 2 - 6);
     return `<option value="${x - 6}">${$s.LG === 'en' ? NOTAS[n] + (SEC[$s.S.ac][2] ? 'm' : '') : `${($s.LG === 'pt' ? PTBR : ENES)[n]} (${NOTAS[n]}${SEC[$s.S.ac][2] ? 'm' : ''})`}</option>`;
   }).join('');
-  $('tono').value = $s.S.tono;
+  $<Control>('tono').value = $s.S.tono;
   CAC.clear();
   $('mt').innerHTML = [tr('Fijo'), ...[1, 2, 3].map(t => {
     const me = !!SEC[$s.S.ac][2],
       [o, m] = t === 2 && me ? [3, false] : [OTRO[t][0], OTRO[t][1] ?? me];
     return tr('{0} y {1}', tonoDe(0, me), tonoDe(o, m));
   })].map((t, x) => `<option value="${x}">${t}</option>`).join('');
-  $('mt').value = $s.S.mt;
+  $<Control>('mt').value = $s.S.mt;
   cifras($s.ultC);
   $s.S.es = +$s.S.es || 0;
   $s.S.si = +$s.S.si || 0;
@@ -178,35 +180,35 @@ export function draw() {
     cuenta(0, -1);
     fase();
   }
-  for (const k of ['es', 'si', 'dif']) [...$(k).children].forEach((b, x) => b.setAttribute('aria-pressed', $s.S[k] === x));
+  for (const k of ['es', 'si', 'dif'] as const) ([...$(k).children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', $s.S[k] === x));
   if (!$('ayuda').hidden) ayuda();
   $s.S.t4 ??= ['repique', 'tantan', '', 'pandeiro'];
   $s.S.tl ??= 1;
   $('t4').hidden = $s.S.vir !== 4;
-  [...$('t4').querySelectorAll('.t select')].forEach((s, x) => {
+  [...$('t4').querySelectorAll<HTMLSelectElement>('.t select')].forEach((s, x) => {
     [...s.options].forEach(o => {
       if (D[o.value]) o.textContent = corto(D[o.value]) + ($s.S.i[o.value].on ? '' : tr(' (fuera)'));
     });
     s.value = $s.S.t4[x];
   });
-  [...$('tl').children].forEach((b, x) => b.setAttribute('aria-pressed', $s.S.tl === 2 ** x));
-  const d = D[$s.S.sel],
+  ([...$('tl').children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', $s.S.tl === 2 ** x));
+  const d = D[$s.S.sel!],
     aj = $('aj');
   aj.hidden = !d;
   if (d) {
-    const i = $s.S.i[$s.S.sel],
+    const i = $s.S.i[$s.S.sel!],
       f = $('r-' + $s.S.sel);
     if (aj.parentNode !== f) f.append(aj);
     $('k').innerHTML = d.t.map((t, x) => `<option value="${x}">${tr(t[0])}</option>`).join('') + (i.c ? `<option value="-1">${tr('Mi toque')}</option>` : '');
-    $('k').value = i.k;
+    $<Control>('k').value = i.k;
     $('solo').setAttribute('aria-pressed', $s.solo === $s.S.sel);
-    $('p').value = i.p;
+    $<Control>('p').value = i.p;
     $('pO').textContent = sg(i.p);
     $('pL').hidden = !!d.ac;
     $('mL').hidden = $s.S.sel !== 'tantan';
     $('vL').hidden = !PAR[d.id];
-    $('va').value = i.va ?? 0;
-    $('m').value = mano('tantan');
+    $<Control>('va').value = i.va ?? 0;
+    $<Control>('m').value = mano('tantan') as unknown as string;
     $('real').setAttribute('aria-pressed', $s.S.real && !(d.alt && i.z));
     $('real2').hidden = !d.alt;
     $('real').textContent = tr(d.son?.[0] || 'Grabado');
@@ -218,17 +220,17 @@ export function draw() {
       $('strokes').innerHTML = d.s.map(s => `<button data-c="${s[0]}"><b>${s[0]}</b> ${tr(s[1])}</button>`).join('');
     }
   }
-  $('gr').value = $s.S.gr;
+  $<Control>('gr').value = $s.S.gr;
   $('grO').textContent = '+' + $s.S.gr + ' dB';
-  $('gp').value = $s.S.gp;
+  $<Control>('gp').value = $s.S.gp;
   $('gpO').textContent = sg($s.S.gp);
-  $('sw').value = $s.S.sw;
-  $('swO').textContent = $s.S.sw + ' %';
-  $('gv').value = $s.S.gv;
-  $('gvO').textContent = $s.S.gv + ' %';
+  $<Control>('sw').value = $s.S.sw;
+  $<Control>('swO').textContent = $s.S.sw + ' %';
+  $<Control>('gv').value = $s.S.gv;
+  $<Control>('gvO').textContent = $s.S.gv + ' %';
   [...$('vir').querySelectorAll('button')].forEach((b, x) => b.setAttribute('aria-pressed', ($s.S.modo === 1 && $s.S.vir === 4 ? 2 : $s.S.vir || 0) === x));
-  $('bpm').value = $s.S.bpm;
-  $('bpmO').textContent = $s.S.bpm;
+  $<Control>('bpm').value = $s.S.bpm;
+  $<Control>('bpmO').textContent = $s.S.bpm;
   $('def').hidden = !PRE.some(x => x[0] === $s.S.name);
   $('cuenta4').setAttribute('aria-pressed', !!$s.S.cu);
   $('cuenta4').textContent = tr(['Sin cuenta', 'Con cuenta', 'Con llamada'][$s.S.cu]);
@@ -244,8 +246,8 @@ export function draw() {
 export function montar_Interfaz() {
   {
     const A = ['#ff5fa2', '#ffd23f', '#2fd6c3', '#ff9a1f', '#62bbff'],
-      F = [(a, b) => `<circle cx="40" cy="40" r="28" fill="${a}"/><circle cx="40" cy="40" r="12" fill="${b}"/>`, (a, b) => `<path d="M0 80A80 80 0 0 1 80 0V80Z" fill="${a}"/><path d="M40 80A40 40 0 0 1 80 40V80Z" fill="${b}"/>`, (a, b) => `<path d="M0 26Q20 6 40 26T80 26V54Q60 34 40 54T0 54Z" fill="${a}"/><path d="M0 66Q20 46 40 66T80 66V80H0Z" fill="${b}"/>`, (a, b) => `<path d="M40 4L76 40L40 76L4 40Z" fill="${a}"/><path d="M40 24L56 40L40 56L24 40Z" fill="${b}"/>`];
-    const T = x => `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="${['#8f1d5c', '#5b1a66', '#c22f3f', '#0f6f7a'][(x * 3 + (x >> 2)) % 4]}"/>${F[(x + (x >> 2)) % 4](A[x % 5], A[(x + 2) % 5])}</svg>`;
+      F = [(a: string, b: string) => `<circle cx="40" cy="40" r="28" fill="${a}"/><circle cx="40" cy="40" r="12" fill="${b}"/>`, (a: string, b: string) => `<path d="M0 80A80 80 0 0 1 80 0V80Z" fill="${a}"/><path d="M40 80A40 40 0 0 1 80 40V80Z" fill="${b}"/>`, (a: string, b: string) => `<path d="M0 26Q20 6 40 26T80 26V54Q60 34 40 54T0 54Z" fill="${a}"/><path d="M0 66Q20 46 40 66T80 66V80H0Z" fill="${b}"/>`, (a: string, b: string) => `<path d="M40 4L76 40L40 76L4 40Z" fill="${a}"/><path d="M40 24L56 40L40 56L24 40Z" fill="${b}"/>`];
+    const T = (x: number) => `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="${['#8f1d5c', '#5b1a66', '#c22f3f', '#0f6f7a'][(x * 3 + (x >> 2)) % 4]}"/>${F[(x + (x >> 2)) % 4](A[x % 5], A[(x + 2) % 5])}</svg>`;
     $('cu').innerHTML = Array.from({
       length: 4
     }, (_, k) => `<span><b>${k + 1}</b>${[1, 2, 3, 4, 5, 6, 7].map(z => T(k * 8 + z)).join('')}</span>`).join('');
@@ -254,21 +256,21 @@ export function montar_Interfaz() {
     length: 16
   }, (_, x) => `<button${x % 4 ? '' : ' class="b"'}></button>`).join('')}</div></div>`).join('');
   $('t4').innerHTML = '<div role="group" aria-labelledby="l-t4"><b id="l-t4">Quién hace cada virada</b><div class="vuelta">' + [1, 2, 3, 4].map(n => `<label class="t"><i>${n}</i><select><option value="">Base</option><option value="*">Al azar</option><option value="!">Silencio</option>${I.filter(d => VIR[d.id]).map(d => `<option value="${d.id}">${corto(d)}</option>`).join('')}</select></label>`).join('') + '</div></div><div><b id="l-tl">Compases por tiempo</b><div class="seg" id="tl" role="group" aria-labelledby="l-tl"><button>2</button><button>4</button><button>8</button></div></div>';
-  [...$('t4').querySelectorAll('.t select')].forEach((s, x) => s.onchange = () => {
-    $s.S.t4 = $s.S.t4.map((v, y) => y === x ? s.value : v);
+  [...$('t4').querySelectorAll<HTMLSelectElement>('.t select')].forEach((s, x) => s.onchange = () => {
+    $s.S.t4 = $s.S.t4.map((v: string, y: number) => y === x ? s.value : v);
     draw();
   });
-  [...$('tl').children].forEach((b, x) => b.onclick = () => {
+  ([...$('tl').children] as HTMLElement[]).forEach((b, x) => b.onclick = () => {
     $s.S.tl = 2 ** x;
     draw();
   });
   for (const {
     id
-  } of I) P[id] = [...$('r-' + id).querySelector('.pasos').children];
+  } of I) P[id] = [...$('r-' + id).querySelector('.pasos')!.children] as HTMLElement[];
   /* Orden de la lista: se mueve la fila vecina, así la fila tomada nunca sale de la página y no se corta el arrastre */
 
-  for (const a of document.querySelectorAll('.asa')) {
-    const f = a.closest('.fila');
+  for (const a of document.querySelectorAll<HTMLElement>('.asa')) {
+    const f = a.closest('.fila')!;
     a.onkeydown = e => {
       if (e.key === 'ArrowUp') sube(f);else if (e.key === 'ArrowDown') baja(f);else return;
       e.preventDefault();
@@ -283,7 +285,7 @@ export function montar_Interfaz() {
     a.onpointermove = e => {
       if (!f.classList.contains('mueve')) return;
       const y = e.clientY,
-        m = g => {
+        m = (g: Element) => {
           const q = g.getBoundingClientRect();
           return q.top + q.height / 2;
         };
@@ -298,8 +300,8 @@ export function montar_Interfaz() {
   }
   /* Explicación de cada opción: al pasar el mouse por el botón, o todas juntas en el botón ? */
 
-  for (const k in AY) [...$(k).children].forEach((b, x) => b.title = AY[k][1][x]);
-  for (const [k, l] of EY) [...$(k).children].forEach((b, x) => b.title = l[x]);
+  for (const k in AY) ([...$(k).children] as HTMLElement[]).forEach((b, x) => b.title = AY[k][1][x]);
+  for (const [k, l] of EY) ([...$(k).children] as HTMLElement[]).forEach((b, x) => b.title = l[x]);
   $('duda').onclick = () => abre($('ayuda').hidden);
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && !$('ayuda').hidden) {
@@ -308,7 +310,7 @@ export function montar_Interfaz() {
     }
   });
   addEventListener('pointerdown', e => {
-    if (!$('ayuda').hidden && !e.target.closest('#ayuda,#duda,.seg')) abre(false);
+    if (!$('ayuda').hidden && !(e.target as HTMLElement).closest('#ayuda,#duda,.seg')) abre(false);
   });
 }
 

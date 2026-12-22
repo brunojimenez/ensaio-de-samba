@@ -1,5 +1,6 @@
-// @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
+import type { Acorde } from '../datos/armonia';
 import { $s } from '../estado';
+import type { Entreno, Parte, Virada } from '../motor/memoria';
 import { ENES, NOTAS, PTBR, SEC } from '../datos/armonia';
 import { D, I, SUF } from '../datos/instrumentos';
 import { PN } from '../datos/ritmos';
@@ -10,17 +11,18 @@ import { FA } from '../motor/entrenar';
 import { audible, cuerpo, pat } from '../motor/patrones';
 import { anuncia } from '../motor/vuelta';
 import { $, mod } from '../util';
+import type { Control } from '../util';
 
-export const suena = n => mod(Math.round($s.S.tono + $s.S.gp) + n);
+export const suena = (n: number) => mod(Math.round($s.S.tono + $s.S.gp) + n);
 
-export const cifra = ([r, t]) => NOTAS[suena(2 + r)] + SUF[t];
+export const cifra = ([r, t]: Acorde) => NOTAS[suena(2 + r)] + SUF[t];
 
-export const P = {};
+export const P: Record<string, HTMLElement[]> = {};
 
 /* cuadros de cada instrumento */
 export const otra = () => $s.vira?.id === 'tantan' ? '' : cuerpo($s.frases);
 
-export function pinta(id) {
+export function pinta(id: string): void {
   if (id === 'tantan') {
     const o = otra();
     P[id].forEach((b, x) => b.classList.toggle('dos', o[x] === 't'));
@@ -30,7 +32,7 @@ export function pinta(id) {
     d = D[id];
   P[id].forEach((b, x) => {
     const c = p[x],
-      k = c === 'n' ? NOTAS[suena(w.m[x])] : c;
+      k = c === 'n' ? NOTAS[suena(w!.m![x]!)] : c;
     if (b.dataset.c === k) return;
     b.dataset.c = k;
     const n = c === 'n' ? 0 : d.s.findIndex(s => s[0] === c);
@@ -41,7 +43,7 @@ export function pinta(id) {
   });
 }
 
-export function estado(id) {
+export function estado(id: string): void {
   const i = $s.S.i[id],
     tren = $s.S.modo === 2,
     on = tren ? audible(id) : i.on,
@@ -59,7 +61,7 @@ export function estado(id) {
   r.classList.toggle('off', !on && sl !== id);
 }
 
-export function marca(v, f = $s.calla, m = false) {
+export function marca(v: Virada | null, f: Set<string> = $s.calla, m = false) {
   if (m !== $s.mudos) {
     $s.mudos = m;
     $s.vira = v;
@@ -89,11 +91,11 @@ export function marca(v, f = $s.calla, m = false) {
 /* Guía para contar: 4 números de 8 cuadros (2 vueltas). Cada tiempo son 4 cuadros; el grave del surdo cae en los pares */
 
 /* Guía para contar: 4 números de 8 cuadros (2 vueltas). Cada tiempo son 4 cuadros; el grave del surdo cae en los pares */
-export function cuenta(c, x, sec = '', w = null, e = null) {
+export function cuenta(c: number, x: number, sec = '', w: Parte | null = null, e: Entreno | null = null): void {
   const r = w && !w.fin ? w.j : c,
     n = x < 0 ? -1 : r % 2 * 4 + (x >> 2),
     a = c - r % 2,
-    l = [...$('cu').children],
+    l = [...$('cu').children] as HTMLElement[],
     an = [anuncia(a), anuncia(a + 1)];
   const g = n < 0 ? -1 : n >> 1,
     q = (n & 1) * 4 + x % 4;
@@ -102,57 +104,57 @@ export function cuenta(c, x, sec = '', w = null, e = null) {
       y = k === g;
     p.classList.toggle('ya', y);
     p.classList.toggle('vi', !!w);
-    [...p.children].forEach((b, z) => {
+    ([...p.children] as HTMLElement[]).forEach((b, z) => {
       b.classList.toggle('on', y && z === q);
       b.classList.toggle('ido', k < g || y && z <= q);
     });
   });
   $('cu').classList.toggle('va', x >= 0);
-  [...$('rg').children].forEach((b, k) => {
+  ([...$('rg').children] as HTMLElement[]).forEach((b, k) => {
     const t = k % 4 ? ' eya'[k % 4] : String((k >> 2) + 1);
     if (b.textContent !== t) b.textContent = t;
     b.classList.toggle('now', k === x);
   });
   const [y, z] = an.map(s => s && tr(s)),
     av = !y && !z ? '' : y === z ? tr('{0} del 1 al 4', y) : [y && tr('{0} en el 1 y el 2', y), z && tr('{0} en el 3 y el 4', z)].filter(Boolean).join(', ');
-  const tx = x < 0 ? tr('Cada número son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1.') : (e ? [tr(FA[e.f]), tr('Ronda {0}', e.rn + 1), tr('Después: {0}', tr(FA[e.sig]))] : w ? [tr(w.fin ? 'Final' : PN[w.t]), !w.fin && tr('compás {0} de {1}', w.j * 2 + (x >> 3) + 1, w.n * 2), !w.fin && av] : [tr('Ronda {0} de 4', a / 2 % 4 + 1), sec, av]).filter(Boolean).join(' · ');
+  const tx = x < 0 ? tr('Cada número son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1.') : (e ? [tr(FA[e.f!]), tr('Ronda {0}', e.rn + 1), tr('Después: {0}', tr(FA[e.sig!]))] : w ? [tr(w.fin ? 'Final' : PN[w.t]), !w.fin && tr('compás {0} de {1}', w.j * 2 + (x >> 3) + 1, w.n * 2), !w.fin && av] : [tr('Ronda {0} de 4', a / 2 % 4 + 1), sec, av]).filter(Boolean).join(' · ');
   if ($('cuI').textContent !== tx) $('cuI').textContent = tx;
 }
 /* Cuenta de entrada: 1, 2, 3, 4 */
 
 /* Cuenta de entrada: 1, 2, 3, 4 */
-export function entrada(k) {
-  [...$('cu').children].forEach((p, x) => {
+export function entrada(k: number): void {
+  ([...$('cu').children] as HTMLElement[]).forEach((p, x) => {
     p.classList.toggle('ya', x === k - 1);
-    [...p.children].forEach(b => b.classList.toggle('ido', x < k));
+    ([...p.children] as HTMLElement[]).forEach(b => b.classList.toggle('ido', x < k));
   });
   $('cu').classList.add('va');
   $('cuI').textContent = tr('Entrada: {0}', k);
   if ($s.S.modo === 2) {
-    $('faT').textContent = k;
+    $('faT').textContent = k as unknown as string;
     $('fase').dataset.f = '';
   }
 }
 
-export function enParte(k) {
-  [...$('paL').children].forEach((b, x) => b.classList.toggle('ya', x === k));
+export function enParte(k: number): void {
+  ([...$('paL').children] as HTMLElement[]).forEach((b, x) => b.classList.toggle('ya', x === k));
 }
 
-export function fase(e) {
+export function fase(e?: Entreno | null): void {
   const f = $('fase');
-  f.dataset.f = e ? e.f : '';
-  const t = e ? tr(FA[e.f]) : tr(D[$s.S.ent.id].n.replace(' 1', ''));
+  f.dataset.f = (e ? e.f : '') as string;
+  const t = e ? tr(FA[e.f!]) : tr(D[$s.S.ent.id].n.replace(' 1', ''));
   if ($('faT').textContent !== t) $('faT').textContent = t;
-  const i = e ? tr('Ronda {0}', e.rn + 1) + ' · ' + tr('Después: {0}', tr(FA[e.sig])) : tr('Toma tu instrumento y aprieta Tocar. Primero escuchas, después repites lo mismo.');
+  const i = e ? tr('Ronda {0}', e.rn + 1) + ' · ' + tr('Después: {0}', tr(FA[e.sig!])) : tr('Toma tu instrumento y aprieta Tocar. Primero escuchas, después repites lo mismo.');
   if ($('faI').textContent !== i) $('faI').textContent = i;
 }
 /* Los acordes de la secuencia o, si el tono cambia, los del tramo que suena */
 
-export const nombreTono = n => ($s.LG === 'pt' ? PTBR : $s.LG === 'en' ? NOTAS : ENES)[mod(n)];
+export const nombreTono = (n: number): string => ($s.LG === 'pt' ? PTBR : $s.LG === 'en' ? NOTAS : ENES)[mod(n)];
 
-export const tonoDe = (o, m) => m ? tr('{0} menor', nombreTono(2 + $s.S.tono + o)) : nombreTono(2 + $s.S.tono + o);
+export const tonoDe = (o: number, m?: boolean) => m ? tr('{0} menor', nombreTono(2 + $s.S.tono + o)) : nombreTono(2 + $s.S.tono + o);
 
-export function cifras(c, x = -1) {
+export function cifras(c: number, x = -1) {
   let a = 0,
     n = SEC[$s.S.ac][1].length;
   if ($s.S.mt) {
@@ -184,11 +186,11 @@ export function cifras(c, x = -1) {
   });
 }
 
-export function enTiempo(n) {
+export function enTiempo(n: number): void {
   [...$('t4').querySelectorAll('.t')].forEach((l, x) => l.classList.toggle('ya', x === n));
 }
 
-export function columna(x) {
+export function columna(x: number): void {
   for (const id in P) {
     P[id][$s.col]?.classList.remove('now');
     P[id][x]?.classList.add('now');
@@ -202,7 +204,7 @@ export function frame() {
   while ($s.Q.length && $s.Q[0][0] <= $s.C.currentTime) {
     e = $s.Q.shift();
     if (e[1] < 0) continue;
-    if (!$s.calm.matches) for (const id of e[2]) $('e-' + id).firstElementChild.animate([{
+    if (!$s.calm.matches) for (const id of e[2]) $('e-' + id).firstElementChild!.animate([{
       transform: 'scale(1.09)'
     }, {
       transform: 'none'
@@ -217,7 +219,7 @@ export function frame() {
     cuenta(e[9], e[1], e[10], e[11], e[12]);
     if (e[11]) enParte(e[11].fin ? -1 : e[11].k);
     if ($s.S.modo === 2) fase(e[12]);
-    if ($s.bpm0 !== null && +$('bpmO').textContent !== e[13]) $('bpmO').textContent = $('bpm').value = e[13];
+    if ($s.bpm0 !== null && +$('bpmO').textContent !== e[13]) $('bpmO').textContent = $<Control>('bpm').value = e[13];
     const nf = e[8] !== $s.frases;
     if (nf || e[7] !== $s.acorde) {
       const a = $s.frases;
@@ -229,7 +231,7 @@ export function frame() {
         estado(d.id);
       }
       $s.ultC = e[9];
-      cifras($s.ultC, e[9] + (e[1] > 14));
+      cifras($s.ultC, e[9] + +(e[1] > 14));
     }
   }
   requestAnimationFrame(frame);

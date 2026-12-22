@@ -1,7 +1,7 @@
-// @ts-nocheck: código heredado; los tipos se agregan de a poco (ver docs/ARQUITECTURA.md)
 import { rnd } from './azar';
 import { modoDe } from './modos';
 import { $m } from './memoria';
+import type { Frase, Frases } from './memoria';
 import { $s } from '../estado';
 import { BRILLO, CORTES, D, FC, I, LLAMA, PT, VIR } from '../datos/instrumentos';
 import { PAR, VZ, frase, punteo, varia } from './armonia';
@@ -11,7 +11,7 @@ import { audible, pat } from './patrones';
 import { azar } from '../util';
 
 /* Vueltas en que ya se sabe que habrá virada o silencio */
-export function anuncia(c) {
+export function anuncia(c: number): '' | 'virada' | 'silencio' {
   if (modoDe($s.S).entrena) return '';
   if (enCan()) {
     const w = donde(c),
@@ -28,7 +28,7 @@ export function anuncia(c) {
   return c % FRASE[n] === FRASE[n] - 1 || $s.S.dif > 1 && c % 4 === 3 ? 'virada' : '';
 }
 
-export function relevo(c) {
+export function relevo(c: number): void {
   const on = I.map(d => d.id).filter(id => $s.S.i[id].on && !BRILLO.includes(id));
   if (!$s.S.es || $s.solo || on.length < 3) {
     if ($m.base.size) $m.base = new Set();
@@ -46,7 +46,7 @@ export function relevo(c) {
     const vuelve = azar([...f]),
       q = sale.filter(id => !f.has(id));
     if (vuelve) f.delete(vuelve);
-    for (let n = 1 + (rnd() < .4); n-- && q.length && f.size < on.length / 2;) f.add(q.splice(rnd() * q.length | 0, 1)[0]);
+    for (let n = 1 + +(rnd() < .4); n-- && q.length && f.size < on.length / 2;) f.add(q.splice(rnd() * q.length | 0, 1)[0]);
   }
   for (const g of [LLENA]) {
     const q = on.filter(id => g.includes(id));
@@ -88,12 +88,12 @@ export function turnoBanda() {
   if (modoDe($s.S).plano) {
     $m.F = {
       _c: $m.FIJO || ($m.FIJO = azar(FC) + azar(FC))
-    };
+    } as Frases;
     return;
   }
   $m.F = {};
   const q = I.filter(d => d.ac && $m.V?.id !== d.id && !$m.parada && audible(d.id) && !$m.fuera.has(d.id) && $s.S.i[d.id].k >= 0 && rnd() < (w?.t === 3 && !['violao', 'baixo'].includes(d.id) ? 1 : d.t[$s.S.i[d.id].k][2] || 0)),
-    hay = () => $m.V?.m || Object.values($m.F).some(f => f.r);
+    hay = () => $m.V?.m || (Object.values($m.F) as Frase[]).some(f => f.r);
   if (w?.t === 3) q.sort(() => rnd() - .5);
   for (const d of q) if (!Object.keys($m.F).length || d.t[$s.S.i[d.id].k][2] === 1) $m.F[d.id] = {
     ...frase(d.id, c),
@@ -118,7 +118,7 @@ export function turnoBanda() {
       p
     };
   }
-  luce(c);
+  luce();
   brilla(c, callo);
   $m.F._c = azar(FC) + azar(FC);
   const lado = w ? [0, 1, 2][w.t] : $s.S.dif > 1 ? c % 8 < 4 ? 1 : 2 : 0;
@@ -141,11 +141,11 @@ export function luce() {
   }
   if (!$m.brillo) {
     if ($m.parte?.t !== 3 && ($m.espera-- > 0 || rnd() > .35)) return;
-    $m.brillo = 1 + (rnd() < .5);
+    $m.brillo = 1 + +(rnd() < .5);
     $m.espera = 3 + (rnd() * 4 | 0);
   }
   $m.brillo--;
-  const f = VIR.cuica[1],
+  const f = VIR.cuica[1]!,
     a = azar(f),
     b = azar(f);
   $m.F.cuica = {
@@ -157,16 +157,16 @@ export function luce() {
 /* Platillos y carrilhão: solo a veces, para dar brillo. El platillo marca el comienzo de una sección (8 compases) o la vuelta de un silencio.
    El carrilhão se adelanta media vuelta a la sección que viene, o la abre. Después cada uno descansa varias vueltas */
 
-export function brilla(c, callo) {
-  const cae = (id, x) => $s.S.i[id].k === 0 && audible(id) && !$m.fuera.has(id) && !$m.parada && c >= $m.pausa[id] && rnd() < ($s.solo === id ? 1 : x),
-    toca = (id, p) => {
+export function brilla(c: number, callo: boolean): void {
+  const cae = (id: string, x: number) => $s.S.i[id].k === 0 && audible(id) && !$m.fuera.has(id) && !$m.parada && c >= $m.pausa[id] && rnd() < ($s.solo === id ? 1 : x),
+    toca = (id: string, p: string) => {
       $m.F[id] = {
         p,
         r: '¡Brilla!'
       };
     },
     ini = c > 0 && ($m.parte ? !$m.parte.j : c % 4 === 0),
-    ante = $m.parte ? $m.parte.j === $m.parte.n - 1 : c % 4 === 3;
+    ante = $m.parte ? $m.parte.j === $m.parte.n! - 1 : c % 4 === 3;
   if (cae('carrilhao', ante ? .4 : ini ? .2 : 0)) {
     toca('carrilhao', ante ? azar(['........C.......', '........C.......', '............c...']) : azar(['C...............', 'c...............']));
     $m.pausa.carrilhao = c + 6 + (rnd() * 5 | 0);
@@ -178,32 +178,32 @@ export function brilla(c, callo) {
 }
 /* Quien llama: casi siempre un repique; también el pandeiro, el tantan o el tamborim. Las cuerdas llaman solo si no hay percusión que pueda */
 
-export const LLAMAN = [['repique', 7], ['repinique', 7], ['pandeiro', 3], ['tantan', 3], ['tamborim', 2], ['caixa', 1], ['pandeiro2', 1]];
+export const LLAMAN: [string, number][] = [['repique', 7], ['repinique', 7], ['pandeiro', 3], ['tantan', 3], ['tamborim', 2], ['caixa', 1], ['pandeiro2', 1]];
 
-export function llamada(c) {
+export function llamada(c: number): void {
   $m.V = null;
   $m.corte = CORTES[0];
-  const puede = ([id]) => $s.S.i[id].on && $s.S.i[id].v > 0;
+  const puede = ([id]: [string, number]) => $s.S.i[id].on && $s.S.i[id].v > 0;
   let q = LLAMAN.filter(puede);
-  if (!q.length) q = [['violao', 1], ['cavaquinho', 1], ['banjo', 1]].filter(puede);
+  if (!q.length) q = ([['violao', 1], ['cavaquinho', 1], ['banjo', 1]] as [string, number][]).filter(puede);
   if (!q.length) return;
   let x = rnd() * q.reduce((a, b) => a + b[1], 0);
   const id = (q.find(b => (x -= b[1]) < 0) || q[0])[0];
   if ($m.fuera.has(id)) entra(id);
   const corta = $s.S.si === 2 && !$m.parte;
   if (!corta) $m.corte = azar(CORTES);
-  let v; /* si=2: la llamada es corta y llega en el último tiempo */
+  let v!: Frase; /* si=2: la llamada es corta y llega en el último tiempo */
   if (D[id].ac) {
     v = frase(id, c);
     $m.corte = CORTES[0];
     v.p = '-' + v.p.slice(1);
   } else for (let n = 0; n < 40; n++) {
-    const f = VIR[id][1],
+    const f = VIR[id][1]!,
       l = LLAMA[id]?.[0],
       p = l && rnd() < .2 ? l : azar(f).slice(0, 8) + (l && rnd() < .3 ? l : azar(f)).slice(8),
       b = pat(id);
     v = {
-      p: [...p].map((z, k) => $m.corte.t.includes(k) ? '-' : k < (corta ? 11 : $m.corte.s) ? '.' : z === '-' ? b[k] : z).join('')
+      p: [...p].map((z, k) => $m.corte!.t.includes(k) ? '-' : k < (corta ? 11 : $m.corte!.s) ? '.' : z === '-' ? b[k] : z).join('')
     };
     const g = [...v.p.slice(8)].filter(z => z !== '.').length;
     if (g >= (corta ? 3 : 4) && v.p !== $m.ultimaLlamada) break;
@@ -253,7 +253,7 @@ export function eligeVirada() {
   $m.cadena = sigue ? $m.cadena + 1 : 1;
 }
 
-export function sortea(evita = []) {
+export function sortea(evita: (string | null)[] = []) {
   /* al azar, sin repetir al anterior ni a los que ya tienen tiempo fijo, si hay de dónde elegir */
   let q = I.filter(d => VIR[d.id] && audible(d.id) && !$m.fuera.has(d.id));
   for (const no of [evita, [$m.ultimo]]) {
@@ -269,7 +269,7 @@ export function sortea(evita = []) {
   virada(id);
 }
 
-export function virada(id) {
+export function virada(id: string): void {
   $m.ultimo = id;
   if (D[id].ac) {
     $m.V = {
@@ -278,7 +278,7 @@ export function virada(id) {
     };
     return;
   }
-  let f = VIR[id][1];
+  let f = VIR[id][1]!;
   if (f.length > 1) f = f.filter(p => p !== $m.usada[id]);
   let p = $m.usada[id] = azar(f);
   if (f.length > 2 && rnd() < .35) p = p.slice(0, 8) + azar(f).slice(8); /* a veces mezcla dos viradas por la mitad */
