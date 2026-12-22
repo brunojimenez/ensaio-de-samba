@@ -117,6 +117,7 @@ export const preset = ([name, bpm, sw, on]: Ritmo, old?: any): Ajustes => ({
   niv: old?.niv ?? 1,
   ac: old?.ac ?? 8,
   gr: old?.gr ?? 5,
+  mez: old?.mez ?? 0,
   tono: old?.tono ?? 0,
   name,
   bpm,

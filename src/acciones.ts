@@ -108,6 +108,12 @@ export function suenanDelRitmo(): void {
   if (p) cambia(() => { suenan(id => id in p[3]); $s.solo = null; });
 }
 
+/** Afinación, swing, volumen y graves como vienen con el ritmo elegido. La mezcla no cambia */
+export const ajustesDeFabrica = (): void => cambia(() => {
+  const { name, sw } = $s.S, f = PRE.find(x => x[0] === name);
+  Object.assign($s.S, { gp: 0, gv: 80, gr: 5, sw: f ? f[2] : $s.mine.find(m => m.name === name)?.sw ?? sw });
+});
+
 /** Un cuadro de la fila: pasa al golpe que sigue, y el toque queda como «Mi toque» */
 export const giraPaso = (id: string, x: number): void => cambia(() => {
   if (conEscala() && id === 'cavaquinho') return; // la escala no se edita, y el toque de la banda queda intacto
@@ -158,10 +164,10 @@ export function entrenaCon(id: string): void {
 /* ---------- Presets ---------- */
 /** x: primero los de fábrica, después los propios. Modo, cuenta, tono y Entrenar no cambian con el preset */
 export const eligePreset = (x: number): void => cambia(() => {
-  const { mt, modo, cu, ent, tema, libre, bpm, vir, es, si, dif, t4, tl, ac, tono, gr, ord, sel } = $s.S,
+  const { mt, modo, cu, ent, tema, libre, mez, bpm, vir, es, si, dif, t4, tl, ac, tono, gr, ord, sel } = $s.S,
     fabrica = x < PRE.length;
   $s.S = fabrica ? preset(PRE[x], $s.S) : clone($s.mine[x - PRE.length]);
-  Object.assign($s.S, { mt, modo, cu, ent, tema, libre });
+  Object.assign($s.S, { mt, modo, cu, ent, tema, libre, mez });
   if ($s.bpm0 !== null) $s.bpm0 = $s.S.bpm;
   if (fabrica) Object.assign($s.S, { vir, es, si, dif, t4, tl, ac, tono, gr });
   $s.S.ord = $s.S.ord || ord;

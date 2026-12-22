@@ -1,5 +1,5 @@
 /* Conecta cada control de la página con su acción (src/acciones.ts) */
-import { LEV, abreInstrumento, ajustesPropios, alCambiar, alterna, alternaSolo, borraPreset, esDeFabrica, giraPaso, guardaPreset, ponAjuste, ponBpm, ponEntradas, ponInstrumento, ponNivel, ponSonido, restaura, suenaNinguno, suenanDelRitmo, suenanTodos } from '../acciones';
+import { LEV, abreInstrumento, ajustesDeFabrica, ajustesPropios, alCambiar, alterna, alternaSolo, borraPreset, esDeFabrica, giraPaso, guardaPreset, ponAjuste, ponBpm, ponEntradas, ponInstrumento, ponNivel, ponSonido, restaura, suenaNinguno, suenanDelRitmo, suenanTodos } from '../acciones';
 import { toggle } from '../audio/programador';
 import { prueba } from '../audio/sonido';
 import { SEC } from '../datos/armonia';
@@ -16,6 +16,26 @@ const botones = (id: string) => [...$(id).children] as HTMLElement[];
 const boton = (e: Event) => (e.target as HTMLElement).closest('button');
 const valor = (e: Event) => +(e.target as HTMLInputElement).value;
 const opciones = (l: [string, ...unknown[]][]) => l.map((q, x) => `<option value="${x}">${q[0]}</option>`).join('');
+
+/** Un toque hace f una vez; apretado, la repite rápido */
+function mantiene(b: HTMLElement, f: () => void): void {
+  let t = 0, largo = false;
+  const suelta = () => clearInterval(t);
+  b.onpointerdown = () => {
+    suelta();
+    largo = false;
+    t = window.setTimeout(() => {
+      largo = true;
+      t = window.setInterval(f, 60);
+    }, 400);
+  };
+  b.onpointerup = b.onpointerleave = b.onpointercancel = suelta;
+  b.oncontextmenu = e => e.preventDefault();
+  b.onclick = () => {
+    if (!largo) f();
+    largo = false;
+  };
+}
 
 export function montar_Cambio() {
   alCambiar(draw);
@@ -59,7 +79,12 @@ export function montar_Cambio() {
   $('ac').innerHTML = opciones(SEC);
   for (const k of ['ac', 'mt', 'tono'] as const) $(k).onchange = e => ponAjuste(k, valor(e));
   for (const k of ['gp', 'sw', 'gv', 'gr'] as const) $(k).oninput = e => ponAjuste(k, valor(e));
-  for (const k of ['si', 'dif'] as const) botones(k).forEach((b, x) => b.onclick = () => ponAjuste(k, x));
+  for (const b of $('banda').querySelectorAll<HTMLElement>('[data-k]')) {
+    const k = b.dataset.k as 'gp' | 'sw' | 'gv' | 'gr', r = $<HTMLInputElement>(k);
+    mantiene(b, () => ponAjuste(k, Math.max(+r.min, Math.min(+r.max, $s.S[k] + +b.dataset.d!))));
+  }
+  $('fab').onclick = ajustesDeFabrica;
+  for (const k of ['si', 'dif', 'mez'] as const) botones(k).forEach((b, x) => b.onclick = () => ponAjuste(k, x));
   botones('es').forEach((b, x) => b.onclick = () => ponEntradas(x));
   [...$('vir').querySelectorAll('button')].forEach((b, x) => b.onclick = () => ponAjuste('vir', x));
   if ($s.S.niv < 2) Object.assign($s.S, LEV[$s.S.niv]);
@@ -69,24 +94,7 @@ export function montar_Cambio() {
   /* Tempo */
   $('bpm').oninput = e => ponBpm(valor(e));
   /* un toque mueve 1 BPM; apretado, avanza rápido */
-  for (const [id, n] of [['dn', -1], ['up', 1]] as [string, number][]) {
-    let t = 0, largo = false;
-    const suelta = () => clearInterval(t);
-    $(id).onpointerdown = () => {
-      suelta();
-      largo = false;
-      t = window.setTimeout(() => {
-        largo = true;
-        t = window.setInterval(() => ponBpm($s.S.bpm + n), 60);
-      }, 400);
-    };
-    $(id).onpointerup = $(id).onpointerleave = $(id).onpointercancel = suelta;
-    $(id).oncontextmenu = e => e.preventDefault();
-    $(id).onclick = () => {
-      if (!largo) ponBpm($s.S.bpm + n);
-      largo = false;
-    };
-  }
+  for (const [id, n] of [['dn', -1], ['up', 1]] as [string, number][]) mantiene($(id), () => ponBpm($s.S.bpm + n));
   $s.taps = [];
   $s.tapT = undefined;
   $('tap').onclick = () => {

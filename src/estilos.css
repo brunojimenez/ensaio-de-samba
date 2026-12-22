@@ -57,7 +57,7 @@ a{color:inherit}p{margin:6px 0;max-width:68ch;color:var(--soft)}
 /* banda viva */
 .viva{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 24px;background:var(--panel);border-radius:0 0 20px 20px;padding:18px 20px 20px}
 .ctl{grid-column:span 6}.m1.ctl{order:-1}#can{order:-2}main:is([data-m="1"],[data-m="3"]) .ctl{grid-column:1/-1}
-.ctl>b,#t4 b,.rit b{display:block;font-weight:600;margin-bottom:6px}
+.ctl>b,#t4 b,.rit b,.mez>b{display:block;font-weight:600;margin-bottom:6px}
 .seg{display:flex;background:var(--hueco);border-radius:14px;padding:4px;gap:2px}
 .seg button{flex:1 1 auto;background:none;padding:4px 8px;min-height:40px;border-radius:10px;line-height:1.15;font-size:15px}
 .seg [aria-pressed=true]{background:var(--sol);color:var(--tinta)}
@@ -139,6 +139,11 @@ main[data-m="0"] :is(.m1,.m2,.m3):not(.m0),main[data-m="1"] :is(.m0,.m2,.m3):not
 #aj{grid-column:1/-1;border-top:1px solid var(--line);margin-left:8px;padding:14px 4px 8px}
 #aj button,#aj select,.pie button{background:var(--hueco)}#aj select{max-width:100%}#aj [aria-pressed=true]{background:var(--sol);color:var(--tinta)}
 .sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 28px;margin:14px 0}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.banda{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px clamp(14px,2vw,28px);margin:14px 0 20px}.banda>div{display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:baseline}.banda output{font-weight:600;white-space:nowrap}
+.paso{grid-column:1/-1;display:flex;align-items:center;gap:8px}.paso input{flex:1;min-width:0;height:36px;margin:0}.paso button{flex:none;width:40px;min-height:40px;padding:0 0 2px;border-radius:20px;font-weight:700;font-size:20px;line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.mez{max-width:520px;margin:14px 0 20px}
+@media(max-width:860px){.banda{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.banda{grid-template-columns:minmax(0,1fr)}}
 .sl output{float:right;font-weight:600}
 .pie{background:var(--panel);margin-top:32px;padding-block:28px 40px}
 details{margin-top:18px}#pie{max-width:1100px;margin:0 auto;padding:28px 20px 40px;text-align:center;font-size:.9rem;opacity:.8;line-height:1.6}#pie p{margin:2px auto}summary{cursor:pointer;min-height:44px;font-weight:600;padding-block:10px}

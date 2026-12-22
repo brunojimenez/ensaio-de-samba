@@ -111,6 +111,7 @@ export const ajusta = (s: any): Ajustes => {
   if (s.modo !== 3 || !(s.libre?.bpm >= 50 && s.libre.bpm <= 160 && s.libre.tono >= -6 && s.libre.tono <= 5)) delete s.libre;
   s.niv = [0, 1, 2].includes(s.niv) ? s.niv : 2;
   s.cu = s.cu === true ? 1 : [0, 1, 2].includes(s.cu) ? s.cu : 0;
+  s.mez = [0, 1, 2].includes(s.mez) ? s.mez : 0;
   s.mt = [0, 1, 2, 3].includes(s.mt) ? s.mt : 0;
   {
     const p = (Array.isArray(s.can?.p) ? s.can.p : []).filter((x: any) => Array.isArray(x) && PN[x[0]] && COMP.includes(x[1])).slice(0, 40);

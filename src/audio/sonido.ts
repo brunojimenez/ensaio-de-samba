@@ -1,4 +1,5 @@
 import { $s } from '../estado';
+import { graves, mandaASala, ponGeneral, ponMezcla } from './mezcla';
 import { MUESTRAS } from './muestras';
 import { CUERDA, RASGUEO } from '../datos/armonia';
 import type { Acorde } from '../datos/armonia';
@@ -51,20 +52,11 @@ function sala(g: GainNode): void {
 export function init() {
   if ($s.C) return;
   $s.C = new (window.AudioContext || window.webkitAudioContext!)();
-  const cmp = $s.C.createDynamicsCompressor();
-  cmp.threshold.value = -14;
-  cmp.ratio.value = 4;
-  $s.graves = $s.C.createBiquadFilter();
-  $s.graves.type = 'lowshelf';
-  $s.graves.frequency.value = 130;
-  $s.lim = $s.C.createDynamicsCompressor();
-  $s.lim.threshold.value = -6;
-  $s.lim.knee.value = 2;
-  $s.lim.ratio.value = 20;
-  $s.lim.attack.value = .002;
-  $s.lim.release.value = .12;
+  $s.salida = $s.C.createGain();
+  $s.salida.connect($s.C.destination);
   $s.master = $s.C.createGain();
-  $s.master.connect(cmp).connect($s.graves).connect($s.lim).connect($s.C.destination);
+  $s.eco = $s.C.createGain();
+  $s.eco.gain.value = 0;
   I.forEach((d, n) => {
     const g = $s.C.createGain();
     $s.G[d.id] = g;
@@ -74,6 +66,7 @@ export function init() {
       p.pan.value = PAN[d.id] || 0;
       g.connect(p).connect($s.master);
     } else g.connect($s.master);
+    mandaASala(d.id);
     if (d.ac) {
       for (const m of CUERDA[d.id]) {
         $s.W[d.id + m] = wav(d.id + '_' + m);
@@ -93,8 +86,9 @@ export function init() {
 
 export function mix() {
   if (!$s.C) return;
-  $s.graves.gain.setTargetAtTime($s.S.gr, $s.C.currentTime, .02);
-  $s.master.gain.setTargetAtTime($s.playing ? ($s.S.gv / 100) ** 2 : 0, $s.C.currentTime, .01);
+  ponMezcla();
+  $s.graves.gain.setTargetAtTime(graves(), $s.C.currentTime, .02);
+  ponGeneral($s.playing ? ($s.S.gv / 100) ** 2 : 0, .01);
   for (const d of I) $s.G[d.id].gain.setTargetAtTime(audible(d.id) ? ($s.S.i[d.id].v / 100) ** 1.6 : 0, $s.C.currentTime, .008);
 }
 /* Una nota suelta: usa la grabada más cercana. voz separa el bajo de los dedos para que uno no corte al otro */
@@ -243,7 +237,8 @@ export function montar_Audio() {
   $s.C = undefined!;
   $s.master = undefined!;
   $s.graves = undefined!;
-  $s.lim = undefined!;
+  $s.salida = undefined!;
+  $s.eco = undefined!;
   $s.G = {};
   $s.W = {};
   $s.last = {};

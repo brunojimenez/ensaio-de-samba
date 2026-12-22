@@ -54,12 +54,13 @@ export interface Estado {
   col: number;
   dst: MediaStreamAudioDestinationNode | undefined;
   dura: string;
+  /** Entrada de la sala común (mezcla Estudio) */
+  eco: GainNode;
   fijos: (() => void)[];
   frases: Frases;
   graves: BiquadFilterNode;
   hot: any;
   last: any;
-  lim: DynamicsCompressorNode;
   master: GainNode;
   mine: Ajustes[];
   mp3: Blob | null;
@@ -68,6 +69,8 @@ export interface Estado {
   playing: boolean;
   rec: MediaRecorder | null;
   recI: ReturnType<typeof setTimeout> | undefined;
+  /** Lo que va a los parlantes y a la grabación */
+  salida: GainNode;
   solo: string | null;
   step: number;
   tapT: ReturnType<typeof setTimeout> | undefined;

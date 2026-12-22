@@ -65,6 +65,8 @@ export interface Ajustes {
   ac: number;
   tono: number;
   gr: number;
+  /** Mezcla: 0 estudio, 1 con golpe, 2 original */
+  mez: number;
   gp: number;
   gv: number;
   t4: string[];

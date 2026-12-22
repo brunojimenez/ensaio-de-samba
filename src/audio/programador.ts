@@ -1,5 +1,6 @@
 import { $m } from '../motor/memoria';
 import { $s } from '../estado';
+import { ponGeneral } from './mezcla';
 import { clic, hit, init, mix } from './sonido';
 import { corre, pulsa } from './toque';
 import { crece, fuerza } from '../datos/toque';
@@ -102,8 +103,7 @@ export function toggle() {
     $s.timer = setInterval(tick, 25);
     oyentes.arranca();
   } else {
-    $s.master.gain.cancelScheduledValues($s.C.currentTime);
-    $s.master.gain.setTargetAtTime(0, $s.C.currentTime, .02);
+    ponGeneral(0, .02);
     $s.acorde = null;
     $s.frases = {};
     if ($s.bpm0 !== null) {

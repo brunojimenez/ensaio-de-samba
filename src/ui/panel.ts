@@ -1,5 +1,6 @@
 import type { Ajustes } from '../ajustes';
 import { $s } from '../estado';
+import { graves } from '../audio/mezcla';
 import { mix } from '../audio/sonido';
 import { ENES, NOTAS, PTBR, SEC } from '../datos/armonia';
 import { conEscala } from '../motor/patrones';
@@ -156,7 +157,8 @@ export function draw() {
     }
   }
   $<Control>('gr').value = $s.S.gr;
-  $('grO').textContent = '+' + $s.S.gr + ' dB';
+  $('grO').textContent = (graves() > 0 ? '+' : '') + graves() + ' dB';
+  ([...$('mez').children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', $s.S.mez === x));
   $<Control>('gp').value = $s.S.gp;
   $('gpO').textContent = sg($s.S.gp);
   $<Control>('sw').value = $s.S.sw;

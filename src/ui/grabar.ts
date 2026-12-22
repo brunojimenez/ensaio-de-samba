@@ -56,7 +56,7 @@ export function montar_Grabar() {
     $s.C.resume();
     if (!$s.dst) {
       $s.dst = $s.C.createMediaStreamDestination();
-      $s.lim.connect($s.dst);
+      $s.salida.connect($s.dst);
     }
     const tipo = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported(t)),
       z: Blob[] = [],

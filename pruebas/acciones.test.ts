@@ -65,3 +65,20 @@ test('presets: guardar, elegir y borrar; el modo no cambia con el preset', () =>
   A.borraPreset(); expect($s.mine).toEqual([]);
   expect(A.esDeFabrica('Pagode')).toBe(true);
 });
+
+test('la mezcla no cambia con el ritmo, y un valor dañado vuelve a Estudio', () => {
+  expect($s.S.mez).toBe(0);
+  A.ponAjuste('mez', 2); A.eligePreset(1); expect($s.S.mez).toBe(2);
+  $s.mine = [X.ajusta({ ...X.preset(X.PRE[0]), name: 'Mío', mez: 0 })];
+  A.eligePreset(X.PRE.length); expect($s.S.mez).toBe(2);
+  expect(X.ajusta({ ...X.preset(X.PRE[0]), mez: 7 }).mez).toBe(0);
+  expect(X.ajusta({ ...X.preset(X.PRE[0]), mez: undefined }).mez).toBe(0);
+});
+
+test('Restablecer vuelve a los ajustes del ritmo y no toca la mezcla ni los instrumentos', () => {
+  A.eligePreset(1);
+  Object.assign($s.S, { gp: 3, sw: 9, gv: 20, gr: 11, mez: 2 }); $s.S.i.surdo.v = 61;
+  A.ajustesDeFabrica();
+  expect($s.S).toMatchObject({ gp: 0, sw: X.PRE[1][2], gv: 80, gr: 5, mez: 2 });
+  expect($s.S.i.surdo.v).toBe(61);
+});
