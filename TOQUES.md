@@ -88,7 +88,7 @@ Se midió la sonoridad (ponderación K) de cada instrumento con su toque. El pan
 - **Repique de Ubirany.** No encontré transcripciones de sus viradas. En una entrevista (https://catracalivre.com.br/samba-em-rede/samba-na-ponta-dos-dedos/) dice que se toca liviano, con los dedos y con uno que otro tapa. Cinco viradas y el toque «Con los dedos» son propios y siguen esa idea. No son transcripciones suyas.
 - **Tantan a dos manos.** Guimarães (UNIRIO, p. 29): una mano en el cuero (grave y tapa) y la otra en el cuerpo, con sonido metálico y agudo. También cuenta que Neoci fraseaba con la mano del cuerpo. Los toques «Pum pa» salen de la descripción del usuario; el pum cae en el segundo tiempo, que es la marcación que describe la tesis.
 - **Agogô de 4 campanas.** Toque de Guimarães, ej. 2, p. 37. La afinación entre campanas y la variación son propias.
-- **Llamadas.** Juntan mitades de viradas reales o la llamada de Guimarães (ej. 29, p. 61). Los cortes de toda la banda son propios.
+- **Llamadas.** Juntan mitades de viradas reales o la llamada de Guimarães (ej. 29, p. 61). El pandeiro tiene seis llamadas propias, con giros de las viradas de BRID: más graves en la segunda mitad y fuerza que sube unos 4 dB hacia la entrada. Los cortes de toda la banda son propios.
 
 ## Asalato, pandeiro abafado, conteo y rondas (2026-12-21)
 

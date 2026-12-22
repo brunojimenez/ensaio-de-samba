@@ -390,8 +390,12 @@ export const SUF: Record<string, string> = {
 export const LLAMA: Record<string, string[]> = {
   repique: ['.rOtstOstrOOO.O.'],
   tamborim: ['.X.X.XX.X.X.XXXX'],
-  repinique: ['.rOtstOstrOOO.O.']
+  repinique: ['.rOtstOstrOOO.O.'],
+  /* Varias: con la banda callada, el pandeiro usa solo estas. Son propias, con giros de las viradas de BRID:
+     graves y tapas en la segunda mitad, sin platinelas en el último tiempo */
+  pandeiro: ['G..sG.s.G.sGGGsG', 'Gj.sG.G.GGsGG.GG', '.s.sG.GGs.sGG.GG', 'GjjsGjjsGGsGGsGG', 'G.G.sjsGG.GGsGsG', 's.sG..s.GsGGsGGG']
 };
+LLAMA.pandeiro2 = LLAMA.pandeiro;
 
 export const CORTES: Corte[] = [{
   t: [0],

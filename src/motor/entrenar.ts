@@ -44,7 +44,7 @@ export function modelo(): Entreno['m'] {
     });
   } else {
     const f = VIR[id][1]!,
-      l0 = LLAMA[id]?.[0],
+      l0 = LLAMA[id] && (LLAMA[id].length > 1 ? azar(LLAMA[id]) : LLAMA[id][0]),
       ll = q === 2 && u > .8 && LLAMAN.some(x => x[0] === id);
     let p!: string;
     if (ll) for (let n = 0; n < 40; n++) {

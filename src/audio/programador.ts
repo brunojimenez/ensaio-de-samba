@@ -2,7 +2,7 @@ import { $m } from '../motor/memoria';
 import { $s } from '../estado';
 import { clic, hit, init, mix } from './sonido';
 import { corre, pulsa } from './toque';
-import { fuerza } from '../datos/toque';
+import { crece, fuerza } from '../datos/toque';
 import { BRILLO, D, I } from '../datos/instrumentos';
 import { acordeEn } from '../motor/armonia';
 import { MARCA, nivel } from '../motor/banda';
@@ -46,7 +46,7 @@ export function tick() {
         continue;
       }
       if (c !== '.') {
-        hit(id, c, Math.max($s.C.currentTime, t + corre(id)), $s.G[id], ($m.V?.id === id && v ? 1.2 * fuerza(id, vv.p, $s.step) : 1) * pulsa(id, $s.step) * nivel(id, $m.ciclo - 1, $s.step), ac, vv?.m?.[$s.step]);
+        hit(id, c, Math.max($s.C.currentTime, t + corre(id)), $s.G[id], ($m.V?.id === id && v ? 1.2 * fuerza(id, vv.p, $s.step) * ($m.V.sube ? crece($s.step) : 1) : 1) * pulsa(id, $s.step) * nivel(id, $m.ciclo - 1, $s.step), ac, vv?.m?.[$s.step]);
         if (audible(id)) hits.push(id);
       }
     }

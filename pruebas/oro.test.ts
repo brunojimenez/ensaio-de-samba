@@ -5,11 +5,14 @@ import { createHash } from 'node:crypto';
 import { X } from './motor';
 import { huellas } from './huellas';
 import oro from './oro-huellas.json';
-import { VIR } from '../src/datos/instrumentos';
+import { LLAMA, VIR } from '../src/datos/instrumentos';
 import { VIRADAS_BRID } from '../src/datos/toque';
 
 /* Las viradas agregadas después de migrar cambian el sorteo: aquí se sacan, para comparar solo el motor */
 for (const [id, l] of Object.entries(VIRADAS_BRID)) VIR[id][1]!.splice(-l.length);
+/* Lo mismo con las llamadas del pandeiro */
+delete LLAMA.pandeiro;
+delete LLAMA.pandeiro2;
 
 test('las huellas del motor son iguales a las de antes de migrar', () => {
   const H = huellas(X);

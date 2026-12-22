@@ -2,7 +2,7 @@
 import { expect, test } from 'vitest';
 import './entorno';
 import fs from 'node:fs';
-import { D, VIR } from '../src/datos/instrumentos';
+import { CORTES, D, LLAMA, VIR } from '../src/datos/instrumentos';
 import { VARIA, VIRADAS_BRID, fuerza } from '../src/datos/toque';
 import { corre, pulsa } from '../src/audio/toque';
 
@@ -44,4 +44,17 @@ test('el desvío es el elegido, tiene tope y va por oleadas', () => {
   expect(Math.sqrt(s2)).toBeGreaterThan(VARIA.ms * .75);
   expect(c / v.length / s2).toBeGreaterThan(.55);
   for (let i = 0; i < 500; i++) { const g = pulsa('tamborim', i); expect(g).toBeGreaterThan(.6); expect(g).toBeLessThan(1.5); }
+});
+
+test('las llamadas del pandeiro cierran con graves en cualquier corte', () => {
+  const letras = new Set(D.pandeiro.s.map(s => s[0]));
+  expect(new Set(LLAMA.pandeiro).size).toBe(6);
+  for (const p of LLAMA.pandeiro) {
+    expect(p).toHaveLength(16);
+    for (const c of p) expect(c === '.' || letras.has(c), p).toBe(true);
+    expect([...p.slice(8)].filter(c => c === 'G').length, p).toBeGreaterThanOrEqual(4);
+    expect(p[15], p).toBe('G');
+    expect(p.slice(12), p).not.toContain('j');
+    for (const s of [11, ...CORTES.map(c => c.s)]) expect([...p.slice(s)].filter(c => c !== '.').length, p).toBeGreaterThanOrEqual(4);
+  }
 });

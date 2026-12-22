@@ -59,6 +59,9 @@ export const ACENTO: Record<string, number[]> = {
   caixa: [-.6, 0, .1, 1.2],
 };
 
+/** Llamada que crece: de casi igual que una virada al partir, a unos 4 dB más en el último paso */
+export const crece = (x: number): number => 1.02 + .55 * x / 15;
+
 /** Variación de un golpe a otro. Los músicos medidos varían unos 12 ms: solos con metrónomo.
     Aquí va mucho menos: con 6 ms la banda sonaba suelta y el usuario eligió de oído el tiempo firme. */
 export const VARIA = {

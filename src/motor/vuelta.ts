@@ -199,8 +199,9 @@ export function llamada(c: number): void {
     v.p = '-' + v.p.slice(1);
   } else for (let n = 0; n < 40; n++) {
     const f = VIR[id][1]!,
+      propias = LLAMA[id]?.length > 1,
       l = LLAMA[id]?.[0],
-      p = l && rnd() < .2 ? l : azar(f).slice(0, 8) + (l && rnd() < .3 ? l : azar(f)).slice(8),
+      p = propias ? azar(LLAMA[id]) : l && rnd() < .2 ? l : azar(f).slice(0, 8) + (l && rnd() < .3 ? l : azar(f)).slice(8),
       b = pat(id);
     v = {
       p: [...p].map((z, k) => $m.corte!.t.includes(k) ? '-' : k < (corta ? 11 : $m.corte!.s) ? '.' : z === '-' ? b[k] : z).join('')
@@ -208,6 +209,7 @@ export function llamada(c: number): void {
     const g = [...v.p.slice(8)].filter(z => z !== '.').length;
     if (g >= (corta ? 3 : 4) && v.p !== $m.ultimaLlamada) break;
   }
+  if (LLAMA[id]?.length > 1) v.sube = true;
   $m.ultimaLlamada = v.p;
   $m.V = {
     id,

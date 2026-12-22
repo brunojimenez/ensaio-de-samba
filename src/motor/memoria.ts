@@ -12,6 +12,8 @@ export interface Frase {
   n?: string;
   /** Multiplica el volumen (la cuíca cuando se luce) */
   luz?: number;
+  /** Llamada que crece hacia la entrada de la banda */
+  sube?: boolean;
 }
 
 /** Frases de la vuelta por instrumento, más el cuerpo del tantan (_c) y su mano (_m). */
