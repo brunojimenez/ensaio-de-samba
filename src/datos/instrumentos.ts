@@ -238,6 +238,7 @@ export const I: Instrumento[] = [{
   id: 'ganza',
   n: 'Ganzá',
   v: 44,
+  alt: '2',
   s: [['X', 'Acento', .8, [['n', 6500, .7, .045, 1]]], ['x', 'Suave', .38, [['n', 7200, .7, .03, 1]]]],
   t: [['Samba', 'XxxXXxxXXxxXXxxX'], ['Parejo', 'XxXxXxXxXxXxXxXx']]
 }, /* Grabado: dos resortes de metal. Grabado 2: madera. Cada raspado corta al anterior, como la misma mano que va y vuelve */
@@ -337,6 +338,8 @@ export const NIV: Record<string, number> = {
   "cuica_A": 1.65,
   "cuica_B": 1.05,
   "ganza_X": 1.57,
+  "ganza2_X": 1.35,
+  "ganza2_x_min": 1.27,
   "ganza_x_min": 1.21,
   "pandeiro_G": 0.85,
   "pandeiro_g_min": 0.97,
