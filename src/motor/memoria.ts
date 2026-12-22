@@ -1,5 +1,6 @@
 /* Memoria del motor: lo que el arreglador recuerda de una vuelta a la otra.
    Solo el motor la escribe. El programador de tiempos y la pantalla la leen como PlanVuelta (ver arreglador.ts). */
+import type { Suelto } from '../datos/instrumentos';
 
 /** Lo que toca un instrumento en una vuelta, si no es su toque de siempre. p: 16 pasos, una letra por golpe, '.' silencio. */
 export interface Frase {
@@ -14,6 +15,10 @@ export interface Frase {
   luz?: number;
   /** Llamada que crece hacia la entrada de la banda */
   sube?: boolean;
+  /** Golpes entre pasos (tresillos) */
+  x?: Suelto[];
+  /** La llamada termina en un grave fuerte en el 1 de la vuelta siguiente */
+  tum?: boolean;
 }
 
 /** Frases de la vuelta por instrumento, más el cuerpo del tantan (_c) y su mano (_m). */

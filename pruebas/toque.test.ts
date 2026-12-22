@@ -2,7 +2,7 @@
 import { expect, test } from 'vitest';
 import './entorno';
 import fs from 'node:fs';
-import { CORTES, D, LLAMA, VIR } from '../src/datos/instrumentos';
+import { CORTES, D, LLAMA, TRESILLO, VIR } from '../src/datos/instrumentos';
 import { VARIA, VIRADAS_BRID, fuerza } from '../src/datos/toque';
 import { corre, pulsa } from '../src/audio/toque';
 
@@ -56,5 +56,15 @@ test('las llamadas del pandeiro cierran con graves en cualquier corte', () => {
     expect(p[15], p).toBe('G');
     expect(p.slice(12), p).not.toContain('j');
     for (const s of [11, ...CORTES.map(c => c.s)]) expect([...p.slice(s)].filter(c => c !== '.').length, p).toBeGreaterThanOrEqual(4);
+  }
+});
+
+test('los tresillos no pisan pasos escritos y terminan antes del 1', () => {
+  const letras = new Set(D.pandeiro.s.map(s => s[0]));
+  expect(TRESILLO.some(z => z.x[0][0] >= 11), 'falta uno para la llamada corta').toBe(true);
+  for (const { p, x } of TRESILLO) {
+    expect(p).toHaveLength(16);
+    expect(x).toHaveLength(6);
+    for (const [k, l] of x) { expect(letras.has(l)).toBe(true); expect(k).toBeLessThan(16); expect(p[k | 0]).toBe('.'); }
   }
 });
