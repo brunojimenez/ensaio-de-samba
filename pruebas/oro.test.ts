@@ -26,6 +26,8 @@ PT.splice(-MAXIXE.length);
 /* El Pagode de entonces traía banjo y otro bajo */
 PRE[0][3].banjo = 0;
 PRE[0][3].baixo = 0;
+/* El Partido alto de entonces traía otro bajo */
+PRE[1][3].baixo = 2;
 
 test('las huellas del motor son iguales a las de antes de migrar', () => {
   const H = huellas(X);

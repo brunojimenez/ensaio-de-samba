@@ -25,7 +25,7 @@ export const store = (k: string, v: unknown): boolean => {
 
 /* Los toques cambiaron: los presets de fábrica guardados se vuelven a armar y los propios quedan dentro de rango */
 /* La versión 3 emparejó los volúmenes: solo cambia el que seguía en el valor antiguo */
-export const VER = 11;
+export const VER = 12;
 
 export const VIEJO: Record<string, number> = {
   surdo: 90,
@@ -89,6 +89,8 @@ export const migra = (s: any): any => {
   if (v < 10 && f?.[0] === 'Pagode' && !s.i.banjo.k && !s.i.banjo.c) s.i.banjo.on = false;
   /* La versión 11 deja el bajo tradicional en el Pagode */
   if (v < 11 && f?.[0] === 'Pagode' && !s.i.baixo.k && !s.i.baixo.c) s.i.baixo.k = f[3].baixo;
+  /* La versión 12 deja el bajo sincopado en el Partido alto */
+  if (v < 12 && f?.[0] === 'Partido alto' && s.i.baixo.k === 2 && !s.i.baixo.c) s.i.baixo.k = f[3].baixo;
   s.ver = VER;
   return s;
 };

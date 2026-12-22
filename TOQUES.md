@@ -148,6 +148,7 @@ El 2026-12-22 se midió de nuevo, en Pagode: el contrabajo sonaba tan fuerte com
 - **Partido alto con el pandeiro.** Adaptación propia. Teixeira (p. 12) dice que en el partido alto el bajo debe acompañar la idea rítmica del pandeiro, sin dar partitura. Usa los mismos cuadros que «Partido alto 2» del pandeiro y «Partido alto 1» del cavaquinho.
 - Los otros toques son propios.
 - El usuario comparó de oído el toque «Samba» y estos dos, y eligió «Samba tradicional» para el Pagode. En las vueltas de virada ese bajo pasa a «Estilo Luizão Maia»: fue idea del usuario.
+- En el Partido alto, el usuario comparó de oído «Fundamental y quinta» y los dos de partido alto, y eligió «Partido alto sincopado».
 
 ## Toque medido
 
