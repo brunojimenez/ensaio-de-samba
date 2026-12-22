@@ -37,6 +37,10 @@ Cortadas, filtradas y normalizadas desde la previa MP3 (Freesound) o el WAV orig
 - `banjo_59, 62, 64.wav`: «070714 banjo», Freesound 390309, pflanigan, CC0. `banjo_76, 77.wav`: «Banjo 1», Freesound 671464, wipeoutpop, CC0. Son banjos de 5 cuerdas, no de samba.
 - `palmas_*.wav`: palmas de VCSL (Versilian Studios), CC0.
 
+## Limpieza del cavaquinho (2026-12-22)
+
+A los rasgueos y golpes ahogados de `cavaquinho_*` se les bajaron los chirridos de la grabación (picos angostos en los agudos). Salieron dos tomas de Re que chirriaban demasiado. En Mi menor se bajó 9 dB una resonancia fija en 2664 Hz. En Mi♭ se afinó la cuerda de Si♭, que estaba 35 centésimas baja.
+
 ## Tomas extra del 2026-12-22
 
 `<muestra>.2.wav` a `<muestra>.5.wav` son otros golpes del mismo instrumento. Salen de la misma fuente y tienen la misma licencia que su muestra base:
