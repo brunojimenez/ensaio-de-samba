@@ -6,7 +6,7 @@ export const DIC: Record<string, string[]> = {
   "Directo": ["Direto", "Straight in"],
   "La banda parte de inmediato": ["A banda começa na hora", "The band starts right away"],
   "Cuatro tiempos antes de partir, para entrar todos juntos": ["Quatro tempos antes de começar, para todos entrarem juntos", "Four beats before the start, so everyone comes in together"],
-  "Después del 4, el tantan hace la llamada «pum pa»: el «pa» es el inicio. Si no hay tantan, la hace el surdo": ["Depois do 4, o tantan faz a chamada «pum pa»: o «pa» é o início. Se não houver tantan, quem chama é o surdo", "After 4, the tantan plays the call «pum pa»: the «pa» is the start. If there is no tantan, the surdo plays it"],
+  "Alterna dos partidas: el repique abre y el tantan responde, o cuatro tiempos y la llamada del tantan. Sin repique, siempre la segunda": ["Alterna duas entradas: o repique abre e o tantan responde, ou quatro tempos e a chamada do tantan. Sem repique, sempre a segunda", "Alternates two starts: the repique opens and the tantan answers, or four beats and the tantan call. Without a repique, always the second"],
   "Mantén apretado para avanzar rápido": ["Segure para avançar rápido", "Hold to move faster"],
   "Pulsa": ["Toque", "Tap"],
   "Sigue…": ["Continue…", "Go on…"],

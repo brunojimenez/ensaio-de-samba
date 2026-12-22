@@ -13,6 +13,20 @@ import { eligeCierre } from '../motor/vuelta';
 import { planVuelta, reiniciaMotor } from '../motor/arreglador';
 import { modoDe } from '../motor/modos';
 
+/** «Con llamada»: el repique abre solo, «tracataca ta tracata», y el tantan responde PUM en el cuadro 14 y cae en el 1.
+    La frase es del usuario. [cuadro, golpe, fuerza]; el cuadro 4 es el comienzo */
+const ABRE: [number, string, number][] = [
+  [4, 'O', 1.2], [5, 't', 1], [6, 's', 1], [7, 't', 1], [8, 'O', 1.35], [11, 'O', 1.2], [12, 's', 1.1], [13, 'O', 1.35],
+];
+
+/** «Con llamada» alterna dos partidas: repique y tantan en pareja, o la cuenta con el tantan solo.
+    Sin repique queda la segunda. Al entrenar también, porque la cuenta da el tempo con más claridad */
+let pareja = false;
+const abre = () => {
+  if ($s.S.cu !== 2 || modoDe($s.S).entrena || !audible('repique') || !$s.S.i.repique.v) return false;
+  return pareja = !pareja;
+};
+
 /** La pantalla pone aquí qué hacer cuando la banda arranca o para (ui/tocar.ts) */
 export const oyentes = { arranca: () => {}, para: () => {} };
 
@@ -101,7 +115,17 @@ export function toggle() {
     $s.step = 0;
     reiniciaMotor();
     $s.next = $s.C.currentTime + .1;
-    if ($s.S.cu) {
+    if (abre()) {
+      const d = 15 / $s.S.bpm,
+        ini = $s.next - 4 * d,
+        en = (x: number) => ini + (x + (Number.isInteger(x) ? OFF[x % 4] * $s.S.sw / 100 : 0)) * d,
+        id = $s.S.i.tantan?.on ? 'tantan' : 'surdo';
+      for (const [x, l, f] of ABRE) hit('repique', l, Math.max($s.C.currentTime, en(x)), $s.G.repique, f);
+      for (let k = 2; k < 5; k++) $s.Q.push({ tipo: 'cuenta', t: ini + (k - 1) * 4 * d, k });
+      $s.next = ini + 16 * d;
+      hit(id, 'O', ini + 14 * d, $s.master, 1.1);
+      hit(id, id === 'tantan' ? 'p' : 'a', $s.next, $s.master, 1.15);
+    } else if ($s.S.cu) {
       const id = $s.S.i.tantan?.on ? 'tantan' : 'surdo';
       for (let k = 1; k < 5; k++) {
         clic($s.next, k === 1 ? 1 : .7);

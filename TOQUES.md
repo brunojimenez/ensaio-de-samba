@@ -141,6 +141,7 @@ El 2026-12-22 se midió de nuevo, en Pagode: el contrabajo sonaba tan fuerte com
 - Toques del banjo: adaptados de los del cavaquinho, con el que comparte afinación. «Con aire», «Cortado» y «Partido alto 2», el cambio de posición cada dos vueltas y la fuerza de cada golpe son propios. Desde el 2026-12-22 el Pagode parte sin banjo: tocaba casi el mismo rasgueo que el cavaquinho, y el usuario lo prefirió sin él.
 - Los demás toques de palmas.
 - Modo Canción: los modelos, el arreglo de cada parte y el golpe final. También el cierre: una vuelta antes del final el repique hace siempre la misma llamada, y en el último compás todos marcan juntos una de cinco figuras y caen en el 1; nunca se repite la anterior. La llamada es la de Guimarães; las figuras son propias; la primera (cuadros 1, 4 y 7) la eligió el usuario de oído (2026-12-22). «Cerrar», en Banda, hace lo mismo cuando el usuario lo pide.
+- Partida «Con llamada»: el repique abre solo con «tracataca ta tracata» y el tantan responde «pum»; se alterna con la cuenta y la llamada del tantan solo. La frase es del usuario (2026-12-22); el reparto en los cuadros y los golpes son propios.
 - Cambio de tono: cada 16 compases, con la dominante del tono nuevo antes. En Canción, el tono menor va en la estrofa. La pareja Re y Sol menor la propuso el usuario; no encontré una fuente que diga cuáles son los tonos más usados.
 - Modo Entrenar: solo usa toques, viradas y llamadas que la banda ya toca.
 
