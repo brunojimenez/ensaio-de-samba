@@ -94,6 +94,36 @@ export const I: Instrumento[] = [{
     st: 4
   }]],
   t: [['Marcación', 'm...O...m...O...'], ['Con mano', 'm.a.O...m.a.O...'], ['Partido alto', 'ma..O.a.m.a.O...'], ['Primera y segunda', 'S...O...S...O...'], ['Solo el dos', '....O.......O...'], ['Samba de roda', 'm..OO..Om..OO..O']]
+}, /* Los otros dos surdos de la escola de samba. Usan las grabaciones del surdo, más agudas: el orden de alturas tiene fuente; los semitonos son propios.
+   Toques de la terceira: Amorim 2014, citado por Moraes (UFU, 2020, fig. 23) */
+{
+  id: 'surdo2',
+  n: 'Surdo de segunda',
+  v: 74,
+  alt: '2',
+  z: 1,
+  s: [['O', 'Abierto', .9,, 1, {
+    de: 'O',
+    st: 4
+  }], ['m', 'Apagado', .6,, 1, {
+    de: 'm',
+    st: 4
+  }]],
+  t: [['Respuesta', 'O.......O.......'], ['Respuesta y apagado', 'O...m...O...m...']]
+}, {
+  id: 'surdo3',
+  n: 'Surdo de terceira',
+  v: 72,
+  alt: '2',
+  z: 1,
+  s: [['O', 'Abierto', .85,, 1, {
+    de: 'O',
+    st: 8
+  }], ['m', 'Apagado', .6,, 1, {
+    de: 'm',
+    st: 8
+  }]],
+  t: [['Salgueiro', '....O..O....O..O'], ['Portela', '....O.O.....O..O'], ['Unidos da Tijuca', '....O..O....OO.O'], ['Beija-Flor', '....O.O.....OO.O']]
 }, {
   id: 'tantan',
   n: 'Tantan',
@@ -266,7 +296,7 @@ export const I: Instrumento[] = [{
   alt: '2',
   z: 1,
   s: [['X', 'Acento', .9, [['t', 205, .07, .7, .3], ['n', 3300, .5, .085, 1]]], ['x', 'Suave', .33, [['t', 210, .04, .4, .2], ['n', 3800, .5, .05, 1]]]],
-  t: [['Samba-enredo', 'XxxXXxxXXxxXXxxX'], ['Partido alto', 'X..Xx.X.X.X.X..X'], ['Samba', 'XxxXxxXxXxXxXxxX']]
+  t: [['Samba-enredo', 'XxxXXxxXXxxXXxxX'], ['Partido alto', 'X..Xx.X.X.X.X..X'], ['Samba', 'XxxXxxXxXxXxXxxX'], ['Mangueira', 'XxxXxxXxXxxxxxXx'], ['Império Serrano', 'XxxXXxxXXxxXxXxX']]
 }, /* Dos pares, uno por mano. Mayúscula: las bolitas chocan; minúscula: suena el grano. La mano izquierda va un poco más grave. No hay fuente de asalato en samba: los toques son propios */
 {
   id: 'asalato',
@@ -329,6 +359,15 @@ export const I: Instrumento[] = [{
   t: [['Solo a veces', '................'], ['Cada vuelta', 'C...............']]
 }];
 
+/* El apito del mestre: avisa el diálogo entre el repinique y la bateria. El sonido es sintetizado (herramientas/apito.py) */
+I.push({
+  id: 'apito',
+  n: 'Apito',
+  v: 68,
+  s: [['L', 'Largo', .8,, 1], ['c', 'Corto', .7,, 1]],
+  t: [['Solo avisa', '................'], ['Marca el tempo', 'c...c...c...c...']]
+});
+
 export const BRILLO = ['pratos', 'carrilhao'];
 
 /* Volumen de cada grabación para que se perciba como su par sintetizado */
@@ -374,6 +413,8 @@ export const NIV: Record<string, number> = {
   "repique_M": 0.84,
   "repique_s_min": 0.77,
   "repique_t_min": 1.7,
+  "apito_L": 1,
+  "apito_c_min": 1,
   "surdo_O": 0.76,
   "surdo_a_min": 1,
   "surdo2_O": 0.91,
@@ -404,6 +445,8 @@ export const VIR: Record<string, [number, string[]?]> = {
   tamborim: [2, ['.X.X.XX.X.X.XXXX', 'X.X.xXX.xX.XxX.x', 'X.xX.xX.xXX.xX.x', 'X.xX.xX.xX.XxxX.', 'X.X.X.X..xXX.x..', '.xX..xX..xX.xX.x']],
   cuica: [1.5, ['.AAAM.M.M..M.M.M', 'AAMB.B.B.ABBBBBB', 'ABBABBABBABBABBA', 'A.AAAAAMB.BBB.MB', 'MMAB.B.BMA.BBBBB', '..AA..AA..AA...A', 'BMMABBB.A.AAMAAM']],
   caixa: [2, ['xXxX.xX..X..X.X.', 'xXxX.xXx.xxX.xX.', '.xxX.xX..XxX.xxX', 'x.X.XxxX.xx.x.X.', 'xxXx.xxX.xx.x.X.', 'XxXx.xXx.Xx.xXx.']],
+  /* Propias, con las células de las cuatro escolas. La primeira no hace viradas en la bateria: sostiene a todos */
+  surdo3: [2, ['....O.O.O.OO.O.O', '....OO.O.O.OO.O.', '..O.O..O..O.OO.O', '....O.OO.OO.O.O.']],
   reco: [1, ['LsLsssLsLsLL.sLs', 'sLssLssLLsLssLss', 'sLLLsLLLssLsLsss', 'ssLssLsLssLssLss', '.ss..ss..ss..s.s']],
   cavaquinho: [2.5],
   banjo: [1.5],
@@ -555,6 +598,9 @@ export const PAN: Record<string, number> = {
   asalato: -.45,
   cuica: .6,
   pratos: -.3,
-  carrilhao: .35
+  carrilhao: .35,
+  surdo2: -.25,
+  surdo3: .25,
+  apito: -.1
 };
 

@@ -9,6 +9,9 @@ export const lateral = (x: number, y: number, w: number, h: number, c: string) =
 
 export const ART: Record<string, string> = {
   surdo: barrel(18, 22, 84, 56, '#0a56c2'),
+  surdo2: barrel(24, 24, 72, 54, '#118a7e'),
+  surdo3: barrel(30, 26, 60, 50, '#d98a2b'),
+  apito: '<path d="M10 34H66A28 28 0 1 1 38 62V52H10Z" fill="#b9bec4" stroke="#24110c" stroke-width="4" stroke-linejoin="round"/><circle cx="66" cy="62" r="11" fill="#24110c"/><path d="M40 34V20H58V34" fill="#8fa3b0" stroke="#24110c" stroke-width="4"/>',
   tantan: lateral(22, 24, 80, 52, '#8a4a1e'),
   repique: lateral(42, 28, 34, 46, '#c91f16'),
   repinique: barrel(30, 22, 60, 52, '#8fa3b0'),

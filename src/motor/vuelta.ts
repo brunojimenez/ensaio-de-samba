@@ -1,5 +1,5 @@
 import { rnd } from './azar';
-import { modoDe } from './modos';
+import { esBateria, modoDe } from './modos';
 import { $m } from './memoria';
 import type { Frase, Frases } from './memoria';
 import { $s } from '../estado';
@@ -21,9 +21,23 @@ export function faltan(c: number): 0 | 1 | 2 {
   return donde(c + 2).fin && !breque(c + 1) ? 2 : 0;
 }
 
+/** Diálogo de la bateria: 1 el apito avisa, 2 el repinique pregunta solo, 3 todos responden, 0 nada.
+    Con partes, cierra cada «Batucada»; tocando libre, vuelve cada 16 vueltas */
+export function dialogo(c: number): 0 | 1 | 2 | 3 {
+  if (!esBateria($s.S) || modoDe($s.S).entrena || modoDe($s.S).plano || $s.solo || !audible('repinique') || faltan(c)) return 0;
+  let x: number;
+  if (enCan() || cerrando(c)) {
+    const w = donde(c);
+    if (w.fin || w.t !== 4 || w.n < 4) return 0;
+    x = w.n - w.j;
+  } else x = 8 - c % 16;
+  return x === 3 ? 1 : x === 2 ? 2 : x === 1 ? 3 : 0;
+}
+
 /* Vueltas en que ya se sabe que habrá virada o silencio */
-export function anuncia(c: number): '' | 'virada' | 'silencio' {
+export function anuncia(c: number): '' | 'virada' | 'silencio' | 'diálogo' {
   if (modoDe($s.S).entrena) return '';
+  if (dialogo(c) > 1) return 'diálogo';
   if (enCan() || cerrando(c)) {
     const w = donde(c),
       n = FRASE[$s.S.vir === 4 ? 2 : $s.S.vir];
@@ -47,7 +61,8 @@ export function relevo(c: number): void {
   }
   if (!c || c % 4) return;
   const fija = $s.S.es === 1,
-    sale = on.filter(id => !fija || !MARCA.includes(id)),
+    /* en la bateria los tres surdos son uno solo: si falta uno, se corta la conversación */
+    sale = on.filter(id => !(fija || esBateria($s.S)) || !MARCA.includes(id)),
     f = new Set([...$m.base].filter(id => sale.includes(id))),
     u = rnd();
   if (f.size && u < .35) f.clear(); /* vuelve toda la banda */else if (!f.size && u < .2) {
@@ -78,7 +93,12 @@ export function turnoBanda() {
   $m.corte = null;
   eligeVirada();
   const c = $m.ciclo - 1,
-    w = $m.parte;
+    w = $m.parte,
+    di = dialogo(c);
+  if (di) {
+    $m.V = null;
+    $m.cadena = 0;
+  }
   VZ.banjo = modoDe($s.S).plano || !$s.S.i.banjo.va ? 0 : MANO_BANJO[(c >> 1) % MANO_BANJO.length];
   if (w?.fin) {
     $m.golpe = $m.parada = true;
@@ -95,7 +115,7 @@ export function turnoBanda() {
     } : {};
     return;
   }
-  if (faltan(c)) $m.parada = false;else if (w) $m.parada = w.t === 5;else if ($s.S.si && !$s.solo && c % 8 === 7 && rnd() < .6) $m.parada = true;
+  if (faltan(c) || di) $m.parada = false;else if (w) $m.parada = w.t === 5;else if ($s.S.si && !$s.solo && c % 8 === 7 && rnd() < .6) $m.parada = true;
   if ($m.parada) llamada(c);
   if (modoDe($s.S).plano) {
     VZ.alto = 0;
@@ -149,6 +169,30 @@ export function turnoBanda() {
     };
   }
   if (w) cierre(c);
+  if (di) conversa(di);
+}
+
+/** Lo que responde la bateria. Las figuras son propias, distintas de las del cierre */
+export const RESPONDEN = ['X..X.X..', 'X.X..X..', '..X.X.X.', 'X..XX.X.'];
+
+/* El repinique pregunta solo y todos responden (Reif de Paula, UNIRIO). La pregunta es una virada medida en BRID, entera: ocupa la vuelta.
+   En la vuelta que sigue responden todos, y el repinique llama de nuevo para que vuelva la bateria */
+function conversa(di: 1 | 2 | 3): void {
+  if (di === 1) {
+    if (audible('apito')) $m.F.apito = { p: '........c.c.L...', r: 'Avisa' };
+    return;
+  }
+  const nada = '.'.repeat(8), llena = (p: string, n: number) => [...p].filter(z => z !== '.').length >= n,
+    q = VIR.repinique[1]!.filter(p => p !== $m.usada.repinique && (di === 2 ? llena(p.slice(0, 8), 4) && llena(p.slice(8), 4) : llena(p.slice(8), 5))),
+    v = $m.usada.repinique = azar(q),
+    j = azar(RESPONDEN);
+  entra('repinique');
+  $m.F = { _m: 1 } as Frases;
+  for (const { id, s } of I) if (audible(id)) {
+    const calla = di === 2 || BRILLO.includes(id) || id === 'cuica' || id === 'apito',
+      r = calla ? nada : (GRAVES.includes(id) ? j.replace(/XX/g, 'X.') : j).replace(/X/g, s[0][0]);
+    $m.F[id] = id === 'repinique' ? { p: di === 2 ? v : r + v.slice(8), r: di === 2 ? 'Pregunta' : 'Responde', luz: 1.35 } : { p: r + nada, ...(!calla && { r: 'Responde' }) };
+  }
 }
 
 /** Quién avisa el final, en orden. Siempre con la misma llamada, para que el oído la reconozca */
@@ -173,7 +217,7 @@ export function eligeCierre(): string {
 }
 
 /** Los graves largos no alcanzan a hacer semicorcheas seguidas: marcan la primera y la tercera */
-const GRAVES = ['surdo', 'baixo'];
+const GRAVES = ['surdo', 'surdo2', 'surdo3', 'baixo'];
 
 /* El final se anuncia: una vuelta antes alguien llama, y en el último compás todos marcan lo mismo */
 function cierre(c: number): void {
@@ -193,7 +237,7 @@ function cierre(c: number): void {
       grave = j.replace(/XX/g, 'X.');
     $m.F = { _m: 1 } as Frases;
     for (const { id, s } of I) if (audible(id)) $m.F[id] = {
-      p: '-'.repeat(8) + (BRILLO.includes(id) || id === 'cuica' ? '.'.repeat(8) : (GRAVES.includes(id) ? grave : j).replace(/X/g, s[0][0])),
+      p: '-'.repeat(8) + (BRILLO.includes(id) || id === 'cuica' || id === 'apito' ? '.'.repeat(8) : (GRAVES.includes(id) ? grave : j).replace(/X/g, s[0][0])),
       r: 'Juntos'
     };
   }
@@ -353,7 +397,7 @@ export function eligeVirada() {
 
 export function sortea(evita: (string | null)[] = []) {
   /* al azar, sin repetir al anterior ni a los que ya tienen tiempo fijo, si hay de dónde elegir */
-  let q = I.filter(d => VIR[d.id] && audible(d.id) && !$m.fuera.has(d.id));
+  let q = I.filter(d => VIR[d.id] && audible(d.id) && !$m.fuera.has(d.id) && !(d.id === 'surdo' && esBateria($s.S)));
   for (const no of [evita, [$m.ultimo]]) {
     const z = q.filter(d => !no.includes(d.id));
     if (z.length) q = z;

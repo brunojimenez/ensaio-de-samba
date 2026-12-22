@@ -55,6 +55,7 @@ test('las combinaciones se marcan solas, siguen al cambiar de ritmo y se desmarc
   for (let c = 0; c < X.COMBOS.length; c++) {
     A.eligePreset(0); A.ponCombo(c); expect(A.comboActual()).toBe(c);
     for (let r = X.PRE.length; r--;) {
+      if (!X.conCuerdas(X.PRE[r][3])) continue;
       A.eligePreset(r);
       expect(on()).toEqual([...X.COMBOS[c][1](Object.keys(X.PRE[r][3]))].sort());
       expect(A.comboActual()).toBe(c);
