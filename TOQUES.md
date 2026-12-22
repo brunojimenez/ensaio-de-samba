@@ -132,7 +132,7 @@ El 2026-12-22 se midió de nuevo, en Pagode: el contrabajo sonaba tan fuerte com
 **Con fuente**
 
 - Pandeiro de nylon: el usuario indica que es el habitual en el pagode. Varias guías de compra brasileñas dicen lo mismo, pero no son una fuente académica. El sonido es el pandeiro 3 de BRID (11", nylon).
-- Palmas «3-3-2»: patrón que Sandroni («Feitiço decente») describe en el samba de roda. Citado de memoria, sin revisar el libro.
+- Palmas «3-3-2»: João Luís dos Santos Meneses, [Do samba ao pagode](https://ri.ufs.br/bitstream/riufs/19264/2/Joao_Luis_Santos_Meneses.pdf) (UFS, 2016), fig. 15, p. 41, tomada de Pinto (2013, p. 69): palmas del pagode en los cuadros 1, 4 y 7 de cada compás, igual que el toque. En la misma página cita a Sandroni («Feitiço decente», 2001, p. 28), que ubica ese patrón en las palmas del samba de roda y del partido alto carioca. No se revisaron los libros de Pinto ni de Sandroni.
 
 **Propio, sin fuente**
 
