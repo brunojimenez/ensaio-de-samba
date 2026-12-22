@@ -1,9 +1,10 @@
 /* Papeles. suena: lo que suena (Tocar, tempo, pulso, volumen). sol: lo elegido. graves, peles, cordas y brilho: familias de instrumentos */
-:root{color-scheme:dark;--bg:#07352d;--barra:#04251f;--panel:#0e4a3f;--hueco:#05291f;--ctl:#17604f;--line:#2b6e5e;--ink:#fff6e0;--soft:#b5d3c5;--tinta:#04251f;--sol:#ffcf33;--suena:#ff5fa2;--mar:#7fdcf0;--graves:#ff7f5c;--peles:#f0dcae;--cordas:#7fdcf0;--brilho:#c9b6ff}
+:root{color-scheme:dark;--fondo:#031b16;--bg:#07352d;--barra:#04251f;--panel:#0e4a3f;--hueco:#05291f;--ctl:#17604f;--line:#2b6e5e;--ink:#fff6e0;--soft:#b5d3c5;--tinta:#04251f;--sol:#ffcf33;--suena:#ff5fa2;--mar:#7fdcf0;--graves:#ff7f5c;--peles:#f0dcae;--cordas:#7fdcf0;--brilho:#c9b6ff}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+html{background:var(--fondo)}
+/* Azulejos con las formas del icono, minúsculos para que casi no se noten */
+body{margin:0;background:var(--fondo) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22144%22 height=%22144%22 viewBox=%220 0 144 144%22%3E%3Cg fill=%22%23021711%22%3E%3Cpath d=%22M6 72A66 66 0 0 1 72 6V72ZM72 138A66 66 0 0 0 138 72H72Z%22/%3E%3Cpath d=%22M108 10L134 36L108 62L82 36Z%22/%3E%3Ccircle cx=%2236%22 cy=%22108%22 r=%2225%22/%3E%3C/g%3E%3C/svg%3E") 0 0/16px;color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
 .band{padding-inline:max(4vw,16px)}.in{max-width:1240px;margin:auto}
 h1,h2,.num{font-family:Unbounded,Outfit,sans-serif;font-weight:700;line-height:1.1;margin:0}
 h2{font-size:20px}h2::before{content:"";display:inline-block;width:13px;height:13px;background:var(--suena);rotate:45deg;margin:0 14px 2px 4px}
