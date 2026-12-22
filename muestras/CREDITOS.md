@@ -29,7 +29,7 @@ Cortadas, filtradas y normalizadas desde la previa MP3 (Freesound) o el WAV orig
 ## Agregados del 2026-12-21
 
 - `violao_*.wav`: «Nylon Plucks», Freesound 833157, bangcorrupt, CC0. El número es la nota MIDI.
-- `cavaquinho_<número>.wav`: Strumstick de VCSL (Versilian Studios), CC0. Es un instrumento de cuerdas de acero parecido, no un cavaquinho.
+- `cavaquinho_<número>.wav`: notas de cavaquinho cortadas de tres videos de escalas (Dó, Ré y Sol) de una amiga del autor de la página, usadas con su permiso. No son CC0 ni CC BY: el permiso es para esta página. Hay tres tomas por nota, con la afinación ajustada a la de los rasgueos. Desde el 2026-12-22 reemplazan al Strumstick de VCSL.
 - `tantan2_p_min*.wav`: tapas reales del mismo tantan, de BRID, pista S1-TT2-04-VPA.
 - `tantan_p_min*.wav`: tapas reales de otro tantan, de BRID, pista S1-TT2-04-VPA (CC BY 4.0). El tantan de Freesound no trae tapas.
 - `asalato_x_min.wav`: «Asalato shake 4», Freesound 761130, wasserbjorn, CC0.
@@ -41,11 +41,15 @@ Cortadas, filtradas y normalizadas desde la previa MP3 (Freesound) o el WAV orig
 - `banjo_59, 62, 64.wav`: «070714 banjo», Freesound 390309, pflanigan, CC0. `banjo_76, 77.wav`: «Banjo 1», Freesound 671464, wipeoutpop, CC0. Son banjos de 5 cuerdas, no de samba.
 - `palmas_*.wav`: palmas de VCSL (Versilian Studios), CC0.
 
+## Limpieza del cavaquinho (2026-12-22)
+
+A los rasgueos y golpes ahogados de `cavaquinho_*` se les bajaron los chirridos de la grabación (picos angostos en los agudos). Salieron dos tomas de Re que chirriaban demasiado. En Mi menor se bajó 9 dB una resonancia fija en 2664 Hz. En Mi♭ se afinó la cuerda de Si♭, que estaba 35 centésimas baja.
+
 ## Tomas extra del 2026-12-22
 
 `<muestra>.2.wav` a `<muestra>.5.wav` son otros golpes del mismo instrumento. Salen de la misma fuente y tienen la misma licencia que su muestra base:
 
-- `cavaquinho_*`, `pandeiro_*`, `tamborim_*`, `tantan_*`, `repinique_*`, `cuica_B`: las mismas páginas de Freesound de la tabla.
+- `cavaquinho_<acorde>_*`, `pandeiro_*`, `tamborim_*`, `tantan_*`, `repinique_*`, `cuica_B`: las mismas páginas de Freesound de la tabla.
 - `pandeiron_*`: BRID, S1-PD3-01, 02, 03 y 07. `tantan2_*`: BRID, S1-TT2-01 a 04. `repique_t_min*`: BRID, S1-RP1-01, 02 y 04. `repique_O*`, `repique_M*` y `repique_s_min*`: BRID, S3-RP2-04, el mismo tambor en los tres golpes. `surdo2_*`: BRID, S1-SU2-01 a 04. `reco_*`: BRID, S1-RR2-02 y 03. `reco2_*`: BRID, S2-RR4-01 a 03. Todas CC BY 4.0.
 - `ganza2_*` (sonido «Grabado 2»): BRID, S2-SK3-01-SA. `surdo_a_min*`: BRID, S1-SU2-01-SA. CC BY 4.0.
 - `caixa2_*` (sonido «Grabado 2»): BRID, S1-CX1-01-SA. `agogo2_*` (sonido «Grabado 2»): BRID, S1-AG1-04-VPA. CC BY 4.0.

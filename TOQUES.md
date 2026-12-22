@@ -159,6 +159,10 @@ El 2026-12-22 se midió de nuevo, en Pagode: el contrabajo sonaba tan fuerte com
 - El usuario comparó de oído el toque «Samba» y estos dos, y eligió «Samba tradicional» para el Pagode. En las vueltas de virada ese bajo pasa a «Estilo Luizão Maia»: fue idea del usuario.
 - En el Partido alto, el usuario comparó de oído «Fundamental y quinta» y los dos de partido alto, y eligió «Partido alto sincopado».
 
+## Golpe ahogado del cavaquinho (2026-12-22)
+
+En una clase de Dudu Nobre, a unos 92 BPM, los golpes de relleno quedan unos 9 dB bajo los fuertes y alcanzan a sonar. El ahogado de la app era más débil y se cortaba a los 45 ms. Subió de 0,24 a 0,34 y dura 85 ms. Solo se usó la medida, no el sonido. No se pudo distinguir con seguridad qué golpes son de mano y cuáles son rasgueos suaves.
+
 ## Posiciones del cavaquinho (2026-12-22)
 
 Cada acorde sonaba siempre con la misma grabación, y la vuelta Re, Si7, Mi menor, La7 repetía la misma subida aguda (La4, Re♯5, Sol5 y cae a Do♯5; medida en todas las tomas). Ahora, con variación, el rasgueo elige entre los acordes grabados el que deja la nota aguda más cerca de la posición de esa vuelta, y mueve la grabación hasta 5 semitonos. En 640 ruedas simuladas, la subida pasó del 100 % al 28 %. En «Simple» la posición queda fija. Las posiciones son una adaptación propia. El usuario comparó de oído la posición fija y esta, y eligió esta.

@@ -2,7 +2,7 @@
    El motor pregunta al modo, en vez de revisar S.modo y S.niv en cada función. */
 import type { Ajustes } from '../../ajustes';
 
-/** Partes de una canción: [tipo, compases]. Tipos: 0 intro, 1 estrofa, 2 refrão, 3 instrumental, 4 batucada, 5 breque, 6 final. */
+/** Partes de una canción: [tipo, compases]. Tipos: 0 intro, 1 estrofa, 2 refrão, 3 instrumental, 4 batucada, 5 silencio, 6 final. */
 export interface Cancion {
   p: [number, number][];
   /** true: al terminar vuelve a empezar */

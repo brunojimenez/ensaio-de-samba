@@ -59,10 +59,10 @@ Para cambiar un sonido, reemplaza su WAV en `muestras/` con el mismo nombre. El 
 
 El texto en español es la clave del diccionario `DIC` (`src/i18n/textos.ts`). Si cambias un texto, cambia también su entrada.
 
-La arquitectura y los pasos que siguen están en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md). De dónde sale cada toque: [`TOQUES.md`](TOQUES.md).
+Los conceptos musicales y las reglas de la banda están en [`docs/MUSICA.md`](docs/MUSICA.md). La arquitectura y los pasos que siguen están en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md). De dónde sale cada toque: [`TOQUES.md`](TOQUES.md).
 
 ## Licencia
 
-El código es MIT (ver `LICENSE`). Los sonidos mantienen su propia licencia (CC0, CC BY 3.0 o CC BY 4.0, detalle en `muestras/CREDITOS.md`). La grabación en MP3 usa [lamejs](https://github.com/zhuker/lamejs) 1.2.1 (LGPL), en `src/audio/lame.js`.
+El código es MIT (ver `LICENSE`). Los sonidos mantienen su propia licencia (CC0, CC BY 3.0, CC BY 4.0 o permiso de quien grabó, detalle en `muestras/CREDITOS.md`). La grabación en MP3 usa [lamejs](https://github.com/zhuker/lamejs) 1.2.1 (LGPL), en `src/audio/lame.js`.
 
 Las canciones con partitura, sus fuentes y cómo agregar otra: [docs/PARTITURAS.md](docs/PARTITURAS.md).

@@ -175,8 +175,8 @@ export const I: Instrumento[] = [{
   }], ['i', 'Arriba suave', .42,, 1, {
     r: ['s', .46]
   }], ['k', 'Ahogado', .5,, 1, {
-    r: ['k', .24],
-    dur: .045
+    r: ['k', .34],
+    dur: .085
   }], ['1', 'Nota fundamental', .9,, 1, {
     g: 0
   }], ['3', 'Nota tercera', .9,, 1, {

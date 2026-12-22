@@ -27,7 +27,7 @@ export const RASGUEO: Record<string, [string, number, number][]> = {
 };
 
 export const CUERDA: Record<string, number[]> = {
-  cavaquinho: [62, 67, 71, 74, 78, 81],
+  cavaquinho: [62, 64, 66, 67, 69, 71, 72, 74, 76, 77, 79, 81, 83, 84, 86],
   banjo: [59, 62, 64, 76, 77],
   violao: [41, 45, 48, 52, 55, 59, 62],
   baixo: [34, 36, 40, 42, 45]

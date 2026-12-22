@@ -61,7 +61,7 @@ export interface Ajustes {
   vir: number;
   /** Entradas y salidas: 0 no, 1 con base fija, 2 libres */
   es: number;
-  /** Paradas: 0 no, 1 con llamada, 2 total */
+  /** Silencios: 0 no, 1 con llamada, 2 total */
   si: number;
   /** Mudanza entre rodadas: 0 no, 1 volumen, 2 estrofa y refrão, 3 los dos */
   dif: number;

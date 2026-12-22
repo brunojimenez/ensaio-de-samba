@@ -25,6 +25,7 @@ SOFTWARE.
 This license covers the code written for this project. It does not cover:
 
 - The sound samples in muestras/ (and embedded in index.html). Each one keeps
-  its own license (CC0, CC BY 3.0 or CC BY 4.0). See muestras/CREDITOS.md.
+  its own license (CC0, CC BY 3.0, CC BY 4.0, or permission for this page only).
+  See muestras/CREDITOS.md.
 - lamejs, embedded in index.html, which is under the LGPL
   (https://github.com/zhuker/lamejs).
