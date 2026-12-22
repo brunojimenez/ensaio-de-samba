@@ -6,6 +6,7 @@ import { X } from './motor';
 import { huellas } from './huellas';
 import oro from './oro-huellas.json';
 import { D, DOBRADAS, LEVADAS, LLAMA, MAXIXE, MEDIDA, PT, TRESILLO, VIR } from '../src/datos/instrumentos';
+import { MEZCLA, PAR } from '../src/motor/armonia';
 import { PRE } from '../src/datos/ritmos';
 import { VIRADAS_BRID } from '../src/datos/toque';
 
@@ -29,6 +30,9 @@ PT.splice(-LEVADAS.length);
 PT.splice(-MAXIXE.length);
 /* El surdo y el repique ganaron viradas con golpes entre pasos */
 for (const id of Object.keys(DOBRADAS)) delete DOBRADAS[id];
+/* Y el banjo, que ahora mezcla más toques */
+PAR.banjo = [[0, 1, 3]];
+delete MEZCLA.banjo;
 /* El Pagode de entonces traía banjo y otro bajo */
 PRE[0][3].banjo = 0;
 PRE[0][3].baixo = 0;

@@ -85,24 +85,41 @@ export const bajo = ([r]: Acorde) => 38 + r;
 /* VZ: cómo se arma el acorde en esta vuelta. lo: nota más grave de los dedos del violão; alto: por dónde anda la voz aguda del cavaquinho */
 export const VZ = {
   lo: 50,
-  alto: 0
+  alto: 0,
+  banjo: 0
 };
+
+/** Traste donde va la mano del banjo, cada dos vueltas. Es un recorrido fijo: no gasta azar del motor */
+export const MANO_BANJO = [0, 0, 5, 3, 0, 7, 4, 2];
+
+/** El acorde en las cuatro cuerdas del banjo (Re, Sol, Si, Re), desde ese traste: la forma menos estirada que trae la fundamental y la tercera */
+export function forma([r, t]: Acorde, traste: number): number[] {
+  const ch = TIPO[t].map(x => mod(r + x));
+  let todas: number[][] = [[]];
+  for (const c of [62, 67, 71, 74]) todas = todas.flatMap(f => [0, 1, 2, 3, 4, 5].map(x => c + traste + x).filter(n => ch.includes(mod(n - 62))).map(n => [...f, n]));
+  const estira = (f: number[]) => { const x = f.map((n, k) => n - [62, 67, 71, 74][k]); return (Math.max(...x) - Math.min(...x)) * 100 + x.reduce((a, b) => a + b); };
+  return todas.filter(f => [ch[0], ch[1]].every(g => f.some(n => mod(n - 62) === g))).sort((a, b) => estira(a) - estira(b))[0];
+}
 
 export const dedos = ([r, t]: Acorde, lo = 50) => TIPO[t].slice(1).map(x => lo + mod(r + x - lo + 50)).sort((a, b) => a - b).filter((m, x, a) => m !== a[x - 1]);
 
 export const grado = ([r, t]: Acorde, g: number) => 62 + r + (g < 4 ? TIPO[t][g] : 12);
 
+/** Qué acorde grabado usar y cuántos semitonos moverlo. Sin VZ.alto, el que menos se mueve; con VZ.alto, la posición con la nota aguda más cercana a esa, hasta 5 semitonos */
 export const rasgueo = ([r, t]: Acorde): [string, number] => {
   if (t === 'h') {
     r += 3;
     t = 'm';
   }
   const q = $s.S.tono + $s.S.gp;
-  return RASGUEO[t].map(([a, b]): [string, number] => {
+  const l = RASGUEO[t].map(([a, b, n]): [string, number, number] => {
     let s = mod(r - b + q);
     if (s > 6) s -= 12;
-    return [a, s];
-  }).sort((a, b) => Math.abs(a[1]) - Math.abs(b[1]))[0];
+    return [a, s, n + s - q];
+  }).sort((a, b) => Math.abs(a[1]) - Math.abs(b[1]));
+  const costo = ([, s, n]: [string, number, number]) => Math.abs(n - VZ.alto) + Math.abs(s) * .4,
+    [a, s] = VZ.alto ? l.filter((x, k) => !k || Math.abs(x[1]) <= 5).sort((x, y) => costo(x) - costo(y))[0] : l[0];
+  return [a, s];
 };
 
 /* Notas de la escala entre a y b; las notas del acorde reemplazan a sus vecinas */
@@ -242,16 +259,19 @@ export function punteo(id: string, c: number, p: string): Frase | null {
 /* La misma levada nunca sale dos veces igual: mezcla mitades de toques parientes y cambia unos golpes livianos. No toca «Mi toque» */
 export const PAR: Record<string, number[][]> = {
   cavaquinho: [[0, 1, 2, 6, 10], [3, 4]],
-  banjo: [[0, 1, 3]],
+  banjo: [[0, 1, 3, 5, 6], [2, 7]],
   violao: [[0, 1, 2, 5]]
 };
+
+/** Quien se mueve más que los otros: [probabilidad de variar la vuelta con «Un poco», de mezclar dos toques] */
+export const MEZCLA: Record<string, [number, number]> = { banjo: [.95, .9] };
 
 export function varia(id: string, n: number): string {
   const k = $s.S.i[id].k,
     t = D[id].t,
     g = PAR[id].find(g => g.includes(k));
   let p: string | string[] = t[k][1];
-  if (g && rnd() < .6) {
+  if (g && rnd() < (MEZCLA[id]?.[1] ?? .6)) {
     const o = t[azar(g)][1];
     p = rnd() < .5 ? p.slice(0, 8) + o.slice(8) : o.slice(0, 8) + p.slice(8);
   }

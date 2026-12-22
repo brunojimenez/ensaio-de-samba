@@ -138,7 +138,7 @@ El 2026-12-22 se midió de nuevo, en Pagode: el contrabajo sonaba tan fuerte com
 
 **Propio, sin fuente**
 
-- Toques del banjo: adaptados de los del cavaquinho, con el que comparte afinación. Desde el 2026-12-22 el Pagode parte sin banjo: tocaba casi el mismo rasgueo que el cavaquinho, y el usuario lo prefirió sin él.
+- Toques del banjo: adaptados de los del cavaquinho, con el que comparte afinación. «Con aire», «Cortado» y «Partido alto 2», el cambio de posición cada dos vueltas y la fuerza de cada golpe son propios. Desde el 2026-12-22 el Pagode parte sin banjo: tocaba casi el mismo rasgueo que el cavaquinho, y el usuario lo prefirió sin él.
 - Los demás toques de palmas.
 - Modo Canción: los modelos, el arreglo de cada parte y el golpe final.
 - Cambio de tono: cada 16 compases, con la dominante del tono nuevo antes. En Canción, el tono menor va en la estrofa. La pareja Re y Sol menor la propuso el usuario; no encontré una fuente que diga cuáles son los tonos más usados.
@@ -155,6 +155,10 @@ El 2026-12-22 se midió de nuevo, en Pagode: el contrabajo sonaba tan fuerte com
 - Los otros toques son propios.
 - El usuario comparó de oído el toque «Samba» y estos dos, y eligió «Samba tradicional» para el Pagode. En las vueltas de virada ese bajo pasa a «Estilo Luizão Maia»: fue idea del usuario.
 - En el Partido alto, el usuario comparó de oído «Fundamental y quinta» y los dos de partido alto, y eligió «Partido alto sincopado».
+
+## Posiciones del cavaquinho (2026-12-22)
+
+Cada acorde sonaba siempre con la misma grabación, y la vuelta Re, Si7, Mi menor, La7 repetía la misma subida aguda (La4, Re♯5, Sol5 y cae a Do♯5; medida en todas las tomas). Ahora, con variación, el rasgueo elige entre los acordes grabados el que deja la nota aguda más cerca de la posición de esa vuelta, y mueve la grabación hasta 5 semitonos. En 640 ruedas simuladas, la subida pasó del 100 % al 28 %. En «Simple» la posición queda fija. Las posiciones son una adaptación propia. El usuario comparó de oído la posición fija y esta, y eligió esta.
 
 ## Toque medido
 

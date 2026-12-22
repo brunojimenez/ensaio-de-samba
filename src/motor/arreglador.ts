@@ -3,6 +3,7 @@
    (prender un instrumento, cambiar «Entradas y salidas»), el programador lo ve al tiro. */
 import { $m, type PlanVuelta } from './memoria';
 import { modoDe } from './modos';
+import { VZ } from './armonia';
 import { $s } from '../estado';
 
 /** Arma la vuelta que sigue según el modo actual y devuelve el plan. */
@@ -16,6 +17,7 @@ export function reiniciaMotor(): void {
   $m.ciclo = $m.cadena = 0;
   $m.V = null;
   $m.F = {};
+  VZ.alto = 0;
   $m.parada = false;
   $m.fuera = $m.base = new Set();
   $m.destaca = null;

@@ -2,9 +2,9 @@ import { $s } from '../estado';
 import { MUESTRAS } from './muestras';
 import { CUERDA, RASGUEO } from '../datos/armonia';
 import type { Acorde } from '../datos/armonia';
-import { D, I, NIV, PAN, TIPO } from '../datos/instrumentos';
+import { D, I, NIV, PAN } from '../datos/instrumentos';
 import type { Detalle } from '../datos/instrumentos';
-import { VZ, acordeEn, bajo, dedos, grado, rasgueo } from '../motor/armonia';
+import { VZ, acordeEn, bajo, dedos, forma, grado, rasgueo } from '../motor/armonia';
 import { audible } from '../motor/patrones';
 import { mod } from '../util';
 
@@ -156,13 +156,15 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
   if (id === 'banjo') {
     const {
       up,
-      dur = .3
+      dur = .42
     } = s[5]!;
-    let n = TIPO[ac[1]].map(x => 62 + mod(ac[0] + x)).sort((a, b) => a - b);
-    if (up) n = n.slice(1).reverse();
+    /* Hacia abajo suenan las cuatro cuerdas; hacia arriba, las dos o tres agudas. Cada golpe sale con otra fuerza */
+    const n = up ? forma(ac, VZ.banjo).slice(Math.random() < .35 ? 2 : 1).reverse() : forma(ac, VZ.banjo),
+      am = s[2] * .5 * fz * (.8 + Math.random() * .35),
+      paso = ch === 'A' ? .007 : .004;
     $s.last[id]?.gain?.setTargetAtTime(0, t, .008);
     calla2(id, 'd', t);
-    $s.last[id + 'd'] = n.map((m, x) => nota(id, m, t + x * .005, s[2] * .5 * fz, out, dur, null));
+    $s.last[id + 'd'] = n.map((m, x) => nota(id, m, t + x * paso, am, out, dur, null));
     return;
   }
   if (D[id].ac) {
