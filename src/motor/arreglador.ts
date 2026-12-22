@@ -19,6 +19,7 @@ export function reiniciaMotor(): void {
   $m.F = {};
   VZ.alto = 0;
   $m.parada = false;
+  $m.final = null;
   $m.fuera = $m.base = new Set();
   $m.destaca = null;
   $m.brillo = 0;

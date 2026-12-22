@@ -7,6 +7,7 @@ import { huellas } from './huellas';
 import oro from './oro-huellas.json';
 import { D, DOBRADAS, LEVADAS, LLAMA, MAXIXE, MEDIDA, PT, RODA, TRESILLO, VIR } from '../src/datos/instrumentos';
 import { MEZCLA, PAR } from '../src/motor/armonia';
+import { AVISAN } from '../src/motor/vuelta';
 import { PRE } from '../src/datos/ritmos';
 import { VIRADAS_BRID } from '../src/datos/toque';
 
@@ -41,6 +42,9 @@ PRE[0][3].banjo = 0;
 PRE[0][3].baixo = 0;
 /* El Partido alto de entonces traía otro bajo */
 PRE[1][3].baixo = 2;
+
+/* Las canciones cerraban con una virada al azar, sin aviso ni cierre en conjunto */
+AVISAN.length = 0;
 
 test('las huellas del motor son iguales a las de antes de migrar', () => {
   const H = huellas(X);

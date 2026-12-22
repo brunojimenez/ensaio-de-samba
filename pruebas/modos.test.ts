@@ -10,7 +10,7 @@ for(const P of X.PRE)for(const [nom,p] of X.MODELO)for(const rep of [false,true]
   if(i<T&&w.fin||i===T&&!w.fin)no(nom,i,'fin');
   if(w.fin){if(!R.golpe||R.V)no('golpe');continue}
   if(w.t===5&&(!R.parada||!R.V))no('breque sin llamada',P[0]);if(w.t!==5&&R.parada)no('silencio de más');
-  if(w.j===w.n!-1&&w.s!==5&&!R.V)no('cambio sin virada',P[0],nom,i);
+  if(w.j===w.n!-1&&w.s!==5&&X.faltan(R.c)!==1&&!R.V)no('cambio sin virada',P[0],nom,i);
   if(w.t===4&&X.I.some(d=>d.ac&&s.i[d.id].on&&!R.fuera.has(d.id)))no('cuerdas en batucada');
   const on=X.I.filter(d=>s.i[d.id].on&&!R.fuera.has(d.id)&&!X.BRILLO.includes(d.id));if(on.length<2)no('banda vacía',nom,i);
   for(const id in R.NV)if(!R.NV[id].every(Number.isFinite))no('nivel',id)}}
@@ -33,4 +33,63 @@ for(const id of X.ENSAYA.filter(id=>id!=='cavaquinho'))for(const q of [0,1,2])fo
 function o_bpm(s:Set<number>,b:number){const v=[...s];return b?v.length<2||Math.max(...v)>112||Math.min(...v)<X.preset(X.PRE[1]).bpm:v.length>1}
 console.log('vueltas',n,'malas',mal,'patrones por instrumento',Object.fromEntries(Object.entries(vistos).map(([k,v])=>[k,v.size])));
 expect(mal).toBe(0);
+});
+
+test('el final se anuncia: llama el repique y después cierran todos juntos', () => {
+  const toca = (p: number[][], rep = false, extra = {}) => {
+    const s = X.preset(X.PRE[0]);
+    Object.assign(s, { modo: 1, can: { p, rep }, ...extra });
+    s.i.repique.on = true;
+    X.set(s);
+    X.reset();
+    return Array.from({ length: X.largo() + 1 }, () => X.run());
+  };
+  const cierra = (r: { r?: string } | undefined) => r?.r === 'Juntos';
+  let antes = '';
+  for (let q = 0; q < 50; q++) {
+    const [, , llama, juntos, golpe] = toca([[2, 8]]);
+    expect([llama.V?.id, llama.V?.p]).toEqual(['repique', X.LLAMA.repique[0]]);
+    expect(juntos.V).toBe(null);
+    const figura = juntos.F.pandeiro.p;
+    expect(X.JUNTOS.map(([j]) => j)).toContain(figura.slice(8).replace(/[^.]/g, 'X'));
+    /* no repite la figura anterior */
+    expect(figura).not.toBe(antes);
+    antes = figura;
+    expect(golpe.golpe).toBe(true);
+  }
+  /* repetida y sin parte final, la canción no termina: no hay nada que anunciar */
+  expect(toca([[2, 8]], true).some(r => cierra(r.F.surdo))).toBe(false);
+  /* el breque ya prepara el golpe a su manera */
+  expect(toca([[2, 8], [5, 2]]).some(r => cierra(r.F.surdo))).toBe(false);
+  /* las canciones con partitura traen su propio final */
+  expect(toca([[2, 8]], false, { modo: 3 }).some(r => cierra(r.F.surdo))).toBe(false);
+});
+
+test('«Cerrar» en Banda: dos vueltas de final, a cualquier altura, y el golpe cae en vuelta par', () => {
+  for (const P of X.PRE) for (const niv of [0, 1, 2]) for (const [vir, mt, si] of [[0, 0, 0], [2, 1, 1], [4, 3, 2]]) for (let pide = 0; pide < 40; pide++) {
+    const s = X.preset(P);
+    Object.assign(s, { modo: 0, niv, vir, mt, si, es: 2 });
+    s.i.repique.on = s.i.surdo.on = true;
+    X.set(s);
+    X.reset();
+    X.$m.final = null;
+    for (let i = 0; i < pide; i++) X.run();
+    X.pideFinal();
+    const frase = X.eligeCierre();
+    X.limpia();
+    const fin = X.$m.final!;
+    expect(fin % 2).toBe(0);
+    expect([2, 3]).toContain(fin - pide);
+    while (X.$m.ciclo < fin - 2) expect(X.run().golpe).toBe(false);
+    const llama = X.run(), juntos = X.run(), golpe = X.run();
+    expect([llama.V?.id, llama.V?.p, llama.parada]).toEqual(['repique', X.LLAMA.repique[0], false]);
+    expect([juntos.V, juntos.parada, juntos.F.surdo.r]).toEqual([null, false, 'Juntos']);
+    /* suena la figura que mostró el botón */
+    expect(juntos.F.repique.p.slice(8).replace(/[^.]/g, 'X')).toBe(X.JUNTOS.find(j => j[1] === frase)![0]);
+    expect([golpe.golpe, golpe.V]).toEqual([true, null]);
+    /* tensión y casa, en el mismo tono */
+    expect(juntos.ch[2][1]).toBe('7');
+    expect(juntos.ch[2][0]).toBe(X.mod(golpe.ch[0][0] + 7));
+  }
+  X.$m.final = null;
 });

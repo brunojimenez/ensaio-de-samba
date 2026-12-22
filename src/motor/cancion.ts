@@ -8,12 +8,27 @@ import { ADORNO, MARCA } from './banda';
 /* La estructura que sigue la banda la decide el modo: Canción usa la del usuario, Levada louca la suya (LOCA) */
 export const enCan = () => modoDe($s.S).cancion($s.S) !== null;
 
+/** «Cerrar» en Banda: el final dura dos vueltas (llamada y cierre) y cae en el 1 de la tira */
+export const DURA_FINAL = 2;
+export const cerrando = (c: number) => $m.final !== null && c >= $m.final - DURA_FINAL;
+
+/** Pide el final: el golpe cae en la primera vuelta par que deja espacio para prepararlo */
+export function pideFinal(): void {
+  $m.final = Math.ceil($m.ciclo / 2) * 2 + DURA_FINAL;
+}
+
 export const CAN = () => modoDe($s.S).cancion($s.S) ?? LOCA;
 
 export const largo = () => CAN().p.reduce((a, x) => a + x[1] / 2, 0);
 
 /* Dónde va la vuelta c: k parte, j vuelta dentro de la parte, n vueltas de la parte, t tipo, s tipo que sigue. fin: el golpe que cierra */
 export function donde(c: number): Parte {
+  if ($m.final !== null && cerrando(c)) return c >= $m.final ? { fin: true } : {
+    k: CAN().p.length,
+    j: c - $m.final + DURA_FINAL,
+    n: DURA_FINAL,
+    t: 6
+  };
   const {
       p,
       rep

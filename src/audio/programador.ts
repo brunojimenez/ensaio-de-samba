@@ -5,10 +5,11 @@ import { clic, hit, init, mix } from './sonido';
 import { corre, pulsa } from './toque';
 import { crece, fuerza } from '../datos/toque';
 import { BRILLO, D, I } from '../datos/instrumentos';
-import { acordeEn } from '../motor/armonia';
+import { CAC, acordeEn } from '../motor/armonia';
 import { MARCA, nivel } from '../motor/banda';
-import { CAN } from '../motor/cancion';
+import { CAN, pideFinal } from '../motor/cancion';
 import { audible, cuerpo, pat, pulso } from '../motor/patrones';
+import { eligeCierre } from '../motor/vuelta';
 import { planVuelta, reiniciaMotor } from '../motor/arreglador';
 import { modoDe } from '../motor/modos';
 
@@ -68,10 +69,20 @@ export function tick() {
       acorde: ac, seccion: $m.seccion, parte: $m.parte, E: modoDe($s.S).entrena ? $m.E : null, bpm: $s.S.bpm
     });
     if (pulso() && $s.step % 4 === 0) clic(t, $s.step ? .45 : .8);
-    if ($m.golpe && !$s.step && !CAN().rep) $s.acaba = t + 2.6;
+    if ($m.golpe && !$s.step && ($m.final !== null || !CAN().rep)) $s.acaba = t + 2.6;
     $s.next += d;
     $s.step = ($s.step + 1) % 16;
   }
+}
+
+/** «Cerrar»: la banda termina la frase, llama, cierra y para sola. Solo en Banda: los otros modos tienen su propio final.
+    Devuelve la frase del cierre que viene, o null si no corresponde */
+export function cierraBanda(): string | null {
+  if (!$s.playing || $m.final !== null || !modoDe($s.S).banda) return null;
+  pideFinal();
+  /* los acordes que venían ya no valen */
+  CAC.clear();
+  return eligeCierre();
 }
 
 export function toggle() {
@@ -83,6 +94,7 @@ export function toggle() {
   $s.acaba = 0;
   $m.E = $m.parte = null;
   $m.golpe = false;
+  $m.final = null;
   if ($s.playing) {
     mix();
     if (modoDe($s.S).entrena) $s.bpm0 = $s.S.bpm;

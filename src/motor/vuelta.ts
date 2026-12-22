@@ -6,17 +6,28 @@ import { $s } from '../estado';
 import { BAJO, BRILLO, CORTES, D, DOBRADAS, FC, I, LLAMA, MEDIDA, PT, TRESILLO, VIR } from '../datos/instrumentos';
 import { MANO_BANJO, MEZCLA, PAR, VZ, frase, punteo, varia } from './armonia';
 import { LLENA, MARCA, entra, ronda } from './banda';
-import { arreglo, donde, enCan } from './cancion';
+import { arreglo, cerrando, donde, enCan } from './cancion';
 import { audible, pat } from './patrones';
 import { azar } from '../util';
+
+/** Cuántas vueltas faltan para el golpe final, si toca prepararlo: 2 llama, 1 cierran todos, 0 nada.
+    Las canciones con partitura traen su propio final, y un breque ya prepara el suyo */
+export function faltan(c: number): 0 | 1 | 2 {
+  if ($m.final !== null) return c === $m.final - 1 ? 1 : c === $m.final - 2 ? 2 : 0;
+  if (!AVISAN.length || !enCan() || $s.solo || modoDe($s.S).id === 'temas') return 0;
+  const breque = (x: number) => donde(x).t === 5;
+  if (donde(c).fin || breque(c)) return 0;
+  if (donde(c + 1).fin) return 1;
+  return donde(c + 2).fin && !breque(c + 1) ? 2 : 0;
+}
 
 /* Vueltas en que ya se sabe que habrá virada o silencio */
 export function anuncia(c: number): '' | 'virada' | 'silencio' {
   if (modoDe($s.S).entrena) return '';
-  if (enCan()) {
+  if (enCan() || cerrando(c)) {
     const w = donde(c),
       n = FRASE[$s.S.vir === 4 ? 2 : $s.S.vir];
-    return w.fin ? '' : w.t === 5 ? 'silencio' : w.j === w.n - 1 && w.s !== 5 || n && w.j % n === n - 1 ? 'virada' : '';
+    return w.fin ? '' : w.t === 5 ? 'silencio' : w.j === w.n - 1 && w.s !== 5 || faltan(c) === 2 || n && w.j % n === n - 1 ? 'virada' : '';
   }
   const n = $s.S.vir;
   if (!n) return '';
@@ -84,13 +95,14 @@ export function turnoBanda() {
     } : {};
     return;
   }
-  if (w) $m.parada = w.t === 5;else if ($s.S.si && !$s.solo && c % 8 === 7 && rnd() < .6) $m.parada = true;
+  if (faltan(c)) $m.parada = false;else if (w) $m.parada = w.t === 5;else if ($s.S.si && !$s.solo && c % 8 === 7 && rnd() < .6) $m.parada = true;
   if ($m.parada) llamada(c);
   if (modoDe($s.S).plano) {
     VZ.alto = 0;
     $m.F = {
       _c: $m.FIJO || ($m.FIJO = azar(FC) + azar(FC))
     } as Frases;
+    if (w) cierre(c);
     return;
   }
   $m.F = {};
@@ -136,7 +148,57 @@ export function turnoBanda() {
       n: PT[x][0]
     };
   }
+  if (w) cierre(c);
 }
+
+/** Quién avisa el final, en orden. Siempre con la misma llamada, para que el oído la reconozca */
+export const AVISAN = ['repique', 'repinique', 'pandeiro', 'tamborim', 'pandeiro2'];
+
+/** Lo que marcan todos en el último compás; el golpe final cae en el 1 que sigue. Las figuras son propias.
+    La primera la eligió el usuario de oído; las demás son variaciones */
+export const JUNTOS: [figura: string, frase: string][] = [
+  ['X..X..X.', 'pa pa pa ¡pum!'],
+  ['X..X....', 'pa pa… ¡pum!'],
+  ['X...XXX.', 'pa tacatá ¡pum!'],
+  ['X.XX.XX.', 'pa papá papá ¡pum!'],
+  ['XXX...X.', 'tacatá pa ¡pum!'],
+];
+
+/** Sortea la figura del cierre, sin repetir la anterior, y devuelve su frase */
+export function eligeCierre(): string {
+  const otras = JUNTOS.filter(([j]) => j !== $m.ultimoCierre),
+    [j, frase] = azar(otras.length ? otras : JUNTOS);
+  $m.ultimoCierre = j;
+  return frase;
+}
+
+/** Los graves largos no alcanzan a hacer semicorcheas seguidas: marcan la primera y la tercera */
+const GRAVES = ['surdo', 'baixo'];
+
+/* El final se anuncia: una vuelta antes alguien llama, y en el último compás todos marcan lo mismo */
+function cierre(c: number): void {
+  const f = faltan(c);
+  if (f === 2) {
+    const id = AVISAN.find(audible);
+    if (!id) return;
+    if ($m.fuera.has(id)) entra(id);
+    $m.V = { id, p: LLAMA[id][0], sube: true };
+    $m.ultimo = id;
+  }
+  if (f === 1) {
+    $m.V = null;
+    /* con «Cerrar» la figura ya se eligió: el botón la muestra */
+    if ($m.final === null) eligeCierre();
+    const j = $m.ultimoCierre,
+      grave = j.replace(/XX/g, 'X.');
+    $m.F = { _m: 1 } as Frases;
+    for (const { id, s } of I) if (audible(id)) $m.F[id] = {
+      p: '-'.repeat(8) + (BRILLO.includes(id) || id === 'cuica' ? '.'.repeat(8) : (GRAVES.includes(id) ? grave : j).replace(/X/g, s[0][0])),
+      r: 'Juntos'
+    };
+  }
+}
+
 /* La cuíca se luce: de vez en cuando, por una o dos vueltas, frasea más libre y más fuerte */
 
 export function luce() {
@@ -240,7 +302,7 @@ export function eligeVirada() {
   const n = enCan() && $s.S.vir === 4 ? 2 : $s.S.vir,
     sigue = $m.V && $m.cadena < 3 && rnd() < RESP[n],
     c = $m.ciclo++;
-  $m.parte = enCan() ? donde(c) : null;
+  $m.parte = enCan() || cerrando(c) ? donde(c) : null;
   if ($m.parte) arreglo($m.parte);else {
     relevo(c);
     ronda(c);

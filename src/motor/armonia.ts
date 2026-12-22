@@ -6,19 +6,24 @@ import { $s } from '../estado';
 import { RASGUEO, SEC } from '../datos/armonia';
 import type { Acorde, Tonal } from '../datos/armonia';
 import { D, TIPO } from '../datos/instrumentos';
-import { CAN, donde, enCan } from './cancion';
+import { CAN, DURA_FINAL, cerrando, donde, enCan } from './cancion';
 import { ESCALAS } from '../datos/escalas';
 import { conEscala } from './patrones';
 import { acordesTema, tema } from './tema';
 import { azar, mod } from '../util';
 
 export const vueltaDe = (c: number): Acorde[] => {
-  if (enCan() && donde(c).fin) {
+  if ((enCan() || cerrando(c)) && donde(c).fin) {
     const {
       o,
       m
     } = tonal(c);
     return [[o, m ? 'm' : 'M']];
+  }
+  if ($m.final !== null && c === $m.final - 1) {
+    /* la vuelta que cierra: de la casa a la tensión, y el golpe resuelve */
+    const x = tonal(c);
+    return [[x.o, x.m ? 'm' : 'M', x], [mod(x.o + 7), '7', x]];
   }
   const at = acordesTema(c);
   if (at) return at;
@@ -49,6 +54,8 @@ export const CAC = new Map<number, Acorde[]>();
 export const OTRO: [number, boolean?][] = [null as unknown as [number], [5, true], [9, true], [2]];
 
 export function tonal(c: number): Tonal {
+  /* al cerrar, el tono ya no cambia */
+  if ($m.final !== null) c = Math.min(c, Math.max(0, $m.final - DURA_FINAL - 1));
   const x = tema();
   if (x) return { o: 0, m: x.menor };
   const me = !!SEC[$s.S.ac][2],

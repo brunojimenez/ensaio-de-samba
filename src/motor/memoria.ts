@@ -79,6 +79,8 @@ export interface PlanVuelta {
   /** Instrumentos que descansan esta vuelta */
   fuera: Set<string>;
   parada: boolean;
+  /** Vuelta del golpe final que pidió «Cerrar» en Banda, o null */
+  final: number | null;
   /** Golpe final de la canción */
   golpe: boolean;
   corte: Corte | null;
@@ -103,12 +105,14 @@ export interface Memoria extends PlanVuelta {
   espera: number;
   pausa: Record<string, number>;
   ultimaLlamada: string;
+  /** Figura del cierre que viene o del último, para no repetirla */
+  ultimoCierre: string;
 }
 
 export const nuevaMemoria = (): Memoria => ({
-  ciclo: 0, cadena: 0, F: {}, V: null, fuera: new Set(), parada: false, golpe: false, corte: null, NV: {}, parte: null,
+  ciclo: 0, cadena: 0, F: {}, V: null, fuera: new Set(), parada: false, golpe: false, final: null, corte: null, NV: {}, parte: null,
   tiempo: -1, seccion: '', E: null, ultimo: null, usada: {}, base: new Set(), destaca: null, FIJO: '', brillo: 0, espera: 2,
-  pausa: { pratos: 0, carrilhao: 2 }, ultimaLlamada: '',
+  pausa: { pratos: 0, carrilhao: 2 }, ultimaLlamada: '', ultimoCierre: '',
 });
 
 export const $m: Memoria = nuevaMemoria();

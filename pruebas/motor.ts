@@ -30,6 +30,7 @@ const todo = { ...util, ...instrumentos, ...armoniaD, ...ritmos, ...textos, ...g
 
 export const X = {
   ...todo,
+  $m,
   $s,
   limpia() { todo.CAC.clear(); },
   set: (s: Ajustes) => { $s.S = s },

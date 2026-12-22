@@ -1,5 +1,5 @@
 /* Qué hace la pantalla cuando la banda arranca y cuando para. El programador avisa; no conoce la pantalla */
-import { oyentes } from '../audio/programador';
+import { cierraBanda, oyentes } from '../audio/programador';
 import { BRILLO, I } from '../datos/instrumentos';
 import { $s } from '../estado';
 import { tr } from '../i18n/traducir';
@@ -24,11 +24,20 @@ function aura(): void {
   setInterval(pasa, 25000);
 }
 
+/** El botón ofrece «Cerrar» o, ya pedido, muestra la frase del cierre para tocarla con la banda */
+function ponCierra(frase: string | null): void {
+  $<HTMLButtonElement>('cierra').disabled = !!frase;
+  $('cierraT').textContent = tr(frase || 'Cerrar');
+}
+
 export function montar_Tocar(): void {
   aura();
+  $('cierra').onclick = () => { const frase = cierraBanda(); if (frase) ponCierra(frase); };
   oyentes.arranca = () => {
     $('playT').textContent = tr('Parar');
     document.body.classList.add('suena');
+    $('ini').classList.toggle('va', modoDe($s.S).banda);
+    ponCierra(null);
     $('play').classList.remove('aura');
     if (modoDe($s.S).entrena) {
       $('fase').style.scrollMarginTop = altoFijo() + 8 + 'px';
@@ -38,6 +47,7 @@ export function montar_Tocar(): void {
   };
   oyentes.para = () => {
     document.body.classList.remove('suena');
+    $('ini').classList.remove('va');
     columna(-1);
     apagaBrazo();
     marca(null, new Set());
