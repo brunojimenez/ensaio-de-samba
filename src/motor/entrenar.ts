@@ -3,7 +3,8 @@ import { $m } from './memoria';
 import type { Entreno, Frases } from './memoria';
 import { $s } from '../estado';
 import { D, FC, LLAMA, VIR } from '../datos/instrumentos';
-import { pat } from './patrones';
+import { ESCALAS, notasEscala } from '../datos/escalas';
+import { conEscala, pat } from './patrones';
 import { LLAMAN, virada } from './vuelta';
 import { azar } from '../util';
 
@@ -20,6 +21,17 @@ export const baseE = (id: string) => {
     n: !v ? D[id].t[0][0] : k < 0 ? 'Mi toque' : D[id].t[k][0]
   };
 };
+
+/** La escala en corcheas: una vuelta sube y la otra baja. Con turnos de una vuelta, se alternan por ronda */
+export function modeloEscala(rn: number): Entreno['m'] {
+  const { es, no, l } = $s.S.ent,
+    sube = notasEscala(es, no).map(m => m - $s.S.tono - Math.round($s.S.gp)),
+    c = azar(FC) + azar(FC);
+  return Array.from({ length: l }, (_, k) => {
+    const n = (l === 1 ? rn : k) % 2 ? [...sube].reverse() : sube;
+    return { p: 'n.'.repeat(8), n: ESCALAS[es].nombre, c, notas: Array.from({ length: 16 }, (_, x) => x % 2 ? undefined : n[x / 2]) };
+  });
+}
 
 export function modelo(): Entreno['m'] {
   const {
@@ -71,7 +83,8 @@ export function modelo(): Entreno['m'] {
 export function entrena(c: number): void {
   const e = $s.S.ent,
     fs = FASES[e.tu],
-    key = [e.id, e.q, e.tu, e.l].join();
+    escala = conEscala(),
+    key = [e.id, e.q, e.tu, e.l, ...(escala ? [e.es, e.no, $s.S.tono, $s.S.gp] : [])].join();
   $m.V = null;
   $m.parada = $m.golpe = false;
   $m.corte = $m.parte = null;
@@ -85,7 +98,7 @@ export function entrena(c: number): void {
       const b = $s.bpm0 ?? $s.S.bpm;
       $s.S.bpm = e.b === 3 ? Math.round(b + rnd() * Math.max(0, e.mx - b)) : Math.max($s.S.bpm, Math.min(e.mx, $s.S.bpm + [0, 2, 5][e.b]));
     }
-    const m = modelo();
+    const m = escala ? modeloEscala(rn) : modelo();
     $m.E = {
       key,
       c0: c,
@@ -95,7 +108,7 @@ export function entrena(c: number): void {
   }
   const j = c - $m.E.c0,
     x = j / e.l | 0;
-  if (!e.q) $m.E.m = $m.E.m.map(m => ({
+  if (!e.q && !escala) $m.E.m = $m.E.m.map(m => ({
     ...m,
     ...baseE(e.id)
   })); /* el toque se puede corregir mientras suena */
@@ -108,7 +121,8 @@ export function entrena(c: number): void {
   $m.F = {
     [e.id]: {
       p: m.p,
-      n: m.n
+      n: m.n,
+      ...(m.notas && { m: m.notas })
     },
     _c: m.c
   } as Frases;

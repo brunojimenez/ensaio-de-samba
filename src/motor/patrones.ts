@@ -13,12 +13,16 @@ export const pat = (id: string): string => {
   return mano(id) ? p.replace(/t/g, '.') : p;
 };
 
+/** Entrenar con cavaquinho: practica escalas, y el violão toca la base */
+export const conEscala = () => modoDe($s.S).entrena && $s.S.ent.id === 'cavaquinho';
+
 /* Entrenar: suenan tu instrumento y quien acompaña. El segundo pandeiro calla si practicas pandeiro */
 export const acomp = (id: string): boolean => {
   const {
     a,
     id: mio
   } = $s.S.ent;
+  if (id === 'violao' && conEscala()) return true;
   return a === 1 ? id === 'surdo' : a === 2 ? id === 'tantan' : a === 3 ? $s.S.i[id].on && !BRILLO.includes(id) && !(mio === 'pandeiro' && id === 'pandeiro2') : false;
 };
 

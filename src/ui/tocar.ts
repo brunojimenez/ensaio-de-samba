@@ -5,6 +5,7 @@ import { $s } from '../estado';
 import { tr } from '../i18n/traducir';
 import { modoDe } from '../motor/modos';
 import { $ } from '../util';
+import { apagaBrazo } from './brazo';
 import { draw } from './panel';
 import { columna, enParte, enTiempo, estado, frame, marca, pinta } from './vista';
 
@@ -19,6 +20,7 @@ export function montar_Tocar(): void {
   };
   oyentes.para = () => {
     columna(-1);
+    apagaBrazo();
     marca(null, new Set());
     for (const d of I) if (d.ac || ['pandeiro', 'cuica', ...BRILLO].includes(d.id)) {
       pinta(d.id);

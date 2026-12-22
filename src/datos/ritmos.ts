@@ -87,7 +87,9 @@ export const ENT = {
   a: 1,
   b: 0,
   r: 4,
-  mx: 120
+  mx: 120,
+  es: 0,
+  no: 4
 };
 
 export const preset = ([name, bpm, sw, on]: Ritmo, old?: any): Ajustes => ({
@@ -131,5 +133,5 @@ export const preset = ([name, bpm, sw, on]: Ritmo, old?: any): Ajustes => ({
 });
 
 /* Un estado guardado puede venir de cualquier versión: todo dato que falte o no exista se repone */
-export const ENSAYA = ['pandeiro', 'tantan', 'repique', ...I.map(d => d.id).filter(id => VIR[id] && !D[id].ac && id !== 'pandeiro2')].filter((x, k, a) => a.indexOf(x) === k);
+export const ENSAYA = ['pandeiro', 'tantan', 'repique', ...I.map(d => d.id).filter(id => VIR[id] && !D[id].ac && id !== 'pandeiro2')].filter((x, k, a) => a.indexOf(x) === k).concat('cavaquinho');
 

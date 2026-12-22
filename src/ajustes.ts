@@ -29,6 +29,9 @@ export interface AjusteEntreno {
   b: number;
   r: number;
   mx: number;
+  /** Escala del cavaquinho (índice en ESCALAS) y nota de partida (0 es Do) */
+  es: number;
+  no: number;
 }
 
 export interface Ajustes {

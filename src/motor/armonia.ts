@@ -7,6 +7,8 @@ import { RASGUEO, SEC } from '../datos/armonia';
 import type { Acorde, Tonal } from '../datos/armonia';
 import { D, TIPO } from '../datos/instrumentos';
 import { CAN, donde, enCan } from './cancion';
+import { ESCALAS } from '../datos/escalas';
+import { conEscala } from './patrones';
 import { acordesTema, tema } from './tema';
 import { azar, mod } from '../util';
 
@@ -20,6 +22,10 @@ export const vueltaDe = (c: number): Acorde[] => {
   }
   const at = acordesTema(c);
   if (at) return at;
+  if (conEscala()) {
+    const { es, no } = $s.S.ent, r = mod(no - 2 - $s.S.tono - Math.round($s.S.gp)), [a, b] = ESCALAS[es].base;
+    return [[r, a], [mod(r + 7), b]];
+  }
   if (!$s.S.mt || modoDe($s.S).entrena) {
     const q = SEC[$s.S.ac]?.[1] || SEC[0][1];
     return q[(c % q.length + q.length) % q.length];

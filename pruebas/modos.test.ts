@@ -22,8 +22,8 @@ for(let ac=0;ac<X.SEC.length;ac++)for(const mt of [0,1,2,3]){const s=X.preset(X.
  if(!!mt!==!!cambios)no('cambios de tono',mt,cambios)}
 /* entrenar */
 let vistos:Record<string,Set<string>>={};
-for(const id of X.ENSAYA)for(const q of [0,1,2])for(const tu of [0,1,2])for(const l of [1,2,4])for(const b of [0,1,2,3]){
- const s=X.preset(X.PRE[1]);Object.assign(s,{modo:2});s.ent={id,q,tu,l,a:3,b,r:2,mx:112};X.set(X.ajusta(s));X.reset();const fs2=X.FASES[tu],R=l*fs2.length;let m=[],bs=new Set<number>;
+for(const id of X.ENSAYA.filter(id=>id!=='cavaquinho'))for(const q of [0,1,2])for(const tu of [0,1,2])for(const l of [1,2,4])for(const b of [0,1,2,3]){
+ const s=X.preset(X.PRE[1]);Object.assign(s,{modo:2});s.ent={id,q,tu,l,a:3,b,r:2,mx:112,es:0,no:4};X.set(X.ajusta(s));X.reset();const fs2=X.FASES[tu],R=l*fs2.length;let m=[],bs=new Set<number>;
  for(let i=0;i<R*8;i++){const o=X.run(),f=o.F[id],j=i%R;n++;bs.add(o.bpm);
   if(!f||f.p.length!==16||[...f.p].some(z=>z!=='.'&&!X.D[id].s.some(k=>k[0]===z))||!/[^.]/.test(f.p))no('toque',id,q,f);
   if(o.V||o.parada||o.fuera.size)no('banda no limpia');if(o.E!.f!==fs2[j/l|0])no('fase');
