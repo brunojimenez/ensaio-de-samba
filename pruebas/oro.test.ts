@@ -35,7 +35,7 @@ for (const id of Object.keys(DOBRADAS)) delete DOBRADAS[id];
 PAR.banjo = [[0, 1, 3]];
 delete MEZCLA.banjo;
 /* Los ritmos agregados después no estaban */
-PRE.splice(5);
+PRE.splice(PRE.findIndex(p => p[0] === 'Samba de roda baiano'), 1);
 /* El Pagode de entonces traía banjo y otro bajo */
 PRE[0][3].banjo = 0;
 PRE[0][3].baixo = 0;
