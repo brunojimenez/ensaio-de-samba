@@ -261,6 +261,7 @@ export const I: Instrumento[] = [{
   n: 'Caixa',
   v: 61,
   alt: '2',
+  z: 1,
   s: [['X', 'Acento', .9, [['t', 205, .07, .7, .3], ['n', 3300, .5, .085, 1]]], ['x', 'Suave', .33, [['t', 210, .04, .4, .2], ['n', 3800, .5, .05, 1]]]],
   t: [['Samba-enredo', 'XxxXXxxXXxxXXxxX'], ['Partido alto', 'X..Xx.X.X.X.X..X'], ['Samba', 'XxxXxxXxXxXxXxxX']]
 }, /* Dos pares, uno por mano. Mayúscula: las bolitas chocan; minúscula: suena el grano. La mano izquierda va un poco más grave. No hay fuente de asalato en samba: los toques son propios */
@@ -281,6 +282,7 @@ export const I: Instrumento[] = [{
   n: 'Agogô',
   v: 39,
   alt: '2',
+  z: 1,
   s: [['A', 'Agudo', .8, [['t', 1180, .13, 1, 0], ['t', 1905, .08, .5, 0], ['t', 3120, .05, .3, 0]]], ['B', 'Grave', .85, [['t', 790, .16, 1, 0], ['t', 1275, .1, .5, 0], ['t', 2100, .06, .3, 0]]], ['1', 'Campana 1, la más grave', .85,,, {
     de: 'B'
   }], ['2', 'Campana 2', .85,,, {

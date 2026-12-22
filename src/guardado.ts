@@ -25,7 +25,7 @@ export const store = (k: string, v: unknown): boolean => {
 
 /* Los toques cambiaron: los presets de fábrica guardados se vuelven a armar y los propios quedan dentro de rango */
 /* La versión 3 emparejó los volúmenes: solo cambia el que seguía en el valor antiguo */
-export const VER = 13;
+export const VER = 14;
 
 export const VIEJO: Record<string, number> = {
   surdo: 90,
@@ -96,6 +96,8 @@ export const migra = (s: any): any => {
     s.i.surdo.z = s.i.ganza.z = 1;
     if (s.i.surdo.v === 98) s.i.surdo.v = D.surdo.v;
   }
+  /* La versión 14 hace lo mismo con la caixa y el agogô, al mismo volumen */
+  if (v < 14) s.i.caixa.z = s.i.agogo.z = 1;
   s.ver = VER;
   return s;
 };
