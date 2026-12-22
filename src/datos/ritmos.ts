@@ -67,6 +67,15 @@ export const PRE: Ritmo[] = [['Pagode', 90, 35, {
   baixo: 0,
   pratos: 0,
   carrilhao: 0
+}], ['Samba de roda baiano', 100, 45, {
+  surdo: 5,
+  tantan: 7,
+  pandeiro: 15,
+  pandeiro2: 17,
+  palmas: 0,
+  agogo: 5,
+  violao: 0,
+  cavaquinho: 1
 }]];
 
 /* Canción: partes [tipo, compases]. Los modelos y el arreglo de cada parte son propios */

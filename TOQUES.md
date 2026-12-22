@@ -160,6 +160,16 @@ El 2026-12-22 se midió de nuevo, en Pagode: el contrabajo sonaba tan fuerte com
 
 Cada acorde sonaba siempre con la misma grabación, y la vuelta Re, Si7, Mi menor, La7 repetía la misma subida aguda (La4, Re♯5, Sol5 y cae a Do♯5; medida en todas las tomas). Ahora, con variación, el rasgueo elige entre los acordes grabados el que deja la nota aguda más cerca de la posición de esa vuelta, y mueve la grabación hasta 5 semitonos. En 640 ruedas simuladas, la subida pasó del 100 % al 28 %. En «Simple» la posición queda fija. Las posiciones son una adaptación propia. El usuario comparó de oído la posición fija y esta, y eligió esta.
 
+## Samba de roda baiano (2026-12-22)
+
+Fuente: Nina Graeff, [Fundamentos rítmicos africanos para a pesquisa da música afro-brasileira: o exemplo do Samba de Roda](https://www.abet.mus.br/wp-content/uploads/2022/04/8_vol_9_graeff.pdf) (ABET, vol. 9). Los patrones vienen en ciclos de 16 pulsos, igual que la grilla.
+
+- **Surdo, «Samba de roda»**: marcação básica actual, p. 75. El golpe corto es un abierto que el siguiente interrumpe.
+- **Tantan, «Timbal del samba de roda»**: timbal de los años 80, p. 76; los golpes leves con la punta de los dedos van en el cuerpo. **«Timbal, variación»**: p. 78.
+- **Pandeiro**: patrones 2 (Paulinho, Escola Didá), 3 (tres acentos) y 4 (galope) de la p. 79. Correspondencia propia: el pulgar en el medio es grave abafado, el pulgar cerca del borde es grave suelto, el golpe fuerte con la mano entera es tapa y la tapa más leve es platinela acentuada. En el patrón 2, los golpes de los cuadros 10 y 12 son los acentos que Graeff llama característicos.
+- **Palmas y agogô**: líneas rítmicas de la p. 77. Las palmas usan la primera (3-3-2) y tienen la tercera como opción; el agogô usa la segunda, con una sola campana, como el gã antiguo.
+- **Propio, sin fuente**: tempo 100, swing 45, y los toques de violão y cavaquinho, que hacen de viola y machete. Faltan el prato-e-faca y las tabuinhas: la app no tiene esos sonidos.
+
 ## Toque medido
 
 Medido el 2026-12-22 en 34 solos de samba (80 BPM) y partido alto (100 BPM) de BRID. Cada golpe se compara con la grilla de semicorcheas de su pista.

@@ -71,6 +71,14 @@ export const LEVADAS: Toque[] = [
 ];
 PT.push(...LEVADAS);
 
+/** Pandeiro del samba de roda bahiano (Graeff, Música e Cultura 9, p. 79, padrões 2, 3 y 4). Van al final, por la misma razón */
+export const RODA: Toque[] = [
+  ['Samba de roda de Paulinho', 'gjjsGjjJgsjsGjjJ'],
+  ['Samba de roda con tres acentos', 'GjjsGjjJGsjsGjsj'],
+  ['Samba de roda, galope', 'GjjJGjjJGsjsGjjJ']
+];
+PT.push(...RODA);
+
 export const I: Instrumento[] = [{
   id: 'surdo',
   n: 'Surdo',
@@ -80,14 +88,14 @@ export const I: Instrumento[] = [{
     de: 'O',
     st: 4
   }]],
-  t: [['Marcación', 'm...O...m...O...'], ['Con mano', 'm.a.O...m.a.O...'], ['Partido alto', 'ma..O.a.m.a.O...'], ['Primera y segunda', 'S...O...S...O...'], ['Solo el dos', '....O.......O...']]
+  t: [['Marcación', 'm...O...m...O...'], ['Con mano', 'm.a.O...m.a.O...'], ['Partido alto', 'ma..O.a.m.a.O...'], ['Primera y segunda', 'S...O...S...O...'], ['Solo el dos', '....O.......O...'], ['Samba de roda', 'm..OO..Om..OO..O']]
 }, {
   id: 'tantan',
   n: 'Tantan',
   v: 86,
   alt: '2',
   s: [['O', 'Abierto', 1, [['t', 84, .26, 1, .6], ['t', 152, .1, .35, .3], ['n', 500, .7, .015, .35]], 1], ['m', 'Apagado', .65, [['t', 96, .06, 1, .5], ['n', 600, .7, .015, .4]], 1], ['p', 'Tapa', .75, [['n', 1500, .9, .03, 1.1], ['t', 300, .04, .7, .2]], 1], ['t', 'Cuerpo', .4, [['n', 1300, 2, .018, 1], ['t', 620, .02, .6, .1]]]],
-  t: [['Roda de samba', 'mttmOttmmttmOttm'], ['Con remate', 'mttmOttmmttmOOOO'], ['Clave en el cuerpo', 'mt.mO.t.m.tmO..m'], ['Simple', 'm...O...m...O...'], ['Pum pa', 'p...O...p...O...', 0, 2], ['Pum pa doble', 'p.O.O.p.p.O.O.p.', 0, 2], ['Pum pa doble con swing', 'p..OO..pp..OO..p', 0, 4]]
+  t: [['Roda de samba', 'mttmOttmmttmOttm'], ['Con remate', 'mttmOttmmttmOOOO'], ['Clave en el cuerpo', 'mt.mO.t.m.tmO..m'], ['Simple', 'm...O...m...O...'], ['Pum pa', 'p...O...p...O...', 0, 2], ['Pum pa doble', 'p.O.O.p.p.O.O.p.', 0, 2], ['Pum pa doble con swing', 'p..OO..pp..OO..p', 0, 4], ['Timbal del samba de roda', 'mttOmttOmttOmttO'], ['Timbal, variación', '.O.OmO.O.p.p..p.']]
 }, {
   id: 'repique',
   n: 'Repique de mão',
@@ -275,7 +283,7 @@ export const I: Instrumento[] = [{
     de: 'A',
     st: 5
   }]],
-  t: [['Samba-enredo', 'B..AA.B.B.A.A..B'], ['Roda de samba', 'BB.AA.B.B.A.A..B'], ['Variación', 'B..AA..BB..AABBB'], ['4 campanas', '3..2..1.32.34.1.'], ['4 campanas, variación', '1.23.2.4.32.1.2.']]
+  t: [['Samba-enredo', 'B..AA.B.B.A.A..B'], ['Roda de samba', 'BB.AA.B.B.A.A..B'], ['Variación', 'B..AA..BB..AABBB'], ['4 campanas', '3..2..1.32.34.1.'], ['4 campanas, variación', '1.23.2.4.32.1.2.'], ['Samba de roda', 'A.AA.A.A.A.A..AA']]
 }, {
   id: 'cuica',
   n: 'Cuíca',
@@ -290,7 +298,7 @@ export const I: Instrumento[] = [{
   n: 'Palmas',
   v: 50,
   s: [['P', 'Grupo', .9, [['n', 1500, .7, .05, 1], ['n', 2600, .8, .03, .6]]], ['p', 'Una persona', .6, [['n', 1700, .9, .025, 1]]]],
-  t: [['Samba de roda (3-3-2)', 'P..P..P.P..P..P.'], ['En los tiempos', 'P...P...P...P...'], ['Con remate', 'P..P..P.P..P.PP.'], ['Teleco-teco', '.P.P.PP.P.P.P..P']]
+  t: [['Samba de roda (3-3-2)', 'P..P..P.P..P..P.'], ['En los tiempos', 'P...P...P...P...'], ['Con remate', 'P..P..P.P..P.PP.'], ['Teleco-teco', '.P.P.PP.P.P.P..P'], ['Samba de roda, línea larga', 'P.P.P.P..P.P..P.']]
 }, /* Adornos: no llevan toque. brilla() decide cuándo entran. Las entradas son propias */
 {
   id: 'pratos',
