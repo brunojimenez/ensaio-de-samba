@@ -7,6 +7,7 @@ import { huellas } from './huellas';
 import oro from './oro-huellas.json';
 import { LLAMA, MAXIXE, PT, TRESILLO, VIR } from '../src/datos/instrumentos';
 import { MEZCLA, PAR } from '../src/motor/armonia';
+import { PRE } from '../src/datos/ritmos';
 import { VIRADAS_BRID } from '../src/datos/toque';
 
 /* Las viradas agregadas después de migrar cambian el sorteo: aquí se sacan, para comparar solo el motor */
@@ -20,6 +21,8 @@ PT.splice(-MAXIXE.length);
 /* Y el banjo, que ahora mezcla más toques */
 PAR.banjo = [[0, 1, 3]];
 delete MEZCLA.banjo;
+/* El Pagode de entonces traía banjo */
+PRE[0][3].banjo = 0;
 
 test('las huellas del motor son iguales a las de antes de migrar', () => {
   const H = huellas(X);
