@@ -397,6 +397,16 @@ export const LLAMA: Record<string, string[]> = {
 };
 LLAMA.pandeiro2 = LLAMA.pandeiro;
 
+/** Golpe entre pasos: [posición en pasos, letra, fuerza] */
+export type Suelto = [number, string, number];
+
+/* «Tacutu tacutu tum» en tresillo: dos grupos de tres, y el tum cae en el 1 con toda la banda. Propias, elegidas de oído por el usuario.
+   La primera va lenta (un grupo por tiempo); la segunda, apretada en el último tiempo */
+export const TRESILLO: { p: string; x: Suelto[] }[] = [
+  { p: '..sG..s.........', x: [1.75, 1.3, 1.5, 1.75, 1.3, 1.5].map((f, i) => [8 + 4 / 3 * i, 'GsG'[i % 3], f]) },
+  { p: '..sG..s.G.sG....', x: [1.7, 1.2, 1.2, 1.9, 1.35, 1.35].map((f, i) => [12 + 2 / 3 * i, 'GsG'[i % 3], f]) }
+];
+
 export const CORTES: Corte[] = [{
   t: [0],
   s: 1

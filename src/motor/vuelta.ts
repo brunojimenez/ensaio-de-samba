@@ -3,7 +3,7 @@ import { modoDe } from './modos';
 import { $m } from './memoria';
 import type { Frase, Frases } from './memoria';
 import { $s } from '../estado';
-import { BRILLO, CORTES, D, FC, I, LLAMA, PT, VIR } from '../datos/instrumentos';
+import { BRILLO, CORTES, D, FC, I, LLAMA, PT, TRESILLO, VIR } from '../datos/instrumentos';
 import { PAR, VZ, frase, punteo, varia } from './armonia';
 import { LLENA, MARCA, entra, ronda } from './banda';
 import { arreglo, donde, enCan } from './cancion';
@@ -197,6 +197,12 @@ export function llamada(c: number): void {
     v = frase(id, c);
     $m.corte = CORTES[0];
     v.p = '-' + v.p.slice(1);
+  } else if (TRESILLO.length && LLAMA[id]?.length > 1 && rnd() < .35) {
+    /* tresillo: solo con el corte simple, para que la banda no lo pise. La llamada corta usa el que cabe en el último tiempo */
+    $m.corte = CORTES[0];
+    const q = corta ? TRESILLO.filter(z => z.x[0][0] >= 11) : TRESILLO,
+      z = azar(q);
+    v = { p: '-' + (corta ? z.p.replace(/./g, (l, k: number) => k < 11 ? '.' : l) : z.p).slice(1), x: z.x, tum: true };
   } else for (let n = 0; n < 40; n++) {
     const f = VIR[id][1]!,
       propias = LLAMA[id]?.length > 1,
