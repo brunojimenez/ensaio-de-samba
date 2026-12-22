@@ -168,7 +168,7 @@ export const I: Instrumento[] = [{
     b: -5,
     dur: .13
   }]],
-  t: [['Samba', 'b..bB..qq..qB..b'], ['Junto al surdo', 'b...B...q...B...'], ['Fundamental y quinta', 'b..bQ..qb..bB..q'], ['Suelto', 'b.....bBq..b..Bb'], ['Samba tradicional', 'b...Q...b...Q...'], ['Estilo Luizão Maia', 'b...B..qbb..B..b']]
+  t: [['Samba', 'b..bB..qq..qB..b'], ['Junto al surdo', 'b...B...q...B...'], ['Fundamental y quinta', 'b..bQ..qb..bB..q'], ['Suelto', 'b.....bBq..b..Bb'], ['Samba tradicional', 'b...Q...b...Q...'], ['Estilo Luizão Maia', 'b...B..qbb..B..b'], ['Partido alto sincopado', '....b.q.b..Q.b..'], ['Partido alto con el pandeiro', '.b..B.q.b.b..B.q']]
 }, {
   id: 'violao',
   n: 'Violão',
