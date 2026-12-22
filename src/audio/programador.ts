@@ -17,6 +17,9 @@ export const oyentes = { arranca: () => {}, para: () => {} };
 export const OFF = [0, .1, -.28, -.26];
 
 /* desfase de cada semicorchea al 100 %, como el samba-enredo medido en BRID; el samba a 80 queda cerca del 35 % y el partido alto del 55 % */
+/** Con qué golpe cierra su llamada cada uno. Los demás cierran con el grave del pandeiro */
+const CIERRE: Record<string, string> = { repique: 's', tantan: 'p' };
+
 export function tick() {
   const hz = document.hidden ? 1.6 : .12;
   if ($s.acaba) {
@@ -37,17 +40,17 @@ export function tick() {
     } of I) {
       if ($m.fuera.has(id)) continue;
       const vv = $m.V?.id === id ? $m.V : $m.F[id],
-        en = $m.parada && $m.V && $s.step === 14 && MARCA.includes(id),
+        en = $m.parada && $m.V && $s.step === 14 && MARCA.includes(id) && !($m.V.id === id && $m.V.x),
         tu = $m.parada && $m.corte!.t.includes($s.step);
       if ($m.parada && ($m.V?.id !== id && !en && !tu || BRILLO.includes(id)) && !($m.golpe && $m.F[id])) continue;
       const v = vv && vv.p[$s.step] !== '-',
-        c = tum === id && !$m.parada ? 'G' : en ? 'O' : v ? vv.p[$s.step] : $m.parada && ($m.golpe || $m.corte!.t.length > 1) ? D[id].s[0][0] : pat(id)[$s.step];
+        c = tum === id && !$m.parada ? CIERRE[id] || 'G' : en ? 'O' : v ? vv.p[$s.step] : $m.parada && ($m.golpe || $m.corte!.t.length > 1) ? D[id].s[0][0] : pat(id)[$s.step];
       if (c !== '.' && calladoYo && id === $s.S.ent.id) {
         hits.push(id);
         continue;
       }
       if (c !== '.') {
-        hit(id, c, Math.max($s.C.currentTime, t + corre(id)), $s.G[id], ($m.V?.id === id && v ? 1.2 * fuerza(id, vv.p, $s.step) * ($m.V.sube || $m.V.x ? crece($s.step) : 1) : tum === id ? 2 : 1) * pulsa(id, $s.step) * nivel(id, $m.ciclo - 1, $s.step), ac, vv?.m?.[$s.step]);
+        hit(id, c, Math.max($s.C.currentTime, t + corre(id)), $s.G[id], ($m.V?.id === id && v ? 1.2 * fuerza(id, vv.p, $s.step) * ($m.V.sube || $m.V.x ? crece($s.step) : 1) : tum === id ? CIERRE[id] ? 1.5 : 2 : 1) * pulsa(id, $s.step) * nivel(id, $m.ciclo - 1, $s.step), ac, vv?.m?.[$s.step]);
         if (audible(id)) hits.push(id);
       }
       for (const [x, l, f] of $m.V?.id === id && $m.V.x || []) if ((x | 0) === $s.step) {

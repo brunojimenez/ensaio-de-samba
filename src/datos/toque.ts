@@ -46,7 +46,7 @@ for (const [id, l] of Object.entries(VIRADAS_BRID)) for (const [p, f] of l) for 
 
 /** Volumen del golpe x de una virada: 0,6 a 1,4. 1 si esa virada no tiene fuerza medida. */
 export const fuerza = (id: string, p: string, x: number): number => {
-  const f = FUERZA[id]?.[p.slice(x & 8, (x & 8) + 8)]?.[x & 7];
+  const f = FUERZA[id]?.[p.slice(x & 8, (x & 8) + 8).replace(/M/g, 'O')]?.[x & 7];
   return f && f !== '.' ? .5 + +f / 10 : 1;
 };
 

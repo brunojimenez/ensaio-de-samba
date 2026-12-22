@@ -14,7 +14,7 @@ Cortadas, filtradas y normalizadas desde la previa MP3 (Freesound) o el WAV orig
 | pandeiro_* | [pandeiro A collection](https://freesound.org/s/844751/), MeanRaccoon | CC0 |
 | tamborim_* | [tamborim B collection](https://freesound.org/s/844754/), MeanRaccoon | CC0 |
 | ganza_* | [Ganza.wav](https://freesound.org/s/444344/), mattyharm | CC0 |
-| repique_* | [BRID](https://zenodo.org/records/14051323), pista S1-RP1-04-VPA. La ficha lo llama «repique de mão», de nylon | CC BY 4.0 |
+| repique_* | [BRID](https://zenodo.org/records/14051323). `O` grave, `M` medio y `s` tapa: pista S3-RP2-04-VPA. `t` aro: pistas S1-RP1 | CC BY 4.0 |
 | reco_* (sonido «Resortes») | [BRID](https://zenodo.org/records/14051323), pistas S1-RR2-03-SE y S1-RR2-02-PA. Metal, dos resortes | CC BY 4.0 |
 | reco2_* (sonido «Madera») | [BRID](https://zenodo.org/records/14051323), pistas S2-RR4-01-SA y S2-RR4-03-SE | CC BY 4.0 |
 | caixa_* | [Caixa Vazada Hit](https://freesound.org/s/531787/), Sassaby | CC0 (paquete Percussion Samples) |
@@ -27,7 +27,7 @@ Cortadas, filtradas y normalizadas desde la previa MP3 (Freesound) o el WAV orig
 - `violao_*.wav`: «Nylon Plucks», Freesound 833157, bangcorrupt, CC0. El número es la nota MIDI.
 - `cavaquinho_<número>.wav`: Strumstick de VCSL (Versilian Studios), CC0. Es un instrumento de cuerdas de acero parecido, no un cavaquinho.
 - `tantan2_p_min*.wav`: tapas reales del mismo tantan, de BRID, pista S1-TT2-04-VPA.
-- `tantan_p_min.wav`: el tapa del repinique (`repinique_s_min.wav`) bajado 5 semitonos. No es un tapa de tantan grabado.
+- `tantan_p_min*.wav`: tapas reales de otro tantan, de BRID, pista S1-TT2-04-VPA (CC BY 4.0). El tantan de Freesound no trae tapas.
 - `asalato_x_min.wav`: «Asalato shake 4», Freesound 761130, wasserbjorn, CC0.
 - `asalato_X.wav`: mezcla de esa misma grabación con «wood_click3_vl2» de VCSL (CC0). El choque de las bolitas no es una grabación directa.
 - `baixo_<nota>.wav`: contrabajo solista punteado, VSCO 2 CE (Versilian Studios), CC0.
@@ -42,4 +42,4 @@ Cortadas, filtradas y normalizadas desde la previa MP3 (Freesound) o el WAV orig
 `<muestra>.2.wav` a `<muestra>.5.wav` son otros golpes del mismo instrumento. Salen de la misma fuente y tienen la misma licencia que su muestra base:
 
 - `cavaquinho_*`, `pandeiro_*`, `tamborim_*`, `tantan_*`, `repinique_*`, `cuica_B`: las mismas páginas de Freesound de la tabla.
-- `pandeiron_*`: BRID, S1-PD3-01, 02, 03 y 07. `tantan2_*`: BRID, S1-TT2-01 a 04. `repique_*`: BRID, S1-RP1-01, 02 y 04. `surdo2_*`: BRID, S1-SU2-01 a 04. `reco_*`: BRID, S1-RR2-02 y 03. `reco2_*`: BRID, S2-RR4-01 a 03. Todas CC BY 4.0.
+- `pandeiron_*`: BRID, S1-PD3-01, 02, 03 y 07. `tantan2_*`: BRID, S1-TT2-01 a 04. `repique_t_min*`: BRID, S1-RP1-01, 02 y 04. `repique_O*`, `repique_M*` y `repique_s_min*`: BRID, S3-RP2-04, el mismo tambor en los tres golpes. `surdo2_*`: BRID, S1-SU2-01 a 04. `reco_*`: BRID, S1-RR2-02 y 03. `reco2_*`: BRID, S2-RR4-01 a 03. Todas CC BY 4.0.

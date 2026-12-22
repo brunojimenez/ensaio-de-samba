@@ -13,6 +13,8 @@ Fuentes:
 |---|---|---|---|
 | Pandeiro | Partido alto | BRID, 3 pistas del mismo músico | Alta |
 | Pandeiro | Partido alto 2 | L | Media |
+| Pandeiro | Partido alto lleno / abierto | «4 levadas de Partido Alto!», de Aprendendo Percussão (Mkg_GEHBEXE), medidas del audio. Las otras dos levadas del video son «Partido alto», casi igual, y «Bira Presidente 2» | Media: el 1 se dedujo comparando con «Bira Presidente 2» |
+| Pandeiro | Pagode continuo / con variación | «2 variações para a levada de pagode no pandeiro!», del mismo canal (6bATo75q9K0), medidas del audio | Media: el 1 se dedujo igual |
 | Pandeiro | Samba corrido | BRID + primer tiempo apagado de G | Alta |
 | Pandeiro | Roda de samba | G | Alta |
 | Pandeiro | Maxixe / Maxixe lleno | M, figuras 4 y 5 | Alta |
@@ -43,8 +45,11 @@ Una virada dura una vuelta completa (dos compases) y reemplaza el toque base. Es
 |---|---|---|
 | Surdo | 11 | BRID, S1-SU2-04-VPA y S2-SU3-05-VPA |
 | Tantan | 13 | BRID, S1-TT2-04-VPA y S3-TT1-04-VPA |
+| Surdo, dobradas medidas | 2 | «2 viradas utilizando as dobradas no Surdo!», del mismo canal (i71hJTNFDzo). Están en `DOBRADAS` |
+| Tantan, cortes medidos | 3 | «3 cortes para o Tantan/Rebolo!», de Aprendendo Percussão (youtube.com/shorts/bP9OD7BxXuM), a 77 BPM. Se midió el ritmo; el audio no se usa. Están en `MEDIDA`; el 1 y el 3 también son viradas |
 | Repique | 15 | BRID, S1-RP1-04-VPA y S3-RP2-04-VPA. BRID no dice si es repique de mão |
 | Repique, con fuerza medida | 12 | BRID, S1-RP3-04-VSA y S3-RP1-04-VPA |
+| Repique, llamadas medidas | 4 | De Aprendendo Percussão: «3 viradas simples para o repique de mão!» (youtube.com/shorts/nEsk1Mp7hms), a 90 BPM, y «Virada de repique de mão!» (85zkDHazv-0), a unos 95 BPM. Se midió el ritmo; el audio no se usa. Están en `MEDIDA` |
 | Tamborim, con fuerza medida | 6 | BRID, S3-TB2-04-VPA |
 | Agogô, con fuerza medida | 7 | BRID, S1-AG1-04-VPA |
 | Pandeiro | 16 | BRID, S1-PD1-06-VPA, S1-PD2-06-VPA y S1-PD3-07-VSA |
@@ -68,6 +73,7 @@ G documenta el diálogo entre el repique de mão y el tantan de corte en el Caci
 - La levada del samba se completa en dos compases y sugiere un pulso de cuatro: Bernardo Pinto, [tesis UNIRIO](https://www.unirio.br/cla%3B/ivl/cursos/bernardopinto.pdf). Por eso una virada dura dos compases.
 - En los ejercicios de roda, cada 8 compases se toca una variación y se vuelve a la base: G, páginas 55 y 57. Por eso "Normal" es cada 8 compases, y cuatro tiempos de 2 compases suman 8.
 - La paradinha es de pregunta y respuesta entre un solista y todo el grupo: Rafael Reif de Paula, [tesis UNIRIO](https://www.unirio.br/cla/ivl/cursos/copy_of_rafaelpaula.pdf). Nombra al repenique y al tamborim como solistas tradicionales.
+- El repique tiene dos abiertos: grave (O) y medio (M). Cuando toca abiertos seguidos, los alterna. Ese reparto es propio; sigue lo que se oye en las llamadas medidas.
 - El repique de mão hace las entradas en la roda (G). Su llamada está escrita en el ejemplo 29, página 61: es la que usa "Con llamada", entera o solo su segundo compás. El surdo y el tantan entran en la última corchea, igual que en esa partitura. Sin repique, llama el tamborim. Un pandeiro solo en el silencio no tiene respaldo, y se quitó.
 - La probabilidad de cada cosa la define la app, no sale de una fuente.
 
@@ -135,6 +141,18 @@ El 2026-12-22 se midió de nuevo, en Pagode: el contrabajo sonaba tan fuerte com
 - Modo Canción: los modelos, el arreglo de cada parte y el golpe final.
 - Cambio de tono: cada 16 compases, con la dominante del tono nuevo antes. En Canción, el tono menor va en la estrofa. La pareja Re y Sol menor la propuso el usuario; no encontré una fuente que diga cuáles son los tonos más usados.
 - Modo Entrenar: solo usa toques, viradas y llamadas que la banda ya toca.
+
+## Contrabajo (2026-12-22)
+
+- **Samba tradicional.** Felipe Portinho, [Ritmos Brasileiros no Contrabaixo](https://promus.musica.ufrj.br/wp-content/uploads/2022/07/Felipe-Portinho-Ritmos-Brasileiros-no-Contrabaixo.pdf) (UFRJ), fig. 13, p. 28: dos negras cortas por compás, fundamental y quinta, con acento en el segundo tiempo. Aquí la quinta suena larga, para marcar ese acento. No se copió el paso en corcheas del tercer compás.
+- **Lo que esa página pide evitar** (fig. 12): corchea con puntillo y semicorchea, repetidas. El motivo es que congestiona, porque otros instrumentos ya hacen esa figura. Habla del choro y el samba antiguos; en la bossa nova sí se usa. El toque «Samba» de la app es casi esa figura.
+- **Estilo Luizão Maia.** Neil Teixeira, [monografía](https://www.unirio.br/cla/ivl/cursos/neilteixeira.pdf) (UNIRIO), p. 15, «Eu Hein Rosa!»: ritmo de los compases 2 y 3 del primer sistema. Las notas se simplificaron a fundamental y quinta.
+- **Diego Conde**, [trabajo final sobre el bajo en el samba y el pagode](https://repositorio.unipampa.edu.br/bitstream/riu/2811/1/TCC%20Diego%20Conde%202017.pdf) (UNIPAMPA, 2017). Su figura 2 (p. 25) es el toque «Samba tradicional»: fundamental corta y quinta acentuada en el segundo tiempo. Su figura 8 (p. 29) da la corchea con puntillo y semicorchea como célula típica de Luizão Maia: es un estilo, aunque los músicos citados por Portinho lo critiquen.
+- **Partido alto sincopado.** Conde, fig. 26 (p. 49), compases 67 a 70, «Me assume ou me esquece», bajo de Boris Bass. Conde dice que recuerda la levada de partido alto del pandeiro. Cada corchea de la partitura es aquí una semicorchea. Se copiaron las posiciones; las notas se simplificaron a fundamental y quinta, y se omitieron dos golpes percutidos (cuadros 2 y 3).
+- **Partido alto con el pandeiro.** Adaptación propia. Teixeira (p. 12) dice que en el partido alto el bajo debe acompañar la idea rítmica del pandeiro, sin dar partitura. Usa los mismos cuadros que «Partido alto 2» del pandeiro y «Partido alto 1» del cavaquinho.
+- Los otros toques son propios.
+- El usuario comparó de oído el toque «Samba» y estos dos, y eligió «Samba tradicional» para el Pagode. En las vueltas de virada ese bajo pasa a «Estilo Luizão Maia»: fue idea del usuario.
+- En el Partido alto, el usuario comparó de oído «Fundamental y quinta» y los dos de partido alto, y eligió «Partido alto sincopado».
 
 ## Toque medido
 

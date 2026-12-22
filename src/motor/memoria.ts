@@ -17,7 +17,7 @@ export interface Frase {
   sube?: boolean;
   /** Golpes entre pasos (tresillos) */
   x?: Suelto[];
-  /** La llamada termina en un grave fuerte en el 1 de la vuelta siguiente */
+  /** La llamada termina en un golpe fuerte (grave en el pandeiro, tapa en el repique y el tantan) en el 1 de la vuelta siguiente */
   tum?: boolean;
 }
 

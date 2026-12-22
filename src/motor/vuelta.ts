@@ -3,7 +3,7 @@ import { modoDe } from './modos';
 import { $m } from './memoria';
 import type { Frase, Frases } from './memoria';
 import { $s } from '../estado';
-import { BRILLO, CORTES, D, FC, I, LLAMA, PT, TRESILLO, VIR } from '../datos/instrumentos';
+import { BAJO, BRILLO, CORTES, D, DOBRADAS, FC, I, LLAMA, MEDIDA, PT, TRESILLO, VIR } from '../datos/instrumentos';
 import { MANO_BANJO, MEZCLA, PAR, VZ, frase, punteo, varia } from './armonia';
 import { LLENA, MARCA, entra, ronda } from './banda';
 import { arreglo, donde, enCan } from './cancion';
@@ -122,6 +122,10 @@ export function turnoBanda() {
   luce();
   brilla(c, callo);
   $m.F._c = azar(FC) + azar(FC);
+  if (!$m.parada && $s.S.i.baixo.k === BAJO.k && anuncia(c) === 'virada') {
+    const [n, p] = D.baixo.t[BAJO.v];
+    $m.F.baixo = { p, n };
+  }
   const lado = w ? [0, 1, 2][w.t] : $s.S.dif > 1 ? c % 8 < 4 ? 1 : 2 : 0;
   if (lado && !$s.solo && !$m.parada && $s.S.i.pandeiro.on) {
     const k = $s.S.i.pandeiro.k,
@@ -198,6 +202,11 @@ export function llamada(c: number): void {
     v = frase(id, c);
     $m.corte = CORTES[0];
     v.p = '-' + v.p.slice(1);
+  } else if (!corta && MEDIDA[id] && rnd() < .6) {
+    /* llamada medida: corte simple, para que la banda no la pise, y sin repetir la anterior */
+    $m.corte = CORTES[0];
+    const z = azar(MEDIDA[id].filter(z => z.p.replace(/^\./, '-') !== $m.ultimaLlamada));
+    v = { p: z.p.replace(/^\./, '-'), x: z.x, tum: true };
   } else if (TRESILLO.length && LLAMA[id]?.length > 1 && rnd() < .35) {
     /* tresillo: solo con el corte simple, para que la banda no lo pise. La llamada corta usa el que cabe en el último tiempo */
     $m.corte = CORTES[0];
@@ -285,6 +294,10 @@ export function virada(id: string): void {
       id,
       ...frase(id, $m.ciclo - 1)
     };
+    return;
+  }
+  if (DOBRADAS[id] && rnd() < .3) {
+    $m.V = { id, ...azar(DOBRADAS[id]) };
     return;
   }
   let f = VIR[id][1]!;

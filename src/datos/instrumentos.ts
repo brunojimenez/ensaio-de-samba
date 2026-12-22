@@ -62,6 +62,15 @@ export const PT: Toque[] = [['Partido alto', 'GG.sG.s.G.s.Gj.G'], ['Samba corrid
 /** Pandeiro de las canciones cercanas al maxixe: con pocos graves, y lleno en el refrão */
 export const MAXIXE: Toque[] = PT.filter(t => t[0].startsWith('Maxixe'));
 
+/** Levadas de pandeiro medidas de dos videos de Aprendendo Percussão. El 1 queda en silencio o con platinela, como en «Bira Presidente 2», que es la misma levada que toca el músico. Van al final: los ajustes guardados usan la posición */
+export const LEVADAS: Toque[] = [
+  ['Partido alto lleno', 'js.sGjGGGjsjsGjG'],
+  ['Partido alto abierto', '.s.sG..GG..s.G.G'],
+  ['Pagode continuo', 'jsGGjsGGjsGGjsGG'],
+  ['Pagode con variación', 'jsGGjGjsjsGGjGjG']
+];
+PT.push(...LEVADAS);
+
 export const I: Instrumento[] = [{
   id: 'surdo',
   n: 'Surdo',
@@ -83,7 +92,7 @@ export const I: Instrumento[] = [{
   id: 'repique',
   n: 'Repique de mão',
   v: 79,
-  s: [['O', 'Abierto', .9, [['t', 255, .13, 1, .35], ['t', 430, .06, .4, .2], ['n', 1500, .7, .012, .4]], 1], ['s', 'Tapa', .85, [['n', 2300, .9, .03, 1.2], ['t', 520, .04, .6, .2]], 1], ['t', 'Aro', .45, [['n', 3400, 2.5, .014, 1.2], ['t', 1150, .02, .5, .05]]], ['d', 'Dedos suaves', .5,, 1, {
+  s: [['O', 'Abierto', .9, [['t', 255, .13, 1, .35], ['t', 430, .06, .4, .2], ['n', 1500, .7, .012, .4]], 1], ['M', 'Abierto medio', .9,, 1], ['s', 'Tapa', .85, [['n', 2300, .9, .03, 1.2], ['t', 520, .04, .6, .2]], 1], ['t', 'Aro', .45, [['n', 3400, 2.5, .014, 1.2], ['t', 1150, .02, .5, .05]]], ['d', 'Dedos suaves', .5,, 1, {
     de: 'O',
     st: 1
   }], ['r', 'Rulo de dedos', .6,, 1, {
@@ -151,7 +160,7 @@ export const I: Instrumento[] = [{
   }]],
   t: [['Samba 1', 'iAkuAkAiAkuAkAiA'], ['Samba 2', 'iAkAiuAkAkuAkAiA'], ['Partido alto', '.AkAu.AkukAkuAiu'], ['Pagode con frases', 'iAkuAkAiAkuAkAiA', .4], ['Improvisa', 'iAkuAkAiAkuAkAiA', 1], ['Con aire', 'iA.uA.A.A.uA.AiA'], ['Cortado', 'ukAuk.A.ukAukAiA'], ['Partido alto 2', '.A.A..A.ukAk.A.u']]
 }, /* Levadas citadas por Corrêa y Mantovani (Orfeu, UDESC, 2025): fig. 1 y 2 de Becker, fig. 3 de Pereira, fig. 10 de Marcel Powell. El pulgar marca como el surdo y los dedos hacen de tamborim */
-/* Contrabajo acústico punteado con los dedos: refuerza el tiempo del surdo con la fundamental y la quinta. Toques propios */
+/* Contrabajo acústico punteado con los dedos: refuerza el tiempo del surdo con la fundamental y la quinta. Los cuatro primeros toques son propios; de dónde salen los otros: TOQUES.md, «Contrabajo» */
 {
   id: 'baixo',
   n: 'Contrabajo',
@@ -168,7 +177,7 @@ export const I: Instrumento[] = [{
     b: -5,
     dur: .13
   }]],
-  t: [['Samba', 'b..bB..qq..qB..b'], ['Junto al surdo', 'b...B...q...B...'], ['Fundamental y quinta', 'b..bQ..qb..bB..q'], ['Suelto', 'b.....bBq..b..Bb']]
+  t: [['Samba', 'b..bB..qq..qB..b'], ['Junto al surdo', 'b...B...q...B...'], ['Fundamental y quinta', 'b..bQ..qb..bB..q'], ['Suelto', 'b.....bBq..b..Bb'], ['Samba tradicional', 'b...Q...b...Q...'], ['Estilo Luizão Maia', 'b...B..qbb..B..b'], ['Partido alto sincopado', '....b.q.b..Q.b..'], ['Partido alto con el pandeiro', '.b..B.q.b.b..B.q']]
 }, {
   id: 'violao',
   n: 'Violão',
@@ -332,8 +341,9 @@ export const NIV: Record<string, number> = {
   "repinique_O": 1.47,
   "repinique_s_min": 0.83,
   "repinique_t_min": 1.16,
-  "repique_O": 1.5,
-  "repique_s_min": 2,
+  "repique_O": 1.19,
+  "repique_M": 0.84,
+  "repique_s_min": 0.77,
   "repique_t_min": 1.7,
   "surdo_O": 0.76,
   "surdo_a_min": 1,
@@ -344,7 +354,7 @@ export const NIV: Record<string, number> = {
   "tamborim_x_min": 1.35,
   "tantan_O": 1.14,
   "tantan_m_min": 1.39,
-  "tantan_p_min": 0.83,
+  "tantan_p_min": 1.84,
   "tantan2_p_min": 1.4,
   "tantan_t_min": 1.92,
   "tantan2_O": 0.88,
@@ -406,6 +416,12 @@ export const LLAMA: Record<string, string[]> = {
 };
 LLAMA.pandeiro2 = LLAMA.pandeiro;
 
+/** El repique alterna grave y medio cuando toca abiertos seguidos. El reparto es propio; sigue lo medido en MEDIDA */
+export const alterna = (p: string): string => p.replace(/OO+/g, r => [...r].map((c, i) => i % 2 ? 'M' : c).join(''));
+for (const t of I.find(d => d.id === 'repique')!.t) t[1] = alterna(t[1]);
+VIR.repique[1] = VIR.repique[1]!.map(alterna);
+LLAMA.repique = LLAMA.repique.map(alterna);
+
 /** Golpe entre pasos: [posición en pasos, letra, fuerza] */
 export type Suelto = [number, string, number];
 
@@ -415,6 +431,35 @@ export const TRESILLO: { p: string; x: Suelto[] }[] = [
   { p: '..sG..s.........', x: [1.75, 1.3, 1.5, 1.75, 1.3, 1.5].map((f, i) => [8 + 4 / 3 * i, 'GsG'[i % 3], f]) },
   { p: '..sG..s.G.sG....', x: [1.7, 1.2, 1.2, 1.9, 1.35, 1.35].map((f, i) => [12 + 2 / 3 * i, 'GsG'[i % 3], f]) }
 ];
+
+/** Llamadas medidas de músicos del canal Aprendendo Percussão. Las tres primeras del repique: «3 viradas simples para o repique de mão!», a 90 BPM.
+    Duran una vuelta y cierran con una tapa en el 1, junto con la banda */
+export const MEDIDA: Record<string, { p: string; x: Suelto[] }[]> = {
+  repique: [
+    { p: '..MdOMdMOsOOO.M.', x: [[3.43, 'M', .85], [10.43, 'O', 1.1], [11.29, 'O', 1.05]] },
+    { p: '.OOO.OdMOO.OO.O.', x: [[1.5, 'M', .95], [3.79, 'O', 1.2], [9.41, 'O', 1.2], [9.75, 'O', 1.2]] },
+    { p: '..OOOMdMsMOOO.O.', x: [[2.53, 'M', 1.2], [3.43, 'O', 1.1]] },
+    /* «Virada de repique de mão!», del mismo canal: parte con una tapa en el 1 */
+    { p: 'sOsOsOOOsOsOM.O.', x: [[1.33, 'O', 1], [3.33, 'O', 1], [5.33, 'O', 1], [5.67, 'O', 1.05], [9.33, 'O', 1.05], [9.67, 'O', 1.1]] }
+  ],
+  /* «3 cortes para o Tantan/Rebolo!», a 77 BPM. El músico toca dos veces cada uno. En el segundo, los graves van con aire de tresillo */
+  tantan: [
+    { p: 'p.tpOOOOOOOOOOOO', x: [] },
+    { p: 'p.tpO...O...O...', x: [[5.18, 'O', 1.1], [5.87, 'O', 0.95], [6.67, 'O', 1.2], [9.18, 'O', 1.1], [9.87, 'O', 0.95], [10.67, 'O', 1.2], [13.18, 'O', 1.1], [13.87, 'O', 0.95], [14.67, 'O', 1.2]] },
+    { p: 'p.tpOOOpOOOpOOOO', x: [] }
+  ]
+};
+/* Los cortes que caben en la grilla también sirven de virada con la banda tocando */
+VIR.tantan[1]!.push(...MEDIDA.tantan.filter(z => !z.x.length).map(z => z.p));
+
+/** Viradas con golpes entre pasos, para tocar con la banda. Surdo: «2 viradas utilizando as dobradas no Surdo!», de Aprendendo Percussão.
+    Parten con una dobrada y terminan en tresillos; en la primera la mano marca uno de cada tres */
+export const DOBRADAS: Record<string, { p: string; x: Suelto[] }[]> = {
+  surdo: ['a', 'O'].map(m => ({
+    p: 'OOOOaOOaO.O.O.O.',
+    x: [[1.33, 'O', .8], [1.67, 'O', .9], ...[8.67, 9.33, 10.67, 11.33, 12.67, 13.33].map((k, i): Suelto => [k, i % 2 ? 'O' : m, i % 2 || m === 'O' ? 1.15 : 1])]
+  }))
+};
 
 export const CORTES: Corte[] = [{
   t: [0],
@@ -445,6 +490,9 @@ export const NAILON = (id: string) => id === 'pandeiro' || id === 'pandeiro2';
 
 /* La otra mano del tantan toca en el cuerpo (Guimarães, UNIRIO, p. 29). Se suma al toque del cuero y no depende de él */
 export const CUERPO = [['La del toque', ''], ['No toca', '................'], ['Contratiempo sencillo', '..t...t...t...t.'], ['Contratiempo doble', '..tt..tt..tt..tt'], ['Como tamborim', '.t.t.tt.t.t.t..t'], ['Como tamborim lleno', 't.t.tt.t.t.t.tt.'], ['Improvisa', '']];
+
+/** Virada del contrabajo: con el toque k, en las vueltas de virada pasa al toque v, que se mueve más */
+export const BAJO = { k: 4, v: 5 };
 
 export const FC = ['..t...t.', '..tt..tt', '.t.t.tt.', 't.t.t..t', 't..t..t.', '.tt..tt.', 't.tt.t.t', '.t.t.t.t'];
 
