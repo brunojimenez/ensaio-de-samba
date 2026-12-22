@@ -76,6 +76,9 @@ test('las llamadas medidas del repique caben en la vuelta y usan sus golpes', ()
     expect(p).toHaveLength(16);
     expect(p).toContain('O');
     expect(p).toContain('M');
+    /* dos golpes casi juntos suenan a error: el más apretado del músico deja 0,29 pasos */
+    const g = [...[...p].flatMap((c, k) => c === '.' ? [] : [k]), ...x.map(z => z[0])].sort((a, b) => a - b);
+    for (let i = 1; i < g.length; i++) expect(g[i] - g[i - 1], p).toBeGreaterThan(.28);
     for (const c of p) expect(c === '.' || letras.has(c), p).toBe(true);
     for (const [k, l] of x) { expect(letras.has(l)).toBe(true); expect(k).toBeGreaterThan(1); expect(k).toBeLessThan(16); expect(k % 1).toBeGreaterThan(0); }
   }

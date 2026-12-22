@@ -428,7 +428,7 @@ export const TRESILLO: { p: string; x: Suelto[] }[] = [
 export const MEDIDA: Record<string, { p: string; x: Suelto[] }[]> = {
   repique: [
     { p: '..MdOMdMOsOOO.M.', x: [[3.43, 'M', .85], [10.43, 'O', 1.1], [11.29, 'O', 1.05]] },
-    { p: '.OOO.OdMOOOOO.O.', x: [[1.5, 'M', .95], [3.79, 'O', 1.2], [9.41, 'O', 1.2], [9.75, 'O', 1.2]] },
+    { p: '.OOO.OdMOO.OO.O.', x: [[1.5, 'M', .95], [3.79, 'O', 1.2], [9.41, 'O', 1.2], [9.75, 'O', 1.2]] },
     { p: '..OOOMdMsMOOO.O.', x: [[2.53, 'M', 1.2], [3.43, 'O', 1.1]] }
   ]
 };
