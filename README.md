@@ -36,7 +36,7 @@ src/
   guardado.ts         presets, guardado en localStorage y migración de versiones viejas
   datos/              instrumentos y toques, acordes, ritmos
   motor/              qué suena en cada vuelta: arreglador (entrada), memoria (tipos del plan), azar (semilla),
-                      modos/ (Simple, Levada louca, Avanzado, Canción, Entrenar), armonía, banda, canción, entrenar, vuelta
+                      modos/ (Simple, Levada louca, Avanzado, Música, Entrenar, Canciones), armonía, banda, canción, entrenar, vuelta
   audio/              sonido (Web Audio), programador de tiempos, muestras, conversión a MP3 (lamejs). No importa nada de ui/
   ui/                 dibujos, panel, vista (tira y filas), modos, controles (cada botón con su acción), tocar y grabar
   i18n/               textos (es → pt, en), traducción y cambio de idioma
@@ -51,7 +51,7 @@ Para cambiar un sonido, reemplaza su WAV en `muestras/` con el mismo nombre. El 
 - `oro`: con el azar fijado por una semilla, el motor da exactamente las mismas vueltas que antes de la migración a módulos (40 configuraciones, 3840 vueltas).
 - `arreglador`: cada modo se elige como antes y, con semilla, un ensayo se repite exacto.
 - `huella`: Simple repite lo mismo cada 4 vueltas en cada ritmo.
-- `musica`, `modos`, `adornos`: toques, frases, acordes, reglas de Canción y Entrenar, platillos y carrilhão.
+- `musica`, `modos`, `adornos`: toques, frases, acordes, reglas de Música y Entrenar, platillos y carrilhão.
 - `acciones`: cada acción deja el estado como corresponde y avisa a la pantalla.
 - `estados`: los datos guardados por versiones viejas se reparan.
 - `idiomas`: todo texto visible tiene portugués e inglés.
@@ -64,3 +64,5 @@ La arquitectura y los pasos que siguen están en [`docs/ARQUITECTURA.md`](docs/A
 ## Licencia
 
 El código es MIT (ver `LICENSE`). Los sonidos mantienen su propia licencia (CC0, CC BY 3.0 o CC BY 4.0, detalle en `muestras/CREDITOS.md`). La grabación en MP3 usa [lamejs](https://github.com/zhuker/lamejs) 1.2.1 (LGPL), en `src/audio/lame.js`.
+
+Las canciones con partitura, sus fuentes y cómo agregar otra: [docs/PARTITURAS.md](docs/PARTITURAS.md).

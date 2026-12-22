@@ -36,13 +36,17 @@ export interface Ajustes {
   name: string;
   bpm: number;
   sw: number;
-  /** 0 Banda, 1 Canción, 2 Entrenar */
+  /** 0 Banda, 1 Música, 2 Entrenar, 3 Canciones */
   modo: number;
   /** En Banda: 0 Simple, 1 Levada louca, 2 Avanzado */
   niv: number;
   /** Cuenta: 0 sin cuenta, 1 con cuenta, 2 con llamada */
   cu: number;
   can: Cancion;
+  /** Canción con partitura elegida (clave de CANCIONES) */
+  tema: string;
+  /** Tempo y tono de los otros modos, mientras se está en Canciones */
+  libre?: { bpm: number; tono: number };
   ent: AjusteEntreno;
   /** Viradas: 0 no … 4 en 4 tiempos */
   vir: number;
@@ -62,7 +66,6 @@ export interface Ajustes {
   gv: number;
   t4: string[];
   tl: number;
-  real: boolean;
   ord: string[] | null;
   sel: string | null;
   i: Record<string, AjusteInstrumento>;

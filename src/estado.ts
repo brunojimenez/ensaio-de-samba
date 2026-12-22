@@ -35,7 +35,6 @@ export interface Cuenta {
 export type Evento = Paso | Cuenta;
 
 export interface Estado {
-  B: Record<string, AudioBuffer>;
   C: AudioContext;
   CL: boolean;
   G: Record<string, GainNode>;

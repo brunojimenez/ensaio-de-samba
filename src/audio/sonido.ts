@@ -3,94 +3,10 @@ import { MUESTRAS } from './muestras';
 import { CUERDA } from '../datos/armonia';
 import type { Acorde } from '../datos/armonia';
 import { D, I, NIV, PAN, TIPO } from '../datos/instrumentos';
-import type { Detalle, ParteSonido } from '../datos/instrumentos';
+import type { Detalle } from '../datos/instrumentos';
 import { VZ, acordeEn, bajo, cerca, dedos, delAcorde, grado, rasgueo } from '../motor/armonia';
 import { audible } from '../motor/patrones';
 import { mod } from '../util';
-
-export function render(parts: ParteSonido[]): AudioBuffer {
-  const sr = $s.C.sampleRate,
-    T = 2 * Math.PI,
-    dur = Math.min(2, Math.max(...parts.map(p => p[0] === 'n' ? p[3] : p[2])) * 6 + .02),
-    n = dur * sr | 0,
-    o = new Float32Array(n);
-  for (const p of parts) {
-    const [k, f, a, b, c] = p as [string, number, number, number, number];
-    if (k === 't') {
-      let ph = 0;
-      for (let i = 0; i < n; i++) {
-        const t = i / sr;
-        ph += T * f * (1 + c * Math.exp(-t / .018)) / sr;
-        o[i] += Math.sin(ph) * b * Math.exp(-t / a);
-      }
-    } else if (k === 'm') {
-      const F = [5230, 6170, 7410, 8290, 9630, 11200].map(x => [x, Math.random() * T]);
-      for (let i = 0; i < n; i++) {
-        const t = i / sr;
-        let s = 0;
-        for (const [x, h] of F) s += Math.sin(T * x * t + h);
-        o[i] += s / 6 * b * Math.exp(-t / a);
-      }
-    } else if (k === 'q') {
-      let ph = 0;
-      for (let i = 0; i < n; i++) {
-        const t = i / sr,
-          u = Math.min(1, t / a);
-        ph += T * (f + (c - f) * u) / sr;
-        const e = Math.min(1, t / .012) * (t < a ? 1 : Math.exp(-(t - a) / .02));
-        o[i] += (Math.sin(ph) + .5 * Math.sin(2 * ph) + .3 * Math.sin(3 * ph)) * e * b;
-      }
-    } else {
-      const q = k === 'n' ? a : .7,
-        w = T * Math.min(f, sr * .45) / sr,
-        al = Math.sin(w) / (2 * q),
-        A = 1 + al,
-        cs = -2 * Math.cos(w);
-      let x1 = 0,
-        x2 = 0,
-        y1 = 0,
-        y2 = 0;
-      for (let i = 0; i < n; i++) {
-        const t = i / sr,
-          x = Math.random() * 2 - 1,
-          y = (al * x - al * x2 - cs * y1 - (1 - al) * y2) / A;
-        x2 = x1;
-        x1 = x;
-        y2 = y1;
-        y1 = y;
-        o[i] += k === 'n' ? y * c * 2 * Math.exp(-t / b) : y * b * (t < a ? Math.pow(1 - t * c % 1, 2) : 0);
-      }
-    }
-  }
-  let m = 0;
-  for (const x of o) m = Math.max(m, Math.abs(x));
-  for (let i = 0; i < n; i++) o[i] = o[i] / m * Math.min(1, i / 24, (n - i) / 200);
-  const buf = $s.C.createBuffer(1, n, sr);
-  buf.copyToChannel(o, 0);
-  return buf;
-}
-/* Cuatro cuerdas pulsadas (Karplus-Strong), para el cavaquinho sintetizado */
-
-/* Cuatro cuerdas pulsadas (Karplus-Strong), para el cavaquinho sintetizado */
-export function cuerdas(notas: number[]): AudioBuffer {
-  const sr = $s.C.sampleRate,
-    n = sr * .6 | 0,
-    o = new Float32Array(n);
-  notas.forEach((m, x) => {
-    const N = Math.round(sr / (440 * 2 ** ((m - 69) / 12))),
-      r = Float32Array.from({
-        length: N
-      }, () => Math.random() * 2 - 1);
-    for (let i = x * sr * .004 | 0, j = 0; i < n; i++, j = (j + 1) % N) {
-      o[i] += r[j] * (notas.length > 1 ? .12 : .3);
-      r[j] = (r[j] + r[(j + 1) % N]) * .4975;
-    }
-  });
-  for (let i = 1; i < 900; i++) o[n - i] *= i / 900;
-  const b = $s.C.createBuffer(1, n, sr);
-  b.copyToChannel(o, 0);
-  return b;
-}
 
 export const arch = (c: string) => c === c.toUpperCase() ? c : c + "_min";
 
@@ -147,11 +63,9 @@ export function init() {
     if (d.ac) {
       for (const m of CUERDA[d.id]) {
         $s.W[d.id + m] = wav(d.id + '_' + m);
-        $s.B[d.id + m] = cuerdas([m]);
       }
       if (d.id === 'cavaquinho') for (const a of ['D', 'B7', 'Em', 'A7']) $s.W[d.id + a] = wav(d.id + '_' + a);
     } else for (const s of d.s) if (!s[5]) {
-      $s.B[d.id + s[0]] = render(s[3]!);
       $s.W[d.id + s[0]] = wav(d.id.replace('2', '') + '_' + arch(s[0]));
       const x = d.id.replace('2', '') + d.alt + '_' + arch(s[0]);
       if (MUESTRAS[x]) $s.W[d.id + s[0] + 2] = wav(x);
@@ -174,7 +88,7 @@ export function nota(id: string, m: number, t: number, am: number, out: AudioNod
     s = CUERDA[id].reduce((a, b) => Math.abs(b - q) < Math.abs(a - q) ? b : a),
     b = $s.C.createBufferSource(),
     g = $s.C.createGain();
-  b.buffer = ($s.S.real ? $s.W : $s.B)[id + s];
+  b.buffer = $s.W[id + s];
   b.playbackRate.value = 2 ** ((q - s) / 12);
   g.gain.value = am * (.94 + Math.random() * .12);
   if (dur) g.gain.setTargetAtTime(0, t + dur, .012);
@@ -257,14 +171,8 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
       };
     f.type = lp ? 'lowpass' : 'highpass';
     f.frequency.value = lp || hp || 60;
-    if ($s.S.real) {
-      const [a, st] = rasgueo(ac);
-      pon($s.W[id + a], st, s[2] * fz);
-    } else for (const m of [0, 1, 2, 4].map(x => grado(ac, x))) {
-      const q = m + $s.S.tono + $s.S.gp,
-        n = CUERDA[id].reduce((a, b) => Math.abs(b - q) < Math.abs(a - q) ? b : a);
-      pon($s.B[id + n], q - n, s[2] * fz * .5);
-    }
+    const [a, st] = rasgueo(ac);
+    pon($s.W[id + a], st, s[2] * fz);
     if (dur) g.gain.setTargetAtTime(0, t + dur, .012);
     $s.last[id]?.gain.setTargetAtTime(0, t, .006);
     $s.last[id] = g;
@@ -282,9 +190,9 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
   for (const [dt, am] of doble ? [[0, .8], [7.5 / $s.S.bpm, 1]] : [[0, 1]]) {
     const b = $s.C.createBufferSource(),
       g = $s.C.createGain();
-    b.buffer = $s.S.real ? toma(k, $s.W[id + de + z]) : $s.B[id + de];
+    b.buffer = toma(k, $s.W[id + de + z]);
     b.playbackRate.value = 2 ** (($s.S.i[id].p + $s.S.gp + st + (Math.random() - .5) * .25) / 12);
-    g.gain.value = fz * am * s[2] * ($s.S.real ? NIV[k] : 1) * (.92 + Math.random() * .16);
+    g.gain.value = fz * am * s[2] * NIV[k] * (.92 + Math.random() * .16);
     b.connect(g).connect(out);
     if (s[4]) {
       $s.last[id]?.gain.setTargetAtTime(0, t + dt, .012);
@@ -325,7 +233,6 @@ export function montar_Audio() {
   $s.graves = undefined!;
   $s.lim = undefined!;
   $s.G = {};
-  $s.B = {};
   $s.W = {};
   $s.last = {};
   $s.playing = false;

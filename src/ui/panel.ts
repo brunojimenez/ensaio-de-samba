@@ -75,7 +75,7 @@ export function ayuda() {
   const g = (n: string, l: [string | null, string, boolean?][]) => `<div><b>${tr(n)}</b><ul>${l.map(([a, b, y]) => `<li${y ? ' class="ya"' : ''}><strong>${a}:</strong> ${tr(b)}</li>`).join('')}</ul></div>`,
     op = (k: string, l: string[], s: number) => l.map((t, x): [string | null, string, boolean] => [$(k).children[x].textContent, t, +(($(k).children[x] as HTMLElement).dataset.v ?? x) === s]),
     p = (s: string) => `<p>${tr(s)}</p>`;
-  $('ayuda').innerHTML = modoDe($s.S).id === 'cancion' ? p('Antes de cada cambio de parte alguien hace una virada.') + p('El tono cambia cada 16 compases y vuelve. En Canción, el tono menor va en la estrofa.') + g('Partes', PN.map((n, x) => [tr(n), PD[x]])) : modoDe($s.S).entrena ? g('Qué practicar', op('eQ', EY[0][1], $s.S.ent.q)) + g('Turnos', op('eT', EY[1][1], $s.S.ent.tu)) + p('Con Sorpresa, el tempo salta a un valor al azar entre el tuyo y el máximo.') + p('Al parar, vuelve el tempo con el que partiste.') : p('Para contar: cada número de arriba son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1. Los números rosados avisan una virada o un silencio.') + Object.entries(AY).map(([k, [n, l]]) => g(n, op(k, l, ($s.S as any)[k] || 0))).join('') + `<b>${tr('Cambio de tono')}</b>` + p('El tono cambia cada 16 compases y vuelve. En Canción, el tono menor va en la estrofa.');
+  $('ayuda').innerHTML = modoDe($s.S).id === 'temas' ? p('La banda sigue los acordes y las partes de la partitura.') + p('Puedes cambiar el tono, el tempo, el ritmo, las viradas y los instrumentos.') + p('Al salir de Canciones vuelven tu tempo y tu tono.') : modoDe($s.S).id === 'cancion' ? p('Antes de cada cambio de parte alguien hace una virada.') + p('El tono cambia cada 16 compases y vuelve. En Música, el tono menor va en la estrofa.') + g('Partes', PN.map((n, x) => [tr(n), PD[x]])) : modoDe($s.S).entrena ? g('Qué practicar', op('eQ', EY[0][1], $s.S.ent.q)) + g('Turnos', op('eT', EY[1][1], $s.S.ent.tu)) + p('Con Sorpresa, el tempo salta a un valor al azar entre el tuyo y el máximo.') + p('Al parar, vuelve el tempo con el que partiste.') : p('Para contar: cada número de arriba son 8 cuadros. Cuenta 1, 2, 3, 4 y vuelve al 1. Los números rosados avisan una virada o un silencio.') + Object.entries(AY).map(([k, [n, l]]) => g(n, op(k, l, ($s.S as any)[k] || 0))).join('') + `<b>${tr('Cambio de tono')}</b>` + p('El tono cambia cada 16 compases y vuelve. En Música, el tono menor va en la estrofa.');
 }
 
 export const abre = (v: boolean) => {
@@ -157,12 +157,11 @@ export function draw() {
     $('vL').hidden = !PAR[d.id];
     $<Control>('va').value = i.va ?? 0;
     $<Control>('m').value = mano('tantan') as unknown as string;
-    $('real').setAttribute('aria-pressed', $s.S.real && !(d.alt && i.z));
-    $('real2').hidden = !d.alt;
+    $('real').setAttribute('aria-pressed', !i.z);
+    $('sonL').hidden = !d.alt;
     $('real').textContent = tr(d.son?.[0] || 'Grabado');
     $('real2').textContent = tr(d.son?.[1] || 'Grabado 2');
-    $('real2').setAttribute('aria-pressed', $s.S.real && !!i.z);
-    $('sint').setAttribute('aria-pressed', !$s.S.real);
+    $('real2').setAttribute('aria-pressed', !!i.z);
     if ($('strokes').dataset.d !== d.id + $s.LG + $s.CL) {
       $('strokes').dataset.d = d.id + $s.LG + $s.CL;
       $('strokes').innerHTML = d.s.map(s => `<button data-c="${s[0]}"><b>${s[0]}</b> ${tr(s[1])}</button>`).join('');
@@ -176,7 +175,7 @@ export function draw() {
   $<Control>('swO').textContent = $s.S.sw + ' %';
   $<Control>('gv').value = $s.S.gv;
   $<Control>('gvO').textContent = $s.S.gv + ' %';
-  [...$('vir').querySelectorAll('button')].forEach((b, x) => b.setAttribute('aria-pressed', (modoDe($s.S).id === 'cancion' && $s.S.vir === 4 ? 2 : $s.S.vir || 0) === x));
+  [...$('vir').querySelectorAll('button')].forEach((b, x) => b.setAttribute('aria-pressed', (['cancion', 'temas'].includes(modoDe($s.S).id) && $s.S.vir === 4 ? 2 : $s.S.vir || 0) === x));
   $<Control>('bpm').value = $s.S.bpm;
   $<Control>('bpmO').textContent = $s.S.bpm;
   $('def').hidden = !PRE.some(x => x[0] === $s.S.name);

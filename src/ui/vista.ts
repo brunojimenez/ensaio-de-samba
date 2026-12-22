@@ -8,6 +8,7 @@ import { PN } from '../datos/ritmos';
 import { tr } from '../i18n/traducir';
 import { tonal, vueltaDe } from '../motor/armonia';
 import { donde, enCan } from '../motor/cancion';
+import { tema } from '../motor/tema';
 import { modoDe } from '../motor/modos';
 import { FA } from '../motor/entrenar';
 import { audible, cuerpo, pat } from '../motor/patrones';
@@ -139,7 +140,7 @@ export function entrada(k: number): void {
 }
 
 export function enParte(k: number): void {
-  ([...$('paL').children] as HTMLElement[]).forEach((b, x) => b.classList.toggle('ya', x === k));
+  ([...$(modoDe($s.S).id === 'temas' ? 'teP' : 'paL').children] as HTMLElement[]).forEach((b, x) => b.classList.toggle('ya', x === k));
 }
 
 export function fase(e?: Entreno | null): void {
@@ -159,7 +160,8 @@ export const tonoDe = (o: number, m?: boolean) => m ? tr('{0} menor', nombreTono
 export function cifras(c: number, x = -1) {
   let a = 0,
     n = SEC[$s.S.ac][1].length;
-  if ($s.S.mt) {
+  const cambia = !!$s.S.mt || !!tema();
+  if (cambia) {
     if (enCan()) {
       const w = donde(c);
       if (w.fin) return;
@@ -170,7 +172,7 @@ export function cifras(c: number, x = -1) {
       n = 8;
     }
   }
-  const t = $s.S.mt ? tonal(a) : null,
+  const t = cambia ? tonal(a) : null,
     v = Array.from({
       length: n
     }, (_, k) => vueltaDe(a + k).map(cifra).join(' ')),
@@ -180,7 +182,7 @@ export function cifras(c: number, x = -1) {
     el.dataset.c = k;
     el.innerHTML = (t ? `<b>${tonoDe(t.o, t.m)}</b>` : '') + v.map(z => `<span>${z}</span>`).join('');
   }
-  const y = x < 0 ? -1 : $s.S.mt ? x - a : x % n;
+  const y = x < 0 ? -1 : cambia ? x - a : x % n;
   [...el.querySelectorAll('span')].forEach((b, k) => {
     const s = k === y;
     if (s && !b.classList.contains('ya') && el.scrollWidth > el.clientWidth) el.scrollLeft = b.offsetLeft - el.offsetLeft - 60;

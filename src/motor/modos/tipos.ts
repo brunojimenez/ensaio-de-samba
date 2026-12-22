@@ -9,7 +9,7 @@ export interface Cancion {
   rep: boolean;
 }
 
-export type IdModo = 'simple' | 'levada' | 'avanzado' | 'cancion' | 'entrenar';
+export type IdModo = 'simple' | 'levada' | 'avanzado' | 'cancion' | 'entrenar' | 'temas';
 
 export interface Modo {
   id: IdModo;

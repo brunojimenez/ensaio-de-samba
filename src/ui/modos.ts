@@ -11,6 +11,7 @@ import { modoDe } from '../motor/modos';
 import { agregaParte, alternaRepite, entrenaCon, largoParte, mueveParte, ponAjuste, ponEntreno, ponInstrumento, ponModo, ponPartes } from '../acciones';
 import { $, DE } from '../util';
 import type { Control } from '../util';
+import { dibujaCanciones, montar_Canciones } from './canciones';
 
 /* ---------- Modos ---------- */
 export const opt = (v: string | number, t: string) => `<option value="${v}">${t}</option>`;
@@ -20,7 +21,7 @@ export function dibujaModo() {
   document.querySelector('main')!.dataset.m = $s.S.modo as unknown as string;
   document.querySelector('main')!.dataset.n = $s.S.niv as unknown as string;
   ([...$('niv').children] as HTMLElement[]).forEach(b => b.setAttribute('aria-pressed', $s.S.niv === +b.dataset.v!));
-  ([...$('modo').children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', $s.S.modo === [0, 2, 1][x]));
+  ([...$('modo').children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', $s.S.modo === [0, 2, 1, 3][x]));
   for (const {
     id
   } of I) {
@@ -44,6 +45,7 @@ export function dibujaModo() {
       s.onchange = () => largoParte(x, +s.value);
     });
   }
+  dibujaCanciones();
   const e = $s.S.ent,
     d = D[e.id],
     i = $s.S.i[e.id];
@@ -70,9 +72,9 @@ export function montar_Modos() {
     const x = ([...$('modo').children] as HTMLElement[]).indexOf((e.target as HTMLElement).closest('button')!);
     if (x < 0) return;
     if ($s.playing) toggle();
-    ponModo([0, 2, 1][x]);
+    ponModo([0, 2, 1, 3][x]);
   };
-  /* Canción */
+  /* Música */
 
   $('paM').innerHTML = MODELO.map(m => `<button>${m[0]}</button>`).join('');
   ([...$('paM').children] as HTMLElement[]).forEach((b, x) => b.onclick = () => ponPartes(MODELO[x][1]));
@@ -90,6 +92,7 @@ export function montar_Modos() {
       q = l.querySelector<HTMLButtonElement>(`[data-a="${a}"]`)!;
     (q.disabled ? l.querySelector('select')! : q).focus();
   };
+  montar_Canciones();
   /* Entrenar */
 
   const numero = (id: string, f: (v: number) => void) => $(id).onchange = e => f(+(e.target as HTMLInputElement).value);

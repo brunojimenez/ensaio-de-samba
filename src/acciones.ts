@@ -3,11 +3,13 @@
 import type { AjusteEntreno, AjusteInstrumento, Ajustes } from './ajustes';
 import type { Cancion } from './motor/modos/tipos';
 import { D, I, mano } from './datos/instrumentos';
+import { CANCIONES } from './datos/canciones';
 import { PRE, preset } from './datos/ritmos';
 import { $s } from './estado';
 import { ajusta, store } from './guardado';
 import { entra } from './motor/banda';
 import { $m } from './motor/memoria';
+import { MELODIA } from './motor/tema';
 import { pat } from './motor/patrones';
 import { clone } from './util';
 
@@ -52,9 +54,34 @@ export const ponEntradas = (x: number): void => cambia(() => {
 
 export const ponVirada = (tiempo: number, id: string): void => ponAjuste('t4', $s.S.t4.map((v, y) => y === tiempo ? id : v));
 
+const TEMAS = 3;
+
+/** En Canciones el cavaquinho lleva la melodía y el violão el acompañamiento: parten prendidos */
+const prendeMelodia = (): void => { for (const id of [MELODIA, 'violao']) $s.S.i[id].on = true; };
+
+/** Tempo y tono de la partitura. Los de los otros modos quedan en S.libre y vuelven al salir */
+function comoLaPartitura(): void {
+  const { bpm, tono } = CANCIONES[$s.S.tema];
+  Object.assign($s.S, { bpm, tono });
+  prendeMelodia();
+}
+
+export const eligeTema = (id: string): void => cambia(() => {
+  $s.solo = null;
+  $s.S.tema = id;
+  comoLaPartitura();
+});
+
 export const ponModo = (x: number): void => cambia(() => {
   $s.solo = null;
   $s.frases = {};
+  if (x === TEMAS && $s.S.modo !== TEMAS) {
+    $s.S.libre = { bpm: $s.S.bpm, tono: $s.S.tono };
+    comoLaPartitura();
+  } else if (x !== TEMAS && $s.S.modo === TEMAS && $s.S.libre) {
+    Object.assign($s.S, $s.S.libre);
+    delete $s.S.libre;
+  }
   $s.S.modo = x;
   $s.S.sel = x === 2 ? $s.S.ent.id : null;
 });
@@ -92,11 +119,8 @@ export const giraPaso = (id: string, x: number): void => cambia(() => {
   i.k = -1;
 });
 
-/** Grabado (0), segunda grabación (1) o sintetizado (null) */
-export const ponSonido = (z: number | null): void => cambia(() => {
-  $s.S.real = z !== null;
-  if (z !== null) $s.S.i[$s.S.sel!].z = z;
-});
+/** Grabado (0) o segunda grabación (1) */
+export const ponSonido = (z: number): void => ponInstrumento($s.S.sel!, { z });
 
 /* ---------- Canción ---------- */
 export const ponPartes = (p: Cancion['p']): void => cambia(() => { $s.S.can.p = clone(p); });
@@ -133,15 +157,20 @@ export function entrenaCon(id: string): void {
 /* ---------- Presets ---------- */
 /** x: primero los de fábrica, después los propios. Modo, cuenta, tono y Entrenar no cambian con el preset */
 export const eligePreset = (x: number): void => cambia(() => {
-  const { mt, modo, cu, ent, real, vir, es, si, dif, t4, tl, ac, tono, gr, ord, sel } = $s.S,
+  const { mt, modo, cu, ent, tema, libre, bpm, vir, es, si, dif, t4, tl, ac, tono, gr, ord, sel } = $s.S,
     fabrica = x < PRE.length;
   $s.S = fabrica ? preset(PRE[x], $s.S) : clone($s.mine[x - PRE.length]);
-  Object.assign($s.S, { mt, modo, cu, ent, real });
+  Object.assign($s.S, { mt, modo, cu, ent, tema, libre });
   if ($s.bpm0 !== null) $s.bpm0 = $s.S.bpm;
   if (fabrica) Object.assign($s.S, { vir, es, si, dif, t4, tl, ac, tono, gr });
   $s.S.ord = $s.S.ord || ord;
   $s.S.sel = sel;
   $s.solo = null;
+  /* el ritmo cambia la banda, no la canción */
+  if (modo === TEMAS) {
+    Object.assign($s.S, { bpm, tono });
+    prendeMelodia();
+  }
 });
 
 export const esDeFabrica = (n: string): boolean => PRE.some(p => p[0] === n);

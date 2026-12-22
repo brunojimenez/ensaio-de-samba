@@ -41,7 +41,7 @@ a{color:inherit}p{margin:6px 0;max-width:68ch;color:var(--soft)}
 .head{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);align-items:end;gap:18px 36px;padding:26px 0 18px}.tit{grid-column:1/-1;justify-content:space-between}
 /* banda viva */
 .viva{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 24px;background:var(--panel);border-radius:20px;padding:18px 20px}
-.ctl{grid-column:span 6}.m1.ctl{order:-1}#can{order:-2}main[data-m="1"] .ctl{grid-column:1/-1}
+.ctl{grid-column:span 6}.m1.ctl{order:-1}#can{order:-2}main:is([data-m="1"],[data-m="3"]) .ctl{grid-column:1/-1}
 .ctl>b,#t4 b,.rit b{display:block;font-weight:600;margin-bottom:6px}
 .seg{display:flex;background:var(--hueco);border-radius:14px;padding:4px;gap:2px}
 .seg button{flex:1 1 auto;background:none;padding:4px 8px;min-height:40px;border-radius:10px;line-height:1.15;font-size:15px}
@@ -65,8 +65,8 @@ a{color:inherit}p{margin:6px 0;max-width:68ch;color:var(--soft)}
 #cifras span,#cifras b{flex:1 0 auto;text-align:center;background:var(--hueco);border-radius:8px;padding:8px 9px;font-weight:600;font-size:15px;white-space:nowrap}#cifras b{flex:0 0 auto;background:none;color:var(--sol);padding-left:0}
 #cifras .ya{background:var(--sol);color:var(--tinta)}
 main[data-m="0"]:not([data-n="2"]) .adv{display:none!important}.niv{grid-column:1/-1;order:-2}
-/* modos: m0 Tocar, m1 Canción, m2 Entrenar */
-main[data-m="0"] :is(.m1,.m2):not(.m0),main[data-m="1"] :is(.m0,.m2):not(.m1),main[data-m="2"] :is(.m0,.m1):not(.m2),main[data-m="1"] #vir button:last-child,main[data-m="2"] :is(#solo,.mia .on){display:none!important}
+/* modos: m0 Tocar, m1 Música, m2 Entrenar, m3 Canciones */
+main[data-m="0"] :is(.m1,.m2,.m3):not(.m0),main[data-m="1"] :is(.m0,.m2,.m3):not(.m1),main[data-m="2"] :is(.m0,.m1,.m3):not(.m2),main[data-m="3"] :is(.m0,.m1,.m2):not(.m3),main[data-m="3"] label:is(:has(#mt),:has(#ac)),main:is([data-m="1"],[data-m="3"]) #vir button:last-child,main[data-m="2"] :is(#solo,.mia .on){display:none!important}
 .tit{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 #modo{background:var(--panel);flex:1 1 300px;max-width:430px}#modo button{font-weight:700;font-size:17px;min-height:46px}
 #can,#ent{grid-column:1/-1}#can b{font-weight:600}#can .row button{background:var(--hueco)}#can .row [aria-pressed=true]{background:var(--sol);color:var(--tinta)}
@@ -75,6 +75,14 @@ main[data-m="0"] :is(.m1,.m2):not(.m0),main[data-m="1"] :is(.m0,.m2):not(.m1),ma
 #paL li{background:var(--hueco);border-radius:14px;padding:10px 8px 6px;display:grid;gap:4px}
 #paL li>b{padding-left:6px;font-size:17px}#paL select{background:var(--panel);width:100%}#paL li div{display:grid;grid-template-columns:repeat(3,1fr)}#paL li div button{background:none;padding:0;font-size:18px}
 #paL .ya{background:var(--sol);color:var(--tinta)}#paL .ya select{color:var(--ink)}#paL button:disabled{opacity:.3;cursor:default}
+/* Canciones: lista, buscador y partes */
+#tem{grid-column:1/-1;order:-2}#tem>.row:first-child{margin-right:44px}#tem .row button{background:var(--hueco)}#tem [aria-pressed=true]{background:var(--sol);color:var(--tinta)}
+#teB{flex:1 1 220px;min-width:0;min-height:48px;background:var(--hueco);color:var(--ink);border:0;border-radius:14px;padding:0 14px;font:inherit}#teB::placeholder{color:var(--soft);opacity:1}#teO{background:var(--hueco);min-height:48px}
+#teL{list-style:none;margin:14px 0;padding:0;display:grid;gap:6px;max-height:340px;overflow-y:auto}
+#teL button{width:100%;background:var(--hueco);display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;text-align:left;padding:12px 16px;min-height:52px}#teL b{font-size:18px}#teL span:last-child{margin-left:auto}#teL [aria-pressed=true]{background:var(--sol)}
+#teI{margin:0 0 12px}#teD{color:var(--soft)}
+#teP{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}#teP li{background:var(--hueco);border-radius:14px;padding:10px 14px;display:grid}#teP b{font-size:17px}#teP .ya{background:var(--sol);color:var(--tinta)}
+#sonL[hidden]{display:none}
 #ent{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:16px 24px;padding-top:14px}
 .op>b{display:block;font-weight:600;margin-bottom:6px}.op:first-child{display:flex;gap:12px}.op label{flex:1;font-weight:600}.op label select{display:block;width:100%;background:var(--hueco);margin-top:6px;min-height:48px}
 #eM{margin-top:8px}#eM select{background:var(--hueco)}

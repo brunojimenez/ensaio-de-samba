@@ -54,7 +54,6 @@ export function montar_Cambio() {
   $('solo').onclick = alternaSolo;
   $('real').onclick = () => ponSonido(0);
   $('real2').onclick = () => ponSonido(1);
-  $('sint').onclick = () => ponSonido(null);
 
   /* Ajustes de la banda */
   $('ac').innerHTML = opciones(SEC);
