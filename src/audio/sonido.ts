@@ -1,10 +1,10 @@
 import { $s } from '../estado';
 import { MUESTRAS } from './muestras';
-import { CUERDA } from '../datos/armonia';
+import { CUERDA, RASGUEO } from '../datos/armonia';
 import type { Acorde } from '../datos/armonia';
 import { D, I, NIV, PAN, TIPO } from '../datos/instrumentos';
 import type { Detalle } from '../datos/instrumentos';
-import { VZ, acordeEn, bajo, cerca, dedos, delAcorde, grado, rasgueo } from '../motor/armonia';
+import { VZ, acordeEn, bajo, dedos, grado, rasgueo } from '../motor/armonia';
 import { audible } from '../motor/patrones';
 import { mod } from '../util';
 
@@ -32,6 +32,20 @@ export function toma(k: string, primera: AudioBuffer): AudioBuffer {
   if (x >= (usada[k] ?? n)) x++;
   usada[k] = x;
   return x === 1 ? primera : TOMAS[k + x] ??= wav(`${k}.${x}`);
+}
+
+/* Un poco de aire de pieza para un instrumento grabado muy de cerca */
+function sala(g: GainNode): void {
+  const n = $s.C.sampleRate * .35 | 0, b = $s.C.createBuffer(1, n, $s.C.sampleRate), o = b.getChannelData(0), c = $s.C.createConvolver(), f = $s.C.createBiquadFilter(), m = $s.C.createGain();
+  let e = 0;
+  for (let i = $s.C.sampleRate * .008 | 0; i < n; i++) e += (o[i] = (Math.random() * 2 - 1) * Math.exp(-i / (.07 * $s.C.sampleRate))) ** 2;
+  for (let i = 0; i < n; i++) o[i] /= Math.sqrt(e);
+  c.normalize = false;
+  c.buffer = b;
+  f.type = 'lowpass';
+  f.frequency.value = 3500;
+  m.gain.value = .3;
+  g.connect(c).connect(f).connect(m).connect($s.master);
 }
 
 export function init() {
@@ -64,7 +78,10 @@ export function init() {
       for (const m of CUERDA[d.id]) {
         $s.W[d.id + m] = wav(d.id + '_' + m);
       }
-      if (d.id === 'cavaquinho') for (const a of ['D', 'B7', 'Em', 'A7']) $s.W[d.id + a] = wav(d.id + '_' + a);
+      if (d.id === 'cavaquinho') {
+        for (const [a] of Object.values(RASGUEO).flat()) for (const r of 'fsk') { const k = `${d.id}_${a}_${r}`; $s.W[k] = wav(k); }
+        sala(g);
+      }
     } else for (const s of d.s) if (!s[5]) {
       $s.W[d.id + s[0]] = wav(d.id.replace('2', '') + '_' + arch(s[0]));
       const x = d.id.replace('2', '') + d.alt + '_' + arch(s[0]);
@@ -149,35 +166,28 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
     return;
   }
   if (D[id].ac) {
-    const {
-      hp,
-      lp,
-      dur,
-      g: gr
-    } = s[5]!;
+    const { r, dur, g: gr } = s[5]!;
     if (gr !== undefined) {
       nota(id, grado(ac, gr), t, s[2] * fz, out);
       return;
     }
-    const g = $s.C.createGain(),
-      f = $s.C.createBiquadFilter(),
-      pon = (buf: AudioBuffer, st: number, am: number) => {
-        const b = $s.C.createBufferSource();
-        b.buffer = buf;
-        b.playbackRate.value = 2 ** (st / 12);
-        g.gain.value = am * (.94 + Math.random() * .12);
-        b.connect(f);
-        b.start(t);
-      };
-    f.type = lp ? 'lowpass' : 'highpass';
-    f.frequency.value = lp || hp || 60;
-    const [a, st] = rasgueo(ac);
-    pon($s.W[id + a], st, s[2] * fz);
-    if (dur) g.gain.setTargetAtTime(0, t + dur, .012);
+    /* Rasgueos de un músico, con varias tomas de cada uno, sin notas agregadas. Al subir el tono también sube la caja del instrumento: el filtro lo compensa */
+    const [a, st] = rasgueo(ac),
+      k = `${id}_${a}_${r![0]}`,
+      b = $s.C.createBufferSource(),
+      g = $s.C.createGain(),
+      f = $s.C.createBiquadFilter();
+    f.type = 'highshelf';
+    f.frequency.value = 1800;
+    f.gain.value = -st;
+    b.buffer = toma(k, $s.W[k]);
+    b.playbackRate.value = 2 ** (st / 12);
+    g.gain.value = r![1] * fz * (.92 + Math.random() * .16);
+    if (dur) g.gain.setTargetAtTime(0, t + dur, .01);
     $s.last[id]?.gain.setTargetAtTime(0, t, .006);
     $s.last[id] = g;
-    f.connect(g).connect(out);
-    if (VZ.alto && out === $s.G[id] && (ch === 'A' || ch === 'I')) nota(id, cerca(delAcorde(ac, 65, 84), VZ.alto), t + .006, .42 * fz, out, 0, 't');else $s.last[id + 't']?.gain.setTargetAtTime(0, t, .01);
+    b.connect(f).connect(g).connect(out);
+    b.start(t);
     return;
   }
   const {

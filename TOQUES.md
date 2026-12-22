@@ -72,7 +72,7 @@ G documenta el diálogo entre el repique de mão y el tantan de corte en el Caci
 ## Cavaquinho
 
 Las seis batidas vienen de Manoela Rego, [A parte rítmica do cavaquinho](https://www.unirio.br/cla/ivl/cursos/manoelarego.pdf) (UNIRIO, 2010), páginas 29 y 30. Letras: A = TA, I = KI, u = TU, i = KO, k = (ta) o (ko), ahogado.
-El sonido son cuatro rasgueos de una grabación CC0: D, B7, Em y A7. La cola se alargó con el mismo acorde. El pitch cambia el tono. La última semicorchea de cada vuelta ya toca el acorde siguiente.
+El sonido sale de una grabación CC0: rasgueos fuertes, suaves y ahogados en ocho acordes (D, Eb, G, A7, B7, D7, Em y Am), con hasta 5 tomas de cada uno. No llevan cola agregada y suenan con un poco de sala. La app usa el acorde grabado más cercano y lo mueve 3 semitonos como máximo. El pitch cambia el tono. La última semicorchea de cada vuelta ya toca el acorde siguiente.
 
 ## Volúmenes
 

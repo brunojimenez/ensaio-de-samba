@@ -6,6 +6,8 @@ import type { Corte } from '../motor/memoria';
 export type ParteSonido = [string, number, number, number, number?];
 /** Detalle de un golpe que no se sintetiza solo */
 export interface Detalle {
+  /** Rasgueo grabado (cavaquinho): f fuerte, s suave, k ahogado; y su volumen */
+  r?: [string, number];
   /** Nota del acorde (cavaquinho): 0 fundamental … 4 octava */
   g?: number;
   /** Filtros, en Hz */
@@ -103,16 +105,18 @@ export const I: Instrumento[] = [{
   n: 'Cavaquinho',
   v: 81,
   ac: 1,
-  s: [['A', 'Abajo fuerte', .95,, 1, {}], ['I', 'Arriba fuerte', .85,, 1, {
-    hp: 450
+  s: [['A', 'Abajo fuerte', .95,, 1, {
+    r: ['f', .84]
+  }], ['I', 'Arriba fuerte', .85,, 1, {
+    r: ['s', .8]
   }], ['u', 'Abajo corto', .75,, 1, {
-    lp: 1500,
+    r: ['f', .72],
     dur: .13
   }], ['i', 'Arriba suave', .42,, 1, {
-    hp: 450
+    r: ['s', .46]
   }], ['k', 'Ahogado', .5,, 1, {
-    hp: 700,
-    dur: .03
+    r: ['k', .24],
+    dur: .045
   }], ['1', 'Nota fundamental', .9,, 1, {
     g: 0
   }], ['3', 'Nota tercera', .9,, 1, {

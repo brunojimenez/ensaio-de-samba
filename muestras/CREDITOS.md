@@ -10,7 +10,7 @@ Cortadas, filtradas y normalizadas desde la previa MP3 (Freesound) o el WAV orig
 | surdo_m | [Surdo](https://freesound.org/s/527796/), gilblack1234 | CC0 |
 | tantan_* | [TanTan.wav](https://freesound.org/s/73754/), justinrobert | CC0 |
 | repinique_* | [repinique-hand.flac](https://freesound.org/s/329751/), BeppeB. Es un repinique tocado con la mano, no un repique de mão | CC0 |
-| cavaquinho_* | [cavaquinho.wav](https://freesound.org/s/394378/), leinad123. Cola alargada con el mismo acorde | CC0 |
+| cavaquinho_* | [cavaquinho.wav](https://freesound.org/s/394378/), leinad123. `f` fuerte, `s` suave, `k` ahogado; el número es la toma | CC0 |
 | pandeiro_* | [pandeiro A collection](https://freesound.org/s/844751/), MeanRaccoon | CC0 |
 | tamborim_* | [tamborim B collection](https://freesound.org/s/844754/), MeanRaccoon | CC0 |
 | ganza_* | [Ganza.wav](https://freesound.org/s/444344/), mattyharm | CC0 |
@@ -41,5 +41,5 @@ Cortadas, filtradas y normalizadas desde la previa MP3 (Freesound) o el WAV orig
 
 `<muestra>.2.wav` a `<muestra>.5.wav` son otros golpes del mismo instrumento. Salen de la misma fuente y tienen la misma licencia que su muestra base:
 
-- `pandeiro_*`, `tamborim_*`, `tantan_*`, `repinique_*`, `cuica_B`: las mismas páginas de Freesound de la tabla.
+- `cavaquinho_*`, `pandeiro_*`, `tamborim_*`, `tantan_*`, `repinique_*`, `cuica_B`: las mismas páginas de Freesound de la tabla.
 - `pandeiron_*`: BRID, S1-PD3-01, 02, 03 y 07. `tantan2_*`: BRID, S1-TT2-01 a 04. `repique_*`: BRID, S1-RP1-01, 02 y 04. `surdo2_*`: BRID, S1-SU2-01 a 04. `reco_*`: BRID, S1-RR2-02 y 03. `reco2_*`: BRID, S2-RR4-01 a 03. Todas CC BY 4.0.

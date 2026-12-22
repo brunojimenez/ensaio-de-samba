@@ -21,9 +21,9 @@ export const PTBR = ['Dó', 'Dó#', 'Ré', 'Mi♭', 'Mi', 'Fá', 'Fá#', 'Sol', 
 
 /* Dónde está cada acorde grabado del cavaquinho, y notas sueltas grabadas de cada instrumento */
 export const RASGUEO: Record<string, [string, number][]> = {
-  M: [['D', 0]],
-  7: [['B7', 9], ['A7', 7]],
-  m: [['Em', 2]]
+  M: [['D', 0], ['Eb', 1], ['G', 5]],
+  7: [['B7', 9], ['A7', 7], ['D7', 0]],
+  m: [['Em', 2], ['Am', 7]]
 };
 
 export const CUERDA: Record<string, number[]> = {
