@@ -41,13 +41,13 @@ export function tick() {
         tu = $m.parada && $m.corte!.t.includes($s.step);
       if ($m.parada && ($m.V?.id !== id && !en && !tu || BRILLO.includes(id)) && !($m.golpe && $m.F[id])) continue;
       const v = vv && vv.p[$s.step] !== '-',
-        c = tum === id && !$m.parada ? 'G' : en ? 'O' : v ? vv.p[$s.step] : $m.parada && ($m.golpe || $m.corte!.t.length > 1) ? D[id].s[0][0] : pat(id)[$s.step];
+        c = tum === id && !$m.parada ? id === 'repique' ? 's' : 'G' : en ? 'O' : v ? vv.p[$s.step] : $m.parada && ($m.golpe || $m.corte!.t.length > 1) ? D[id].s[0][0] : pat(id)[$s.step];
       if (c !== '.' && calladoYo && id === $s.S.ent.id) {
         hits.push(id);
         continue;
       }
       if (c !== '.') {
-        hit(id, c, Math.max($s.C.currentTime, t + corre(id)), $s.G[id], ($m.V?.id === id && v ? 1.2 * fuerza(id, vv.p, $s.step) * ($m.V.sube || $m.V.x ? crece($s.step) : 1) : tum === id ? 2 : 1) * pulsa(id, $s.step) * nivel(id, $m.ciclo - 1, $s.step), ac, vv?.m?.[$s.step]);
+        hit(id, c, Math.max($s.C.currentTime, t + corre(id)), $s.G[id], ($m.V?.id === id && v ? 1.2 * fuerza(id, vv.p, $s.step) * ($m.V.sube || $m.V.x ? crece($s.step) : 1) : tum === id ? id === 'repique' ? 1.5 : 2 : 1) * pulsa(id, $s.step) * nivel(id, $m.ciclo - 1, $s.step), ac, vv?.m?.[$s.step]);
         if (audible(id)) hits.push(id);
       }
       for (const [x, l, f] of $m.V?.id === id && $m.V.x || []) if ((x | 0) === $s.step) {

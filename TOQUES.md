@@ -45,6 +45,7 @@ Una virada dura una vuelta completa (dos compases) y reemplaza el toque base. Es
 | Tantan | 13 | BRID, S1-TT2-04-VPA y S3-TT1-04-VPA |
 | Repique | 15 | BRID, S1-RP1-04-VPA y S3-RP2-04-VPA. BRID no dice si es repique de mão |
 | Repique, con fuerza medida | 12 | BRID, S1-RP3-04-VSA y S3-RP1-04-VPA |
+| Repique, llamadas medidas | 3 | «3 viradas simples para o repique de mão!», de Aprendendo Percussão (youtube.com/shorts/nEsk1Mp7hms), a 90 BPM. Se midió el ritmo; el audio no se usa. Están en `MEDIDA` |
 | Tamborim, con fuerza medida | 6 | BRID, S3-TB2-04-VPA |
 | Agogô, con fuerza medida | 7 | BRID, S1-AG1-04-VPA |
 | Pandeiro | 16 | BRID, S1-PD1-06-VPA, S1-PD2-06-VPA y S1-PD3-07-VSA |
@@ -68,6 +69,7 @@ G documenta el diálogo entre el repique de mão y el tantan de corte en el Caci
 - La levada del samba se completa en dos compases y sugiere un pulso de cuatro: Bernardo Pinto, [tesis UNIRIO](https://www.unirio.br/cla%3B/ivl/cursos/bernardopinto.pdf). Por eso una virada dura dos compases.
 - En los ejercicios de roda, cada 8 compases se toca una variación y se vuelve a la base: G, páginas 55 y 57. Por eso "Normal" es cada 8 compases, y cuatro tiempos de 2 compases suman 8.
 - La paradinha es de pregunta y respuesta entre un solista y todo el grupo: Rafael Reif de Paula, [tesis UNIRIO](https://www.unirio.br/cla/ivl/cursos/copy_of_rafaelpaula.pdf). Nombra al repenique y al tamborim como solistas tradicionales.
+- El repique tiene dos abiertos: grave (O) y medio (M). Cuando toca abiertos seguidos, los alterna. Ese reparto es propio; sigue lo que se oye en las llamadas medidas.
 - El repique de mão hace las entradas en la roda (G). Su llamada está escrita en el ejemplo 29, página 61: es la que usa "Con llamada", entera o solo su segundo compás. El surdo y el tantan entran en la última corchea, igual que en esa partitura. Sin repique, llama el tamborim. Un pandeiro solo en el silencio no tiene respaldo, y se quitó.
 - La probabilidad de cada cosa la define la app, no sale de una fuente.
 

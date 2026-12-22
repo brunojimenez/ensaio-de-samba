@@ -83,7 +83,7 @@ export const I: Instrumento[] = [{
   id: 'repique',
   n: 'Repique de mão',
   v: 79,
-  s: [['O', 'Abierto', .9, [['t', 255, .13, 1, .35], ['t', 430, .06, .4, .2], ['n', 1500, .7, .012, .4]], 1], ['s', 'Tapa', .85, [['n', 2300, .9, .03, 1.2], ['t', 520, .04, .6, .2]], 1], ['t', 'Aro', .45, [['n', 3400, 2.5, .014, 1.2], ['t', 1150, .02, .5, .05]]], ['d', 'Dedos suaves', .5,, 1, {
+  s: [['O', 'Abierto', .9, [['t', 255, .13, 1, .35], ['t', 430, .06, .4, .2], ['n', 1500, .7, .012, .4]], 1], ['M', 'Abierto medio', .9,, 1], ['s', 'Tapa', .85, [['n', 2300, .9, .03, 1.2], ['t', 520, .04, .6, .2]], 1], ['t', 'Aro', .45, [['n', 3400, 2.5, .014, 1.2], ['t', 1150, .02, .5, .05]]], ['d', 'Dedos suaves', .5,, 1, {
     de: 'O',
     st: 1
   }], ['r', 'Rulo de dedos', .6,, 1, {
@@ -332,8 +332,9 @@ export const NIV: Record<string, number> = {
   "repinique_O": 1.47,
   "repinique_s_min": 0.83,
   "repinique_t_min": 1.16,
-  "repique_O": 1.5,
-  "repique_s_min": 2,
+  "repique_O": 1.19,
+  "repique_M": 0.84,
+  "repique_s_min": 0.77,
   "repique_t_min": 1.7,
   "surdo_O": 0.76,
   "surdo_a_min": 1,
@@ -406,6 +407,12 @@ export const LLAMA: Record<string, string[]> = {
 };
 LLAMA.pandeiro2 = LLAMA.pandeiro;
 
+/** El repique alterna grave y medio cuando toca abiertos seguidos. El reparto es propio; sigue lo medido en MEDIDA */
+export const alterna = (p: string): string => p.replace(/OO+/g, r => [...r].map((c, i) => i % 2 ? 'M' : c).join(''));
+for (const t of I.find(d => d.id === 'repique')!.t) t[1] = alterna(t[1]);
+VIR.repique[1] = VIR.repique[1]!.map(alterna);
+LLAMA.repique = LLAMA.repique.map(alterna);
+
 /** Golpe entre pasos: [posición en pasos, letra, fuerza] */
 export type Suelto = [number, string, number];
 
@@ -415,6 +422,16 @@ export const TRESILLO: { p: string; x: Suelto[] }[] = [
   { p: '..sG..s.........', x: [1.75, 1.3, 1.5, 1.75, 1.3, 1.5].map((f, i) => [8 + 4 / 3 * i, 'GsG'[i % 3], f]) },
   { p: '..sG..s.G.sG....', x: [1.7, 1.2, 1.2, 1.9, 1.35, 1.35].map((f, i) => [12 + 2 / 3 * i, 'GsG'[i % 3], f]) }
 ];
+
+/** Llamadas medidas de un músico: «3 viradas simples para o repique de mão!», de Aprendendo Percussão, a 90 BPM.
+    Duran una vuelta y cierran con una tapa en el 1, junto con la banda */
+export const MEDIDA: Record<string, { p: string; x: Suelto[] }[]> = {
+  repique: [
+    { p: '..MdOMdMOsOOO.M.', x: [[3.43, 'M', .85], [10.43, 'O', 1.1], [11.29, 'O', 1.05]] },
+    { p: '.OOO.OdMOOOOO.O.', x: [[1.5, 'M', .95], [3.79, 'O', 1.2], [9.41, 'O', 1.2], [9.75, 'O', 1.2]] },
+    { p: '..OOOMdMsMOOO.O.', x: [[2.53, 'M', 1.2], [3.43, 'O', 1.1]] }
+  ]
+};
 
 export const CORTES: Corte[] = [{
   t: [0],

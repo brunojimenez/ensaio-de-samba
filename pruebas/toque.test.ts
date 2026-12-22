@@ -2,7 +2,7 @@
 import { expect, test } from 'vitest';
 import './entorno';
 import fs from 'node:fs';
-import { CORTES, D, LLAMA, TRESILLO, VIR } from '../src/datos/instrumentos';
+import { CORTES, D, LLAMA, MEDIDA, TRESILLO, VIR } from '../src/datos/instrumentos';
 import { VARIA, VIRADAS_BRID, fuerza } from '../src/datos/toque';
 import { corre, pulsa } from '../src/audio/toque';
 
@@ -67,4 +67,20 @@ test('los tresillos no pisan pasos escritos y terminan antes del 1', () => {
     expect(x).toHaveLength(6);
     for (const [k, l] of x) { expect(letras.has(l)).toBe(true); expect(k).toBeLessThan(16); expect(p[k | 0]).toBe('.'); }
   }
+});
+
+test('las llamadas medidas del repique caben en la vuelta y usan sus golpes', () => {
+  const letras = new Set(D.repique.s.map(s => s[0]));
+  expect(new Set(MEDIDA.repique.map(z => z.p)).size).toBe(3);
+  for (const { p, x } of MEDIDA.repique) {
+    expect(p).toHaveLength(16);
+    expect(p).toContain('O');
+    expect(p).toContain('M');
+    for (const c of p) expect(c === '.' || letras.has(c), p).toBe(true);
+    for (const [k, l] of x) { expect(letras.has(l)).toBe(true); expect(k).toBeGreaterThan(1); expect(k).toBeLessThan(16); expect(k % 1).toBeGreaterThan(0); }
+  }
+});
+
+test('la fuerza medida se mantiene al alternar grave y medio', () => {
+  for (const [p] of VIRADAS_BRID.repique) for (let x = 0; x < 16; x++) expect(fuerza('repique', p.replace(/OO/g, 'OM'), x)).toBe(fuerza('repique', p, x));
 });

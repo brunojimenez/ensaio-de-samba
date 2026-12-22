@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { X } from './motor';
 import { huellas } from './huellas';
 import oro from './oro-huellas.json';
-import { LLAMA, MAXIXE, PT, TRESILLO, VIR } from '../src/datos/instrumentos';
+import { D, LLAMA, MAXIXE, MEDIDA, PT, TRESILLO, VIR } from '../src/datos/instrumentos';
 import { PRE } from '../src/datos/ritmos';
 import { VIRADAS_BRID } from '../src/datos/toque';
 
@@ -15,6 +15,12 @@ for (const [id, l] of Object.entries(VIRADAS_BRID)) VIR[id][1]!.splice(-l.length
 delete LLAMA.pandeiro;
 delete LLAMA.pandeiro2;
 TRESILLO.length = 0;
+/* El repique ganó un abierto medio y llamadas medidas: aquí vuelve a tener un solo abierto */
+delete MEDIDA.repique;
+const uno = (p: string) => p.replace(/M/g, 'O');
+for (const t of D.repique.t) t[1] = uno(t[1]);
+VIR.repique[1] = VIR.repique[1]!.map(uno);
+LLAMA.repique = LLAMA.repique.map(uno);
 /* Y con los toques de maxixe: Entrenar sortea entre todos los del pandeiro */
 PT.splice(-MAXIXE.length);
 /* El Pagode de entonces traía banjo */
