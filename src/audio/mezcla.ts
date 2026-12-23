@@ -13,7 +13,7 @@ const NIVEL = [.84, .89, 1];
 
 /* Sala común del Estudio: cuánto entra de cada instrumento. Los graves quedan fuera para que no se embarren, y el cavaquinho ya trae algo de sala */
 const SECOS = ['surdo', 'surdo2', 'surdo3', 'tantan', 'baixo'];
-const envio = (id: string): number => id === 'cavaquinho' ? .12 : .3;
+const envio = (id: string): number => id === 'cavaquinho' ? .12 : id === 'cavaquinho2' ? .2 : .3;
 
 const ganancia = (v = 1): GainNode => {
   const n = $s.C.createGain();

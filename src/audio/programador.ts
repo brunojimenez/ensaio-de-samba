@@ -1,6 +1,7 @@
 import { $m } from '../motor/memoria';
 import { $s } from '../estado';
 import { ponGeneral } from './mezcla';
+import { acompana, golpeCancion } from './acompana';
 import { clic, hit, init, mix } from './sonido';
 import { corre, pulsa } from './toque';
 import { crece, fuerza } from '../datos/toque';
@@ -79,7 +80,9 @@ export function tick() {
         continue;
       }
       if (c !== '.') {
-        hit(id, c, Math.max($s.C.currentTime, t + corre(id)), $s.G[id], ($m.V?.id === id && v ? 1.2 * fuerza(id, vv.p, $s.step) * ($m.V.sube || $m.V.x ? crece($s.step) : 1) : tum === id ? CIERRE[id] ? 1.5 : 2 : 1) * pulsa(id, $s.step) * nivel(id, $m.ciclo - 1, $s.step), ac, vv?.m?.[$s.step]);
+        const cae = Math.max($s.C.currentTime, t + corre(id)),
+          fz = ($m.V?.id === id && v ? 1.2 * fuerza(id, vv.p, $s.step) * ($m.V.sube || $m.V.x ? crece($s.step) : 1) : tum === id ? CIERRE[id] ? 1.5 : 2 : 1) * pulsa(id, $s.step) * nivel(id, $m.ciclo - 1, $s.step);
+        if (!golpeCancion(id, c, cae, fz, ac, $s.step, vv?.m)) hit(id, c, cae, $s.G[id], fz, ac, vv?.m?.[$s.step]);
         if (audible(id)) hits.push(id);
       }
       for (const [x, l, f] of $m.V?.id === id && $m.V.x || []) if ((x | 0) === $s.step) {
@@ -91,6 +94,7 @@ export function tick() {
       hit('tantan', 't', Math.max($s.C.currentTime, t + corre('tantan_t')), $s.G.tantan, 1.4 * pulsa('tantan', $s.step) * nivel('tantan', $m.ciclo - 1, $s.step));
       if (audible('tantan') && !hits.includes('tantan')) hits.push('tantan');
     }
+    acompana(t, $s.step, ac);
     $s.Q.push({
       tipo: 'paso', t, x: $s.step, c: $m.ciclo - 1, golpean: hits, V: $m.V, F: $m.F, fuera: $m.fuera, parada: $m.parada, tiempo: $m.tiempo,
       acorde: ac, seccion: $m.seccion, parte: $m.parte, E: modoDe($s.S).entrena ? $m.E : null, bpm: $s.S.bpm

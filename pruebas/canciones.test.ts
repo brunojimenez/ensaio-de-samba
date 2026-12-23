@@ -3,6 +3,7 @@ import { test, expect } from 'vitest';
 import { X } from './motor';
 import { CANCIONES, buscaCanciones, seccion } from '../src/datos/canciones';
 import * as A from '../src/acciones';
+import { acento, batida } from '../src/audio/acompana';
 import { $s } from '../src/estado';
 import { usarAzar, semilla } from '../src/motor/azar';
 
@@ -75,4 +76,22 @@ test('Canciones no toca las partes de Música, y al salir vuelven tempo y tono',
   $s.S = X.ajusta(JSON.parse(JSON.stringify($s.S))); // recargar la página
   A.ponModo(1); expect($s.S).toMatchObject({ bpm: 101, tono: -2 }); expect($s.S.libre).toBeUndefined();
   expect(JSON.stringify($s.S.can.p)).toBe(partes);
+});
+
+test('en la melodía pesan más las notas largas y las que suben que las cortas de paso', () => {
+  const _ = undefined, m = [60, 62, 64, 69, _, _, _, _, 67, _, 65, 64, _, _, _, _];
+  expect(acento(m, 3)).toBeGreaterThan(acento(m, 8));
+  expect(acento(m, 8)).toBeGreaterThan(acento(m, 1));
+  expect(acento(m, 0)).toBeGreaterThan(acento(m, 1));
+});
+
+test('el segundo cavaquinho rasguea el toque elegido, y Samba 1 si ese toque trae notas o improvisa', () => {
+  const S = X.ajusta(X.preset(X.PRE[0])), t = X.D.cavaquinho.t;
+  X.set(S);
+  for (let k = 0; k < t.length; k++) {
+    S.i.cavaquinho.k = k;
+    expect(batida(), t[k][0]).toBe(k < 6 ? t[k][1] : t[0][1]);
+  }
+  Object.assign(S.i.cavaquinho, { k: -1, c: 'A...A...A...A...' });
+  expect(batida()).toBe('A...A...A...A...');
 });

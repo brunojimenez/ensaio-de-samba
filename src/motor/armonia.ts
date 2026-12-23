@@ -112,8 +112,8 @@ export const dedos = ([r, t]: Acorde, lo = 50) => TIPO[t].slice(1).map(x => lo +
 
 export const grado = ([r, t]: Acorde, g: number) => 62 + r + (g < 4 ? TIPO[t][g] : 12);
 
-/** Qué acorde grabado usar y cuántos semitonos moverlo. Sin VZ.alto, el que menos se mueve; con VZ.alto, la posición con la nota aguda más cercana a esa, hasta 5 semitonos */
-export const rasgueo = ([r, t]: Acorde): [string, number] => {
+/** Qué acorde grabado usar y cuántos semitonos moverlo. Sin alto, el que menos se mueve; con alto, la posición con la nota aguda más cercana a esa, hasta 5 semitonos */
+export const rasgueo = ([r, t]: Acorde, alto = VZ.alto): [string, number] => {
   if (t === 'h') {
     r += 3;
     t = 'm';
@@ -124,8 +124,8 @@ export const rasgueo = ([r, t]: Acorde): [string, number] => {
     if (s > 6) s -= 12;
     return [a, s, n + s - q];
   }).sort((a, b) => Math.abs(a[1]) - Math.abs(b[1]));
-  const costo = ([, s, n]: [string, number, number]) => Math.abs(n - VZ.alto) + Math.abs(s) * .4,
-    [a, s] = VZ.alto ? l.filter((x, k) => !k || Math.abs(x[1]) <= 5).sort((x, y) => costo(x) - costo(y))[0] : l[0];
+  const costo = ([, s, n]: [string, number, number]) => Math.abs(n - alto) + Math.abs(s) * .4,
+    [a, s] = alto ? l.filter((x, k) => !k || Math.abs(x[1]) <= 5).sort((x, y) => costo(x) - costo(y))[0] : l[0];
   return [a, s];
 };
 

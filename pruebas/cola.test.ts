@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { test, expect } from 'vitest';
 import { NYLON, alarga } from '../src/audio/cola';
-import { COLAS, COLAS_VIOLAO } from '../src/datos/colas';
+import { COLAS, COLAS_PUNTEO, COLAS_VIOLAO } from '../src/datos/colas';
 import { pcmDeWav } from '../herramientas/muestras';
 
 const lee = (k: string) => { const b = pcmDeWav(fs.readFileSync(`muestras/${k.startsWith('violao') ? '' : 'cavaquinho_'}${k}.wav`), k); return Float32Array.from({ length: b.length / 2 }, (_, i) => b.readInt16LE(i * 2) / 32768); };
@@ -32,5 +32,19 @@ test('las notas graves del violão siguen sonando después del corte', () => {
     expect(cae, k).toBeLessThan(0);
     expect(cae, k).toBeGreaterThan(-12);
     expect(Math.abs(o[o.length - 1])).toBeLessThan(1e-4);
+  }
+});
+
+test('cada nota suelta del cavaquinho sigue sonando después de la grabación', () => {
+  const tomas = fs.readdirSync('muestras').filter(f => /^cavaquinho_\d+(\.\d)?\.wav$/.test(f)).map(f => f.slice(11, -4));
+  expect(Object.keys(COLAS_PUNTEO).sort()).toEqual(tomas.sort());
+  for (const k of tomas) {
+    const x = lee(k), o = alarga(x, COLAS_PUNTEO[k]), a = COLAS_PUNTEO[k][0];
+    expect(o.length).toBeGreaterThan(x.length * 1.5);
+    expect(o.subarray(0, a)).toEqual(x.subarray(0, a));
+    expect(Math.abs(20 * Math.log10(rms(o, a, 1300) / rms(x, a, 1300))), k).toBeLessThan(1.5);
+    expect(rms(o, 30000, 2000), k).toBeLessThan(rms(o, a, 2000));
+    expect(Math.abs(o[o.length - 1])).toBeLessThan(1e-4);
+    expect(o.every(v => Math.abs(v) <= 1.05), k).toBe(true);
   }
 });

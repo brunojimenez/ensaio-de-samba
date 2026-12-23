@@ -323,6 +323,12 @@ Tocando libre, el diálogo vuelve cada 32 compases. En Simple no hay.
 
 **Quién acompaña una canción:** la banda del ritmo elegido. Si era la Batucada, acompaña la de Roda de samba, porque una melodía necesita cuerdas. *Propio.*
 
+**Cuerdas en Canciones:** *propio, elegido de oído.*
+
+- **Melodía:** un cavaquinho. Pesan más las notas largas y las que suben; las cortas de paso van livianas. Las largas siguen sonando hasta la nota que viene.
+- **Acordes:** un segundo cavaquinho los rasguea, más suave y al otro lado. Usa el toque elegido si es de puros rasgueos; si no, Samba 1. Toca más fuerte en el refrão y el instrumental. Los dos comparten volumen y silencio.
+- **Violão:** las cuerdas entran una tras otra, cada una con otra fuerza. Un golpe suave es también más oscuro. Baja un poco para dejar lugar al segundo cavaquinho.
+
 Levada louca y Música son *propias*: resumen cómo se mueve una canción, no copian una en particular.
 
 ## 6. Dudas abiertas
@@ -344,6 +350,7 @@ Para quien cambia el código:
 | Cuándo cae el PUM, el remate y la partida | `src/audio/programador.ts` |
 | Quién marca y quién llena, rondas | `src/motor/banda.ts` |
 | Partes de una canción | `src/motor/cancion.ts` |
+| Cuerdas de Canciones | `src/audio/acompana.ts` |
 | Partes que trae cada ritmo | `src/datos/ritmos.ts`, `MODELO` |
 | Diálogo de la Batucada | `src/motor/vuelta.ts`, `dialogo` y `conversa` |
 | Partida de la Batucada | `src/audio/programador.ts`, `ENTRADAS` |
