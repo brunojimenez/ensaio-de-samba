@@ -23,6 +23,9 @@ export const ENCIMA: Record<string, ParaCantar[]> = {
     { t: 'Trem das onze', de: 'Adoniran Barbosa' },
     { t: 'Foi um rio que passou em minha vida', de: 'Paulinho da Viola' },
     { t: 'Vou festejar', de: 'Jorge Aragão, Dida, Neoci' },
+    { t: 'Coisinha do pai', de: 'Jorge Aragão, Almir Guineto, Luiz Carlos' },
+    { t: 'A voz do morro', de: 'Zé Keti' },
+    { t: 'Canto das três raças', de: 'Mauro Duarte, Paulo César Pinheiro' },
   ],
   Baiano: [
     { t: 'Magalenha', de: 'Carlinhos Brown' },
@@ -30,11 +33,15 @@ export const ENCIMA: Record<string, ParaCantar[]> = {
     { t: 'Alguém me avisou', de: 'Dona Ivone Lara' },
     { t: 'O que é que a baiana tem?', de: 'Dorival Caymmi' },
     { t: 'Samba da minha terra', de: 'Dorival Caymmi' },
+    { t: 'Yayá Massemba', de: 'Roberto Mendes, Capinam' },
   ],
   'Samba-enredo': [
     { t: 'Aquarela Brasileira', de: 'Silas de Oliveira' },
     { t: 'É hoje', de: 'Didi, Mestrinho' },
     { t: 'Vai passar', de: 'Chico Buarque, Francis Hime' },
+    { t: 'Peguei um Ita no Norte', de: 'Demá Chagas, Arizão, Bala, Guaracy, Celso Trindade' },
+    { t: 'Os sertões', de: 'Edeor de Paula' },
+    { t: 'Kizomba, festa da raça', de: 'Rodolpho, Jonas, Luiz Carlos da Vila' },
   ],
   Batucada: [
     { t: 'Bum bum paticumbum prugurundum', de: 'Beto Sem Braço, Aluísio Machado' },
@@ -48,10 +55,16 @@ export const ENCIMA: Record<string, ParaCantar[]> = {
     { t: 'As rosas não falam', de: 'Cartola' },
     { t: 'Preciso me encontrar', de: 'Candeia' },
     { t: 'Não deixe o samba morrer', de: 'Edson Conceição, Aloísio Silva' },
+    { t: 'O mundo é um moinho', de: 'Cartola' },
+    { t: 'Sonho meu', de: 'Dona Ivone Lara, Délcio Carvalho' },
+    { t: 'A flor e o espinho', de: 'Nelson Cavaquinho, Guilherme de Brito, Alcides Caminha' },
   ],
   'Bossa nova': [
     { t: 'Garota de Ipanema', de: 'Tom Jobim, Vinicius de Moraes' },
     { t: 'Chega de saudade', de: 'Tom Jobim, Vinicius de Moraes' },
     { t: 'O barquinho', de: 'Roberto Menescal, Ronaldo Bôscoli' },
+    { t: 'Samba de uma nota só', de: 'Tom Jobim, Newton Mendonça' },
+    { t: 'Desafinado', de: 'Tom Jobim, Newton Mendonça' },
+    { t: 'Meditação', de: 'Tom Jobim, Newton Mendonça' },
   ],
 };
