@@ -368,7 +368,7 @@ export const DIC: Record<string, string[]> = {
   "La escala sube en una vuelta y baja en la otra, en corcheas. El violão toca los dos acordes de la base.": ["A escala sobe em uma volta e desce na outra, em colcheias. O violão toca os dois acordes da base.", "The scale goes up in one cycle and down in the next, in eighth notes. The guitar plays the two backing chords."],
   "Va cambiando": ["Vai mudando", "Keeps changing"],
   "Samba lento": ["Samba lento", "Slow samba"],
-  "Samba de roda baiano": ["Samba de roda baiano", "Bahian samba de roda"],
+  "Baiano": ["Baiano", "Bahian"],
   "Nadie hace viradas.": ["Ninguém faz viradas.", "Nobody plays fills."],
   "De vez en cuando alguien hace una virada.": ["De vez em quando alguém faz uma virada.", "Now and then someone plays a fill."],
   "Cada 8 compases alguien hace una virada, y a veces otro responde.": ["A cada 8 compassos alguém faz uma virada, e às vezes outro responde.", "Every 8 bars someone plays a fill, and sometimes another one answers."],

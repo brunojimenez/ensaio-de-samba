@@ -108,3 +108,8 @@ test('el cavaquinho guardado pasa al acorde largo una sola vez', () => {
   o.i.cavaquinho.z = 0;
   expect(X.ajusta(JSON.parse(JSON.stringify(o))).i.cavaquinho.z).toBe(0);
 });
+
+test('un ajuste guardado con el nombre anterior del Baiano sigue en su ritmo', () => {
+  const S = X.preset(X.PRE.find(p => p[0] === 'Baiano')!);
+  expect(X.ajusta({ ...S, name: 'Samba de roda baiano' }).name).toBe('Baiano');
+});

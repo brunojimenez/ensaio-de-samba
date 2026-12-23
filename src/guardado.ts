@@ -47,6 +47,8 @@ const VIEJO8: Record<string, number> = { baixo: 84, cavaquinho: 81, violao: 80, 
 /* La versión 4 trae el tono común. Un instrumento nuevo entra sonando en los presets de fábrica y fuera en los propios */
 /* s viene del navegador o de otra versión: puede faltarle cualquier campo, por eso es any. Lo que sale ya es Ajustes */
 export const migra = (s: any): any => {
+  /* el ritmo se llamaba así hasta el 2026-12-23 */
+  if (s.name === 'Samba de roda baiano') s.name = 'Baiano';
   if (s.ver === VER) return s;
   const v = s.ver || 1;
   if (s.name === 'Samba de roda') s.name = 'Roda de samba';

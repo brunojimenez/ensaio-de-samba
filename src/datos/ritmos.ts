@@ -46,7 +46,7 @@ export const PRE: Ritmo[] = [['Pagode', 90, 35, {
   cuica: 0,
   asalato: 0,
   palmas: 0
-}], ['Samba de roda baiano', 100, 45, {
+}], ['Baiano', 100, 45, {
   surdo: 5,
   tantan: 7,
   pandeiro: 15,
@@ -117,7 +117,7 @@ export const PD = ['Los instrumentos entran de a poco.', 'Más suave y con menos
 export const MODELO: [string, [number, number][]][] = [['Pagode', [[0, 8], [1, 16], [2, 16], [3, 8], [1, 16], [2, 16], [6, 4]]], ['Partido alto', [[0, 4], [2, 8], [1, 8], [2, 8], [1, 8], [5, 2], [2, 8], [6, 4]]], ['Samba-enredo', [[4, 8], [1, 16], [2, 16], [1, 16], [5, 2], [2, 16], [6, 4]]]];
 
 /** Estructura de cada ritmo, por su lugar en MODELO. Los que no están (y los ritmos propios) usan la de Pagode. Elección propia */
-export const PARTES_DE: Record<string, number> = { 'Partido alto': 1, 'Samba de roda baiano': 1, 'Samba-enredo': 2, 'Batucada': 2 };
+export const PARTES_DE: Record<string, number> = { 'Partido alto': 1, 'Baiano': 1, 'Samba-enredo': 2, 'Batucada': 2 };
 export const partesDelRitmo = (nombre: string): [number, number][] => MODELO[PARTES_DE[nombre] ?? 0][1].map(([t, n]) => [t, n]);
 
 /** Las partes siguen tal como vienen con un ritmo: nadie las editó */

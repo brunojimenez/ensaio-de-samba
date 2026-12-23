@@ -225,7 +225,7 @@ El surdo y el tantan cambian menos de volumen que el resto. En la estrofa el pan
 | Ritmos | Partes | La idea |
 |---|---|---|
 | Pagode, Roda de samba, Samba lento | Intro 8, Estrofa 16, Refrão 16, Instrumental 8, Estrofa 16, Refrão 16, Final 4 | Forma de canción: partes largas y un instrumental al medio. |
-| Partido alto, Samba de roda baiano | Intro 4, Refrão 8, Estrofa 8, Refrão 8, Estrofa 8, Silencio 2, Refrão 8, Final 4 | El refrão parte y vuelve seguido, con estrofas cortas para improvisar versos. |
+| Partido alto, Baiano | Intro 4, Refrão 8, Estrofa 8, Refrão 8, Estrofa 8, Silencio 2, Refrão 8, Final 4 | El refrão parte y vuelve seguido, con estrofas cortas para improvisar versos. |
 | Samba-enredo, Batucada | Batucada 8, Estrofa 16, Refrão 16, Estrofa 16, Silencio 2, Refrão 16, Final 4 | Abre la percusión sola, y un silencio prepara el último refrão. |
 
 Las tres formas son *propias*. Que cada ritmo traiga la suya lo acordamos con el autor de la app. Si el usuario cambia las partes, el ritmo ya no las toca.
@@ -250,7 +250,7 @@ Las tres formas son *propias*. Que cada ritmo traiga la suya lo acordamos con el
 | Pagode | 90 | 35 % | Marcación | Pum pa doble | Roda de samba |
 | Partido alto | 90 | 55 % | Partido alto | Pum pa doble | Bira Presidente |
 | Roda de samba | 96 | 40 % | Con mano | Pum pa doble con swing | Roda de samba |
-| Samba de roda baiano | 100 | 45 % | Samba de roda | Timbal del samba de roda | Samba de roda de Paulinho |
+| Baiano (samba de roda de Bahía) | 100 | 45 % | Samba de roda | Timbal del samba de roda | Samba de roda de Paulinho |
 | Samba-enredo | 120 | 95 % | Primera y segunda | no trae | no trae |
 | Batucada | 120 | 95 % | Tres surdos separados | no trae | no trae |
 | Samba lento | 70 | 35 % | Marcación | Pum pa | Samba corrido |

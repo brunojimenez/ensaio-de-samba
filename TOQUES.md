@@ -167,7 +167,7 @@ En una clase de Dudu Nobre, a unos 92 BPM, los golpes de relleno quedan unos 9 d
 
 Cada acorde sonaba siempre con la misma grabación, y la vuelta Re, Si7, Mi menor, La7 repetía la misma subida aguda (La4, Re♯5, Sol5 y cae a Do♯5; medida en todas las tomas). Ahora, con variación, el rasgueo elige entre los acordes grabados el que deja la nota aguda más cerca de la posición de esa vuelta, y mueve la grabación hasta 5 semitonos. En 640 ruedas simuladas, la subida pasó del 100 % al 28 %. En «Simple» la posición queda fija. Las posiciones son una adaptación propia. El usuario comparó de oído la posición fija y esta, y eligió esta.
 
-## Samba de roda baiano (2026-12-22)
+## Baiano: samba de roda de Bahía (2026-12-22)
 
 Fuente: Nina Graeff, [Fundamentos rítmicos africanos para a pesquisa da música afro-brasileira: o exemplo do Samba de Roda](https://www.abet.mus.br/wp-content/uploads/2022/04/8_vol_9_graeff.pdf) (ABET, vol. 9). Los patrones vienen en ciclos de 16 pulsos, igual que la grilla.
 

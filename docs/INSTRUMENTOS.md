@@ -54,7 +54,7 @@ Para no repetir:
 
 El nombre es el toque con que parte.
 
-| Instrumento | Pagode | Partido alto | Roda de samba | Samba de roda baiano | Samba-enredo | Batucada | Samba lento |
+| Instrumento | Pagode | Partido alto | Roda de samba | Baiano | Samba-enredo | Batucada | Samba lento |
 |---|---|---|---|---|---|---|---|
 | Surdo | Marcación | Partido alto | Con mano | Samba de roda | Primera y segunda | Solo el dos | Marcación |
 | Surdo de segunda | | | | | | Respuesta | |
