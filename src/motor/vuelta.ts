@@ -304,10 +304,10 @@ export function brilla(c: number, callo: boolean): void {
       toca('olas', 'O...............');
       $m.pausa.sube = c + 4;
     } else if (ante && c >= $m.pausa.sube && !(faltan(c) === 1 && audible('olas'))) {
-      const q = SUBEN.filter(([id]) => id !== $m.subio && $s.S.i[id].k === 0 && audible(id) && !$m.fuera.has(id) && !$m.parada);
+      const q = SUBEN.filter(([id]) => id !== $m.subio && (id === 'semillas' ? $s.S.i[id].k >= 0 : $s.S.i[id].k === 0) && audible(id) && !$m.fuera.has(id) && !$m.parada);
       if (q.length && rnd() < ($s.solo ? 1 : .75)) {
         const id = azar(q.flatMap(([id, n]) => Array<string>(n).fill(id)));
-        toca(id, id === 'semillas' ? azar([...'CCCKKKBIWJUT']) + '...............' : `........${id === 'olas' ? 'o' : 'S'}.......`);
+        toca(id, id === 'semillas' ? azar([...['CCCKKKBIWJUT', 'C', 'K'][$s.S.i.semillas.k]]) + '...............' : `........${id === 'olas' ? 'o' : 'S'}.......`);
         $m.subio = q.length > 1 ? id : '';
       }
     }

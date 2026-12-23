@@ -211,7 +211,7 @@ Las combinaciones Cuarteto, Regional y Percusión están en `MUSICA.md`, «Combi
 - **Conga:** en el Baiano. Es pariente del atabaque, no lo mismo. Toques propios.
 - **Vibráfono:** responde en los huecos del violão con notas del acorde. En la parte instrumental responde casi en cada vuelta. Reglas propias.
 - **Olas:** abren y cierran la bossa, y casi no vuelven. Propio.
-- **Semillas:** cientos de semillas que caen al azar, cada vez más, más fuertes y más agudas, hasta el 1. Son ocho sonajeros: chacchas, kenari, bauh karet, ideh, kluwak, juju, uyot y togo. Se turnan, y salen más las chacchas y las kenari. Son **sintetizados** con `herramientas/semillas.py`: de un video se tomaron solo medidas (frecuencias y duración de cada golpe), no su audio.
+- **Semillas:** cientos de semillas que caen al azar, cada vez más, más fuertes y más agudas, hasta el 1; después se asientan de a poco, como la ola. Son ocho sonajeros: chacchas, kenari, bauh karet, ideh, kluwak, juju, uyot y togo. Se turnan, y salen más las chacchas y las kenari; también se puede elegir solo una de esas dos. Son **sintetizados** con `herramientas/semillas.py`: de un video se tomaron solo medidas (frecuencias y duración de cada golpe), no su audio.
 - **Uno por vez:** en la bossa, semillas, platillo y ola se turnan para subir antes de una parte. Nunca suenan dos cerca. Idea del usuario.
 
 ## Las cuerdas

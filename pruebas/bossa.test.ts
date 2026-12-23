@@ -85,6 +85,18 @@ test('la primera ola abre la música, el platillo solo sube antes de una parte y
   expect(n.resto[1] / n.resto[0]).toBeLessThan(.4);
 });
 
+test('las semillas salen solo a veces con cualquiera de sus toques, y respetan el sonajero elegido', () => {
+  for (const k of [0, 1, 2]) {
+    $s.S = X.ajusta(X.preset(X.PRE[N])); A.ponNivel(1); $s.S.i.semillas.k = k;
+    usarAzar(semilla(3)); reiniciaMotor();
+    expect(X.pat('semillas')).toBe('.'.repeat(16));
+    const v: string[] = [];
+    for (let c = 0; c < 384; c++) { const f = X.run().F.semillas; if (f) v.push(f.p[0]); }
+    expect(v.length).toBeGreaterThan(4); expect(v.length).toBeLessThan(40);
+    expect(v.join('')).toMatch([/^[CKBIWJUT]+$/, /^C+$/, /^K+$/][k]);
+  }
+});
+
 test('el vibráfono toca notas del acorde y se queda en su registro', () => {
   for (const t in X.TIPO) for (let r = 0; r < 12; r++) for (let g = 0; g < 5; g++) for (const m of notasVibra(g, [r, t] as any)) {
     expect(X.TIPO[t].map((x: number) => (r + x) % 12)).toContain((m - 62 + 120) % 12);

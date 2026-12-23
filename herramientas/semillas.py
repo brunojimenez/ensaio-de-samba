@@ -3,7 +3,7 @@ Son sintetizados. Del video «SONAJEROS con Semillas» solo se usan medidas: en 
 Cada semilla resuena con sus propias notas y golpea al azar, sin vaivén. Con el tiempo hay más golpes, más fuertes y más agudos."""
 import sys, wave, numpy as np
 out = sys.argv[1]; SR = 44100
-PICO, COLA = 3.2, .55
+PICO, COLA = 3.2, 1.9
 B = np.geomspace(500, 16000, 31)
 # milésimas en que un golpe baja 15 dB, y reparto de la energía (por mil) en las 30 bandas de B
 MEDIDAS = {
@@ -21,24 +21,25 @@ def bandas(y):
     p = np.array([P[(f >= B[i]) & (f < B[i + 1])].sum() for i in range(30)]); return p / p.sum()
 def arma(caida, p, R):
     p = np.array(p, float) + .2; p /= p.sum(); c = np.sqrt(B[1:] * B[:-1]); n = int(.035 * SR); t = np.arange(n) / SR
-    semillas = [np.exp(np.log(R.choice(c, 4, p=p)) + R.uniform(-.06, .06, 4)) for _ in range(60)]
+    semillas = [np.exp(np.log(R.choice(c, 4, p=p)) + R.uniform(-.06, .06, 4)) for _ in range(240)]
     def golpe(tono):
         y = np.zeros(n)
-        for f in semillas[R.integers(60)] * 2 ** (tono / 12): y += R.uniform(.3, 1) * np.sin(2 * np.pi * f * t + R.uniform(0, 6.3)) * np.exp(-t / (caida * R.uniform(.7, 1.6) / 1730))
+        for f in semillas[R.integers(240)] * 2 ** (tono / 12): y += R.uniform(.3, 1) * np.sin(2 * np.pi * f * t + R.uniform(0, 6.3)) * np.exp(-t / (caida * R.uniform(.7, 1.6) / 1730))
         k = 60; y[:k] += R.normal(0, .8, k) * np.linspace(1, 0, k); y[:8] *= np.linspace(0, 1, 8)
         return y / np.sqrt((y * y).sum())
     m = np.zeros(int(SR * (PICO + COLA + .05))); s = 0.
     while s < PICO + COLA - .05:
-        if s < PICO: u = s / PICO; cuantos = 22 + 330 * u ** 1.6; fuerza = .05 + .95 * u ** 1.7; tono = -5 + 7 * u
-        else: v = (s - PICO) / COLA; cuantos = 350 * (1 - v) ** 2 + 15; fuerza = .8 * (1 - v) ** 2.5; tono = 2 - 3 * v
-        i = int(s * SR); y = golpe(tono) * fuerza * np.exp(R.normal(0, .7)); m[i:i + n] += y[:len(m) - i]; s += R.exponential(1 / cuantos)
+        if s < PICO: u = s / PICO; cuantos = 600 + 900 * u; fuerza = .05 + .95 * u ** 1.7; tono = -5 + 7 * u
+        else: v = (s - PICO) / COLA; cuantos = 1500 * (1 - v) + 300; fuerza = (1 - v) ** 2.2; tono = 2 - 6 * v
+        i = int(s * SR); y = golpe(tono) * fuerza * np.exp(R.normal(0, .75)); m[i:i + n] += y[:len(m) - i]; s += R.exponential(1 / cuantos)
     # iguala el color medido, sobre el tramo fuerte
     F = np.fft.rfft(m); f = np.fft.rfftfreq(len(m), 1 / SR); g = np.clip(np.sqrt(p / (bandas(m) + 1e-4)), .4, 2.5)
     m = np.fft.irfft(F * np.interp(f, c, g, left=.1, right=.3), len(m))
     m = np.tanh(m / np.quantile(np.abs(m), .9998) * 1.1); k = int(.08 * SR); m[-k:] *= np.linspace(1, 0, k); m[:200] *= np.linspace(0, 1, 200)
     return m
+
 for l, (caida, p) in MEDIDAS.items():
-    m = arma(caida, p, np.random.default_rng(ord(l))); r = np.sqrt((m[int(2.6 * SR):int(3.3 * SR)] ** 2).mean()); m *= min(.95 / np.abs(m).max(), .16 / r)
+    m = arma(caida, p, np.random.default_rng(ord(l) + 100)); r = np.sqrt((m[int(2.6 * SR):int(3.3 * SR)] ** 2).mean()); m *= min(.95 / np.abs(m).max(), .16 / r)
     with wave.open(f'{out}/semillas_{l}.wav', 'wb') as w: w.setparams((1, 2, SR, 0, 'NONE', '')); w.writeframes((m * 32767).astype('<i2').tobytes())
     f = np.fft.rfftfreq(int(.6 * SR), 1 / SR); v = [m[int(x * SR):int(x * SR) + int(.6 * SR)] for x in (0, 1, 2, 2.7)]
-    print(l, 'nivel', [round(10 * np.log10((y * y).mean())) for y in v], 'centro', [int((f * np.abs(np.fft.rfft(y)) ** 2).sum() / (np.abs(np.fft.rfft(y)) ** 2).sum()) for y in v], 'pico %.2f' % np.abs(m).max())
+    print(l, 'nivel', [round(10 * np.log10((y * y).mean())) for y in v], 'centro', [int((f * np.abs(np.fft.rfft(y)) ** 2).sum() / (np.abs(np.fft.rfft(y)) ** 2).sum()) for y in v], 'cresta %.0f dB' % (20 * np.log10(np.abs(v[3]).max() / np.sqrt((v[3] ** 2).mean()))))

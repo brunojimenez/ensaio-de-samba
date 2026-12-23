@@ -432,7 +432,7 @@ I.push({
   n: 'Semillas',
   v: 54,
   s: [['C', 'Chacchas', .7,, 1, { de: 'C', crece: 3.2 }], ['K', 'Kenari', .7,, 1, { de: 'K', crece: 3.2 }], ['B', 'Bauh Karet', .7,, 1, { de: 'B', crece: 3.2 }], ['I', 'Ideh', .7,, 1, { de: 'I', crece: 3.2 }], ['W', 'Kluwak', .7,, 1, { de: 'W', crece: 3.2 }], ['J', 'Juju', .7,, 1, { de: 'J', crece: 3.2 }], ['U', 'Uyot', .7,, 1, { de: 'U', crece: 3.2 }], ['T', 'Togo', .7,, 1, { de: 'T', crece: 3.2 }]],
-  t: [['Solo a veces', '................'], ['Chacchas en cada vuelta', 'C...............'], ['Kenari en cada vuelta', 'K...............']]
+  t: [['Solo a veces', '................'], ['Solo chacchas, a veces', '................'], ['Solo kenari, a veces', '................']]
 });
 
 export const BRILLO = ['pratos', 'carrilhao', 'triangulo', 'vibrafone', 'olas', 'semillas'];
