@@ -327,7 +327,9 @@ Tocando libre, el diálogo vuelve cada 32 compases. En Simple no hay.
 
 - **Melodía:** un cavaquinho. Pesan más las notas largas y las que suben; las cortas de paso van livianas. Las largas siguen sonando hasta la nota que viene.
 - **Acordes:** un segundo cavaquinho los rasguea, más suave y al otro lado. Usa el toque elegido si es de puros rasgueos; si no, Samba 1. Toca más fuerte en el refrão y el instrumental. Los dos comparten volumen y silencio.
-- **Violão:** las cuerdas entran una tras otra, cada una con otra fuerza. Un golpe suave es también más oscuro. Baja un poco para dejar lugar al segundo cavaquinho.
+- **Violão:** baja un poco para dejar lugar al segundo cavaquinho.
+
+**Violão en todos los modos:** las cuerdas entran una tras otra, cada una con otra fuerza. Un golpe suave es también más oscuro, y los golpes débiles se cortan antes. *Propio, elegido de oído.*
 
 Levada louca y Música son *propias*: resumen cómo se mueve una canción, no copian una en particular.
 

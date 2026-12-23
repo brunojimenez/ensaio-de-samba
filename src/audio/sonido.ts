@@ -9,6 +9,7 @@ import { D, I, NIV, PAN } from '../datos/instrumentos';
 import type { Detalle } from '../datos/instrumentos';
 import { VZ, acordeEn, bajo, dedos, forma, grado, rasgueo } from '../motor/armonia';
 import { audible } from '../motor/patrones';
+import { modoDe } from '../motor/modos';
 import { mod } from '../util';
 
 export const arch = (c: string) => c === c.toUpperCase() ? c : c + "_min";
@@ -132,6 +133,8 @@ export function mix() {
   ponGeneral($s.playing ? ($s.S.gv / 100) ** 2 : 0, .01);
   const vol = (id: string) => audible(id) ? ($s.S.i[id].v / 100) ** 1.6 : 0;
   for (const d of I) $s.G[d.id].gain.setTargetAtTime(vol(d.id), $s.C.currentTime, .008);
+  /* en Canciones deja lugar al segundo cavaquinho */
+  if (modoDe($s.S).id === 'temas' && audible('cavaquinho')) $s.G.violao.gain.setTargetAtTime(vol('violao') * .75, $s.C.currentTime, .008);
   $s.G.cavaquinho2.gain.setTargetAtTime(vol('cavaquinho'), $s.C.currentTime, .008);
 }
 /** Segundos en que se apaga la nota anterior al llegar la siguiente. En el cavaquinho se cruzan un poco, para que el punteo no suene a teclado */
@@ -201,11 +204,39 @@ export function rasguea(id: string, ch: string, t: number, out: AudioNode, fz: n
   b.start(t);
 }
 
-export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id], fz = 1, ac: Acorde = [0, 'M'], mel = 0): void {
+/** Un golpe más suave es también más oscuro */
+export function tono(hz: number, sale: AudioNode): AudioNode {
+  const f = $s.C.createBiquadFilter();
+  f.type = 'lowpass';
+  f.Q.value = .3;
+  f.frequency.value = hz;
+  f.connect(sale);
+  return f;
+}
+
+/** Violão cuerda por cuerda: entran una tras otra y cada una con otra fuerza. x: cuadro de la vuelta. Números propios, elegidos de oído */
+function violao(s: (typeof D)[string]['s'][number], t: number, out: AudioNode, fz: number, ac: Acorde, x: number): void {
+  const { b, c, dur } = s[5]!,
+    f = s[2] * fz * (x % 4 === 0 ? .92 : x % 2 ? 1 : .86),
+    sale = tono(Math.min(6500, 2600 + 2600 * f), out),
+    B = bajo(ac);
+  if (b !== undefined) nota('violao', B + (b && (ac[1] === 'h' ? 6 : 7) - (B > 45 ? 12 : 0)), t, f * 1.02, sale, 0, 'b');
+  if (!c) return;
+  calla2('violao', 'd', t);
+  const n = dedos(ac, VZ.lo),
+    paso = .007 + Math.random() * .008,
+    /* la mano no sostiene el acorde entero en cada golpe: los débiles cortan antes */
+    du = dur || (x % 2 && s[0] === 'c' ? .16 + Math.random() * .08 : undefined);
+  if (x % 4 === 3 && b === undefined) n.reverse();
+  $s.last.violaod = n.map((m, k) => nota('violao', m + (Math.random() - .5) * .07, t + (b !== undefined ? .006 : 0) + k * paso + Math.random() * .003,
+    .5 * f * (1 - .09 * k) * (.8 + Math.random() * .4), sale, du, null));
+}
+
+export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id], fz = 1, ac: Acorde = [0, 'M'], mel = 0, x = 0): void {
   if (ch === 'n') {
     $s.last[id]?.gain?.setTargetAtTime(0, t, SUELTA[id] ?? .008);
     if (id === 'violao' || id === 'banjo') calla2(id, 'd', t);
-    nota(id, mel, t, id === 'violao' ? 1.05 * fz : .9 * fz, out, 0, id === 'violao' ? 'b' : '');
+    nota(id, mel, t, id === 'violao' ? 1.05 * fz : .9 * fz, id === 'violao' ? tono(3800 * fz, out) : out, 0, id === 'violao' ? 'b' : '');
     return;
   }
   const s = D[id].s.find(x => x[0] === ch);
@@ -220,16 +251,7 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
     return;
   }
   if (id === 'violao') {
-    const {
-      b,
-      c,
-      dur
-    } = s[5]!;
-    if (b !== undefined) nota(id, bajo(ac) + (b && (ac[1] === 'h' ? 6 : 7) - (bajo(ac) > 45 ? 12 : 0)), t, s[2] * fz, out, 0, 'b');
-    if (c) {
-      calla2(id, 'd', t);
-      $s.last[id + 'd'] = dedos(ac, VZ.lo).map((m, x) => nota(id, m, t + x * .004, s[2] * .5 * fz, out, dur, null));
-    }
+    violao(s, t, out, fz, ac, x);
     return;
   }
   if (id === 'banjo') {

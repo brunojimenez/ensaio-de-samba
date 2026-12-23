@@ -82,11 +82,11 @@ export function tick() {
       if (c !== '.') {
         const cae = Math.max($s.C.currentTime, t + corre(id)),
           fz = ($m.V?.id === id && v ? 1.2 * fuerza(id, vv.p, $s.step) * ($m.V.sube || $m.V.x ? crece($s.step) : 1) : tum === id ? CIERRE[id] ? 1.5 : 2 : 1) * pulsa(id, $s.step) * nivel(id, $m.ciclo - 1, $s.step);
-        if (!golpeCancion(id, c, cae, fz, ac, $s.step, vv?.m)) hit(id, c, cae, $s.G[id], fz, ac, vv?.m?.[$s.step]);
+        if (!golpeCancion(id, c, cae, fz, $s.step, vv?.m)) hit(id, c, cae, $s.G[id], fz, ac, vv?.m?.[$s.step], $s.step);
         if (audible(id)) hits.push(id);
       }
       for (const [x, l, f] of $m.V?.id === id && $m.V.x || []) if ((x | 0) === $s.step) {
-        hit(id, l, Math.max($s.C.currentTime, $s.next + (x - $s.step) * d + corre(id)), $s.G[id], f * nivel(id, $m.ciclo - 1, $s.step), ac);
+        hit(id, l, Math.max($s.C.currentTime, $s.next + (x - $s.step) * d + corre(id)), $s.G[id], f * nivel(id, $m.ciclo - 1, $s.step), ac, 0, $s.step);
         if (audible(id) && !hits.includes(id)) hits.push(id);
       }
     }

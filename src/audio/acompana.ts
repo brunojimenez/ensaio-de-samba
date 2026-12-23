@@ -1,28 +1,16 @@
-/* Cuerdas de Canciones: el cavaquinho lleva la melodía con acentos, un segundo cavaquinho rasguea los acordes, y el violão toca cuerda por cuerda.
+/* Cuerdas de Canciones: el cavaquinho lleva la melodía con acentos, y un segundo cavaquinho rasguea los acordes.
    Los números son propios, elegidos de oído por el usuario en una comparación A/B. */
 import { $s } from '../estado';
 import { $m } from '../motor/memoria';
 import type { Acorde } from '../datos/armonia';
 import { D } from '../datos/instrumentos';
-import { VZ, bajo, dedos } from '../motor/armonia';
-import { audible, pat } from '../motor/patrones';
+import { pat } from '../motor/patrones';
 import { MELODIA } from '../motor/tema';
 import { modoDe } from '../motor/modos';
-import { calla2, hit, nota, rasguea } from './sonido';
+import { nota, rasguea, tono } from './sonido';
 import { corre, pulsa } from './toque';
 
 const enCanciones = (): boolean => modoDe($s.S).id === 'temas';
-
-/** Un golpe más suave es también más oscuro */
-function tono(hz: number, sale: AudioNode, v = 1): AudioNode {
-  const f = $s.C.createBiquadFilter(), g = $s.C.createGain();
-  f.type = 'lowpass';
-  f.Q.value = .3;
-  f.frequency.value = hz;
-  g.gain.value = v;
-  f.connect(g).connect(sale);
-  return f;
-}
 
 /** Cuánto pesa la nota del cuadro x: más las largas y las que suben de un salto, menos las cortas de paso */
 export function acento(m: (number | undefined)[], x: number): number {
@@ -38,34 +26,10 @@ function melodia(t: number, fz: number, m: (number | undefined)[], x: number): v
   nota(MELODIA, m[x]!, t, .9 * w, tono(Math.min(12000, 3500 + 6500 * Math.min(1.2, w)), $s.G[MELODIA]), 0, '', true);
 }
 
-function violao(ch: string, t: number, fz: number, ac: Acorde, x: number, mel?: number): void {
-  /* deja lugar al segundo cavaquinho */
-  const v = audible(MELODIA) ? .75 : 1;
-  if (ch === 'n') return hit('violao', 'n', t, tono(3800 * fz, $s.G.violao, v), fz, ac, mel);
-  const s = D.violao.s.find(q => q[0] === ch);
-  if (!s) return;
-  const { b, c, dur } = s[5]!,
-    f = s[2] * fz * (x % 4 === 0 ? .92 : x % 2 ? 1 : .86),
-    sale = tono(Math.min(6500, 2600 + 2600 * f), $s.G.violao, v),
-    B = bajo(ac);
-  if (b !== undefined) nota('violao', B + (b && (ac[1] === 'h' ? 6 : 7) - (B > 45 ? 12 : 0)), t, f * 1.02, sale, 0, 'b');
-  if (!c) return;
-  calla2('violao', 'd', t);
-  const n = dedos(ac, VZ.lo),
-    paso = .007 + Math.random() * .008,
-    /* la mano no sostiene el acorde entero en cada golpe: los débiles cortan antes */
-    du = dur || (x % 2 && ch === 'c' ? .16 + Math.random() * .08 : undefined);
-  if (x % 4 === 3 && b === undefined) n.reverse();
-  $s.last.violaod = n.map((m, k) => nota('violao', m + (Math.random() - .5) * .07, t + (b !== undefined ? .006 : 0) + k * paso + Math.random() * .003,
-    .5 * f * (1 - .09 * k) * (.8 + Math.random() * .4), sale, du, null));
-}
-
-/** Toca el golpe a la manera de Canciones. Devuelve false si le toca al camino común */
-export function golpeCancion(id: string, ch: string, t: number, fz: number, ac: Acorde, x: number, m?: (number | undefined)[]): boolean {
-  if (!enCanciones()) return false;
-  if (id === 'violao') violao(ch, t, fz, ac, x, m?.[x]);
-  else if (id === MELODIA && ch === 'n' && m?.[x] !== undefined) melodia(t, fz, m, x);
-  else return false;
+/** La nota de la melodía, a la manera de Canciones. Devuelve false si el golpe va por el camino común */
+export function golpeCancion(id: string, ch: string, t: number, fz: number, x: number, m?: (number | undefined)[]): boolean {
+  if (!enCanciones() || id !== MELODIA || ch !== 'n' || m?.[x] === undefined) return false;
+  melodia(t, fz, m, x);
   return true;
 }
 
