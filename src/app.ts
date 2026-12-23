@@ -1,6 +1,6 @@
 /* Arranque: corre el montaje de cada sección en el mismo orden que tenía el script original */
 import { montar_Idiomas } from './guardado';
-import { montar_Audio } from './audio/sonido';
+import { montar_Audio, preparaColas } from './audio/sonido';
 import { montar_Viradas } from './motor/vuelta';
 import { montar_Armonia } from './motor/armonia';
 import { montar_Cancion } from './motor/cancion';
@@ -23,4 +23,5 @@ export function arrancar(): void {
   montar_Modos();
   montar_Grabar();
   montar_Cambio();
+  preparaColas();
 }

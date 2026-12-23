@@ -89,9 +89,8 @@ export const acordeEn = (c: number, x: number): Acorde => {
 export const bajo = ([r]: Acorde) => 38 + r;
 
 /* fundamental, de Re2 a Do#3 */
-/* VZ: cómo se arma el acorde en esta vuelta. lo: nota más grave de los dedos del violão; alto: por dónde anda la voz aguda del cavaquinho */
+/* VZ: cómo se arma el acorde en esta vuelta. alto: por dónde anda la voz aguda del cavaquinho */
 export const VZ = {
-  lo: 50,
   alto: 0,
   banjo: 0
 };
@@ -107,8 +106,6 @@ export function forma([r, t]: Acorde, traste: number): number[] {
   const estira = (f: number[]) => { const x = f.map((n, k) => n - [62, 67, 71, 74][k]); return (Math.max(...x) - Math.min(...x)) * 100 + x.reduce((a, b) => a + b); };
   return todas.filter(f => [ch[0], ch[1]].every(g => f.some(n => mod(n - 62) === g))).sort((a, b) => estira(a) - estira(b))[0];
 }
-
-export const dedos = ([r, t]: Acorde, lo = 50) => TIPO[t].slice(1).map(x => lo + mod(r + x - lo + 50)).sort((a, b) => a - b).filter((m, x, a) => m !== a[x - 1]);
 
 export const grado = ([r, t]: Acorde, g: number) => 62 + r + (g < 4 ? TIPO[t][g] : 12);
 

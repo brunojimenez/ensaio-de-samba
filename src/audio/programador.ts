@@ -10,6 +10,7 @@ import { CAC, acordeEn } from '../motor/armonia';
 import { nivel } from '../motor/banda';
 import { CAN, pideFinal } from '../motor/cancion';
 import { audible, cuerpo, pat, pulso } from '../motor/patrones';
+import { sueltaMano } from '../motor/voces';
 import { eligeCierre, pum } from '../motor/vuelta';
 import { planVuelta, reiniciaMotor } from '../motor/arreglador';
 import { esBateria, modoDe } from '../motor/modos';
@@ -48,12 +49,14 @@ export const OFF = [0, .1, -.28, -.26];
 const CIERRE: Record<string, string> = { repique: 's', tantan: 'p' };
 
 export function tick() {
-  const hz = document.hidden ? 1.6 : .12;
+  /* cuánta música queda agendada por adelantado: aguanta una traba de ese largo */
+  const hz = document.hidden ? 1.6 : .35;
   if ($s.acaba) {
     if ($s.C.currentTime > $s.acaba) toggle();
     return;
   }
-  if ($s.next < $s.C.currentTime - .2) $s.next = $s.C.currentTime + .05;
+  /* si la traba fue más larga, la banda retoma donde iba. Antes tocaba de golpe todo lo atrasado */
+  if ($s.next < $s.C.currentTime) $s.next = $s.C.currentTime + .05;
   while ($s.next < $s.C.currentTime + hz && !$s.acaba) {
     const tum = !$s.step && $m.V?.tum ? $m.V.id : null;
     if (!$s.step) planVuelta();
@@ -131,6 +134,7 @@ export function toggle() {
     if (modoDe($s.S).entrena) $s.bpm0 = $s.S.bpm;
     $s.step = 0;
     reiniciaMotor();
+    sueltaMano();
     $s.next = $s.C.currentTime + .1;
     espera = llamaBateria();
     if (espera) {

@@ -1,15 +1,17 @@
 import { $s } from '../estado';
 import { graves, mandaASala, ponGeneral, ponMezcla, ponSalida } from './mezcla';
-import { CAVACO, NYLON, alarga } from './cola';
+import { CAVACO, NYLON, alargaDeAPoco } from './cola';
+import type { Cuerda } from './cola';
 import { MUESTRAS } from './muestras';
 import { COLAS, COLAS_PUNTEO, COLAS_VIOLAO } from '../datos/colas';
 import { CUERDA, RASGUEO } from '../datos/armonia';
 import type { Acorde } from '../datos/armonia';
 import { D, I, NIV, PAN } from '../datos/instrumentos';
 import type { Detalle } from '../datos/instrumentos';
-import { VZ, acordeEn, bajo, dedos, forma, grado, rasgueo } from '../motor/armonia';
+import { VZ, acordeEn, bajo, forma, grado, rasgueo } from '../motor/armonia';
 import { audible } from '../motor/patrones';
 import { modoDe } from '../motor/modos';
+import { cedePaso, manoViolao } from '../motor/voces';
 import { mod } from '../util';
 
 export const arch = (c: string) => c === c.toUpperCase() ? c : c + "_min";
@@ -26,17 +28,49 @@ export function wav(k: string): AudioBuffer {
   return b;
 }
 const NOMBRE = new WeakMap<AudioBuffer, string>();
-/* La misma grabación, con la cuerda que sigue sonando. Se calcula la primera vez que se usa */
+/* La misma grabación, con la cuerda que sigue sonando. Se calcula de fondo y de a poco: hacerlo al llegar el golpe trababa la música en el teléfono */
 const LARGOS: Record<string, AudioBuffer> = {};
+const HECHAS: Record<string, Float32Array<ArrayBuffer>> = {};
 function conCola(b: AudioBuffer): AudioBuffer {
-  const k = NOMBRE.get(b)!, q = k.replace('cavaquinho_', ''), v = COLAS_VIOLAO[k], p = v || COLAS[q] || COLAS_PUNTEO[q];
-  if (!p) return b;
-  if (!LARGOS[k]) {
-    const o = alarga(b.getChannelData(0), p, v ? NYLON : CAVACO);
+  const k = NOMBRE.get(b)!, o = HECHAS[k];
+  if (o) {
     LARGOS[k] = $s.C.createBuffer(1, o.length, 44100);
     LARGOS[k].copyToChannel(o, 0);
+    delete HECHAS[k];
   }
-  return LARGOS[k];
+  /* si la cola todavía no está lista, suena la grabación sola */
+  return LARGOS[k] ?? b;
+}
+
+/** Calcula las colas en tramos de pocos milisegundos. Primero el violão, que es quien más dura; las tomas extra entran cuando llegan */
+export function preparaColas(): void {
+  const falta: [string, number[], Cuerda][] = [
+    ...Object.entries(COLAS_VIOLAO).map(([k, p]): [string, number[], Cuerda] => [k, p, NYLON]),
+    ...Object.entries({ ...COLAS, ...COLAS_PUNTEO }).sort(([a], [b]) => +/\.\d$/.test(a) - +/\.\d$/.test(b)).map(([k, p]): [string, number[], Cuerda] => ['cavaquinho_' + k, p, CAVACO]),
+  ];
+  let g: ReturnType<typeof alargaDeAPoco> | undefined, k = '', intentos = 0;
+  const tramo = () => {
+    const t = performance.now();
+    while (performance.now() - t < 5) {
+      if (!g) {
+        const i = falta.findIndex(([n]) => MUESTRAS[n]);
+        if (i < 0) {
+          if (falta.length && intentos++ < 60) setTimeout(tramo, 1000);
+          return;
+        }
+        const [[n, p, q]] = falta.splice(i, 1);
+        k = n;
+        g = alargaDeAPoco(Float32Array.from(MUESTRAS[n], v => v / 32768), p, q);
+      }
+      const r = g.next();
+      if (r.done) {
+        HECHAS[k] = r.value;
+        g = undefined;
+      }
+    }
+    setTimeout(tramo, 10);
+  };
+  setTimeout(tramo);
 }
 
 /* Otras tomas del mismo golpe (muestras/<nombre>.2.wav, .3…). Se alternan sin repetir la última, para que el golpe no suene calcado */
@@ -86,7 +120,10 @@ function sala(g: GainNode): void {
 
 export function init() {
   if ($s.C) return;
-  $s.C = new (window.AudioContext || window.webkitAudioContext!)();
+  /* playback: el navegador guarda más música por adelantado, y un teléfono lento no la corta */
+  $s.C = new (window.AudioContext || window.webkitAudioContext!)({ latencyHint: 'playback' });
+  /* al conectar o soltar un parlante Bluetooth el teléfono puede pausar el audio: la banda sigue sola */
+  $s.C.onstatechange = () => { if ($s.playing && $s.C.state !== 'running') $s.C.resume().catch(() => {}); };
   $s.salida = $s.C.createGain();
   $s.master = $s.C.createGain();
   $s.eco = $s.C.createGain();
@@ -123,6 +160,9 @@ export function init() {
   mandaASala('cavaquinho2');
   mix();
 }
+
+/** La hora de lo que se oye ahora. Un parlante Bluetooth suena después, y la pantalla lo espera */
+export const oido = (): number => $s.C.currentTime - Math.min(.8, $s.C.outputLatency || 0);
 
 export function mix() {
   if (!$s.C) return;
@@ -223,13 +263,14 @@ function violao(s: (typeof D)[string]['s'][number], t: number, out: AudioNode, f
   if (b !== undefined) nota('violao', B + (b && (ac[1] === 'h' ? 6 : 7) - (B > 45 ? 12 : 0)), t, f * 1.02, sale, 0, 'b');
   if (!c) return;
   calla2('violao', 'd', t);
-  const n = dedos(ac, VZ.lo),
+  const cede = cedePaso(x),
+    n = manoViolao(ac, x),
     paso = .007 + Math.random() * .008,
     /* la mano no sostiene el acorde entero en cada golpe: los débiles cortan antes */
-    du = dur || (x % 2 && s[0] === 'c' ? .16 + Math.random() * .08 : undefined);
+    du = dur || (cede ? .09 : 0) || (x % 2 && s[0] === 'c' ? .16 + Math.random() * .08 : undefined);
   if (x % 4 === 3 && b === undefined) n.reverse();
   $s.last.violaod = n.map((m, k) => nota('violao', m + (Math.random() - .5) * .07, t + (b !== undefined ? .006 : 0) + k * paso + Math.random() * .003,
-    .5 * f * (1 - .09 * k) * (.8 + Math.random() * .4), sale, du, null));
+    (cede ? .6 : 1) * .5 * f * (1 - .09 * k) * (.8 + Math.random() * .4), sale, du, null));
 }
 
 export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id], fz = 1, ac: Acorde = [0, 'M'], mel = 0, x = 0): void {

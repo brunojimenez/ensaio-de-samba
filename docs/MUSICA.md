@@ -331,6 +331,13 @@ Tocando libre, el diálogo vuelve cada 32 compases. En Simple no hay.
 
 **Violão en todos los modos:** las cuerdas entran una tras otra, cada una con otra fuerza. Un golpe suave es también más oscuro, y los golpes débiles se cortan antes. *Propio, elegido de oído.*
 
+**Cómo se reparten la armonía:** *propio, elegido de oído.*
+
+- **Acordes conectados:** el violão pasa al acorde siguiente moviendo lo menos posible cada dedo, y se queda bajo el cavaquinho.
+- **Ceder el paso:** donde el cavaquinho rasguea fuerte fuera del tiempo, el violão toca más corto y suave.
+- **Novenas:** reemplazan a la quinta del acorde, solo si son del tono y no quedan a un semitono de la melodía.
+- **Bajos que caminan:** en Canciones, si la melodía descansa en el último tiempo y el acorde va a cambiar, el violão llega con tres notas de la escala.
+
 Levada louca y Música son *propias*: resumen cómo se mueve una canción, no copian una en particular.
 
 ## 6. Dudas abiertas
@@ -353,6 +360,7 @@ Para quien cambia el código:
 | Quién marca y quién llena, rondas | `src/motor/banda.ts` |
 | Partes de una canción | `src/motor/cancion.ts` |
 | Cuerdas de Canciones | `src/audio/acompana.ts` |
+| Reparto de la armonía | `src/motor/voces.ts` |
 | Partes que trae cada ritmo | `src/datos/ritmos.ts`, `MODELO` |
 | Diálogo de la Batucada | `src/motor/vuelta.ts`, `dialogo` y `conversa` |
 | Partida de la Batucada | `src/audio/programador.ts`, `ENTRADAS` |

@@ -3,8 +3,7 @@
 import { $s } from '../estado';
 import { $m } from '../motor/memoria';
 import type { Acorde } from '../datos/armonia';
-import { D } from '../datos/instrumentos';
-import { pat } from '../motor/patrones';
+import { batida } from '../motor/voces';
 import { MELODIA } from '../motor/tema';
 import { modoDe } from '../motor/modos';
 import { nota, rasguea, tono } from './sonido';
@@ -31,12 +30,6 @@ export function golpeCancion(id: string, ch: string, t: number, fz: number, x: n
   if (!enCanciones() || id !== MELODIA || ch !== 'n' || m?.[x] === undefined) return false;
   melodia(t, fz, m, x);
   return true;
-}
-
-/** Batida del segundo cavaquinho: la que eligió el usuario si es de puros rasgueos; si no, Samba 1 */
-export function batida(): string {
-  const p = pat(MELODIA), k = $s.S.i[MELODIA].k;
-  return p && !/[1-8]/.test(p) && !(k >= 0 && D[MELODIA].t[k][2]) ? p : D[MELODIA].t[0][1];
 }
 
 /** El segundo cavaquinho, que rasguea los acordes bajo la melodía. Calla en los silencios y cierra con el golpe final */

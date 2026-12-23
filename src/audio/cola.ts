@@ -10,7 +10,8 @@ function apaga(f: number, { hz: HZ, db: DB }: Cuerda): number {
   return DB[DB.length - 1];
 }
 
-export function alarga(x: Float32Array, p: number[], q = CAVACO): Float32Array<ArrayBuffer> {
+/** Hace la cola de a un parcial por paso, para poder repartir el trabajo y no trabar la música en un teléfono */
+export function* alargaDeAPoco(x: Float32Array, p: number[], q = CAVACO): Generator<void, Float32Array<ArrayBuffer>> {
   const LARGO = Math.round(SR * q.dura), a = p[0], n = LARGO - a, y = new Float32Array(n), o = new Float32Array(LARGO);
   for (let k = 1; k < p.length; k += 3) {
     const w = 2 * Math.PI * p[k] / SR, d = 10 ** (-apaga(p[k], q) / 20 / SR), c = Math.cos(w) * d, s = Math.sin(w) * d;
@@ -21,6 +22,7 @@ export function alarga(x: Float32Array, p: number[], q = CAVACO): Float32Array<A
       im = re * s + im * c;
       re = r;
     }
+    yield;
   }
   /* la cola entra al mismo volumen que traía la grabación */
   let ex = 0, ey = 0;
@@ -32,4 +34,12 @@ export function alarga(x: Float32Array, p: number[], q = CAVACO): Float32Array<A
     o[a + i] = (m < 1 ? x[a + i] * (1 - m) : 0) + y[i] * g * m * Math.sin(s * Math.PI / 2) ** 2;
   }
   return o;
+}
+
+export function alarga(x: Float32Array, p: number[], q = CAVACO): Float32Array<ArrayBuffer> {
+  const g = alargaDeAPoco(x, p, q);
+  for (;;) {
+    const r = g.next();
+    if (r.done) return r.value;
+  }
 }

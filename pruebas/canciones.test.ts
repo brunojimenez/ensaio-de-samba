@@ -3,7 +3,8 @@ import { test, expect } from 'vitest';
 import { X } from './motor';
 import { CANCIONES, buscaCanciones, seccion } from '../src/datos/canciones';
 import * as A from '../src/acciones';
-import { acento, batida } from '../src/audio/acompana';
+import { acento } from '../src/audio/acompana';
+import { batida } from '../src/motor/voces';
 import { $s } from '../src/estado';
 import { usarAzar, semilla } from '../src/motor/azar';
 

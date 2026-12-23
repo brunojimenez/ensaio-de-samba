@@ -1,5 +1,6 @@
 import { test, expect } from 'vitest';
 import { X } from './motor';
+import { notasDedos, posicion } from '../src/motor/voces';
 import type { Frase } from '../src/motor/memoria';
 
 test('los toques, frases y acordes son válidos', () => {
@@ -15,7 +16,7 @@ for(const P of X.PRE)for(let ac=0;ac<X.SEC.length;ac++)for(const vir4 of[0,2,4])
    const sig=X.acordeEn(R.c+1,0);if(id==='violao'&&f.r==='Baixaria'){fin++;const z=Math.abs(ult-X.bajo(sig));if([1,2,11,10,13,14].includes(z))finOk++}
    if(ej.length<6&&Math.random()<.01)ej.push(id+' '+JSON.stringify(X.acordeEn(R.c,0))+' '+[...f.p].map((z,x)=>z==='n'?N[X.mod(f.m![x]!-62)]:z).join(' ')+' -> '+N[X.mod(sig[0])])}}}
 console.log({mal,roto,frases:fr,notas:tot,'% fuera de escala':(100*fuer/tot).toFixed(1),'% repetidas':(100*rep/tot).toFixed(1),registro:reg,'% baixaria llega por paso':(100*finOk/fin).toFixed(1),quien,'llamadas distintas':llam.size,viradas:Object.fromEntries(Object.entries(vir).map(([k,v])=>[k,v.size]))});ej.forEach(e=>console.log(e));
-let mx=0,bad=0;for(let t=-6;t<6;t++)for(const q of X.SEC)for(const v of q[1])for(const k of v){X.set({...X.preset(X.PRE[0]),tono:t,gp:0});mx=Math.max(mx,Math.abs(X.rasgueo(k)[1]));const dd=X.dedos(k);if(dd.length<3||dd.some(m=>m<50||m>61))bad++}
+let mx=0,bad=0;for(let t=-6;t<6;t++)for(const q of X.SEC)for(const v of q[1])for(const k of v){X.set({...X.preset(X.PRE[0]),tono:t,gp:0});mx=Math.max(mx,Math.abs(X.rasgueo(k)[1]));const dd=posicion(notasDedos(k),null);if(dd.length<3||dd.some(m=>m<50||m>66))bad++}
 console.log('máx transposición rasgueo',mx,'acordes malos',bad);
 const v3:any=X.preset(X.PRE[0]);v3.ver=3;delete v3.i.violao;delete v3.tono;v3.i.cavaquinho.p=5;v3.i.cavaquinho.k=0;const m=X.ajusta(JSON.parse(JSON.stringify(v3)));console.log('migra',m.ver,m.tono,m.i.violao.on,m.i.cavaquinho.k);v3.name='mío';const o=X.ajusta(JSON.parse(JSON.stringify(v3)));console.log('propio violão',o.i.violao.on,'cavaquinho',o.i.cavaquinho.k);delete v3.ver;console.log('v1',X.ajusta(v3).ver);
 expect(mal).toBe(0);

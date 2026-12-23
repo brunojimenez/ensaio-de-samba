@@ -1,5 +1,6 @@
 import type { Acorde } from '../datos/armonia';
 import { $s } from '../estado';
+import { oido } from '../audio/sonido';
 import type { Evento } from '../estado';
 import type { Entreno, Parte, Virada } from '../motor/memoria';
 import { ENES, NOTAS, PTBR, SEC } from '../datos/armonia';
@@ -234,7 +235,8 @@ export function columna(x: number): void {
 export function frame(): void {
   if (!$s.playing) return;
   let e: Evento | undefined;
-  while ($s.Q.length && $s.Q[0].t <= $s.C.currentTime) {
+  const t = oido();
+  while ($s.Q.length && $s.Q[0].t <= t) {
     e = $s.Q.shift()!;
     if (e.tipo === 'cuenta') continue;
     if (!$s.calm.matches) for (const id of e.golpean) $('e-' + id).firstElementChild!.animate([{

@@ -135,7 +135,8 @@ export function turnoBanda() {
   };
   {
     const n = rnd();
-    VZ.lo = !$s.S.i.violao.va ? 50 : azar([50, 50, 52, 55, 57]);
+    /* sorteo sin uso desde que la mano del violão la elige voces.ts: se mantiene para no correr el azar de lo que sigue */
+    if ($s.S.i.violao.va) rnd();
     const a = VZ.alto || 74 + n * 4;
     VZ.alto = !$s.S.i.cavaquinho.va || n < .25 ? 0 : Math.max(68, Math.min(82, a + (rnd() - .5) * 8));
   }
