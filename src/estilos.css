@@ -27,7 +27,7 @@ a{color:inherit}p{margin:6px 0;max-width:68ch;color:var(--soft)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 [aria-pressed=true]{background:var(--ink);color:var(--tinta);font-weight:600}
 /* títulos que la pantalla ya explica con dibujos: quedan solo para lectores de pantalla */
-:is(.niv,.mez)>b,.lista h2,.pie h2,.regla .ins,:is([data-nivel="2"],[data-nivel="3"]) #playT{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.niv>b,.lista h2,.regla .ins,:is([data-nivel="2"],[data-nivel="3"]) #playT{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* elegir una opción: la misma pieza en toda la página */
 .seg{display:flex;flex-wrap:wrap;gap:4px 22px}
 :is(.seg,#cuenta4,#combos,#lugares) button{position:relative;flex:none;display:inline-flex;align-items:center;gap:9px;background:none;color:var(--soft);font-weight:400;border-radius:4px;padding:6px 1px;line-height:1.15}
@@ -62,7 +62,14 @@ a{color:inherit}p{margin:6px 0;max-width:68ch;color:var(--soft)}
 #nomR>svg{width:.5em;height:.5em;stroke-width:3;color:var(--sol);transition:transform .2s}#nomR[aria-expanded=true]>svg{transform:rotate(180deg)}#nomT{overflow:hidden;text-overflow:ellipsis;padding-block:.12em}
 /* los 16 golpes que distinguen al ritmo: rayos alrededor de Tocar, y barras */
 #ani{position:relative;width:var(--r);height:var(--r);flex:none;touch-action:pan-y}#sel{touch-action:pan-y}#rayos{width:100%;height:100%;display:block}
-#rayos line{stroke:var(--line);stroke-width:9;stroke-linecap:round}#rayos .x{stroke:color-mix(in srgb,var(--sol) 55%,var(--bg))}#rayos .s{stroke:var(--sol)}#rayos .n{stroke:var(--suena)}
+#rayos line{--v:var(--line);stroke:var(--v);stroke-width:9;stroke-linecap:round}#rayos .x{--v:color-mix(in srgb,var(--sol) 55%,var(--bg))}#rayos .s{--v:var(--sol)}#rayos .n{stroke:var(--suena)}
+/* Detenido, Tocar invita: los rayos dan una vuelta al tempo del ritmo y el botón late dos veces. Al sonar no corre nada de esto */
+#play{transition:scale .15s ease-out}#play:active{scale:.95}@media(hover:hover){#play:hover{scale:1.05}}
+@media(prefers-reduced-motion:no-preference){
+body:not(.suena) #rayos line{animation:vuelta calc(var(--compas,2.4s)*2) calc(var(--compas,2.4s)*var(--x)/16) ease-out infinite}
+body:not(.suena) #play{animation:late calc(var(--compas,2.4s)*2) ease-in-out infinite}
+@keyframes vuelta{0%,14%,to{scale:1;stroke:var(--v)}3%{scale:1.1;stroke:var(--suena)}}
+@keyframes late{0%,50%,62.5%,75%,to{transform:none}54%,66.5%{transform:scale(1.07)}}}
 .huella{--v:var(--soft);display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;align-items:end;height:16px}
 .huella i{height:3px;border-radius:1.5px;background:var(--line)}.huella .x{height:56%;background:color-mix(in srgb,var(--v) 65%,var(--bg))}.huella .s{height:100%;background:var(--v)}.huella .n{background:var(--suena)}
 #hue,#presets [aria-pressed=true] .huella{--v:var(--sol)}#hue{height:22px}
@@ -229,14 +236,14 @@ main[data-m="0"] :is(.m1,.m2,.m3):not(.m0),main[data-m="1"] :is(.m0,.m2,.m3):not
 .pasos .dos{box-shadow:inset 0 -6px 0 #fff6e0}
 .fila:not(.off) .pasos button.now{outline:3px solid var(--suena);outline-offset:-1px}.fila:not(.off,.calla) .pasos :is(.x,.s0).now{background:var(--suena);color:var(--tinta);outline-color:var(--ink)}
 #aj{grid-column:1/-1;border-top:1px solid var(--line);margin-left:8px;padding:14px 4px 8px}
-#aj button,#aj select,.pie button{background:var(--hueco)}#aj select{max-width:100%}#aj [aria-pressed=true]{background:var(--sol);color:var(--tinta)}
-.cab{display:flex;justify-content:flex-end}.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 28px;margin:14px 0}
+#aj button,#aj select{background:var(--hueco)}.pie button{background:var(--ctl)}#aj select{max-width:100%}#aj [aria-pressed=true]{background:var(--sol);color:var(--tinta)}
+.cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}.cab h2{margin:0;font-size:clamp(17px,2.4vw,22px);line-height:1.2}.mez>b{display:block;font-weight:600}.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 28px;margin:14px 0}
 .banda{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px clamp(12px,1.6vw,22px);margin:14px 0 20px}.banda>div{display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:baseline}.banda output{font-weight:600;white-space:nowrap}
 .paso{grid-column:1/-1;display:flex;align-items:center;gap:8px}.paso input{flex:1;min-width:0;height:36px;margin:0}.pie .paso button{flex:none;width:40px;min-height:40px;padding:0;background:none;color:var(--soft);font-size:24px;line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .mezs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px 28px;margin:14px 0 8px}.mez p{margin:8px 0 0;min-height:4.8em;font-size:15px}
 @media(max-width:1000px){.banda{grid-template-columns:repeat(6,minmax(0,1fr))}.banda>div{grid-column:span 2}.banda>div:nth-child(n+4){grid-column:span 3}}@media(max-width:640px){.banda{grid-template-columns:minmax(0,1fr)}.banda>div,.banda>div:nth-child(n+4){grid-column:auto}}
 .sl output{float:right;font-weight:600}
-.pie{border-top:1px solid var(--raya);margin-top:36px;padding-block:28px 40px}
+.pie{background:var(--panel);margin-top:44px;padding-block:28px 32px}
 details{margin-top:18px}#pie{max-width:1100px;margin:0 auto;padding:28px 20px 40px;text-align:center;font-size:.9rem;opacity:.8;line-height:1.6}#pie p{margin:2px auto}summary{cursor:pointer;min-height:44px;font-weight:600;padding-block:10px}
 @media(max-width:1180px){.ctl{grid-column:1/-1}}
 @media(max-width:900px){.fila{grid-template-columns:minmax(0,1fr);padding-left:8px}.regla .pasos{grid-column:1}.asa{grid-row:1;padding-inline:4px}.ins{grid-template-columns:auto minmax(0,1fr) auto minmax(100px,38%)}.nom{grid-column:2}.ins .on{grid-column:3}.vol{grid-column:4}.pasos button{height:42px}}

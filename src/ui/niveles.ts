@@ -65,6 +65,7 @@ export function dibujaNiveles(): void {
   /* un ensayo guardado en Canciones, por ejemplo, manda sobre el nivel guardado */
   if ($s.S.modo && apariencia.nivel < 3) ponApariencia({ nivel: 3 });
   const { nivel } = apariencia, { modo } = $s.S;
+  $('ani').style.setProperty('--compas', (240 / $s.S.bpm).toFixed(2) + 's');
   hijos('lugares').forEach((b, x) => b.setAttribute('aria-pressed', String(LUGARES[x].nivel === nivel && LUGARES[x].modo === modo)));
   const y = elegido(), n = cuantos();
   const g = gesto(y), q = [y, nombre(y), $s.LG, g.join('.'), ...$s.mine.map(m => m.name + m.bpm + gestoDeBanda(m.i).join('.'))].join('|');
@@ -74,7 +75,7 @@ export function dibujaNiveles(): void {
   $('veA').textContent = nombre(vecino(-1));
   $('veS').textContent = nombre(vecino(1));
   $('hue').innerHTML = cuadros(g);
-  $('rayos').innerHTML = g.map((c, x) => `<line class="${c}" x1="132" x2="${132.01 + (c === 's' ? 44 : c ? 22 : 0)}" transform="rotate(${x * 22.5 - 90})"/>`).join('');
+  $('rayos').innerHTML = g.map((c, x) => `<line class="${c}" x1="132" x2="${132.01 + (c === 's' ? 44 : c ? 22 : 0)}" transform="rotate(${x * 22.5 - 90})" style="--x:${x}"/>`).join('');
   $('presets').replaceChildren(...Array.from({ length: n }, (_, x) => {
     const b = document.createElement('button'), t = document.createElement('span'), bpm = document.createElement('small'), h = document.createElement('span');
     t.textContent = nombre(x);
