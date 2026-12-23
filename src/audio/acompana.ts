@@ -6,7 +6,7 @@ import type { Acorde } from '../datos/armonia';
 import { batida } from '../motor/voces';
 import { MELODIA } from '../motor/tema';
 import { modoDe } from '../motor/modos';
-import { nota, rasguea, tono } from './sonido';
+import { apaga, nota, rasguea, tono } from './sonido';
 import { corre, pulsa } from './toque';
 
 const enCanciones = (): boolean => modoDe($s.S).id === 'temas';
@@ -36,7 +36,7 @@ export function golpeCancion(id: string, ch: string, t: number, fz: number, x: n
 export function acompana(t: number, x: number, ac: Acorde): void {
   if (!enCanciones()) return;
   if ($m.parada && !$m.golpe) {
-    $s.last.cavaquinho2?.gain.setTargetAtTime(0, t, .02);
+    apaga($s.last.cavaquinho2, t, .02);
     return;
   }
   const ch = $m.parada ? x ? '.' : 'A' : batida()[x];

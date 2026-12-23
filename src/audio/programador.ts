@@ -2,7 +2,7 @@ import { $m } from '../motor/memoria';
 import { $s } from '../estado';
 import { ponGeneral } from './mezcla';
 import { acompana, golpeCancion } from './acompana';
-import { clic, hit, init, mix } from './sonido';
+import { callaTodo, clic, hit, init, mix } from './sonido';
 import { corre, pulsa } from './toque';
 import { crece, fuerza } from '../datos/toque';
 import { BRILLO, D, I } from '../datos/instrumentos';
@@ -48,15 +48,26 @@ export const OFF = [0, .1, -.28, -.26];
 /** Con qué golpe cierra su llamada cada uno. Los demás cierran con el grave del pandeiro */
 const CIERRE: Record<string, string> = { repique: 's', tantan: 'p' };
 
+/* Cuánta música queda agendada por adelantado, en segundos: aguanta una traba de ese largo. Más adelanto demora los cambios de toque y de tempo,
+   así que un computador parte con poco. Si el equipo se traba, sube solo y se queda arriba hasta recargar la página */
+const MAXIMO = 2, ESCONDIDA = 3;
+let adelanto = matchMedia('(pointer:coarse)').matches ? .8 : .35, visto = false;
+
+/** Cuánto adelanto conviene, si de lo agendado se alcanzó a gastar esto */
+export const conviene = (hoy: number, gastado: number): number => gastado > .15 ? Math.max(hoy, Math.min(MAXIMO, gastado * 3)) : hoy;
+
 export function tick() {
-  /* cuánta música queda agendada por adelantado: aguanta una traba de ese largo */
-  const hz = document.hidden ? 1.6 : .35;
+  const oculta = document.hidden;
+  /* al volver a la página o al partir todavía no hay con qué comparar */
+  if (visto && !oculta) adelanto = conviene(adelanto, adelanto - ($s.next - $s.C.currentTime));
+  visto = !oculta;
+  const hz = oculta ? ESCONDIDA : adelanto;
   if ($s.acaba) {
     if ($s.C.currentTime > $s.acaba) toggle();
     return;
   }
-  /* si la traba fue más larga, la banda retoma donde iba. Antes tocaba de golpe todo lo atrasado */
-  if ($s.next < $s.C.currentTime) $s.next = $s.C.currentTime + .05;
+  /* si la traba fue más larga, la banda retoma donde iba. Antes tocaba de golpe todo lo atrasado. Con Bluetooth el reloj puede avanzar a saltos: retoma con aire */
+  if ($s.next < $s.C.currentTime + .06) $s.next = $s.C.currentTime + .25;
   while ($s.next < $s.C.currentTime + hz && !$s.acaba) {
     const tum = !$s.step && $m.V?.tum ? $m.V.id : null;
     if (!$s.step) planVuelta();
@@ -75,7 +86,7 @@ export function tick() {
       const vv = $m.V?.id === id ? $m.V : $m.F[id],
         en = empuja.find(x => x[0] === id)?.[1],
         tu = $m.parada && $m.corte!.t.includes($s.step);
-      if ($m.parada && ($m.V?.id !== id && !en && !tu || BRILLO.includes(id)) && !($m.golpe && $m.F[id])) continue;
+      if ($m.parada && ($m.V?.id !== id && !en && !tu || BRILLO.includes(id)) && !($m.golpe && $m.F[id]) && !($m.F[id]?.vuelve && $m.F[id].p[$s.step] !== '-')) continue;
       const v = vv && vv.p[$s.step] !== '-',
         c = tum === id && !$m.parada ? CIERRE[id] || 'G' : en ? en : v ? vv.p[$s.step] : $m.parada && ($m.golpe || $m.corte!.t.length > 1) ? D[id].s[0][0] : pat(id)[$s.step];
       if (c !== '.' && calladoYo && id === $s.S.ent.id) {
@@ -136,6 +147,7 @@ export function toggle() {
     reiniciaMotor();
     sueltaMano();
     $s.next = $s.C.currentTime + .1;
+    visto = false;
     espera = llamaBateria();
     if (espera) {
       const d = 15 / $s.S.bpm, ini = $s.next;
@@ -168,6 +180,7 @@ export function toggle() {
     oyentes.arranca();
   } else {
     ponGeneral(0, .02);
+    callaTodo();
     $s.acorde = null;
     $s.frases = {};
     if ($s.bpm0 !== null) {

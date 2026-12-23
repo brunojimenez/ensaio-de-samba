@@ -57,7 +57,7 @@ flowchart TB
 
 Lo que está bien:
 
-- El programador usa la técnica correcta de Web Audio: mira 100 ms hacia adelante y agenda cada golpe con `currentTime`. El tiempo no depende del hilo de la interfaz.
+- El programador usa la técnica correcta de Web Audio: mira hacia adelante (0,35 s en un computador, 0,8 s en un teléfono, 3 s con la página escondida; si el equipo se traba, sube solo hasta 2 s) y agenda cada golpe con `currentTime`. El tiempo no depende del hilo de la interfaz.
 - Las muestras son reales y con licencia documentada.
 - Hay pruebas automáticas (6 archivos) que ya encontraron errores.
 

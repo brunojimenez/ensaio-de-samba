@@ -281,7 +281,7 @@ Por eso ninguno descansa: si falta uno, se corta la conversación. Los papeles y
 1. El apito avisa.
 2. El repique de escola pregunta solo, una vuelta entera.
 3. Todos responden un compás y en el siguiente se luce uno solo. Pasan por turno la caixa, el tamborim, el agogô, la cuíca y la terceira. Se repite tres, cuatro o cinco veces: todos con la misma figura y cada vez más fuerte, y al final con otra. En una parte de menos de 16 compases responden una sola vez.
-4. El repique llama y entra la bateria completa.
+4. El repique llama, la terceira da dos golpes en el último tiempo, los otros surdos caen con ella en el segundo (el PUM) y entra la bateria completa. Después de un silencio, los surdos traen a todos de vuelta igual. *Propio.*
 
 Tocando libre, el diálogo vuelve cada 32 compases. En Simple no hay.
 

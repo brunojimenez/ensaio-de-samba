@@ -38,7 +38,10 @@ for (const [nom, cambios] of [['En vivo', { niv: 1 }], ['Avanzado', { niv: 2, vi
     expect([...r.F[solo].p.slice(8)].filter(z => z !== '.').length).toBeGreaterThan(2);
     expect(r.F.repinique.p.slice(0, 8)).toMatch(/[^.]/);
     for (const { id, s } of X.I) if (id !== solo && !(d === 2 && id === 'repinique') && $s.S.i[id].on) {
-      expect(r.F[id].p.slice(d === 2 ? 0 : 8), id).toMatch(/^\.+$/);
+      /* en la última respuesta los surdos traen de vuelta a todos */
+      const trae = id.startsWith('surdo') && d === 3 && X.dialogo(r.c + 1) !== 3;
+      if (trae) expect(r.F[id].p.slice(8)).toBe(id === 'surdo3' ? '....O.O.' : '......O.');
+      else expect(r.F[id].p.slice(d === 2 ? 0 : 8), id).toMatch(/^\.+$/);
       for (const z of r.F[id].p) expect(z === '.' || s.some(x => x[0] === z), id + ' ' + z).toBe(true);
     }
     if (d === 3) expect(r.F.surdo.p).toMatch(/O/);
@@ -49,6 +52,17 @@ for (const [nom, cambios] of [['En vivo', { niv: 1 }], ['Avanzado', { niv: 2, vi
   expect([...lucen].sort()).toEqual(Object.keys(X.SE_LUCEN).sort());
   /* todos responden varias veces antes de que vuelva la bateria, y no siempre las mismas */
   expect([...largos].sort()).toEqual([3, 4, 5]);
+});
+
+test('en el silencio, la terceira llama en el último tiempo', () => {
+  arma({ niv: 1 });
+  let n = 0;
+  for (let c = 0; c < 90; c++) {
+    const r = X.run();
+    if (r.parada && !r.golpe) { n++; expect(r.F.surdo3).toMatchObject({ p: '------------O.O.', vuelve: true }); }
+    else expect(r.F.surdo3?.vuelve).toBeUndefined();
+  }
+  expect(n).toBeGreaterThan(1);
 });
 
 test('la primera no hace viradas en la bateria, y sin repinique no hay diálogo', () => {

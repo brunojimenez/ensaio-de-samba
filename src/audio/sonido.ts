@@ -177,6 +177,31 @@ export function mix() {
   if (modoDe($s.S).id === 'temas' && audible('cavaquinho') && !enBossa()) $s.G.violao.gain.setTargetAtTime(vol('violao') * .75, $s.C.currentTime, .008);
   $s.G.cavaquinho2.gain.setTargetAtTime(vol('cavaquinho'), $s.C.currentTime, .008);
 }
+
+/* Las grabaciones que suenan o que ya están agendadas, y cuándo termina cada una */
+const VIVAS = new Set<AudioScheduledSourceNode>();
+const FUENTE = new WeakMap<GainNode, { b: AudioBufferSourceNode; fin: number }>();
+function arranca(b: AudioBufferSourceNode, g: GainNode, t: number, desde = 0): void {
+  b.start(t, desde);
+  VIVAS.add(b);
+  b.onended = () => VIVAS.delete(b);
+  FUENTE.set(g, { b, fin: Infinity });
+}
+
+/** Apaga una nota y suelta su grabación. Bajar solo el volumen la dejaba gastando procesador en silencio hasta el final */
+export function apaga(g: GainNode | undefined, t: number, suave: number): void {
+  if (!g?.gain) return;
+  g.gain.setTargetAtTime(0, t, suave);
+  const f = FUENTE.get(g), fin = t + suave * 10;
+  if (f && fin < f.fin) f.b.stop(f.fin = fin);
+}
+
+/** Al parar: lo que quedó agendado no debe aparecer si la banda parte de nuevo enseguida */
+export function callaTodo(): void {
+  for (const b of VIVAS) b.stop($s.C.currentTime + .09);
+  VIVAS.clear();
+}
+
 /** Segundos en que se apaga la nota anterior al llegar la siguiente. En el cavaquinho se cruzan un poco, para que el punteo no suene a teclado */
 const SUELTA: Record<string, number> = { cavaquinho: .03 };
 
@@ -191,18 +216,18 @@ export function nota(id: string, m: number, t: number, am: number, out: AudioNod
   b.buffer = larga ? conCola(a) : a;
   b.playbackRate.value = 2 ** ((q - s) / 12);
   g.gain.value = am * (.94 + Math.random() * .12);
-  if (dur) g.gain.setTargetAtTime(0, t + dur, .012);
   if (voz !== null) {
-    $s.last[id + voz]?.gain.setTargetAtTime(0, t, SUELTA[id] ?? .008);
+    apaga($s.last[id + voz], t, SUELTA[id] ?? .008);
     $s.last[id + voz] = g;
   }
   b.connect(g).connect(out);
-  b.start(t);
+  arranca(b, g, t);
+  if (dur) apaga(g, t + dur, .012);
   return g;
 }
 
 export function calla2(id: string, voz: string, t: number): void {
-  ($s.last[id + voz] || []).forEach?.((g: GainNode) => g.gain.setTargetAtTime(0, t, .008));
+  ($s.last[id + voz] || []).forEach?.((g: GainNode) => apaga(g, t, .008));
 }
 
 /** Rasgueo o nota del acorde de una cuerda grabada. voz: qué golpe anterior corta, para que dos músicos no se corten entre sí */
@@ -228,8 +253,7 @@ export function rasguea(id: string, ch: string, t: number, out: AudioNode, fz: n
   b.buffer = largo ? conCola(toma(k, $s.W[k])) : toma(k, $s.W[k]);
   b.playbackRate.value = 2 ** (st / 12);
   g.gain.value = r![1] * fz * (.92 + Math.random() * .16);
-  if (dur) g.gain.setTargetAtTime(0, t + dur, largo ? .02 : .01);
-  $s.last[voz]?.gain.setTargetAtTime(0, t, largo ? .012 : .006);
+  apaga($s.last[voz], t, largo ? .012 : .006);
   $s.last[voz] = g;
   b.connect(f).connect(g).connect(out);
   if (largo && r![0] === 's') {
@@ -241,7 +265,8 @@ export function rasguea(id: string, ch: string, t: number, out: AudioNode, fz: n
     f.disconnect();
     f.connect(h).connect(g);
   }
-  b.start(t);
+  arranca(b, g, t);
+  if (dur) apaga(g, t + dur, largo ? .02 : .01);
 }
 
 /** Un golpe más suave es también más oscuro */
@@ -275,7 +300,7 @@ function violao(s: (typeof D)[string]['s'][number], t: number, out: AudioNode, f
 
 export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id], fz = 1, ac: Acorde = [0, 'M'], mel = 0, x = 0): void {
   if (ch === 'n') {
-    $s.last[id]?.gain?.setTargetAtTime(0, t, SUELTA[id] ?? .008);
+    apaga($s.last[id], t, SUELTA[id] ?? .008);
     if (id === 'violao' || id === 'banjo') calla2(id, 'd', t);
     nota(id, mel, t, id === 'violao' ? 1.05 * fz : .9 * fz, id === 'violao' ? tono(3800 * fz, out) : out, 0, id === 'violao' ? 'b' : '');
     return;
@@ -304,7 +329,7 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
     const n = up ? forma(ac, VZ.banjo).slice(Math.random() < .35 ? 2 : 1).reverse() : forma(ac, VZ.banjo),
       am = s[2] * .5 * fz * (.8 + Math.random() * .35),
       paso = ch === 'A' ? .007 : .004;
-    $s.last[id]?.gain?.setTargetAtTime(0, t, .008);
+    apaga($s.last[id], t, .008);
     calla2(id, 'd', t);
     $s.last[id + 'd'] = n.map((m, x) => nota(id, m, t + x * paso, am, out, dur, null));
     return;
@@ -312,7 +337,7 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
   if (id === 'vibrafone') {
     /* la barra sigue sonando: la frase anterior se apaga de a poco cuando llega la nueva */
     const n = notasVibra(s[5]!.g!, ac);
-    ($s.last.vibra ?? []).splice(0, Math.max(0, ($s.last.vibra?.length ?? 0) + n.length - 4)).forEach((g: GainNode) => g.gain.setTargetAtTime(0, t, .15));
+    ($s.last.vibra ?? []).splice(0, Math.max(0, ($s.last.vibra?.length ?? 0) + n.length - 4)).forEach((g: GainNode) => apaga(g, t, .15));
     ($s.last.vibra ??= []).push(...n.map((m, k) => nota(id, m, t + k * .012, s[2] * fz, out, undefined, null)));
     return;
   }
@@ -337,7 +362,7 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
       b.playbackRate.value = 2 ** (($s.S.i[id].p + $s.S.gp + (z ? st2 : st) + m.st + (Math.random() - .5) * .25) / 12);
       g.gain.value = fz * s[2] * NIV[k] * (.8 + Math.random() * .4) * 1.15 / Math.sqrt(n);
       b.connect(g).connect(m.sale);
-      b.start(t + m.atraso + Math.random() * .003);
+      arranca(b, g, t + m.atraso + Math.random() * .003);
     }
     return;
   }
@@ -350,7 +375,7 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
     b.connect(g).connect(out);
     if (s[4]) {
       /* un sonido que sube parte en silencio: deja terminar la cola del anterior */
-      $s.last[id]?.gain.setTargetAtTime(0, t + dt + (s[5]?.crece ? .5 : 0), .012);
+      apaga($s.last[id], t + dt + (s[5]?.crece ? .5 : 0), .012);
       $s.last[id] = g;
     }
     const { crece } = s[5] ?? {};
@@ -359,8 +384,8 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
       const espera = (id === 'semillas' ? 16 : 8) * 15 / $s.S.bpm - crece, a = Math.max(t, t + espera), v = g.gain.value;
       g.gain.setValueAtTime(0, a);
       g.gain.linearRampToValueAtTime(v, a + .3);
-      b.start(a, Math.max(0, -espera));
-    } else b.start(t + dt);
+      arranca(b, g, a, Math.max(0, -espera));
+    } else arranca(b, g, t + dt);
   }
 }
 /** Un golpe suelto, para escucharlo desde los ajustes aunque la banda esté parada */
@@ -384,6 +409,8 @@ export function clic(t: number, am = 1) {
     o.connect(g).connect($s.master);
     o.start(t);
     o.stop(t + .06);
+    VIVAS.add(o);
+    o.onended = () => VIVAS.delete(o);
   }
 }
 /* ---------- Viradas: al cierre de cada frase un instrumento hace una virada y a veces otro le responde; el resto mantiene la base ---------- */

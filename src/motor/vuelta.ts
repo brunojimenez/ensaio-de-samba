@@ -182,6 +182,8 @@ export function turnoBanda() {
   if (w) cierre(c);
   if (di) conversa(di, c);
   if (!di && faltan(c) !== 1) bateria(c);
+  /* el surdo trae de vuelta a la bateria: un tiempo antes de que entren todos */
+  if ($m.parada && esBateria($s.S) && audible('surdo3') && $m.V?.id !== 'surdo3') $m.F.surdo3 = { p: '-'.repeat(12) + TRAE, r: 'Llamada', luz: 1.3, vuelve: true };
 }
 
 /** Lo que responde la bateria. Las figuras son propias, distintas de las del cierre */
@@ -230,7 +232,13 @@ function conversa(di: 1 | 2 | 3, c: number): void {
     $m.F[solo] = { p: responde + f, r: 'Se luce', luz: SE_LUCEN[solo] };
     $m.F.repinique!.p = r8($m.F.repinique!.p);
   }
+  /* vuelve la bateria: el mismo PUM de los surdos que al salir de un silencio */
+  if (di === 3 && x === 1) for (const id of ['surdo', 'surdo2']) if (audible(id)) $m.F[id]!.p = $m.F[id]!.p.slice(0, 14) + 'O.';
+  if (di === 3 && x === 1 && audible('surdo3')) $m.F.surdo3 = { p: $m.F.surdo3!.p.slice(0, 12) + TRAE, r: 'Llamada', luz: 1.3 };
 }
+/** El último tiempo antes de volver, en la terceira. Propio */
+export const TRAE = 'O.O.';
+
 /** Solo el primer compás */
 const r8 = (p: string) => p.slice(0, 8) + '.'.repeat(8);
 

@@ -19,6 +19,8 @@ export interface Frase {
   x?: Suelto[];
   /** La llamada termina en un golpe fuerte (grave en el pandeiro, tapa en el repique y el tantan) en el 1 de la vuelta siguiente */
   tum?: boolean;
+  /** Suena aunque la banda calle, salvo donde tiene «-» */
+  vuelve?: boolean;
 }
 
 /** Frases de la vuelta por instrumento, más el cuerpo del tantan (_c) y su mano (_m). */
