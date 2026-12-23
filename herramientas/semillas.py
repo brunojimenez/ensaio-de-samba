@@ -1,37 +1,44 @@
-"""Arma las semillas que crecen con granos de tomas de muestras/. Uso: py herramientas/semillas.py muestras"""
-import sys,wave,numpy as np
-out=sys.argv[1]
-def lee(p):
-    with wave.open(p) as w: x=np.frombuffer(w.readframes(w.getnframes()),"<i2").reshape(-1,w.getnchannels())/32768
-    return x,44100
-SR=44100; R=np.random.default_rng(23)
-g=[]
-for n in ('asalato_x_min','cabasa_x_min','cabasa_x_min.2'):
-    x,_=lee(f'{out}/{n}.wav'); x=x[:,0]; g.append(x/np.sqrt((x[:2000]**2).mean()))
-def grano(k):
-    x=g[k]; r=2**(R.uniform(-7,1)/12); i=np.arange(0,len(x)-1,r); y=np.interp(i,np.arange(len(x)),x)
-    n=int(SR*R.uniform(.02,.06)); y=y[:n].copy(); y*=np.linspace(1,0,len(y))**1.5; return y
-def sacudida(dur,vaiven):
-    """Muchas semillas que chocan: cada vaivén de la mano es un montón de granos, y al final caen las últimas"""
-    m=np.zeros(int(SR*(dur+.3)))
-    for t0,a,n in vaiven:
-        for _ in range(n):
-            t=t0+abs(R.normal(0,.030)) if R.random()<.8 else t0+R.uniform(0,.12)
-            y=grano(R.choice(3,p=(.7,.15,.15)))*a*R.uniform(.3,1); i=int(t*SR); m[i:i+len(y)]+=y[:max(0,len(m)-i)]
-    c=int(.15*SR); m[-c:]*=np.linspace(1,0,c)**2
-    return m*.9/np.abs(m).max()
-def escribe(n,m):
-    with wave.open(f'{out}/{n}.wav','wb') as w: w.setparams((1,2,SR,0,'NONE','')); w.writeframes((m*32767).astype('<i2').tobytes())
-    print(n,round(len(m)/SR,2),'rms %.1f'%(20*np.log10(np.sqrt((m**2).mean()))))
-
-def crece():
-    """Vaivenes cada vez más juntos, llenos y fuertes: el último cae a 1,9 s y las semillas se asientan después"""
-    v=[];t=.05
-    while t<1.86:
-        x=t/1.9; v.append((t,.06+.94*x**2.2,int(8+34*x))); t+=.135-.065*x
-    return sacudida(2.35,v+[(1.9,1.15,60),(1.99,.35,22),(2.09,.16,14),(2.2,.07,8)])
-for k in range(3):
-    s='' if not k else f'.{k+1}'; m=crece(); escribe('semillas_S'+s,m)
-    e=[np.sqrt((m[int(a*SR):int((a+.2)*SR)]**2).mean()) for a in np.arange(0,2.5,.2)]
-    print(' '.join('%.0f'%(20*np.log10(x+1e-9)) for x in e))
-    if k<2: escribe('semillas_s_min'+s,sacudida(.25,[(0,1,30),(.11,.5,14)]))
+"""Arma ocho sonajeros de semillas que crecen hasta el 1. Uso: py herramientas/semillas.py muestras
+Son sintetizados. Del video «SONAJEROS con Semillas» solo se usan medidas: en qué frecuencias suena cada sonajero y cuánto dura cada golpe.
+Cada semilla resuena con sus propias notas y golpea al azar, sin vaivén. Con el tiempo hay más golpes, más fuertes y más agudos."""
+import sys, wave, numpy as np
+out = sys.argv[1]; SR = 44100
+PICO, COLA = 3.2, .55
+B = np.geomspace(500, 16000, 31)
+# milésimas en que un golpe baja 15 dB, y reparto de la energía (por mil) en las 30 bandas de B
+MEDIDAS = {
+    'C': (6, [0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 5, 14, 36, 44, 121, 175, 210, 152, 84, 70, 30, 12, 12, 12, 11, 3, 1, 3, 0, 1]),  # chacchas,
+    'K': (8, [0, 0, 0, 0, 0, 0, 0, 0, 2, 5, 6, 12, 6, 4, 3, 4, 20, 71, 209, 364, 231, 29, 9, 9, 9, 1, 1, 3, 0, 2]),  # kenari,
+    'B': (10, [0, 0, 0, 0, 0, 0, 1, 1, 2, 3, 6, 12, 28, 83, 171, 98, 48, 37, 52, 68, 91, 103, 56, 33, 30, 7, 5, 14, 4, 44]),  # bauh,
+    'I': (7, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 11, 48, 125, 170, 227, 177, 71, 52, 12, 15, 54, 13, 21]),  # ideh,
+    'W': (10, [0, 0, 0, 0, 0, 1, 3, 5, 30, 176, 142, 231, 208, 87, 40, 16, 14, 10, 7, 7, 4, 4, 3, 4, 4, 1, 1, 2, 0, 0]),  # kluwak,
+    'J': (6, [0, 0, 0, 0, 0, 0, 0, 1, 1, 3, 13, 60, 108, 124, 161, 118, 100, 89, 67, 42, 19, 16, 19, 22, 18, 4, 3, 8, 1, 2]),  # juju,
+    'U': (10, [0, 0, 0, 0, 0, 0, 0, 1, 2, 11, 14, 14, 14, 10, 16, 44, 174, 274, 136, 116, 84, 26, 13, 24, 14, 3, 2, 9, 1, 1]),  # uyot,
+    'T': (8, [0, 0, 0, 0, 0, 1, 1, 3, 15, 98, 252, 309, 163, 56, 23, 11, 6, 7, 8, 12, 12, 7, 4, 4, 4, 1, 0, 1, 0, 0]),  # togo
+}
+def bandas(y):
+    P = np.abs(np.fft.rfft(y)) ** 2; f = np.fft.rfftfreq(len(y), 1 / SR)
+    p = np.array([P[(f >= B[i]) & (f < B[i + 1])].sum() for i in range(30)]); return p / p.sum()
+def arma(caida, p, R):
+    p = np.array(p, float) + .2; p /= p.sum(); c = np.sqrt(B[1:] * B[:-1]); n = int(.035 * SR); t = np.arange(n) / SR
+    semillas = [np.exp(np.log(R.choice(c, 4, p=p)) + R.uniform(-.06, .06, 4)) for _ in range(60)]
+    def golpe(tono):
+        y = np.zeros(n)
+        for f in semillas[R.integers(60)] * 2 ** (tono / 12): y += R.uniform(.3, 1) * np.sin(2 * np.pi * f * t + R.uniform(0, 6.3)) * np.exp(-t / (caida * R.uniform(.7, 1.6) / 1730))
+        k = 60; y[:k] += R.normal(0, .8, k) * np.linspace(1, 0, k); y[:8] *= np.linspace(0, 1, 8)
+        return y / np.sqrt((y * y).sum())
+    m = np.zeros(int(SR * (PICO + COLA + .05))); s = 0.
+    while s < PICO + COLA - .05:
+        if s < PICO: u = s / PICO; cuantos = 22 + 330 * u ** 1.6; fuerza = .05 + .95 * u ** 1.7; tono = -5 + 7 * u
+        else: v = (s - PICO) / COLA; cuantos = 350 * (1 - v) ** 2 + 15; fuerza = .8 * (1 - v) ** 2.5; tono = 2 - 3 * v
+        i = int(s * SR); y = golpe(tono) * fuerza * np.exp(R.normal(0, .7)); m[i:i + n] += y[:len(m) - i]; s += R.exponential(1 / cuantos)
+    # iguala el color medido, sobre el tramo fuerte
+    F = np.fft.rfft(m); f = np.fft.rfftfreq(len(m), 1 / SR); g = np.clip(np.sqrt(p / (bandas(m) + 1e-4)), .4, 2.5)
+    m = np.fft.irfft(F * np.interp(f, c, g, left=.1, right=.3), len(m))
+    m = np.tanh(m / np.quantile(np.abs(m), .9998) * 1.1); k = int(.08 * SR); m[-k:] *= np.linspace(1, 0, k); m[:200] *= np.linspace(0, 1, 200)
+    return m
+for l, (caida, p) in MEDIDAS.items():
+    m = arma(caida, p, np.random.default_rng(ord(l))); r = np.sqrt((m[int(2.6 * SR):int(3.3 * SR)] ** 2).mean()); m *= min(.95 / np.abs(m).max(), .16 / r)
+    with wave.open(f'{out}/semillas_{l}.wav', 'wb') as w: w.setparams((1, 2, SR, 0, 'NONE', '')); w.writeframes((m * 32767).astype('<i2').tobytes())
+    f = np.fft.rfftfreq(int(.6 * SR), 1 / SR); v = [m[int(x * SR):int(x * SR) + int(.6 * SR)] for x in (0, 1, 2, 2.7)]
+    print(l, 'nivel', [round(10 * np.log10((y * y).mean())) for y in v], 'centro', [int((f * np.abs(np.fft.rfft(y)) ** 2).sum() / (np.abs(np.fft.rfft(y)) ** 2).sum()) for y in v], 'pico %.2f' % np.abs(m).max())

@@ -275,6 +275,8 @@ export function luce() {
 /** Adornos que suben hasta el 1 en un ritmo suave, y cuánto pesa cada uno en el sorteo. La ola casi no vuelve: se robaba el protagonismo */
 export const SUBEN: [string, number][] = [['semillas', 4], ['pratos', 3], ['olas', 1]];
 
+/* Las chacchas y las kenari salen más: son las que eligió el usuario */
+
 /** Frases del triángulo en el refrão. Propias */
 export const TRIANGULO = ['A...c.c.A...c.c.', 'c.A...c.c.A...c.', 'A.....c.A.c...c.'];
 
@@ -305,7 +307,7 @@ export function brilla(c: number, callo: boolean): void {
       const q = SUBEN.filter(([id]) => id !== $m.subio && $s.S.i[id].k === 0 && audible(id) && !$m.fuera.has(id) && !$m.parada);
       if (q.length && rnd() < ($s.solo ? 1 : .75)) {
         const id = azar(q.flatMap(([id, n]) => Array<string>(n).fill(id)));
-        toca(id, `........${id === 'olas' ? 'o' : 'S'}.......`);
+        toca(id, id === 'semillas' ? azar([...'CCCKKKBIWJUT']) + '...............' : `........${id === 'olas' ? 'o' : 'S'}.......`);
         $m.subio = q.length > 1 ? id : '';
       }
     }

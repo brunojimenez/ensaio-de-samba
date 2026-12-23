@@ -75,4 +75,4 @@ Todas de [VCSL](https://github.com/sgossner/VCSL), Versilian Studios, CC0. Se pa
 - `conga_A*`, `conga_a_min*`: Conga HitN v2 y HitFM v2. `conga_G*`: Tumba HitN v3.
 - `vibrafone_*`: Vibraphone, Soft Mallets v2. El número es la nota MIDI que suena, una octava sobre la que dice el nombre original.
 - `olas_O*`: Ocean Drum Sus 2 y 3.
-- `semillas_*`: armadas con granos de `asalato_x_min`, `cabasa_x_min` y `cabasa_x_min.2` de esta carpeta, con `herramientas/semillas.py`. Valen los créditos de esas tomas.
+- `semillas_*`: propio, sintetizado con `herramientas/semillas.py`. Las frecuencias y la duración de los golpes se midieron en el video «SONAJEROS con Semillas» (Jhenson Molina, YouTube). No contiene audio del video.

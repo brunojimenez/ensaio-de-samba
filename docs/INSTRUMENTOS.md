@@ -55,7 +55,7 @@ Para no repetir:
 | Conga | 56 | −0,35 | 6 | 3 | no hace |
 | Vibráfono | 50 | 0,4 | 4 | 3 | no hace |
 | Olas | 50 | 0 | 2 | 2 | no hace |
-| Semillas | 54 | −0,4 | 5 | 3 | no hace |
+| Semillas | 54 | −0,4 | 8 | 3 | no hace |
 
 ## Quién toca en cada ritmo
 
@@ -211,7 +211,7 @@ Las combinaciones Cuarteto, Regional y Percusión están en `MUSICA.md`, «Combi
 - **Conga:** en el Baiano. Es pariente del atabaque, no lo mismo. Toques propios.
 - **Vibráfono:** responde en los huecos del violão con notas del acorde. En la parte instrumental responde casi en cada vuelta. Reglas propias.
 - **Olas:** abren y cierran la bossa, y casi no vuelven. Propio.
-- **Semillas:** un puñado que se agita cada vez más fuerte hasta el 1. No es una toma continua: `herramientas/semillas.py` junta granos cortados de grabaciones reales (asalato y cabasa). Propio.
+- **Semillas:** cientos de semillas que caen al azar, cada vez más, más fuertes y más agudas, hasta el 1. Son ocho sonajeros: chacchas, kenari, bauh karet, ideh, kluwak, juju, uyot y togo. Se turnan, y salen más las chacchas y las kenari. Son **sintetizados** con `herramientas/semillas.py`: de un video se tomaron solo medidas (frecuencias y duración de cada golpe), no su audio.
 - **Uno por vez:** en la bossa, semillas, platillo y ola se turnan para subir antes de una parte. Nunca suenan dos cerca. Idea del usuario.
 
 ## Las cuerdas

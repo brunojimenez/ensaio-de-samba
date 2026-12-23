@@ -27,7 +27,7 @@ export interface Detalle {
   /** Semitonos con la segunda grabación, si son otros */
   st2?: number;
   doble?: number;
-  /** Sonido que sube: segundos hasta su punto más fuerte, que cae media vuelta después del cuadro en que parte */
+  /** Sonido que sube: segundos hasta su punto más fuerte, que cae en el comienzo de la vuelta siguiente */
   crece?: number;
 }
 /** Golpe: [letra, nombre, volumen, sonido, 1 si corta la resonancia anterior, detalle] */
@@ -426,13 +426,13 @@ I.push({
   v: 50,
   s: [['O', 'Ola', .7,, 1], ['o', 'Ola suave', .4,, 1, { de: 'O' }]],
   t: [['Solo a veces', '................'], ['Cada vuelta', 'O...............']]
-}, /* Un puñado de semillas que se agita cada vez más fuerte: armado con granos de grabaciones reales (herramientas/semillas.py) */
+}, /* Cientos de semillas que caen al azar, cada vez más, más fuertes y más agudas. Ocho sonajeros, sintetizados con las medidas de uno real cada uno (herramientas/semillas.py) */
 {
   id: 'semillas',
   n: 'Semillas',
   v: 54,
-  s: [['S', 'Sube hasta el 1', .7,, 1, { crece: 1.9 }], ['s', 'Sacudida corta', .5,, 1]],
-  t: [['Solo a veces', '................'], ['Sube en cada vuelta', '........S.......'], ['Sacudidas', '....s.......s...']]
+  s: [['C', 'Chacchas', .7,, 1, { de: 'C', crece: 3.2 }], ['K', 'Kenari', .7,, 1, { de: 'K', crece: 3.2 }], ['B', 'Bauh Karet', .7,, 1, { de: 'B', crece: 3.2 }], ['I', 'Ideh', .7,, 1, { de: 'I', crece: 3.2 }], ['W', 'Kluwak', .7,, 1, { de: 'W', crece: 3.2 }], ['J', 'Juju', .7,, 1, { de: 'J', crece: 3.2 }], ['U', 'Uyot', .7,, 1, { de: 'U', crece: 3.2 }], ['T', 'Togo', .7,, 1, { de: 'T', crece: 3.2 }]],
+  t: [['Solo a veces', '................'], ['Chacchas en cada vuelta', 'C...............'], ['Kenari en cada vuelta', 'K...............']]
 });
 
 export const BRILLO = ['pratos', 'carrilhao', 'triangulo', 'vibrafone', 'olas', 'semillas'];
@@ -488,8 +488,14 @@ export const NIV: Record<string, number> = {
   "conga_a_min": 1,
   "conga_G": 1,
   "olas_O": .75,
-  "semillas_S": 1.8,
-  "semillas_s_min": 1.4,
+  "semillas_C": 1.3,
+  "semillas_K": 1.3,
+  "semillas_B": 1.3,
+  "semillas_I": 1.3,
+  "semillas_W": 1.3,
+  "semillas_J": 1.3,
+  "semillas_U": 1.3,
+  "semillas_T": 1.3,
   "apito2_L": 1,
   "apito2_c_min": 1,
   "triangulo_A": 2.2,

@@ -67,7 +67,7 @@ test('los adornos que suben van de a uno, separados, y nunca pegados a la ola qu
     usarAzar(semilla(v)); reiniciaMotor();
     const T = X.largo(), R = Array.from({ length: T + 1 }, () => X.run());
     expect(R[T].F.olas).toBeTruthy();
-    for (const id of ['semillas', 'pratos', 'olas']) expect(R[T - 1].F[id]?.p ?? '').not.toMatch(/[SsOo]/);
+    for (const id of ['semillas', 'pratos', 'olas']) expect(R[T - 1].F[id]?.p ?? '').not.toMatch(/[a-z]/i);
   }
 });
 

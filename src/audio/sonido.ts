@@ -349,13 +349,14 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
     g.gain.value = fz * am * s[2] * NIV[k] * (.92 + Math.random() * .16);
     b.connect(g).connect(out);
     if (s[4]) {
-      $s.last[id]?.gain.setTargetAtTime(0, t + dt, .012);
+      /* un sonido que sube parte en silencio: deja terminar la cola del anterior */
+      $s.last[id]?.gain.setTargetAtTime(0, t + dt + (s[5]?.crece ? .5 : 0), .012);
       $s.last[id] = g;
     }
     const { crece } = s[5] ?? {};
     if (crece) {
       /* parte más tarde, o ya empezado, para que el punto más fuerte caiga justo en el 1 */
-      const espera = 8 * 15 / $s.S.bpm - crece, a = Math.max(t, t + espera), v = g.gain.value;
+      const espera = (id === 'semillas' ? 16 : 8) * 15 / $s.S.bpm - crece, a = Math.max(t, t + espera), v = g.gain.value;
       g.gain.setValueAtTime(0, a);
       g.gain.linearRampToValueAtTime(v, a + .3);
       b.start(a, Math.max(0, -espera));

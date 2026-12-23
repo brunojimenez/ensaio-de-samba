@@ -12,3 +12,14 @@ for(const d of X.I){if(d.ac){for(const m of X.CUERDA[d.id])if(!M[d.id+'_'+m])fal
 console.log('golpes sin muestra o sin nivel:',malo);
 expect(malo).toBe(0);
 });
+
+/* El cargador salta los golpes con detalle, salvo los que se declaran dueños de su archivo con `de`. Sin eso quedan mudos */
+test('cada sonido que sube carga su propio archivo', () => {
+  const suben = X.I.flatMap(d => d.s.filter(s => s[5]?.crece).map(s => [d.id, s] as const));
+  expect(suben.length).toBe(9);
+  for (const [id, s] of suben) {
+    expect(s[5]!.de).toBe(s[0]);
+    expect(fs.existsSync(`muestras/${id}_${s[0]}.wav`)).toBe(true);
+    expect(X.NIV[`${id}_${s[0]}`]).toBeGreaterThan(0);
+  }
+});
