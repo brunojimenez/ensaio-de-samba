@@ -58,6 +58,8 @@ export interface Ajustes {
   tema: string;
   /** Tempo y tono de los otros modos, mientras se está en Canciones. Si se venía de la bateria, también su banda */
   libre?: { bpm: number; tono: number; name?: string; sw?: number; i?: Record<string, AjusteInstrumento> };
+  /** «Para cantar encima»: el título elegido y los instrumentos que sonaban antes, para devolverlos */
+  encima?: { t: string; on: string[] };
   ent: AjusteEntreno;
   /** Viradas: 0 no … 4 en 4 tiempos */
   vir: number;

@@ -27,12 +27,14 @@
 </header>
 <section id="esc" aria-label="Elegir ritmo y tocar">
 <div id="sel"><button class="ve" id="veA" tabindex="-1" aria-hidden="true"></button><button class="fl" id="flA" aria-label="Ritmo anterior"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="nomR" aria-expanded="false" aria-controls="presets" title="Elegir ritmo"><span id="nomT"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg><span id="hue" class="huella" aria-hidden="true"></span></button><button class="fl" id="flS" aria-label="Ritmo siguiente"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="ve" id="veS" tabindex="-1" aria-hidden="true"></button></div>
+<button id="encB" aria-expanded="false" aria-controls="encL"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span id="encT"></span></button>
 <div id="ani"><svg id="rayos" viewBox="-200 -200 400 400" aria-hidden="true"></svg><button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="si" d="M7 3.500v17a1 1 0 0 0 1.500.9l13.500-8.500a1 1 0 0 0 0-1.800L8.500 2.600A1 1 0 0 0 7 3.500Z"/><rect class="no" x="4" y="4" width="16" height="16" rx="3"/></svg><span id="playT">Tocar</span></button></div>
 <div id="ini"><div id="cuenta4" role="group" aria-label="Entrada"><button title="La banda parte de inmediato">Directo</button><button aria-label="Con cuenta" title="Cuatro tiempos antes de partir, para entrar todos juntos">1 2 3 4</button><button title="Alterna dos partidas: el repique abre y el tantan responde, o cuatro tiempos y la llamada del tantan. Sin repique, siempre la segunda. En la Batucada llama el repique de escola">Con llamada</button></div><button id="cierra" title="La banda termina la frase, el repique avisa y todos cierran juntos"><span id="cierraT">Cerrar</span></button></div>
 <div id="tempo"><button id="dn" aria-label="Bajar 1 BPM" title="Mantén apretado para avanzar rápido">−</button><span class="num"><output id="bpmO" for="bpm"></output><small>BPM</small></span><input id="bpm" type="range" min="50" max="160" aria-label="Tempo en BPM"><button id="up" aria-label="Subir 1 BPM" title="Mantén apretado para avanzar rápido">+</button><button id="tap" title="Pulsa este botón al ritmo de una canción y la banda toma ese tempo">Pulsa</button><button id="rec" title="Graba lo que suena. Si la banda está parada, parte grabando"><i></i><span id="recT"></span></button></div>
 <div id="grab" class="row" hidden><span id="grabT" role="status"></span><button id="baja">Guardar MP3</button><button id="bota">Descartar</button></div>
 <p id="cuI"></p>
 <div id="cu" aria-hidden="true"></div>
+<div id="encL" role="group" aria-labelledby="encT" hidden></div>
 <div id="presets" role="group" aria-label="Ritmos" hidden></div>
 </section>
 <main data-m="0">

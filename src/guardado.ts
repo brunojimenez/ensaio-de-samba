@@ -4,6 +4,7 @@ import { COMP, SEC } from './datos/armonia';
 import { CANCIONES } from './datos/canciones';
 import { D, CUA, I } from './datos/instrumentos';
 import { NOTAS } from './datos/armonia';
+import { ENCIMA } from './datos/encima';
 import { ENSAYA, ENT, MODELO, PN, PRE, preset } from './datos/ritmos';
 
 export const load = (k: string): any => {
@@ -122,6 +123,7 @@ export const ajusta = (s: any): Ajustes => {
   };
   for (const q of [['ac', 0, SEC.length - 1, 8], ['tono', -6, 5, 0], ['vir', 0, 4, 0], ['es', 0, 2, 0], ['si', 0, 2, 0], ['dif', 0, 3, 0], ['bpm', 50, 160, 92], ['sw', 0, 100, 35], ['gp', -12, 12, 0], ['gv', 0, 100, 80], ['gr', 0, 12, 5], ['ag', -6, 6, 0]] as [string, number, number, number][]) n(...q);
   s.ac = Math.round(s.ac);
+  if (s.encima && !(typeof s.encima.t === 'string' && Array.isArray(s.encima.on) && ENCIMA[s.name]?.some(c => c.t === s.encima.t))) delete s.encima;
   delete s.real; /* el sonido sintetizado ya no existe */
   if (![1, 2, 4].includes(s.tl)) s.tl = 1;
   if (!Array.isArray(s.t4) || s.t4.length !== 4) s.t4 = ['repique', 'tantan', '', 'pandeiro'];

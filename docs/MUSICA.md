@@ -384,3 +384,14 @@ Para quien cambia el código:
 | Modos | `src/motor/modos/` |
 | Ritmos y combinaciones | `src/datos/ritmos.ts` |
 | Toques, llamadas y cortes | `src/datos/instrumentos.ts` |
+
+## Para cantar encima
+
+En **Ritmo**, cada ritmo de fábrica ofrece títulos conocidos para cantar mientras toca la banda. La lista está en `src/datos/encima.ts`.
+
+- **Qué se muestra:** solo título y crédito. Nada de letra, melodía, acordes, carátulas ni grabaciones, porque casi todas están protegidas.
+- **Qué suena:** el ritmo elegido, solo con percusión. Los acordes de la app chocarían con la melodía. El tempo queda como estaba.
+- **Cómo se sale:** el mismo título otra vez, otro ritmo u otro modo. Vuelven los instrumentos que había.
+- **Créditos:** cada autor se confirma con una búsqueda antes de agregarlo. Qué ritmo le toca a cada canción es *propio*.
+- **«Madalena do Jucu»:** se acredita al congo de Espírito Santo, porque su autoría se discute (ver `CANCIONES_PENDIENTES.md`).
+- **Guardada para un ijexá:** «É d'Oxum», de Gerônimo y Vevé Calazans.
