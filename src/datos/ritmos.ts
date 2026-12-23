@@ -2,8 +2,8 @@ import type { Ajustes } from '../ajustes';
 import { CUA, D, I, NAILON, VIR } from './instrumentos';
 
 /* la cuíca calla y aparece sola de vez en cuando */
-/** Ritmo de fábrica: [nombre, BPM, swing, toque de cada instrumento que suena, cuántos músicos tocan los que van en grupo] */
-export type Ritmo = [string, number, number, Record<string, number>, Record<string, number>?];
+/** Ritmo de fábrica: [nombre, BPM, swing, toque de cada instrumento que suena, cuántos músicos tocan los que van en grupo, cuánto cambia el volumen de cada uno] */
+export type Ritmo = [string, number, number, Record<string, number>, Record<string, number>?, Record<string, number>?];
 
 export const PRE: Ritmo[] = [['Pagode', 90, 35, {
   surdo: 0,
@@ -92,6 +92,17 @@ export const PRE: Ritmo[] = [['Pagode', 90, 35, {
   baixo: 0,
   pratos: 0,
   carrilhao: 0
+}], /* El violão al frente y todo lo demás suave: la mezcla es idea del usuario. Tempo y volúmenes propios; sin swing, con fuente */
+['Bossa nova', 66, 0, {
+  violao: 6,
+  pandeiro: 18,
+  ganza: 1,
+  baixo: 8
+}, undefined, {
+  violao: 1.7,
+  pandeiro: .75,
+  ganza: .8,
+  baixo: .65
 }]];
 
 /* Combinaciones para tocar con menos gente: qué instrumentos suenan, según los que trae el ritmo. La primera es la de fábrica */
@@ -137,7 +148,7 @@ export const ENT = {
   no: 4
 };
 
-export const preset = ([name, bpm, sw, on, grupo]: Ritmo, old?: any): Ajustes => ({
+export const preset = ([name, bpm, sw, on, grupo, suave]: Ritmo, old?: any): Ajustes => ({
   ver: 16,
   mt: old?.mt ?? 0,
   modo: old?.modo ?? 0,
@@ -177,6 +188,7 @@ export const preset = ([name, bpm, sw, on, grupo]: Ritmo, old?: any): Ajustes =>
     v: old?.i[d.id]?.v ?? d.v,
     p: old?.i[d.id]?.p ?? d.p ?? 0,
     ...(grupo?.[d.id] && { q: grupo[d.id] }),
+    ...(suave?.[d.id] && { f: suave[d.id] }),
     c: old?.i[d.id]?.c ?? null,
     ...(d.ac && { va: old?.i[d.id]?.va ?? 1 }),
     z: NAILON(d.id) ? +(name === 'Pagode') : old?.i[d.id]?.z ?? d.z ?? 0

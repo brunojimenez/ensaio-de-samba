@@ -58,8 +58,12 @@ export function sueltaMano(): void {
   puesto = '';
 }
 
+/** El violão toca bossa nova: lleva solo la armonía, y el segundo cavaquinho calla para no taparla */
+export const enBossa = (): boolean => $s.S.i.violao.on && !!D.violao.t[$s.S.i.violao.k]?.[0].startsWith('Bossa');
+
 /** Batida del segundo cavaquinho en Canciones: la que eligió el usuario si es de puros rasgueos; si no, Samba 1 */
 export function batida(): string {
+  if (enBossa()) return '................';
   const p = pat('cavaquinho'), k = $s.S.i.cavaquinho.k;
   return p && !/[1-8]/.test(p) && !(k >= 0 && D.cavaquinho.t[k][2]) ? p : D.cavaquinho.t[0][1];
 }

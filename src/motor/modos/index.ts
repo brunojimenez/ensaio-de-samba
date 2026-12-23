@@ -9,7 +9,7 @@ import { entrenar } from './entrenar';
 import { temas } from './temas';
 
 export type { Modo, Cancion, IdModo } from './tipos';
-export { LOCA, DESFILE, esBateria } from './levada';
+export { LOCA, DESFILE, CALMA, esBateria, esSuave } from './levada';
 export const MODOS = { simple, levada, avanzado, cancion, entrenar, temas };
 
 export function modoDe(S: Pick<Ajustes, 'modo' | 'niv'>): Modo {

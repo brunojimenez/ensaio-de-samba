@@ -172,6 +172,7 @@ export const ajusta = (s: any): Ajustes => {
     if (d.ac && ![0, 1, 2].includes(i.va)) i.va = 1;
     i.p ??= 0;
     if (i.q !== undefined && !(Number.isInteger(i.q) && i.q > 1 && i.q <= 8)) delete i.q;
+    if (i.f !== undefined && !(i.f > 0 && i.f <= 2)) delete i.f;
     if (!(i.k < d.t.length) || i.k < 0 && i.c?.length !== 16) i.k = 0;
   }
   return s;

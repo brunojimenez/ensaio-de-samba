@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { X } from './motor';
 import { huellas } from './huellas';
 import oro from './oro-huellas.json';
-import { D, DOBRADAS, LEVADAS, LLAMA, MAXIXE, MEDIDA, PT, RODA, TRESILLO, VIR } from '../src/datos/instrumentos';
+import { BOSSA, D, DOBRADAS, LEVADAS, LLAMA, MAXIXE, MEDIDA, PT, RODA, TRESILLO, VIR } from '../src/datos/instrumentos';
 import { MEZCLA, PAR } from '../src/motor/armonia';
 import { AVISAN } from '../src/motor/vuelta';
 import { PARTES_DE, PRE } from '../src/datos/ritmos';
@@ -27,6 +27,7 @@ for (const t of D.repique.t) t[1] = uno(t[1]);
 VIR.repique[1] = VIR.repique[1]!.map(uno);
 LLAMA.repique = LLAMA.repique.map(uno);
 /* Y con los toques de maxixe: Entrenar sortea entre todos los del pandeiro */
+PT.splice(-BOSSA.length);
 PT.splice(-RODA.length);
 PT.splice(-LEVADAS.length);
 PT.splice(-MAXIXE.length);
@@ -37,6 +38,7 @@ PAR.banjo = [[0, 1, 3]];
 delete MEZCLA.banjo;
 /* Los ritmos agregados después no estaban */
 PRE.splice(PRE.findIndex(p => p[0] === 'Baiano'), 1);
+PRE.splice(PRE.findIndex(p => p[0] === 'Bossa nova'), 1);
 PRE.splice(PRE.findIndex(p => p[0] === 'Batucada'), 1);
 /* El Pagode de entonces traía banjo y otro bajo */
 PRE[0][3].banjo = 0;

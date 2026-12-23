@@ -224,7 +224,7 @@ El surdo y el tantan cambian menos de volumen que el resto. En la estrofa el pan
 
 | Ritmos | Partes | La idea |
 |---|---|---|
-| Pagode, Roda de samba, Samba lento | Intro 8, Estrofa 16, Refrão 16, Instrumental 8, Estrofa 16, Refrão 16, Final 4 | Forma de canción: partes largas y un instrumental al medio. |
+| Pagode, Roda de samba, Samba lento, Bossa nova | Intro 8, Estrofa 16, Refrão 16, Instrumental 8, Estrofa 16, Refrão 16, Final 4 | Forma de canción: partes largas y un instrumental al medio. |
 | Partido alto, Baiano | Intro 4, Refrão 8, Estrofa 8, Refrão 8, Estrofa 8, Silencio 2, Refrão 8, Final 4 | El refrão parte y vuelve seguido, con estrofas cortas para improvisar versos. |
 | Samba-enredo, Batucada | Batucada 8, Estrofa 16, Refrão 16, Estrofa 16, Silencio 2, Refrão 16, Final 4 | Abre la percusión sola, y un silencio prepara el último refrão. |
 
@@ -254,6 +254,9 @@ Las tres formas son *propias*. Que cada ritmo traiga la suya lo acordamos con el
 | Samba-enredo | 120 | 95 % | Primera y segunda | no trae | no trae |
 | Batucada | 120 | 95 % | Tres surdos separados | no trae | no trae |
 | Samba lento | 70 | 35 % | Marcación | Pum pa | Samba corrido |
+| Bossa nova | 66 | 0 % | no trae | no trae | Bossa nova |
+
+**Bossa nova:** el violão va al frente y lo acompañan contrabajo, pandeiro y ganzá, suaves. En En vivo no hay batucada ni silencio, porque cortan la calma: Estrofa 16, Refrão 8, Estrofa 8, Instrumental 8, Refrão 8. En Canciones, el violão lleva solo la armonía y el segundo cavaquinho calla. La batida tiene *fuente* (ver `TOQUES.md`); la mezcla y la forma son *propias*.
 
 ### La Batucada
 

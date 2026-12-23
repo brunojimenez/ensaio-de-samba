@@ -15,6 +15,8 @@ export interface AjusteInstrumento {
   z: number;
   /** Cuántos músicos lo tocan juntos; lo trae el ritmo. Sin dato, uno */
   q?: number;
+  /** Por cuánto se multiplica su volumen, hasta 2; lo traen los ritmos suaves. Sin dato, 1 */
+  f?: number;
   /** Variación de las cuerdas: 0 fija, 1 un poco, 2 mucho */
   va?: number;
   /** Mano del tantan (índice en CUERPO) */

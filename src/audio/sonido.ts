@@ -11,7 +11,7 @@ import type { Detalle } from '../datos/instrumentos';
 import { VZ, acordeEn, bajo, forma, grado, rasgueo } from '../motor/armonia';
 import { audible } from '../motor/patrones';
 import { modoDe } from '../motor/modos';
-import { cedePaso, manoViolao } from '../motor/voces';
+import { cedePaso, enBossa, manoViolao } from '../motor/voces';
 import { mod } from '../util';
 
 export const arch = (c: string) => c === c.toUpperCase() ? c : c + "_min";
@@ -171,10 +171,10 @@ export function mix() {
   $s.graves.gain.setTargetAtTime(graves(), $s.C.currentTime, .02);
   $s.agudos.gain.setTargetAtTime($s.S.ag, $s.C.currentTime, .02);
   ponGeneral($s.playing ? ($s.S.gv / 100) ** 2 : 0, .01);
-  const vol = (id: string) => audible(id) ? ($s.S.i[id].v / 100) ** 1.6 : 0;
+  const vol = (id: string) => audible(id) ? ($s.S.i[id].v / 100) ** 1.6 * ($s.S.i[id].f ?? 1) : 0;
   for (const d of I) $s.G[d.id].gain.setTargetAtTime(vol(d.id), $s.C.currentTime, .008);
   /* en Canciones deja lugar al segundo cavaquinho */
-  if (modoDe($s.S).id === 'temas' && audible('cavaquinho')) $s.G.violao.gain.setTargetAtTime(vol('violao') * .75, $s.C.currentTime, .008);
+  if (modoDe($s.S).id === 'temas' && audible('cavaquinho') && !enBossa()) $s.G.violao.gain.setTargetAtTime(vol('violao') * .75, $s.C.currentTime, .008);
   $s.G.cavaquinho2.gain.setTargetAtTime(vol('cavaquinho'), $s.C.currentTime, .008);
 }
 /** Segundos en que se apaga la nota anterior al llegar la siguiente. En el cavaquinho se cruzan un poco, para que el punteo no suene a teclado */

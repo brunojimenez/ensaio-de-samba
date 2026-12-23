@@ -83,6 +83,10 @@ export const RODA: Toque[] = [
 ];
 PT.push(...RODA);
 
+/** Pandeiro de la bossa nova: solo platinela y grave con el dedo puesto, junto al pulgar del violão. Propio */
+export const BOSSA: Toque[] = [['Bossa nova', 'gjjjgjjjgjjjgjjj']];
+PT.push(...BOSSA);
+
 export const I: Instrumento[] = [{
   id: 'surdo',
   n: 'Surdo',
@@ -223,7 +227,7 @@ export const I: Instrumento[] = [{
     b: -5,
     dur: .13
   }]],
-  t: [['Samba', 'b..bB..qq..qB..b'], ['Junto al surdo', 'b...B...q...B...'], ['Fundamental y quinta', 'b..bQ..qb..bB..q'], ['Suelto', 'b.....bBq..b..Bb'], ['Samba tradicional', 'b...Q...b...Q...'], ['Estilo Luizão Maia', 'b...B..qbb..B..b'], ['Partido alto sincopado', '....b.q.b..Q.b..'], ['Partido alto con el pandeiro', '.b..B.q.b.b..B.q']]
+  t: [['Samba', 'b..bB..qq..qB..b'], ['Junto al surdo', 'b...B...q...B...'], ['Fundamental y quinta', 'b..bQ..qb..bB..q'], ['Suelto', 'b.....bBq..b..Bb'], ['Samba tradicional', 'b...Q...b...Q...'], ['Estilo Luizão Maia', 'b...B..qbb..B..b'], ['Partido alto sincopado', '....b.q.b..Q.b..'], ['Partido alto con el pandeiro', '.b..B.q.b.b..B.q'], ['Bossa nova', 'B..qQ..bB..qQ..b']]
 }, {
   id: 'violao',
   n: 'Violão',
@@ -246,8 +250,10 @@ export const I: Instrumento[] = [{
   }], ['g', 'Apagado', .45,, 1, {
     c: 1,
     dur: .03
+  }], ['l', 'Acorde sostenido', .75,, 1, {
+    c: 1
   }]],
-  t: [['Samba', 'bc.cqcc.B.ccqc.c'], ['Samba con baixarias', 'bc.cqcc.B.ccqc.c', .35], ['Samba 2', 'bc.cqcc.B.c.Q..c'], ['Partido alto', '.c..c.c.c.C..c.c'], ['Estilo Baden Powell', 'cgcgcgbcgcgcgcgc'], ['Pura baixaria', 'bc.cqcc.B.ccqc.c', 1]]
+  t: [['Samba', 'bc.cqcc.B.ccqc.c'], ['Samba con baixarias', 'bc.cqcc.B.ccqc.c', .35], ['Samba 2', 'bc.cqcc.B.c.Q..c'], ['Partido alto', '.c..c.c.c.C..c.c'], ['Estilo Baden Powell', 'cgcgcgbcgcgcgcgc'], ['Pura baixaria', 'bc.cqcc.B.ccqc.c', 1], /* fuentes en TOQUES.md, «Bossa nova» */ ['Bossa nova', 'B.l.ql.lb.l.ql..'], ['Bossa nova, un compás', 'B.l.ql..B.l.ql..']]
 }, {
   id: 'pandeiro',
   n: 'Pandeiro 1',
@@ -271,7 +277,7 @@ export const I: Instrumento[] = [{
   n: 'Tamborim',
   v: 74,
   s: [['X', 'Fuerte', .9, [['t', 640, .045, 1, .25], ['t', 1090, .03, .5, .1], ['n', 3200, .8, .018, .8]]], ['x', 'Suave', .4, [['t', 660, .03, 1, .2], ['n', 3000, .8, .014, .5]]]],
-  t: [['Teleco-teco', '.X.X.xX.X.X.X..X'], ['Teleco-teco con dedo', 'xXxXxXXxXxXxXxXX'], ['Carreteiro', 'XxxXXxxXXxxXXxxX'], ['Teleco-teco desde el uno', 'X.X.XX.X.X.X.XX.']]
+  t: [['Teleco-teco', '.X.X.xX.X.X.X..X'], ['Teleco-teco con dedo', 'xXxXxXXxXxXxXxXX'], ['Carreteiro', 'XxxXXxxXXxxXXxxX'], ['Teleco-teco desde el uno', 'X.X.XX.X.X.X.XX.'], ['Clave de bossa nova', 'x..x..x...x..x..']]
 }, {
   id: 'ganza',
   n: 'Ganzá',

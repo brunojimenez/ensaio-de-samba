@@ -17,9 +17,16 @@ export const DESFILE: Cancion = {
 /** Toca una bateria de escola: el ritmo trae grupos de músicos */
 export const esBateria = (S: Ajustes): boolean => Object.values(S.i).some(i => (i.q ?? 1) > 1);
 
+/** Ritmo suave, como la bossa nova: sin batucada ni silencio, que cortarían la calma. Propio */
+export const CALMA: Cancion = {
+  p: [[1, 16], [2, 8], [1, 8], [3, 8], [2, 8]],
+  rep: true,
+};
+export const esSuave = (S: Ajustes): boolean => Object.values(S.i).some(i => i.f);
+
 export const levada: Modo = {
   id: 'levada',
-  cancion: S => esBateria(S) ? DESFILE : LOCA,
+  cancion: S => esBateria(S) ? DESFILE : esSuave(S) ? CALMA : LOCA,
   vuelta: () => turnoBanda(),
   entrena: false,
   plano: false,

@@ -54,31 +54,31 @@ Para no repetir:
 
 El nombre es el toque con que parte.
 
-| Instrumento | Pagode | Partido alto | Roda de samba | Baiano | Samba-enredo | Batucada | Samba lento |
-|---|---|---|---|---|---|---|---|
-| Surdo | Marcación | Partido alto | Con mano | Samba de roda | Primera y segunda | Solo el dos | Marcación |
-| Surdo de segunda | | | | | | Respuesta | |
-| Surdo de terceira | | | | | | Salgueiro | |
-| Tantan | Pum pa doble | Pum pa doble | Pum pa doble con swing | Timbal del samba de roda | | | Pum pa |
-| Repique de mão | Roda de samba | Roda de samba | Roda de samba | | | | Roda de samba |
-| Repique de escola | | | | | Samba-enredo | Samba-enredo | |
-| Pandeiro 1 | Roda de samba | Bira Presidente | Roda de samba | Samba de roda de Paulinho | | | Samba corrido |
-| Pandeiro 2 | | Samba corrido | | Samba de roda, galope | | | |
-| Tamborim | Teleco-teco | | Teleco-teco con dedo | | Carreteiro | Carreteiro (5 músicos) | |
-| Ganzá | Samba | | Samba | | Samba | Samba | Parejo |
-| Reco-reco | | Con la clave | Samba | | | | |
-| Caixa | | | | | Samba-enredo | Império Serrano (5 músicos) | |
-| Agogô | | | Roda de samba | Samba de roda | 4 campanas | 4 campanas | |
-| Asalato | | | Samba corrido | | | | |
-| Cuíca | a veces | a veces | Roda de samba | | Roda de samba | a veces | |
-| Palmas | | 3-3-2 | 3-3-2 | 3-3-2 | | | |
-| Cavaquinho | Samba 1 con frases | Partido alto 1 | Samba 2 | Samba 2 | Samba-enredo | | Base y respuesta |
-| Banjo | | Partido alto | | | | | |
-| Violão | Samba con baixarias | Partido alto | Samba | Samba | | | Samba con baixarias |
-| Contrabajo | Samba tradicional | Partido alto sincopado | | | | | Samba |
-| Platillos | a veces | a veces | | | a veces | a veces | a veces |
-| Carrilhão | a veces | | | | | | a veces |
-| Apito | | | | | | solo avisa | |
+| Instrumento | Pagode | Partido alto | Roda de samba | Baiano | Samba-enredo | Batucada | Samba lento | Bossa nova |
+|---|---|---|---|---|---|---|---|---|
+| Surdo | Marcación | Partido alto | Con mano | Samba de roda | Primera y segunda | Solo el dos | Marcación | |
+| Surdo de segunda | | | | | | Respuesta | | |
+| Surdo de terceira | | | | | | Salgueiro | | |
+| Tantan | Pum pa doble | Pum pa doble | Pum pa doble con swing | Timbal del samba de roda | | | Pum pa | |
+| Repique de mão | Roda de samba | Roda de samba | Roda de samba | | | | Roda de samba | |
+| Repique de escola | | | | | Samba-enredo | Samba-enredo | | |
+| Pandeiro 1 | Roda de samba | Bira Presidente | Roda de samba | Samba de roda de Paulinho | | | Samba corrido | Bossa nova, suave |
+| Pandeiro 2 | | Samba corrido | | Samba de roda, galope | | | | |
+| Tamborim | Teleco-teco | | Teleco-teco con dedo | | Carreteiro | Carreteiro (5 músicos) | | |
+| Ganzá | Samba | | Samba | | Samba | Samba | Parejo | Parejo, suave |
+| Reco-reco | | Con la clave | Samba | | | | | |
+| Caixa | | | | | Samba-enredo | Império Serrano (5 músicos) | | |
+| Agogô | | | Roda de samba | Samba de roda | 4 campanas | 4 campanas | | |
+| Asalato | | | Samba corrido | | | | | |
+| Cuíca | a veces | a veces | Roda de samba | | Roda de samba | a veces | | |
+| Palmas | | 3-3-2 | 3-3-2 | 3-3-2 | | | | |
+| Cavaquinho | Samba 1 con frases | Partido alto 1 | Samba 2 | Samba 2 | Samba-enredo | | Base y respuesta | |
+| Banjo | | Partido alto | | | | | | |
+| Violão | Samba con baixarias | Partido alto | Samba | Samba | | | Samba con baixarias | Bossa nova, al frente |
+| Contrabajo | Samba tradicional | Partido alto sincopado | | | | | Samba | Bossa nova, suave |
+| Platillos | a veces | a veces | | | a veces | a veces | a veces | |
+| Carrilhão | a veces | | | | | | a veces | |
+| Apito | | | | | | solo avisa | | |
 
 Las combinaciones Cuarteto, Regional y Percusión están en `MUSICA.md`, «Combinaciones».
 

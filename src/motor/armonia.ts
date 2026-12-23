@@ -264,7 +264,7 @@ export function punteo(id: string, c: number, p: string): Frase | null {
 export const PAR: Record<string, number[][]> = {
   cavaquinho: [[0, 1, 2, 6, 10], [3, 4]],
   banjo: [[0, 1, 3, 5, 6], [2, 7]],
-  violao: [[0, 1, 2, 5]]
+  violao: [[0, 1, 2, 5], [6, 7]]
 };
 
 /** Quien se mueve más que los otros: [probabilidad de variar la vuelta con «Un poco», de mezclar dos toques] */
