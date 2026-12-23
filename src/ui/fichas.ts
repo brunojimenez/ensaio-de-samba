@@ -17,7 +17,7 @@ const fam = (id: string) => FAMILIA[id] || 'peles';
 const PASOS = Array.from({ length: 16 }, (_, x) => x);
 const ESTADOS = ['off', 'calla', 'vira'];
 
-const vista = (): Vista => modoDe($s.S).entrena ? 'completa' : apariencia.nivel === 2 ? 'fichas' : apariencia.vista;
+const vista = (): Vista | 'fichas' => modoDe($s.S).entrena ? 'completa' : apariencia.nivel === 2 ? 'fichas' : apariencia.vista;
 const visibles = () => filas().filter(f => !f.hidden).map(f => f.id.slice(2));
 const golpe = (id: string, x: number) => { const c = P[id][x].classList; return c.contains('s0') ? 2 : c.contains('x') ? 1 : 0; };
 const callado = (id: string) => { const c = $('r-' + id).classList; return c.contains('off') || c.contains('calla'); };
@@ -28,7 +28,7 @@ const boton = (id: string, mas = '', d = dibujo(id)) => `<button data-id="${id}"
 const punto = (r: number, g: number) => `${(r * Math.cos(g * Math.PI / 180)).toFixed(1)} ${(r * Math.sin(g * Math.PI / 180)).toFixed(1)}`;
 const arco = (r: number, x: number) => `M${punto(r, x * 22.5 - 99.65)}A${r} ${r} 0 0 1 ${punto(r, x * 22.5 - 80.35)}`;
 
-function arma(v: Vista, l: string[]): string {
+function arma(v: Vista | 'fichas', l: string[]): string {
   if (v === 'fichas') return `<div class="vB">${l.map(id => boton(id, '', `<span class="disco">${dibujo(id)}${dibujo(id, 'lin luz')}</span>`)).join('')}</div>`;
   if (v === 'puntos') return `<div class="vA"><div class="n4" aria-hidden="true">${PASOS.map(x => `<i>${x % 4 ? '' : x / 4 + 1}</i>`).join('')}</div>${l.map(id => boton(id, `<span class="pt">${'<i></i>'.repeat(16)}</span><span class="rara">${tr('Suena solo a veces')}</span>`)).join('')}</div>`;
   const hay = FAM.filter(([f]) => l.some(id => fam(id) === f));

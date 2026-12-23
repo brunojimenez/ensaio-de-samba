@@ -16,7 +16,6 @@ export const DIC: Record<string, string[]> = {
   "Uva": ["Uva", "Grape"],
   "Café": ["Café", "Coffee"],
   "Vista": ["Visualização", "View"],
-  "Vista de fichas": ["Ver como fichas", "Tile view"],
   "Vista de puntos": ["Ver como pontos", "Dot view"],
   "Vista de rueda": ["Ver como roda", "Wheel view"],
   "Vista completa": ["Ver tudo", "Full view"],

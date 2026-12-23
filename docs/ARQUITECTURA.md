@@ -206,7 +206,7 @@ Cómo se hizo el paso 3: un codemod con Babel leyó el script único, resolvió 
 
 - **Seis lugares en un menú:** Ritmo, Instrumentos y Estudio son la misma banda con más o menos controles; Entrenar, Música y Canciones son otros modos. El nivel no cambia nada de lo que suena. Vive en `src/apariencia.ts`, fuera de los ajustes del ritmo.
 - **Una barra para todos:** Tocar, ritmo, entrada, tempo, grabar y la ola están una sola vez en el HTML. El CSS los ordena según `body[data-nivel]`.
-- **Cuatro vistas:** fichas, puntos, rueda y completa. La completa es la fuente; `ui/fichas.ts` lee sus filas y se entera de los cambios por `alPintar` (`ui/vista.ts`).
+- **Vistas:** Instrumentos muestra fichas; Estudio, Música y Canciones ofrecen completa (la inicial), puntos y rueda. La completa es la fuente; `ui/fichas.ts` lee sus filas y se entera de los cambios por `alPintar` (`ui/vista.ts`).
 - **La pantalla no le quita tiempo al audio:** los destellos de las fichas solo mueven opacidad y tamaño, y varios cambios en un mismo cuadro se dibujan una vez.
 - **Lenguaje visual:** solo Tocar y Grabar son botones llenos; lo elegido lleva subrayado amarillo; lo que suena es rosado; el color de un instrumento es el de su familia.
 

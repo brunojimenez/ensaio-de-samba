@@ -27,8 +27,8 @@ test('un ritmo propio se dibuja con lo que suena en él, y uno mudo no se cae', 
 });
 
 test('la apariencia guardada a medias vuelve a lo de fábrica', () => {
-  const f = { nivel: 1, vista: 'fichas', color: 'verde' };
-  for (const a of [null, undefined, 3, {}, { nivel: 9, vista: 'x', color: 'toString' }]) expect(reparaApariencia(a)).toEqual(f);
+  const f = { nivel: 1, vista: 'completa', color: 'verde' };
+  for (const a of [null, undefined, 3, {}, { nivel: 9, vista: 'fichas', color: 'toString' }]) expect(reparaApariencia(a)).toEqual(f);
   const b = { nivel: 3, vista: 'rueda', color: 'uva' };
   expect(reparaApariencia(b)).toEqual(b);
 });

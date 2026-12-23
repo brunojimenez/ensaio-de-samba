@@ -2,7 +2,7 @@
    Es del navegador, no del ritmo: por eso no va en Ajustes ni en los presets. */
 import { load, store } from './guardado';
 
-export const VISTAS = ['fichas', 'puntos', 'rueda', 'completa'] as const;
+export const VISTAS = ['completa', 'puntos', 'rueda'] as const;
 export type Vista = typeof VISTAS[number];
 
 /** Fondo de cada color: el mismo valor de --bg en estilos.css, para la barra del navegador del teléfono */
@@ -12,7 +12,7 @@ export type Color = keyof typeof COLORES;
 export interface Apariencia {
   /** 1 Ritmo, 2 Instrumentos, 3 Estudio, Entrenar, Música y Canciones */
   nivel: 1 | 2 | 3;
-  /** Vista de los instrumentos en el nivel 3. En el 2 siempre son fichas */
+  /** Vista de los instrumentos en el nivel 3. Las fichas son solo del 2 */
   vista: Vista;
   color: Color;
 }
@@ -22,7 +22,7 @@ const CLAVE = 'rodaVista';
 /** Lo guardado puede venir de otra versión o a medias: lo que no sirve vuelve a lo de fábrica */
 export const reparaApariencia = (a: any): Apariencia => ({
   nivel: [1, 2, 3].includes(a?.nivel) ? a.nivel : 1,
-  vista: VISTAS.includes(a?.vista) ? a.vista : 'fichas',
+  vista: VISTAS.includes(a?.vista) ? a.vista : 'completa',
   color: Object.hasOwn(COLORES, a?.color ?? '') ? a.color : 'verde',
 });
 
