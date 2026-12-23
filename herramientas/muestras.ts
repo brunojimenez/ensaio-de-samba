@@ -43,6 +43,18 @@ export function muestras(unico: boolean): Plugin {
       return `export const INCRUSTADAS = null;\nexport const NOMBRES = ${JSON.stringify(fs_.map(f => f.slice(0, -4)))};`;
     },
     configureServer(server) {
+      /* Si llegan o se van sonidos con el servidor andando (al cambiar de rama, por ejemplo), la lista guardada queda vieja y Tocar falla */
+      let espera: ReturnType<typeof setTimeout>;
+      const relee = (f: string) => {
+        if (path.dirname(path.resolve(f)) !== DIR || !f.endsWith('.wav')) return;
+        clearTimeout(espera);
+        espera = setTimeout(() => {
+          const m = server.moduleGraph.getModuleById(RID);
+          if (m) server.moduleGraph.invalidateModule(m);
+          server.ws.send({ type: 'full-reload' });
+        }, 300);
+      };
+      server.watcher.on('add', relee).on('unlink', relee);
       server.middlewares.use('/muestras', (req, res, next) => {
         const f = path.join(DIR, path.basename(decodeURIComponent((req.url || '').split('?')[0])));
         if (!f.endsWith('.wav') || !fs.existsSync(f)) return next();
