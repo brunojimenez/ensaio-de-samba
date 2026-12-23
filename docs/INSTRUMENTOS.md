@@ -49,6 +49,8 @@ Para no repetir:
 | Platillos | 58 | −0,3 | 2 | 2 | no hace |
 | Carrilhão | 56 | 0,35 | 2 | 2 | no hace |
 | Apito | 68 | −0,1 | 6 | 2 | no hace |
+| Aro de caixa | 50 | 0,2 | 2 | 3 | no hace |
+| Triángulo | 42 | 0,5 | 4 | 3 | no hace |
 
 ## Quién toca en cada ritmo
 
@@ -78,6 +80,8 @@ El nombre es el toque con que parte.
 | Contrabajo | Samba tradicional | Partido alto sincopado | | | | | Samba | Bossa nova, suave |
 | Platillos | a veces | a veces | | | a veces | a veces | a veces | |
 | Carrilhão | a veces | | | | | | a veces | |
+| Aro de caixa | | | | | | | | Clave de bossa nova |
+| Triángulo | | | | | | | | a veces |
 | Apito | | | | | | solo avisa | | |
 
 Las combinaciones Cuarteto, Regional y Percusión están en `MUSICA.md`, «Combinaciones».
@@ -184,6 +188,11 @@ Las combinaciones Cuarteto, Regional y Percusión están en `MUSICA.md`, «Combi
 
 - **Sonido:** es el único **sintetizado** por completo. Lo genera `herramientas/apito.py`.
 - **Papel:** avisa el diálogo de la Batucada.
+
+### Aro de caixa y triángulo
+
+- **Sonido:** grabados, de VCSL (CC0), dos tomas por golpe. En el aro, el golpe suave es el mismo, más bajo.
+- **Papel:** el aro marca la clave de la Bossa nova. El triángulo suena a veces, al empezar una sección, donde el platillo sería muy fuerte. Esas reglas son propias.
 
 ## Las cuerdas
 

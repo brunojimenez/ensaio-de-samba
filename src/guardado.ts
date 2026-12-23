@@ -25,7 +25,7 @@ export const store = (k: string, v: unknown): boolean => {
 
 /* Los toques cambiaron: los presets de fábrica guardados se vuelven a armar y los propios quedan dentro de rango */
 /* La versión 3 emparejó los volúmenes: solo cambia el que seguía en el valor antiguo */
-export const VER = 16;
+export const VER = 17;
 
 export const VIEJO: Record<string, number> = {
   surdo: 90,
@@ -103,6 +103,7 @@ export const migra = (s: any): any => {
   /* La versión 15 deja el cavaquinho con el acorde que sigue sonando */
   if (v < 15) s.i.cavaquinho.z = 1;
   /* La versión 16 agrega los surdos de segunda y terceira y el apito: el ciclo de arriba ya los dejó apagados */
+  /* La versión 17 agrega el aro de caixa y el triángulo, prendidos solo en la Bossa nova de fábrica */
   s.ver = VER;
   return s;
 };

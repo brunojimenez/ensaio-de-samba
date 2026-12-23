@@ -25,7 +25,7 @@ export const sg = (x: number) => (x > 0 ? '+' : '') + String(x).replace('.', $s.
 const FAMILIA: Record<string, string> = {
   surdo: 'graves', surdo2: 'graves', surdo3: 'graves', tantan: 'graves', baixo: 'graves',
   cavaquinho: 'cordas', banjo: 'cordas', violao: 'cordas',
-  ganza: 'brilho', reco: 'brilho', asalato: 'brilho', agogo: 'brilho', palmas: 'brilho', pratos: 'brilho', apito: 'brilho', carrilhao: 'brilho'
+  ganza: 'brilho', reco: 'brilho', asalato: 'brilho', agogo: 'brilho', palmas: 'brilho', pratos: 'brilho', apito: 'brilho', carrilhao: 'brilho', triangulo: 'brilho', aro: 'brilho'
 };
 
 export const corto = (d: Instrumento) => tr(d.id === 'repique' ? 'Repique' : d.n);
@@ -43,9 +43,34 @@ export function ordena() {
   if (o.join() !== filas().map(f => f.id.slice(2)).join()) $('list').append(...o.map(id => $('r-' + id)));
 }
 
-export const sube = (f: Element) => f.previousElementSibling && f.after(f.previousElementSibling);
+/* Los que no suenan van a la repisa, bajo la lista. Uno silenciado a mano queda en su fila hasta cambiar de ritmo, de modo o de combinación, para volver a prenderlo sin buscarlo */
+const quedan = new Set<string>();
+let deQuien = '';
+export const vaciaRepisa = (): void => quedan.clear();
+export function dibujaRepisa(): void {
+  const { name, modo } = $s.S;
+  if (modoDe($s.S).entrena) return;
+  if (deQuien !== name + modo) { deQuien = name + modo; quedan.clear(); }
+  for (const { id } of I) {
+    if ($s.S.i[id].on || $s.S.sel === id || $s.solo === id) quedan.add(id);
+    $('r-' + id).hidden = !quedan.has(id);
+    $('m-' + id).hidden = quedan.has(id);
+    $('m-' + id).title = tr('Agregar {0}', tr(D[id].n));
+  }
+  $('repisa').hidden = quedan.size === I.length;
+}
 
-export const baja = (f: Element) => f.nextElementSibling && f.before(f.nextElementSibling);
+/* La fila visible que está justo antes o después */
+const vecina = (f: Element, k: 'previousElementSibling' | 'nextElementSibling'): Element | null => {
+  let v = f[k];
+  while (v && (v as HTMLElement).hidden) v = v[k];
+  return v;
+};
+const arriba = (f: Element) => vecina(f, 'previousElementSibling'), abajo = (f: Element) => vecina(f, 'nextElementSibling');
+
+export const sube = (f: Element) => { const v = arriba(f); if (v) f.after(v); };
+
+export const baja = (f: Element) => { const v = abajo(f); if (v) f.before(v); };
 
 /* Explicación de cada opción: al pasar el mouse por el botón, o todas juntas en el botón ? */
 export const AY: Record<string, [string, string[]]> = {
@@ -101,6 +126,7 @@ export function draw() {
   $('del').hidden = !$s.mine.some((m: Ajustes) => m.name === $s.S.name);
   ordena();
   dibujaModo();
+  dibujaRepisa();
   for (const {
     id
   } of I) {
@@ -206,6 +232,9 @@ export function montar_Interfaz() {
   $('list').innerHTML = I.map(d => `<div class="fila" id="r-${d.id}" style="--c:var(--${FAMILIA[d.id] || 'peles'})"><div class="ins"><button class="asa">⠿</button><button class="nom" id="e-${d.id}" aria-expanded="false"><svg viewBox="0 0 120 100" aria-hidden="true">${ART[d.id]}</svg><b>${d.n}</b><small id="t-${d.id}"></small></button><button class="on" id="d-${d.id}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="si" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><label class="vol"><input id="v-${d.id}" type="range" min="0" max="100"><output id="vO-${d.id}"></output></label></div><div class="pasos">${Array.from({
     length: 16
   }, (_, x) => `<button${x % 4 ? '' : ' class="b"'}></button>`).join('')}</div></div>`).join('');
+  /* por familia: tambores graves, demás tambores, cuerdas y brillos */
+  const FAM = ['graves', 'peles', 'cordas', 'brilho'], fam = (d: Instrumento) => FAMILIA[d.id] || 'peles';
+  $('repisaL').innerHTML = FAM.flatMap(q => I.filter(d => fam(d) === q)).map(d => `<button id="m-${d.id}" style="--c:var(--${fam(d)})"><svg viewBox="0 0 120 100" aria-hidden="true">${ART[d.id]}</svg><b>${d.n}</b></button>`).join('');
   $('t4').innerHTML = '<div role="group" aria-labelledby="l-t4"><b id="l-t4">Quién hace cada virada</b><div class="vuelta">' + [1, 2, 3, 4].map(n => `<label class="t"><i>${n}</i><select><option value="">Base</option><option value="*">Al azar</option><option value="!">Silencio</option>${I.filter(d => VIR[d.id]).map(d => `<option value="${d.id}">${corto(d)}</option>`).join('')}</select></label>`).join('') + '</div></div><div><b id="l-tl">Compases por tiempo</b><div class="seg" id="tl" role="group" aria-labelledby="l-tl"><button>2</button><button>4</button><button>8</button></div></div>';
   [...$('t4').querySelectorAll<HTMLSelectElement>('.t select')].forEach((s, x) => s.onchange = () => ponVirada(x, s.value));
   ([...$('tl').children] as HTMLElement[]).forEach((b, x) => b.onclick = () => ponAjuste('tl', 2 ** x));
@@ -234,8 +263,8 @@ export function montar_Interfaz() {
           const q = g.getBoundingClientRect();
           return q.top + q.height / 2;
         };
-      while (f.previousElementSibling && y < m(f.previousElementSibling)) sube(f);
-      while (f.nextElementSibling && y > m(f.nextElementSibling)) baja(f);
+      for (let v; (v = arriba(f)) && y < m(v);) sube(f);
+      for (let v; (v = abajo(f)) && y > m(v);) baja(f);
       if (y < document.querySelector('.top')!.getBoundingClientRect().bottom + 20) scrollBy(0, -14);else if (y > innerHeight - 50) scrollBy(0, 14);
     };
     a.onpointerup = a.onpointercancel = () => {

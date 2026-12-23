@@ -17,7 +17,7 @@ test('la mezcla nueva llega a lo guardado, sin tocar lo que el usuario movió', 
   Object.assign(viejo.i.pandeiro, { v: 59 });
   viejo.i.cavaquinho.v = 40;
   const { i, ver } = X.ajusta(viejo);
-  expect([ver, i.baixo.v, i.violao.v, i.pandeiro.v, i.cavaquinho.v]).toEqual([16, 60, 72, 66, 40]);
+  expect([ver, i.baixo.v, i.violao.v, i.pandeiro.v, i.cavaquinho.v]).toEqual([17, 60, 72, 66, 40]);
   /* ya migrado, un volumen igual al antiguo es elección del usuario */
   i.baixo.v = 84;
   expect(X.ajusta(JSON.parse(JSON.stringify({ ...viejo, i, ver }))).i.baixo.v).toBe(84);

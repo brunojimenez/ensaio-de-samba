@@ -24,5 +24,5 @@ export function reiniciaMotor(): void {
   $m.destaca = null;
   $m.brillo = 0;
   $m.espera = 2;
-  $m.pausa = { pratos: 0, carrilhao: 2 };
+  $m.pausa = { pratos: 0, carrilhao: 2, triangulo: 1 };
 }

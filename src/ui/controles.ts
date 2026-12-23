@@ -9,7 +9,7 @@ import { store } from '../guardado';
 import { capta, di, idioma } from '../i18n/idioma';
 import { tr } from '../i18n/traducir';
 import { $ } from '../util';
-import { draw, explica } from './panel';
+import { draw, explica, vaciaRepisa } from './panel';
 import { P } from './vista';
 
 const botones = (id: string) => [...$(id).children] as HTMLElement[];
@@ -55,11 +55,13 @@ export function montar_Cambio() {
     P[id].forEach((b, x) => b.onclick = () => giraPaso(id, x));
     $('d-' + id).onclick = () => alterna(id);
     $('e-' + id).onclick = () => abreInstrumento(id);
+    /* el botón se esconde al usarlo: el foco pasa a la fila nueva */
+    $('m-' + id).onclick = () => { alterna(id); $('d-' + id).focus({ preventScroll: true }); };
     $('v-' + id).oninput = e => ponInstrumento(id, { v: valor(e) });
   }
-  ([...$('combos').children] as HTMLElement[]).forEach((b, x) => b.onclick = () => ponCombo(x));
+  ([...$('combos').children] as HTMLElement[]).forEach((b, x) => b.onclick = () => { vaciaRepisa(); ponCombo(x); });
   $('all').onclick = suenanTodos;
-  $('none').onclick = suenaNinguno;
+  $('none').onclick = () => { vaciaRepisa(); suenaNinguno(); };
 
   /* Ajustes del instrumento abierto */
   $('strokes').onclick = e => {

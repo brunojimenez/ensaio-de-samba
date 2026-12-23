@@ -32,3 +32,15 @@ test('en Canciones el segundo cavaquinho calla y deja la armonía al violão', (
   $s.S = X.ajusta(X.preset(X.PRE[N]));
   expect(batida()).toMatch(/^\.{16}$/);
 });
+
+test('el aro marca la clave y el triángulo adorna a veces, sin sonar seguido', () => {
+  $s.S = X.ajusta(X.preset(X.PRE[N])); A.ponNivel(1);
+  usarAzar(semilla(9)); X.reset();
+  let n = 0, seguidas = 0, antes = false;
+  for (let k = 0; k < 96; k++) {
+    const suena = !!X.run().F.triangulo;
+    n += +suena; seguidas += +(suena && antes); antes = suena;
+  }
+  expect(X.pat('aro')).toBe('X..x..X...x..x..');
+  expect(n).toBeGreaterThan(8); expect(n).toBeLessThan(48); expect(seguidas).toBe(0);
+});

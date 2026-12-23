@@ -112,7 +112,7 @@ export interface Memoria extends PlanVuelta {
 export const nuevaMemoria = (): Memoria => ({
   ciclo: 0, cadena: 0, F: {}, V: null, fuera: new Set(), parada: false, golpe: false, final: null, corte: null, NV: {}, parte: null,
   tiempo: -1, seccion: '', E: null, ultimo: null, usada: {}, base: new Set(), destaca: null, FIJO: '', brillo: 0, espera: 2,
-  pausa: { pratos: 0, carrilhao: 2 }, ultimaLlamada: '', ultimoCierre: '',
+  pausa: { pratos: 0, carrilhao: 2, triangulo: 1 }, ultimaLlamada: '', ultimoCierre: '',
 });
 
 export const $m: Memoria = nuevaMemoria();

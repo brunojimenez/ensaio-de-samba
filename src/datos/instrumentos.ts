@@ -374,7 +374,24 @@ I.push({
   t: [['Solo avisa', '................'], ['Marca el tempo', 'c...c...c...c...']]
 });
 
-export const BRILLO = ['pratos', 'carrilhao'];
+/* Aro de caixa y triángulo: grabados, de VCSL. La clave es la que Wikipedia describe para la bossa; los demás toques son propios */
+I.push({
+  id: 'aro',
+  n: 'Aro de caixa',
+  v: 50,
+  s: [['X', 'Fuerte', .85,], ['x', 'Suave', .45,,, {
+    de: 'X'
+  }]],
+  t: [['Clave de bossa nova', 'X..x..X...x..x..'], ['Clave al revés', '..x..x..X..x..X.'], ['Con el teleco-teco', '.x.x..X.x.x.x..X']]
+}, {
+  id: 'triangulo',
+  n: 'Triángulo',
+  v: 42,
+  s: [['A', 'Abierto', .7,, 1], ['c', 'Apagado', .5,, 1]],
+  t: [['Solo a veces', '................'], ['Cada vuelta', 'A...............'], ['Contratiempo', 'c.A.c.A.c.A.c.A.']]
+});
+
+export const BRILLO = ['pratos', 'carrilhao', 'triangulo'];
 
 /* Volumen de cada grabación para que se perciba como su par sintetizado */
 export const NIV: Record<string, number> = {
@@ -419,6 +436,9 @@ export const NIV: Record<string, number> = {
   "repique_M": 0.84,
   "repique_s_min": 0.77,
   "repique_t_min": 1.7,
+  "aro_X": 1,
+  "triangulo_A": 2.2,
+  "triangulo_c_min": 1.8,
   "apito_L": 1,
   "apito_c_min": 1,
   "surdo_O": 0.76,
@@ -607,6 +627,8 @@ export const PAN: Record<string, number> = {
   carrilhao: .35,
   surdo2: -.25,
   surdo3: .25,
-  apito: -.1
+  apito: -.1,
+  aro: .2,
+  triangulo: .5
 };
 

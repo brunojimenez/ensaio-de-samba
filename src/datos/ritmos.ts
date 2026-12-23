@@ -97,6 +97,8 @@ export const PRE: Ritmo[] = [['Pagode', 90, 35, {
   violao: 6,
   pandeiro: 18,
   ganza: 1,
+  aro: 0,
+  triangulo: 0,
   baixo: 8
 }, undefined, {
   violao: 1.7,
@@ -149,7 +151,7 @@ export const ENT = {
 };
 
 export const preset = ([name, bpm, sw, on, grupo, suave]: Ritmo, old?: any): Ajustes => ({
-  ver: 16,
+  ver: 17,
   mt: old?.mt ?? 0,
   modo: old?.modo ?? 0,
   cu: old?.cu ?? 0,

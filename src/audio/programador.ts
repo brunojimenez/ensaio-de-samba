@@ -194,7 +194,8 @@ export function montar_Entrenar() {
      El carrilhão se adelanta media vuelta a la sección que viene, o la abre. Después cada uno descansa varias vueltas */
   $m.pausa = {
     pratos: 0,
-    carrilhao: 2
+    carrilhao: 2,
+    triangulo: 1
   };
   /* Quien llama: casi siempre un repique; también el pandeiro, el tantan o el tamborim. Las cuerdas llaman solo si no hay percusión que pueda */
   $m.ultimaLlamada = '';

@@ -288,6 +288,10 @@ export function brilla(c: number, callo: boolean): void {
     toca('pratos', azar(['P...............', 'P...............', 'P...............', 'p.......p.......']));
     $m.pausa.pratos = c + 3 + (rnd() * 4 | 0);
   }
+  if (cae('triangulo', callo ? .7 : ini ? .75 : ante ? .3 : .06)) {
+    toca('triangulo', ini || callo ? azar(['A...............', 'A...............', 'A.....c.A.......']) : azar(['........A.......', '............A...']));
+    $m.pausa.triangulo = c + 2 + (rnd() * 3 | 0);
+  }
 }
 /* Quien llama: casi siempre un repique; también el pandeiro, el tantan o el tamborim. Las cuerdas llaman solo si no hay percusión que pueda */
 

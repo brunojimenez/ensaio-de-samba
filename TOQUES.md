@@ -182,7 +182,8 @@ Fuente: Nina Graeff, [Fundamentos rítmicos africanos para a pesquisa da música
 - **Batida de un compás, con fuente en texto.** El pulgar toca el bajo en el 1 y el 2; los dedos tocan juntos en las dos corcheas del 1 y en la segunda semicorchea del 2 ([Wikipedia, Bossa nova](https://en.wikipedia.org/wiki/Bossa_nova)). Larry Gray describe lo mismo en notación al doble: 1, 2 y el «y» del 3, sobre blancas del pulgar ([University of Illinois](https://publish.illinois.edu/illinoisjazzguitar/2017/10/22/bossa-nova-guitar/)). Es «Bossa nova, un compás».
 - **Batida de dos compases, adaptación propia.** Wikipedia dice que la de dos compases suele entrar sincopada al segundo; Gray, que João Gilberto pasa a una de dos. Aquí el acorde del segundo compás se adelanta una semicorchea. Ninguna de las dos fuentes da en texto la figura exacta.
 - **Sin swing**: Wikipedia dice que se suele tocar así.
-- **Propio, sin fuente**: tempo 66, contrabajo, pandeiro, volúmenes, y «Clave de bossa nova» en el tamborim (no suena de fábrica).
+- **Clave en el aro de caixa**: Wikipedia la describe parecida a la clave de son, con el lado de dos golpes corrido una corchea. El reparto fuerte y suave es propio. También está en el tamborim.
+- **Propio, sin fuente**: tempo 66, contrabajo, pandeiro, volúmenes y cuándo suena el triángulo.
 - **No se pudieron leer** el estudio de patrones de João Gilberto (SBCM 2005) ni la tesis de Graz.
 
 ## Toque medido
