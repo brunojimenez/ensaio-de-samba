@@ -1,6 +1,5 @@
 import type { AjusteEntreno } from '../ajustes';
 import { $s } from '../estado';
-import { toggle } from '../audio/programador';
 import { NOTAS } from '../datos/armonia';
 import { ESCALAS } from '../datos/escalas';
 import { D, I } from '../datos/instrumentos';
@@ -9,7 +8,7 @@ import { tr } from '../i18n/traducir';
 import { largo } from '../motor/cancion';
 import { audible, conEscala, pat } from '../motor/patrones';
 import { modoDe } from '../motor/modos';
-import { agregaParte, alternaRepite, entrenaCon, ponAjuste, ponEntreno, ponInstrumento, ponModo, ponNivelMusica } from '../acciones';
+import { agregaParte, alternaRepite, entrenaCon, ponAjuste, ponEntreno, ponInstrumento, ponNivelMusica } from '../acciones';
 import { $, DE } from '../util';
 import type { Control } from '../util';
 import { dibujaBrazo } from './brazo';
@@ -26,7 +25,6 @@ export function dibujaModo() {
   document.querySelector('main')!.dataset.n = $s.S.niv as unknown as string;
   document.querySelector('main')!.dataset.nm = String($s.S.nm);
   ([...$('niv').children] as HTMLElement[]).forEach(b => b.setAttribute('aria-pressed', $s.S.niv === +b.dataset.v!));
-  ([...$('modo').children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', $s.S.modo === [0, 2, 1, 3][x]));
   for (const {
     id
   } of I) {
@@ -70,12 +68,6 @@ export function dibujaModo() {
 
 export function montar_Modos() {
   $s.canD = '';
-  $('modo').onclick = e => {
-    const x = ([...$('modo').children] as HTMLElement[]).indexOf((e.target as HTMLElement).closest('button')!);
-    if (x < 0) return;
-    if ($s.playing) toggle();
-    ponModo([0, 2, 1, 3][x]);
-  };
   /* Música */
 
   $('paA').innerHTML = PN.map((n, x) => `<button title="${PD[x]}">${n}</button>`).join('');

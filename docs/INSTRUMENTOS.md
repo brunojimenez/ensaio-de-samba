@@ -15,7 +15,7 @@ Para no repetir:
 3. **Se alternan las tomas.** Si hay varias grabaciones del mismo golpe, la app no repite la última.
 4. **Se humaniza.** Cada golpe se mueve unos 1,4 ms y varía cerca de 1,1 dB. Las medidas salen de BRID; el tiempo se dejó más firme que en los músicos medidos, de oído.
 5. **Se ubica.** Cada instrumento tiene su volumen y su lugar entre izquierda y derecha.
-6. **Se mezcla.** Hay tres mezclas (Estudio, Con golpe, Original) y tres salidas (Audífonos, PC, Teléfono).
+6. **Se mezcla.** Hay tres mezclas (Natural, Con golpe, Original) y tres salidas (Audífonos, PC, Teléfono).
 
 **Golpe derivado:** cuando falta una grabación, se usa otra del mismo tambor, más aguda o más grave. Abajo se dice dónde.
 

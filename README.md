@@ -38,7 +38,9 @@ src/
   motor/              qué suena en cada vuelta: arreglador (entrada), memoria (tipos del plan), azar (semilla),
                       modos/ (Simple, En vivo, Avanzado, Música, Entrenar, Canciones), armonía, banda, canción, entrenar, vuelta
   audio/              sonido (Web Audio), programador de tiempos, muestras, conversión a MP3 (lamejs). No importa nada de ui/
-  ui/                 dibujos, panel, vista (tira y filas), modos, controles (cada botón con su acción), tocar y grabar
+  apariencia.ts       nivel (Ritmo, Instrumentos, Estudio), vista y color; se guardan aparte del ritmo
+  ui/                 niveles (menú, selector de ritmo, color), fichas (vistas simples), panel, vista (tira y filas), modos,
+                      controles (cada botón con su acción), dibujos (íconos de línea), tocar y grabar
   i18n/               textos (es → pt, en), traducción y cambio de idioma
 herramientas/muestras.ts   plugin de Vite: sirve los WAV o los incrusta en el archivo único
 pruebas/              pruebas de Vitest; motor.ts arma el motor sin audio ni pantalla
@@ -54,6 +56,7 @@ Para cambiar un sonido, reemplaza su WAV en `muestras/` con el mismo nombre. El 
 - `musica`, `modos`, `adornos`: toques, frases, acordes, reglas de Música y Entrenar, platillos y carrilhão.
 - `acciones`: cada acción deja el estado como corresponde y avisa a la pantalla.
 - `estados`: los datos guardados por versiones viejas se reparan.
+- `niveles`: el dibujo de cada ritmo sale de su toque real, y la apariencia guardada siempre queda usable.
 - `idiomas`: todo texto visible tiene portugués e inglés.
 - `muestras`: cada golpe grabado tiene su WAV y su nivel.
 

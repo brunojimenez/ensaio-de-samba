@@ -2,16 +2,16 @@
    Solo existe la cadena de la mezcla elegida; al cambiar, la nueva entra mientras la otra se apaga. */
 import { $s } from '../estado';
 
-/* 1 es Con golpe: como Estudio, sin abrir el estéreo ni sala */
+/* 1 es Con golpe: como Natural, sin abrir el estéreo ni sala */
 const ESTUDIO = 0, ORIGINAL = 2;
 
-/** Refuerzo de graves que muestra el control en cada mezcla. Con golpe y Estudio parten 5 dB más abajo */
+/** Refuerzo de graves que muestra el control en cada mezcla. Con golpe y Natural parten 5 dB más abajo */
 export const graves = (): number => $s.S.gr - ($s.S.mez === ORIGINAL ? 0 : 5);
 
 /* Volumen de salida: compensa lo que cada compresión sube, sin pasar el tope */
 const NIVEL = [.84, .89, 1];
 
-/* Sala común del Estudio: cuánto entra de cada instrumento. Los graves quedan fuera para que no se embarren, y el cavaquinho ya trae algo de sala */
+/* Sala común de Natural: cuánto entra de cada instrumento. Los graves quedan fuera para que no se embarren, y el cavaquinho ya trae algo de sala */
 const SECOS = ['surdo', 'surdo2', 'surdo3', 'tantan', 'baixo'];
 const envio = (id: string): number => id === 'cavaquinho' ? .12 : id === 'cavaquinho2' ? .2 : .3;
 
@@ -139,7 +139,7 @@ export function ponSalida(): void {
   } };
 }
 
-/** Manda un instrumento a la sala del Estudio */
+/** Manda un instrumento a la sala de Natural */
 export function mandaASala(id: string): void {
   if (!SECOS.includes(id)) $s.G[id].connect(ganancia(envio(id))).connect($s.eco);
 }

@@ -8,12 +8,14 @@ import { conEscala } from '../motor/patrones';
 import { D, I, VIR, mano } from '../datos/instrumentos';
 import type { Instrumento } from '../datos/instrumentos';
 import { PD, PN, PRE, conCuerdas } from '../datos/ritmos';
-import { eligePreset, guardaAjustes, ponAjuste, ponVirada } from '../acciones';
+import { guardaAjustes, ponAjuste, ponVirada } from '../acciones';
 import { tr } from '../i18n/traducir';
 import { CAC, OTRO, PAR } from '../motor/armonia';
 import { modoDe } from '../motor/modos';
 import { ART } from './dibujos';
+import { dibujaFichas } from './fichas';
 import { dibujaModo } from './modos';
+import { dibujaNiveles } from './niveles';
 import { P, cifras, cuenta, estado, fase, pinta, tonoDe } from './vista';
 import { $, clone, mod } from '../util';
 import type { Control } from '../util';
@@ -22,7 +24,7 @@ import type { Control } from '../util';
 export const sg = (x: number) => (x > 0 ? '+' : '') + String(x).replace('.', $s.LG === 'en' ? '.' : ',') + ' st';
 
 /* Color por familia: graves, peles, cordas y brilho (metales, semillas y palmas). El tono exacto está en estilos.css */
-const FAMILIA: Record<string, string> = {
+export const FAMILIA: Record<string, string> = {
   surdo: 'graves', surdo2: 'graves', surdo3: 'graves', tantan: 'graves', baixo: 'graves',
   cavaquinho: 'cordas', banjo: 'cordas', violao: 'cordas',
   ganza: 'brilho', reco: 'brilho', asalato: 'brilho', agogo: 'brilho', palmas: 'brilho', pratos: 'brilho', apito: 'brilho', carrilhao: 'brilho', triangulo: 'brilho', aro: 'brilho', cabasa: 'brilho', vibrafone: 'brilho', olas: 'brilho', semillas: 'brilho'
@@ -112,17 +114,7 @@ export const abre = (v: boolean) => {
 };
 
 export function draw() {
-  const names = PRE.map(p => p[0]);
-  $('presets').replaceChildren(...[...names, ...$s.mine.map((m: Ajustes) => m.name)].map((n, x) => {
-    const b = document.createElement('button');
-    const bpm = document.createElement('small');
-    b.textContent = x < names.length ? tr(n) : n;
-    bpm.textContent = (x < names.length ? PRE[x][1] : $s.mine[x - names.length].bpm) + ' BPM';
-    b.append(bpm);
-    b.setAttribute('aria-pressed', $s.S.name === n);
-    b.onclick = () => eligePreset(x);
-    return b;
-  }));
+  dibujaNiveles();
   $('del').hidden = !$s.mine.some((m: Ajustes) => m.name === $s.S.name);
   ordena();
   dibujaModo();
@@ -220,21 +212,27 @@ export function draw() {
   ([...$('combos').children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', combo === x));
   ([...$('cuenta4').children] as HTMLElement[]).forEach((b, x) => b.setAttribute('aria-pressed', $s.S.cu === x));
   $('playT').textContent = tr($s.playing ? 'Parar' : 'Tocar');
+  dibujaFichas();
   mix();
   guardaAjustes();
 }
 /* ---------- Modos ---------- */
 
 export function montar_Interfaz() {
+  $('masI').onclick = () => {
+    const v = $('repisaL').hidden;
+    $('repisaL').hidden = !v;
+    $('masI').setAttribute('aria-expanded', v);
+  };
   /* olas de calçadão: el número y 7 cuadros por cada tiempo */
   const ola = '<svg viewBox="0 0 20 20"><path d="M-.2 6C3.500 1.500 6.500 1.500 10 6S16.500 10.500 20.200 6V13C16.500 17.500 13.500 17.500 10 13S3.500 8.500-.2 13z"/></svg>';
   $('cu').innerHTML = [1, 2, 3, 4].map(n => `<span><b>${n}</b>${ola.repeat(7)}</span>`).join('');
-  $('list').innerHTML = I.map(d => `<div class="fila" id="r-${d.id}" style="--c:var(--${FAMILIA[d.id] || 'peles'})"><div class="ins"><button class="asa">⠿</button><button class="nom" id="e-${d.id}" aria-expanded="false"><svg viewBox="0 0 120 100" aria-hidden="true">${ART[d.id]}</svg><b>${d.n}</b><small id="t-${d.id}"></small></button><button class="on" id="d-${d.id}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="si" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><label class="vol"><input id="v-${d.id}" type="range" min="0" max="100"><output id="vO-${d.id}"></output></label></div><div class="pasos">${Array.from({
+  $('list').innerHTML = I.map(d => `<div class="fila" id="r-${d.id}" style="--c:var(--${FAMILIA[d.id] || 'peles'})"><div class="ins"><button class="asa">⠿</button><button class="nom" id="e-${d.id}" aria-expanded="false"><svg class="lin" viewBox="0 0 48 48" aria-hidden="true">${ART[d.id]}</svg><b>${d.n}</b><small id="t-${d.id}"></small></button><button class="on" id="d-${d.id}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="si" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><label class="vol"><input id="v-${d.id}" type="range" min="0" max="100"><output id="vO-${d.id}"></output></label></div><div class="pasos">${Array.from({
     length: 16
   }, (_, x) => `<button${x % 4 ? '' : ' class="b"'}></button>`).join('')}</div></div>`).join('');
   /* por familia: tambores graves, demás tambores, cuerdas y brillos */
   const FAM = ['graves', 'peles', 'cordas', 'brilho'], fam = (d: Instrumento) => FAMILIA[d.id] || 'peles';
-  $('repisaL').innerHTML = FAM.flatMap(q => I.filter(d => fam(d) === q)).map(d => `<button id="m-${d.id}" style="--c:var(--${fam(d)})"><svg viewBox="0 0 120 100" aria-hidden="true">${ART[d.id]}</svg><b>${d.n}</b></button>`).join('');
+  $('repisaL').innerHTML = FAM.flatMap(q => I.filter(d => fam(d) === q)).map(d => `<button id="m-${d.id}" style="--c:var(--${fam(d)})"><svg class="lin" viewBox="0 0 48 48" aria-hidden="true">${ART[d.id]}</svg><b>${d.n}</b></button>`).join('');
   $('t4').innerHTML = '<div role="group" aria-labelledby="l-t4"><b id="l-t4">Quién hace cada virada</b><div class="vuelta">' + [1, 2, 3, 4].map(n => `<label class="t"><i>${n}</i><select><option value="">Base</option><option value="*">Al azar</option><option value="!">Silencio</option>${I.filter(d => VIR[d.id]).map(d => `<option value="${d.id}">${corto(d)}</option>`).join('')}</select></label>`).join('') + '</div></div><div><b id="l-tl">Compases por tiempo</b><div class="seg" id="tl" role="group" aria-labelledby="l-tl"><button>2</button><button>4</button><button>8</button></div></div>';
   [...$('t4').querySelectorAll<HTMLSelectElement>('.t select')].forEach((s, x) => s.onchange = () => ponVirada(x, s.value));
   ([...$('tl').children] as HTMLElement[]).forEach((b, x) => b.onclick = () => ponAjuste('tl', 2 ** x));
@@ -265,7 +263,7 @@ export function montar_Interfaz() {
         };
       for (let v; (v = arriba(f)) && y < m(v);) sube(f);
       for (let v; (v = abajo(f)) && y > m(v);) baja(f);
-      if (y < document.querySelector('.top')!.getBoundingClientRect().bottom + 20) scrollBy(0, -14);else if (y > innerHeight - 50) scrollBy(0, 14);
+      if (y < $('esc').getBoundingClientRect().bottom + 20) scrollBy(0, -14);else if (y > innerHeight - 50) scrollBy(0, 14);
     };
     a.onpointerup = a.onpointercancel = () => {
       f.classList.remove('mueve');

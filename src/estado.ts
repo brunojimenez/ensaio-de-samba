@@ -54,7 +54,7 @@ export interface Estado {
   col: number;
   dst: MediaStreamAudioDestinationNode | undefined;
   dura: string;
-  /** Entrada de la sala común (mezcla Estudio) */
+  /** Entrada de la sala común (mezcla Natural) */
   eco: GainNode;
   fijos: (() => void)[];
   frases: Frases;

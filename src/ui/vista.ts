@@ -32,6 +32,9 @@ const nombreNota = (m: number): string => {
 
 export const P: Record<string, HTMLElement[]> = {};
 
+/** La vista simple (fichas.ts) y los rayos (niveles.ts) se enteran por aquí de qué cambió y de cada paso */
+export const alPintar: { cambia: () => void; paso: ((x: number) => void)[] } = { cambia: () => {}, paso: [] };
+
 /* cuadros de cada instrumento */
 export const otra = () => $s.vira?.id === 'tantan' ? '' : cuerpo($s.frases);
 
@@ -43,17 +46,20 @@ export function pinta(id: string): void {
   const w = $s.vira?.id === id ? $s.vira : $s.frases[id],
     p = w ? [...w.p].map((c, x) => c === '-' ? pat(id)[x] : c) : pat(id),
     d = D[id];
+  let otro = false;
   P[id].forEach((b, x) => {
     const c = p[x],
       k = c === 'n' ? nombreNota(w!.m![x]!) : c;
     if (b.dataset.c === k) return;
     b.dataset.c = k;
+    otro = true;
     const n = c === 'n' ? 0 : d.s.findIndex(s => s[0] === c);
     b.textContent = n < 0 ? '' : k;
     b.classList.toggle('x', n > 0);
     b.classList.toggle('s0', n === 0);
     b.setAttribute('aria-label', tr('{0}, paso {1}: {2}', tr(d.n), x + 1, c === 'n' ? tr('nota {0}', k) : tr(n < 0 ? 'silencio' : d.s[n][1])));
   });
+  if (otro) alPintar.cambia();
 }
 
 export function estado(id: string): void {
@@ -77,6 +83,7 @@ export function estado(id: string): void {
   r.classList.toggle('calla', q || espera);
   r.classList.toggle('solo', sl === id);
   r.classList.toggle('off', fuera);
+  alPintar.cambia();
 }
 
 export function marca(v: Virada | null, f: Set<string> = $s.calla, m = false) {
@@ -229,6 +236,7 @@ export function columna(x: number): void {
     P[id][x]?.classList.add('now');
   }
   $s.col = x;
+  for (const f of alPintar.paso) f(x);
 }
 
 /* Cada cuadro de pantalla: saca de la cola lo que ya sonó y muestra lo último */
@@ -239,7 +247,7 @@ export function frame(): void {
   while ($s.Q.length && $s.Q[0].t <= t) {
     e = $s.Q.shift()!;
     if (e.tipo === 'cuenta') continue;
-    if (!$s.calm.matches) for (const id of e.golpean) $('e-' + id).firstElementChild!.animate([{
+    if (!$s.calm.matches && !document.body.classList.contains('simple')) for (const id of e.golpean) $('e-' + id).firstElementChild!.animate([{
       transform: 'scale(1.09)'
     }, {
       transform: 'none'
@@ -248,7 +256,6 @@ export function frame(): void {
     });
   }
   if (e?.tipo === 'cuenta') entrada(e.k);else if (e) {
-    columna(e.x);
     marca(e.V, e.fuera, e.parada);
     enTiempo(e.tiempo);
     cuenta(e.c, e.x, e.seccion, e.parte, e.E);
@@ -269,6 +276,8 @@ export function frame(): void {
       $s.ultC = e.c;
       cifras($s.ultC, e.c + +(e.x > 14));
     }
+    /* al final: los que se encienden leen el toque de esta vuelta */
+    columna(e.x);
   }
   requestAnimationFrame(frame);
 }

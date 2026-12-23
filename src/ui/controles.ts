@@ -10,6 +10,7 @@ import { capta, di, idioma } from '../i18n/idioma';
 import { tr } from '../i18n/traducir';
 import { $ } from '../util';
 import { draw, explica, vaciaRepisa } from './panel';
+import { enfoca } from './fichas';
 import { P } from './vista';
 
 const botones = (id: string) => [...$(id).children] as HTMLElement[];
@@ -56,7 +57,7 @@ export function montar_Cambio() {
     $('d-' + id).onclick = () => alterna(id);
     $('e-' + id).onclick = () => abreInstrumento(id);
     /* el botón se esconde al usarlo: el foco pasa a la fila nueva */
-    $('m-' + id).onclick = () => { alterna(id); $('d-' + id).focus({ preventScroll: true }); };
+    $('m-' + id).onclick = () => { alterna(id); enfoca(id); };
     $('v-' + id).oninput = e => ponInstrumento(id, { v: valor(e) });
   }
   ([...$('combos').children] as HTMLElement[]).forEach((b, x) => b.onclick = () => { vaciaRepisa(); ponCombo(x); });
@@ -114,7 +115,7 @@ export function montar_Cambio() {
   };
 
   /* Presets propios */
-  const nombre = $<HTMLInputElement>('nm');
+  const nombre = $<HTMLInputElement>('nmP');
   $('save').onclick = () => {
     const n = nombre.value.trim();
     if (!n || esDeFabrica(n)) {

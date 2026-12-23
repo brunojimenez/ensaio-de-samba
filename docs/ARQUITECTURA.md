@@ -202,6 +202,14 @@ Cada paso deja la app funcionando y se puede subir por separado.
 
 Cómo se hizo el paso 3: un codemod con Babel leyó el script único, resolvió el alcance de cada nombre y repartió las declaraciones por sección. Lo que se asigna después de declararse pasó a `$s`; lo que solo es dato o función quedó exportado; las sentencias con efectos quedaron en `montar_<Sección>()`, que `app.ts` llama en el orden original. La verificación fue doble: las huellas del motor y una comparación en el navegador entre la versión vieja y la nueva (91 estados de pantalla y guardado idénticos, y los mismos golpes programados al tocar: 608 de 608 en Banda y 471 de 471 en Canción con llamada).
 
+### Diseño de la pantalla (2026-12-23)
+
+- **Seis lugares en un menú:** Ritmo, Instrumentos y Estudio son la misma banda con más o menos controles; Entrenar, Música y Canciones son otros modos. El nivel no cambia nada de lo que suena. Vive en `src/apariencia.ts`, fuera de los ajustes del ritmo.
+- **Una barra para todos:** Tocar, ritmo, entrada, tempo, grabar y la ola están una sola vez en el HTML. El CSS los ordena según `body[data-nivel]`.
+- **Cuatro vistas:** fichas, puntos, rueda y completa. La completa es la fuente; `ui/fichas.ts` lee sus filas y se entera de los cambios por `alPintar` (`ui/vista.ts`).
+- **La pantalla no le quita tiempo al audio:** los destellos de las fichas solo mueven opacidad y tamaño, y varios cambios en un mismo cuadro se dibujan una vez.
+- **Lenguaje visual:** solo Tocar y Grabar son botones llenos; lo elegido lleva subrayado amarillo; lo que suena es rosado; el color de un instrumento es el de su familia.
+
 ## 9. Riesgos
 
 - **Cambios de sonido sin querer** durante la migración. Mitigación: huellas con semilla fija, comparadas antes y después de cada paso.

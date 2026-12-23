@@ -113,6 +113,9 @@ export const PRE: Ritmo[] = [['Pagode', 90, 35, {
   baixo: .65
 }]];
 
+/** El instrumento cuyo toque distingue mejor a cada ritmo: con él se dibujan los rayos y la gráfica de 16 golpes */
+export const SENA: Record<string, string> = { Pagode: 'tantan', 'Partido alto': 'palmas', 'Roda de samba': 'tamborim', Baiano: 'agogo', 'Samba-enredo': 'tamborim', Batucada: 'repinique', 'Samba lento': 'tantan', 'Bossa nova': 'aro' };
+
 /* Combinaciones para tocar con menos gente: qué instrumentos suenan, según los que trae el ritmo. La primera es la de fábrica */
 export const COMBOS: [string, (delRitmo: string[]) => string[]][] = [
   ['Banda completa', r => r],

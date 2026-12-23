@@ -82,7 +82,7 @@ Esto es una guía de trabajo, no una asesoría legal.
 
 1. Escribirla en `src/datos/canciones.ts`, un texto por compás: `'Eb | D5:4 C5:2 r:2'` (acorde, barra, notas con su duración en semicorcheas).
 2. Cada compás suma 8 y cada sección tiene un número par de compases. Si no suma, la app avisa cuál está malo.
-3. Aparece sola en la pestaña Canciones, con su buscador y su orden. Correr `npm test`: `pruebas/canciones.test.ts` revisa que la banda toque justo esas notas y esos acordes.
+3. Aparece sola en Canciones, con su buscador y su orden. Correr `npm test`: `pruebas/canciones.test.ts` revisa que la banda toque justo esas notas y esos acordes.
 4. Agregarla a la tabla de arriba, con su fuente y sus derechos.
 
 Límites de hoy: solo 2/4, acordes mayores, menores, de séptima y semidisminuidos (`Cm7b5`), y sin tresillos.

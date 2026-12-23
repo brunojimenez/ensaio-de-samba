@@ -6,6 +6,8 @@ import { montar_Armonia } from './motor/armonia';
 import { montar_Cancion } from './motor/cancion';
 import { montar_Entrenar } from './audio/programador';
 import { montar_Interfaz } from './ui/panel';
+import { montar_Fichas } from './ui/fichas';
+import { montar_Niveles } from './ui/niveles';
 import { montar_Modos } from './ui/modos';
 import { montar_Grabar } from './ui/grabar';
 import { montar_Tocar } from './ui/tocar';
@@ -20,6 +22,8 @@ export function arrancar(): void {
   montar_Entrenar();
   montar_Tocar();
   montar_Interfaz();
+  montar_Niveles();
+  montar_Fichas();
   montar_Modos();
   montar_Grabar();
   montar_Cambio();

@@ -9,20 +9,11 @@ import { apagaBrazo } from './brazo';
 import { draw } from './panel';
 import { columna, enParte, enTiempo, estado, frame, marca, pinta } from './vista';
 
-/** Lo que tapa la cabecera al bajar: en pantallas angostas el título se esconde (top negativo) */
+/** Lo que tapa la barra fija al bajar. En un teléfono acostado no queda fija */
 const altoFijo = () => {
-  const c = document.querySelector<HTMLElement>('.top')!;
-  return c.offsetHeight + parseFloat(getComputedStyle(c).top);
+  const c = $('esc');
+  return getComputedStyle(c).position === 'sticky' ? c.offsetHeight : 0;
 };
-
-/* Aura de Tocar: una pasada al cargar y otra cada 25 s, solo mientras la banda no toca */
-function aura(): void {
-  const b = $('play'),
-    pasa = () => !$s.playing && !document.hidden && b.classList.add('aura');
-  b.onanimationend = e => { if ((e as AnimationEvent).animationName === 'asoma') b.classList.remove('aura'); };
-  setTimeout(pasa, 400);
-  setInterval(pasa, 25000);
-}
 
 /** El botón ofrece «Cerrar» o, ya pedido, muestra la frase del cierre para tocarla con la banda */
 function ponCierra(frase: string | null): void {
@@ -31,14 +22,12 @@ function ponCierra(frase: string | null): void {
 }
 
 export function montar_Tocar(): void {
-  aura();
   $('cierra').onclick = () => { const frase = cierraBanda(); if (frase) ponCierra(frase); };
   oyentes.arranca = () => {
     $('playT').textContent = tr('Parar');
     document.body.classList.add('suena');
     $('ini').classList.toggle('va', modoDe($s.S).banda);
     ponCierra(null);
-    $('play').classList.remove('aura');
     if (modoDe($s.S).entrena) {
       $('fase').style.scrollMarginTop = altoFijo() + 8 + 'px';
       $('fase').scrollIntoView({ behavior: $s.calm.matches ? 'auto' : 'smooth', block: 'start' });
