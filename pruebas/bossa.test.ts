@@ -34,16 +34,41 @@ test('en Canciones el segundo cavaquinho calla y deja la armonía al violão', (
   expect(batida()).toMatch(/^\.{16}$/);
 });
 
-test('el aro marca la clave y el triángulo adorna a veces, sin sonar seguido', () => {
+test('el aro marca la clave; el triángulo sostiene el refrão y en lo demás adorna sin sonar seguido', () => {
   $s.S = X.ajusta(X.preset(X.PRE[N])); A.ponNivel(1);
   usarAzar(semilla(9)); reiniciaMotor();
-  let n = 0, seguidas = 0, antes = false;
+  let n = 0, antes = false;
   for (let k = 0; k < 96; k++) {
-    const suena = !!X.run().F.triangulo;
-    n += +suena; seguidas += +(suena && antes); antes = suena;
+    const r = X.run(), suena = !!r.F.triangulo, refrao = r.parte!.t === 2;
+    if (refrao) expect(suena).toBe(true);
+    else { n += +suena; expect(suena && antes).toBe(false); }
+    antes = suena;
   }
   expect(X.pat('aro')).toBe('X..x..X...x..x..');
-  expect(n).toBeGreaterThan(8); expect(n).toBeLessThan(48); expect(seguidas).toBe(0);
+  expect(n).toBeGreaterThan(5);
+});
+
+test('los adornos que suben van de a uno, separados, y nunca pegados a la ola que abre o cierra', () => {
+  $s.S = X.ajusta(X.preset(X.PRE[N])); A.ponNivel(1);
+  const n: Record<string, number> = {};
+  for (let v = 1; v <= 5; v++) {
+    usarAzar(semilla(v)); reiniciaMotor();
+    let ultimo = -9;
+    for (let k = 0; k < 192; k++) {
+      const F = X.run().F, q = ['semillas', 'pratos', 'olas'].filter(id => F[id]);
+      expect(q.length).toBeLessThan(2);
+      if (q.length) { expect(k - ultimo).toBeGreaterThan(3); ultimo = k; n[q[0]] = (n[q[0]] ?? 0) + 1; }
+    }
+  }
+  expect(n.semillas).toBeGreaterThan(n.olas); expect(n.pratos).toBeGreaterThan(n.olas);
+  /* en Canción, la vuelta antes del final queda libre para la ola que cierra */
+  Object.assign($s.S, { modo: 1, can: { p: [[1, 8], [2, 8]], rep: false } });
+  for (let v = 1; v <= 20; v++) {
+    usarAzar(semilla(v)); reiniciaMotor();
+    const T = X.largo(), R = Array.from({ length: T + 1 }, () => X.run());
+    expect(R[T].F.olas).toBeTruthy();
+    for (const id of ['semillas', 'pratos', 'olas']) expect(R[T - 1].F[id]?.p ?? '').not.toMatch(/[SsOo]/);
+  }
 });
 
 test('la primera ola abre la música, el platillo solo sube antes de una parte y el vibráfono responde sin parar solo en el instrumental', () => {

@@ -92,7 +92,8 @@ export const PRE: Ritmo[] = [['Pagode', 90, 35, {
   ganza: 1,
   baixo: 0,
   pratos: 0,
-  carrilhao: 0
+  carrilhao: 0,
+  triangulo: 0
 }], /* El violão al frente y todo lo demás suave: la mezcla es idea del usuario. Tempo y volúmenes propios; sin swing, con fuente */
 ['Bossa nova', 66, 0, {
   violao: 6,
@@ -102,6 +103,7 @@ export const PRE: Ritmo[] = [['Pagode', 90, 35, {
   triangulo: 0,
   vibrafone: 0,
   olas: 0,
+  semillas: 0,
   pratos: 0,
   baixo: 8
 }, undefined, {

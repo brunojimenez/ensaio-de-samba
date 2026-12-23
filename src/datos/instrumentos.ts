@@ -394,9 +394,9 @@ I.push({
 }, {
   id: 'triangulo',
   n: 'Triángulo',
-  v: 42,
+  v: 54,
   s: [['A', 'Abierto', .7,, 1], ['c', 'Apagado', .5,, 1]],
-  t: [['Solo a veces', '................'], ['Cada vuelta', 'A...............'], ['Contratiempo', 'c.A.c.A.c.A.c.A.']]
+  t: [['Solo a veces', '................'], ['Cada vuelta', 'A...............'], ['Contratiempo', 'c.A.c.A.c.A.c.A.'], ['Corrido', 'ccAcccAcccAcccAc']]
 });
 
 /* Cabasa, conga, vibráfono y olas: grabados, de VCSL. Wikipedia nombra la cabasa en semicorcheas en la bossa; los acentos y los demás toques son propios */
@@ -426,9 +426,16 @@ I.push({
   v: 50,
   s: [['O', 'Ola', .7,, 1], ['o', 'Ola suave', .4,, 1, { de: 'O' }]],
   t: [['Solo a veces', '................'], ['Cada vuelta', 'O...............']]
+}, /* Un puñado de semillas que se agita cada vez más fuerte: armado con granos de grabaciones reales (herramientas/semillas.py) */
+{
+  id: 'semillas',
+  n: 'Semillas',
+  v: 54,
+  s: [['S', 'Sube hasta el 1', .7,, 1, { crece: 1.9 }], ['s', 'Sacudida corta', .5,, 1]],
+  t: [['Solo a veces', '................'], ['Sube en cada vuelta', '........S.......'], ['Sacudidas', '....s.......s...']]
 });
 
-export const BRILLO = ['pratos', 'carrilhao', 'triangulo', 'vibrafone', 'olas'];
+export const BRILLO = ['pratos', 'carrilhao', 'triangulo', 'vibrafone', 'olas', 'semillas'];
 
 /* Volumen de cada grabación para que se perciba como su par sintetizado */
 export const NIV: Record<string, number> = {
@@ -480,7 +487,9 @@ export const NIV: Record<string, number> = {
   "conga_A": 1,
   "conga_a_min": 1,
   "conga_G": 1,
-  "olas_O": 1.4,
+  "olas_O": .75,
+  "semillas_S": 1.8,
+  "semillas_s_min": 1.4,
   "apito2_L": 1,
   "apito2_c_min": 1,
   "triangulo_A": 2.2,
@@ -679,6 +688,7 @@ export const PAN: Record<string, number> = {
   cabasa: .5,
   conga: -.35,
   vibrafone: .4,
-  olas: 0
+  olas: 0,
+  semillas: -.4
 };
 

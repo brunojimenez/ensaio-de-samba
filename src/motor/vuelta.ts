@@ -272,6 +272,12 @@ export function luce() {
 /* Platillos y carrilhão: solo a veces, para dar brillo. El platillo marca el comienzo de una sección (8 compases) o la vuelta de un silencio.
    El carrilhão se adelanta media vuelta a la sección que viene, o la abre. Después cada uno descansa varias vueltas */
 
+/** Adornos que suben hasta el 1 en un ritmo suave, y cuánto pesa cada uno en el sorteo. La ola casi no vuelve: se robaba el protagonismo */
+export const SUBEN: [string, number][] = [['semillas', 4], ['pratos', 3], ['olas', 1]];
+
+/** Frases del triángulo en el refrão. Propias */
+export const TRIANGULO = ['A...c.c.A...c.c.', 'c.A...c.c.A...c.', 'A.....c.A.c...c.'];
+
 /** Respuestas del vibráfono, en los huecos de la batida de bossa. Propias */
 export const VIBRA = ['..........q.s.t.', '........t...q...', '...........s..t.', 'D...............', '......s.....q.t.', '..........t.D...'];
 
@@ -289,24 +295,31 @@ export function brilla(c: number, callo: boolean): void {
     toca('carrilhao', ante ? azar(['........C.......', '........C.......', '............c...']) : azar(['C...............', 'c...............']));
     $m.pausa.carrilhao = c + 6 + (rnd() * 5 | 0);
   }
-  /* en un ritmo suave el platillo no golpea: sube hasta el comienzo de la parte que viene */
+  /* en un ritmo suave los adornos largos suben hasta el comienzo de la parte que viene, uno por vez y sin repetir el anterior.
+     La ola abre la música, y antes del final deja libre el paso a la ola que cierra */
   if (esSuave($s.S)) {
-    if (cae('pratos', ante ? .55 : 0)) {
-      toca('pratos', '........S.......');
-      $m.pausa.pratos = c + 5;
+    if (cae('olas', c === 0 ? 1 : 0)) {
+      toca('olas', 'O...............');
+      $m.pausa.sube = c + 4;
+    } else if (ante && c >= $m.pausa.sube && !(faltan(c) === 1 && audible('olas'))) {
+      const q = SUBEN.filter(([id]) => id !== $m.subio && $s.S.i[id].k === 0 && audible(id) && !$m.fuera.has(id) && !$m.parada);
+      if (q.length && rnd() < ($s.solo ? 1 : .75)) {
+        const id = azar(q.flatMap(([id, n]) => Array<string>(n).fill(id)));
+        toca(id, `........${id === 'olas' ? 'o' : 'S'}.......`);
+        $m.subio = q.length > 1 ? id : '';
+      }
     }
   } else if (cae('pratos', callo ? .85 : ini ? .5 : .04)) {
     toca('pratos', azar(['P...............', 'P...............', 'P...............', 'p.......p.......']));
     $m.pausa.pratos = c + 3 + (rnd() * 4 | 0);
   }
-  if (cae('triangulo', callo ? .7 : ini ? .75 : ante ? .3 : .06)) {
-    toca('triangulo', ini || callo ? azar(['A...............', 'A...............', 'A.....c.A.......']) : azar(['........A.......', '............A...']));
-    $m.pausa.triangulo = c + 2 + (rnd() * 3 | 0);
-  }
-  /* la primera ola abre la música; después vuelven de vez en cuando */
-  if (cae('olas', c === 0 ? 1 : ini ? .35 : 0)) {
-    toca('olas', c ? 'o...............' : 'O...............');
-    $m.pausa.olas = c + 7;
+  /* el triángulo es protagonista en el refrão: sostiene una frase toda la parte. En lo demás, adorna */
+  if ($m.parte?.t === 2 && $s.S.i.triangulo.k === 0 && audible('triangulo') && !$m.fuera.has('triangulo') && !$m.parada) {
+    toca('triangulo', TRIANGULO[(c >> 3) % TRIANGULO.length]);
+    $m.pausa.triangulo = c + 2;
+  } else if (cae('triangulo', callo ? .7 : ini ? .75 : ante ? .3 : .12)) {
+    toca('triangulo', ini || callo ? azar(['A...............', 'A.....c.A.......']) : azar(['........A.......', '............A...']));
+    $m.pausa.triangulo = c + 2 + (rnd() * 2 | 0);
   }
   /* el vibráfono responde donde el violão deja espacio, y en la parte instrumental conversa todo el rato */
   const solista = $m.parte?.t === 3;

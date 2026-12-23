@@ -25,7 +25,7 @@ export const sg = (x: number) => (x > 0 ? '+' : '') + String(x).replace('.', $s.
 const FAMILIA: Record<string, string> = {
   surdo: 'graves', surdo2: 'graves', surdo3: 'graves', tantan: 'graves', baixo: 'graves',
   cavaquinho: 'cordas', banjo: 'cordas', violao: 'cordas',
-  ganza: 'brilho', reco: 'brilho', asalato: 'brilho', agogo: 'brilho', palmas: 'brilho', pratos: 'brilho', apito: 'brilho', carrilhao: 'brilho', triangulo: 'brilho', aro: 'brilho', cabasa: 'brilho', vibrafone: 'brilho', olas: 'brilho'
+  ganza: 'brilho', reco: 'brilho', asalato: 'brilho', agogo: 'brilho', palmas: 'brilho', pratos: 'brilho', apito: 'brilho', carrilhao: 'brilho', triangulo: 'brilho', aro: 'brilho', cabasa: 'brilho', vibrafone: 'brilho', olas: 'brilho', semillas: 'brilho'
 };
 
 export const corto = (d: Instrumento) => tr(d.id === 'repique' ? 'Repique' : d.n);

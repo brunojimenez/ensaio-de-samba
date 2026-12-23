@@ -197,7 +197,9 @@ export function montar_Entrenar() {
     carrilhao: 2,
     triangulo: 1,
     vibrafone: 1,
-    olas: 0
+    olas: 0,
+    semillas: 0,
+    sube: 0
   };
   /* Quien llama: casi siempre un repique; también el pandeiro, el tantan o el tamborim. Las cuerdas llaman solo si no hay percusión que pueda */
   $m.ultimaLlamada = '';

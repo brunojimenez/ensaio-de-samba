@@ -40,6 +40,8 @@ delete MEZCLA.banjo;
 PRE.splice(PRE.findIndex(p => p[0] === 'Baiano'), 1);
 PRE.splice(PRE.findIndex(p => p[0] === 'Bossa nova'), 1);
 PRE.splice(PRE.findIndex(p => p[0] === 'Batucada'), 1);
+/* El Samba lento de entonces no traía triángulo */
+delete PRE.find(p => p[0] === 'Samba lento')![3].triangulo;
 /* El Pagode de entonces traía banjo y otro bajo */
 PRE[0][3].banjo = 0;
 PRE[0][3].baixo = 0;
