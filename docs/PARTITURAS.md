@@ -16,12 +16,22 @@
 | **Quem são eles?** (samba, 1918) | Sinhô | [Musica Brasilis](https://musicabrasilis.org.br/pt-br/partituras/sinho-quem-sao-eles/). Edición de José Staneck, revisión de Cesar Bonan | Obra: dominio público. Edición: CC BY-SA |
 | **Fala, meu louro** (samba, 1920) | Sinhô | [Musica Brasilis](https://musicabrasilis.org.br/pt-br/partituras/sinho-fala-meu-louro/). Edición de José Staneck, revisión de Cesar Bonan | Obra: dominio público. Edición: CC BY-SA |
 | **Corta-jaca (Gaúcho)** (tango brasileño o maxixe, 1895) | Chiquinha Gonzaga (1847–1935) | [Musica Brasilis](https://musicabrasilis.org.br/pt-br/partituras/chiquinha-gonzaga-gaucho/), arreglo de Mateus de Castro, contrastado con el [escaneo de la partitura de piano](https://imslp.org/wiki/Ga%C3%BAcho_(Gonzaga,_Chiquinha)) | Obra: dominio público. Edición: CC BY-SA |
+| **Brejeiro** (tango brasileño, 1893) | Ernesto Nazareth (1863–1934) | [Musica Brasilis](https://musicabrasilis.org.br/pt-br/partituras/ernesto-nazareth-brejeiro/). Edición de Luciana Requião y Mônica Leme, revisión de Alexandre Dias | Obra: dominio público. Edición: CC BY-SA 4.0 |
+| **Luar do sertão** (1914) | João Pernambuco (1883–1947) y Catulo da Paixão Cearense (1863–1946) | [Musica Brasilis](https://musicabrasilis.org.br/pt-br/partituras/catulo-da-paixao-cearense-luar-do-sertao/): escaneo de una edición de época, que dice «Rio 1924» | Obra: dominio público en Brasil y Chile. Edición: CC BY-SA. La ficha solo nombra a Catulo; Pernambuco reclamó la melodía |
+| **Ay, ay, ay** (hacia 1913) | Osmán Pérez Freire, chileno (1880–1930) | [IMSLP](https://imslp.org/wiki/Ay,_ay,_ay!_(P%C3%A9rez_Freire,_Osm%C3%A1n)), edición de Casa Amarilla, Santiago, 1928 | IMSLP la marca como dominio público |
+| **Mulher rendeira** (coco, Nordeste) | Tradicional | *Ensaio*, p. 65 ([IMSLP](https://imslp.org/wiki/Mulher_rendeira_(Folk_Songs,_Brazilian))) | Ver «Tradicionales» |
+| **Fui no Itororó** (ronda infantil) | Tradicional | Elsie Houston-Péret, *Chants populaires du Brésil*, París, Geuthner, 1930, n.º 38 ([IMSLP](https://imslp.org/wiki/Fui_no_Itoror%C3%B3_(Folk_Songs,_Brazilian))) | IMSLP la marca como dominio público |
 
 Decisiones en estas últimas:
 
 - «Quem são eles?»: los trémolos de octava se escribieron nota por nota.
 - «Fala, meu louro»: se dejó fuera el interludio de piano (cuatro compases que se repiten), que no lleva melodía.
 - «Corta-jaca»: el orden y el ritmo son los de la partitura de piano. El canto suena una octava más abajo, como en el arreglo. No se copió la introducción de tres compases, que es del arreglador. En el batuque, el cavaquinho toca la nota de arriba de los acordes.
+- «Brejeiro»: se copió la nota de arriba de la mano derecha, leída a ojo. La parte del medio está en Mi. Un pasaje de compás y medio baja una octava, porque el cavaquinho no llega. Los acordes y el tempo (88) son nuestros. El orden es el de la partitura, con su «D.C. al Fine».
+- «Luar do sertão»: se copió la voz de arriba, leída a ojo. Las notas con doble puntillo quedaron en tres semicorcheas y una. La partitura va a 48; aquí parte en 60. Los acordes, la introducción y el número de estrofas son nuestros.
+- «Ay, ay, ay»: está en 3/4 y la app solo toca en 2/4. Cada compás ocupa dos de los nuestros, con la última nota más larga. El escaneo es pequeño: se leyó ampliado y a ojo. El tempo es nuestro, y los acordes salen del piano.
+- «Mulher rendeira»: es la melodía de 1928. No se usó ninguna versión moderna. El libro marca 100 para el solista y 108 para el coro; aquí va todo a 100.
+- «Fui no Itororó»: el tempo es el del libro. Los acordes, la introducción y las repeticiones son nuestros.
 
 ### Tradicionales
 

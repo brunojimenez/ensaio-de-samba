@@ -48,6 +48,43 @@ const GOSTO = [
   'A7 | C#5 C#5:2 B4 A4 A4:2 G4', 'D | F#4:3 F#4 F#4 F#4:2 G4', 'A7 | A4:3 G4 F#4:2 E4:2',
 ];
 
+/* Brejeiro: el tema vuelve una octava arriba, y cierra distinto si va a la parte del medio o al final */
+const BREJEIRO_A2 = [
+  'A | A5:2 A5:2 F#5:2 F#5:2', 'E7 | G#5:3 G#5:2 E5:2 E5', 'A | F#5:2 F#5:2 C#5:2 C#5:2', 'E7 | E5:3 E4 E4:4',
+  'A | r:2 A5:2 F#5:2 F#5:2', 'E7 | G#5:3 G#5:2 E5:2 E5', 'A | F#5:2 F#5:2 C#5:2 C#5:2', 'E7 | E5:3 E4 E4:4',
+  'C#7 | r:2 C#6:2 G#5:2 G#5:2', 'F#m | B5 A5:2 G#5 F#5 F5:2 F#5', 'B7 | r:2 B5:2 F#5:2 F#5:2', 'E7 | A5 G#5:2 F#5 E5 D#5:2 E5',
+  'A | r:2 A5:2 r G#5:2 F#5', 'Bm | E5 D5:2 C#5 B4 A#4:2 B4', 'E7 | r:2 E5:2 r B4:2 C#5',
+];
+const BREJEIRO_B = [
+  'E | E6 D#6:2 C#6 B5:2 C#6:2', 'B7 | D#6 C#6:2 B5 A5 G#5:2 F#5', 'E | E5 D#5:2 C#5 B4:2 C#5:2', 'B7 | D#5:4 r:2 B5:2',
+];
+
+/* Luar do sertão */
+const LUAR_R = ['Bb | Bb4:3 C5 D5:3 C5', 'Cm | Eb5:3 D5 C5:3 Bb4'];
+const LUAR_REFRAO = [...LUAR_R, 'F7 | A4:3 G4 F4:3 Eb4', 'Bb | D4:6 r F4', ...LUAR_R, 'F7 | A4:3 G4 F4:3 A4'];
+const LUAR_E = ['Bb | Bb4 Bb4 Bb4 C5 D5 D5 D5 C5', 'Cm | Eb5 Eb5 Eb5 D5 C5 C5 C5 Bb4'];
+const LUAR_ESTROFA = [...LUAR_E, 'F7 | C5 Bb4 A4 G4 A4 G4 F4 Eb4', 'Bb | D4:5 F4 G4 A4', ...LUAR_E, 'F7 | C5 Bb4 A4 G4 A4 G4 F4 A4'];
+
+/* Mulher rendeira: el solista y el coro, que termina con la misma frase */
+const RENDEIRA_S = ['A | G#4:2 E4:2 E4:2 C#4:2', 'Bm | F#4:2 F#4:2 r E4:2 E4', 'E7 | G#4:2 E4:2 E4:2 E4:2'];
+const RENDEIRA_C = [
+  'A | B4:3 B4 G#4:2 E4:2', 'D | A4:2 A4:2 r:3 G#4', 'E7 | B4:3 B4 G#4:2 E4:2', 'A | E4:4 r E4:2 E4', ...RENDEIRA_S,
+];
+/* Fui no Itororó */
+const ITORORO_A = [
+  'C | G4:2 G4:2 G4:2 F4:2', 'C | E4:4 C5:2 B4:2', 'F | A4:2 A4:2 A4:2 G4:2', 'F | A4:4 r:2 D4 E4',
+  'Dm | F4:2 F4:2 F4:2 E4:2', 'G7 | D4:2 D4:2 B4:2 A4:2', 'G7 | G4:2 G4:2 G4:2 F4:2', 'C | G4:4 r:2 E4 F4',
+];
+const ITORORO_B = [
+  'C | G4:2 G4:2 G4:2 F4:2', 'C | E4:2 E4:2 C5:2 B4:2', 'F | A4:2 A4:2 A4:2 G4:2', 'F | A4:2 A4:2 r:2 D4 E4',
+  'Dm | F4:2 F4:2 F4:2 E4:2', 'G7 | D4:2 D4:2 B4:2 A4:2', 'G7 | G4:2 G4:2 G4:2 F4:2',
+];
+/* Ay, ay, ay: cada compás de 3/4 ocupa aquí dos de 2/4, con la última nota más larga */
+const AY_FRASE = [
+  'A7 | B4:2 B4 A4 B4:4', 'A7 | E5:8', 'D | D5:2 A4 B4 A4:4', 'D | r:6 F#4:2', 'A7 | G4:2 G4 A4 B4:2 G4:2', 'A7 | E4:8', 'D | D4:8',
+];
+const AY_MEDIO = ['Em | E5:3 D5 C#5:2 B4 C#5', 'Em | D5:8', 'F#7 | C#5:8', 'F#7 | r:6 C#5:2'];
+
 export const CANCIONES: Record<string, Cancionero> = {
   jura: {
     nombre: 'Jura',
@@ -375,6 +412,99 @@ export const CANCIONES: Record<string, Cancionero> = {
         'C7 | C5:4 D6:4', 'C7 | r C6:2 B5 Bb5:2 D5:2', 'F | C5:4 C6:4', 'F | r A5:2 F5 C5:2 A4:2',
         'Gm | Bb4:4 G5:4', 'C7 | C5:4 C6:4', 'F | F5:8', 'F | F5:2 r:6',
       ],
+    },
+  },
+  luar: {
+    nombre: 'Luar do sertão',
+    autor: 'João Pernambuco / Catulo da Paixão Cearense',
+    anio: 1914,
+    fuente: 'Musica Brasilis, CC BY-SA',
+    url: 'https://musicabrasilis.org.br/pt-br/partituras/catulo-da-paixao-cearense-luar-do-sertao/',
+    bpm: 60,
+    tono: -4,
+    menor: false,
+    partes: [[0, 'intro'], [2, 'refrao'], [1, 'estrofa'], [2, 'refrao'], [1, 'estrofa'], [2, 'final']],
+    secciones: {
+      intro: ['Bb | r:8', 'Cm | r:8', 'F7 | r:8', 'Bb | r:7 F4'],
+      refrao: [...LUAR_REFRAO, 'Bb | Bb4:5 F4 G4 A4'],
+      estrofa: [...LUAR_ESTROFA, 'Bb | Bb4:5 F4 G4 A4', ...LUAR_ESTROFA, 'Bb | Bb4:6 r F4'],
+      final: [...LUAR_REFRAO, 'Bb | Bb4:8'],
+    },
+  },
+  ay: {
+    nombre: 'Ay, ay, ay',
+    autor: 'Osmán Pérez Freire',
+    anio: 1913,
+    fuente: 'Casa Amarilla, Santiago, 1928 (IMSLP)',
+    url: 'https://imslp.org/wiki/Ay,_ay,_ay!_(P%C3%A9rez_Freire,_Osm%C3%A1n)',
+    bpm: 76,
+    tono: 0,
+    menor: false,
+    partes: [[0, 'intro'], [1, 'estrofa'], [2, 'vuelta'], [1, 'estrofa'], [2, 'final']],
+    secciones: {
+      intro: ['D | r:8', 'D | r:8', 'A7 | r:8', 'D | r:6 A4:2'],
+      estrofa: [...AY_FRASE, 'D | r:6 A4:2', ...AY_FRASE, 'D | r:6 D5:2'],
+      vuelta: [...AY_MEDIO, ...AY_MEDIO, ...AY_FRASE, 'D | r:6 A4:2'],
+      final: [...AY_MEDIO, ...AY_MEDIO, ...AY_FRASE, 'D | r:8'],
+    },
+  },
+  rendeira: {
+    ...ENSAIO,
+    nombre: 'Mulher rendeira',
+    bpm: 100,
+    tono: -5,
+    partes: [[0, 'intro'], [1, 'solo'], [2, 'coro'], [1, 'solo'], [2, 'coro'], [1, 'solo'], [2, 'final']],
+    secciones: {
+      intro: ['A | r:8', 'E7 | r:5 E4:2 E4'],
+      solo: [...RENDEIRA_S, 'A | E4:2 E4:2 r E4:2 E4', ...RENDEIRA_S, 'A | E4:2 E4:2 r:3 G#4'],
+      coro: [...RENDEIRA_C, 'A | E4:4 r:3 G#4', ...RENDEIRA_C, 'A | E4:4 r E4:2 E4'],
+      final: [...RENDEIRA_C, 'A | E4:4 r:3 G#4', ...RENDEIRA_C, 'A | E4:4 r:4'],
+    },
+  },
+  itororo: {
+    nombre: 'Fui no Itororó',
+    autor: TRADICIONAL,
+    anio: 1930,
+    fuente: 'Elsie Houston-Péret, Chants populaires du Brésil (IMSLP)',
+    url: 'https://imslp.org/wiki/Fui_no_Itoror%C3%B3_(Folk_Songs,_Brazilian)',
+    bpm: 90,
+    tono: -2,
+    menor: false,
+    partes: [[0, 'intro'], [1, 'estrofa'], [2, 'refrao'], [1, 'estrofa'], [2, 'refrao'], [1, 'estrofa'], [2, 'final']],
+    secciones: {
+      intro: ['C | r:8', 'G7 | r:6 G4:2'],
+      estrofa: ITORORO_A,
+      refrao: [...ITORORO_B, 'C | G4:2 G4:2 r:2 G4:2'],
+      final: [...ITORORO_B, 'C | G4:2 G4:2 r:4'],
+    },
+  },
+  brejeiro: {
+    nombre: 'Brejeiro',
+    autor: 'Ernesto Nazareth',
+    anio: 1893,
+    fuente: 'Musica Brasilis, CC BY-SA',
+    url: 'https://musicabrasilis.org.br/pt-br/partituras/ernesto-nazareth-brejeiro/',
+    bpm: 88,
+    tono: -5,
+    menor: false, maxixe: true,
+    partes: [[0, 'intro'], [1, 'tema1'], [2, 'tema2'], [3, 'medio'], [1, 'tema1'], [2, 'final']],
+    secciones: {
+      intro: ['A | r:8', 'E7 | r:8', 'A | r:8', 'E7 | r:8'],
+      tema1: [
+        'A | r:2 A4:2 F#4:2 F#4:2', 'E7 | G#4:3 G#4 r E4:2 E4', 'A | F#4:2 F#4:2 C#4:2 C#4:2', 'E7 | E4:3 E4 r:2 E4:2',
+        'A | r:2 A4:2 F#4:2 F#4:2', 'E7 | G#4:3 G#4 r E4:2 E4', 'A | F#4:2 F#4:2 C#4:2 C#4:2', 'E7 | E4:3 E4 r:2 E4:2',
+        'C#7 | r:2 C#5:2 G#4:2 G#4:2', 'F#m | B4 A4:2 G#4 F#4 F4:2 F#4', 'B7 | r:2 B4:2 F#4:2 F#4:2', 'E7 | A4 G#4:2 F#4 E4 D#4:2 E4',
+        'A | r:2 A4:2 r G#4:2 F#4', 'Bm | E4 D4:2 C#4 B3 A#3:2 B3', 'E7 | E4:3 E4 r B3:2 C#4', 'A | A3 C#4:2 E4 A4 C#5:2 E5',
+      ],
+      tema2: [...BREJEIRO_A2, 'A | A4:4 r:2 B5:2'],
+      medio: [
+        ...BREJEIRO_B,
+        /* en el piano, desde la segunda nota de aquí hasta el D#5 suena una octava más arriba: el cavaquinho no llega */
+        'E | E6 D#6:2 C#6 B5:2 C#6:2', 'G#m | D#6 D#6:2 C#6 B5 A#5:2 G#5', 'D#7 | G5 E5:2 D#5 C#6 B5:2 A#5', 'B7 | G#5 A5:2 A#5 B5 C#6:2 D#6',
+        ...BREJEIRO_B,
+        'E | G#6 A6:2 G6 G#6 D6:2 D#6', 'C#m | F#6 E6:2 C6 D#6 C#6:2 A5', 'B7 | G#5 A5:2 A#5 B5 C#6:2 D#6', 'E | E6:4 r:4',
+      ],
+      final: [...BREJEIRO_A2, 'A | A4:4 A5:4'],
     },
   },
   chula: {
