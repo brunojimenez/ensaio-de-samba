@@ -17,7 +17,7 @@ test('la mezcla nueva llega a lo guardado, sin tocar lo que el usuario movió', 
   Object.assign(viejo.i.pandeiro, { v: 59 });
   viejo.i.cavaquinho.v = 40;
   const { i, ver } = X.ajusta(viejo);
-  expect([ver, i.baixo.v, i.violao.v, i.pandeiro.v, i.cavaquinho.v]).toEqual([17, 60, 72, 66, 40]);
+  expect([ver, i.baixo.v, i.violao.v, i.pandeiro.v, i.cavaquinho.v]).toEqual([18, 60, 72, 66, 40]);
   /* ya migrado, un volumen igual al antiguo es elección del usuario */
   i.baixo.v = 84;
   expect(X.ajusta(JSON.parse(JSON.stringify({ ...viejo, i, ver }))).i.baixo.v).toBe(84);
@@ -112,4 +112,14 @@ test('el cavaquinho guardado pasa al acorde largo una sola vez', () => {
 test('un ajuste guardado con el nombre anterior del Baiano sigue en su ritmo', () => {
   const S = X.preset(X.PRE.find(p => p[0] === 'Baiano')!);
   expect(X.ajusta({ ...S, name: 'Samba de roda baiano' }).name).toBe('Baiano');
+});
+
+test('el reco-reco guardado baja a 39, salvo que el usuario lo haya movido', () => {
+  const con = (v: number) => {
+    const s = JSON.parse(JSON.stringify(X.preset(X.PRE[1])));
+    s.ver = 17;
+    s.i.reco.v = v;
+    return X.ajusta(s).i.reco.v;
+  };
+  expect([con(52), con(60)]).toEqual([39, 60]);
 });

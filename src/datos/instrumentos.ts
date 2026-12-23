@@ -292,7 +292,7 @@ export const I: Instrumento[] = [{
 {
   id: 'reco',
   n: 'Reco-reco',
-  v: 52,
+  v: 39,
   alt: '2',
   son: ['Resortes', 'Madera'],
   s: [['L', 'Raspado largo', .8, [['r', 4200, .15, 1, 75]], 1], ['s', 'Raspado corto', .5, [['r', 4800, .05, 1, 95]], 1]],

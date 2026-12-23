@@ -25,7 +25,7 @@ export const store = (k: string, v: unknown): boolean => {
 
 /* Los toques cambiaron: los presets de fábrica guardados se vuelven a armar y los propios quedan dentro de rango */
 /* La versión 3 emparejó los volúmenes: solo cambia el que seguía en el valor antiguo */
-export const VER = 17;
+export const VER = 18;
 
 export const VIEJO: Record<string, number> = {
   surdo: 90,
@@ -108,6 +108,8 @@ export const migra = (s: any): any => {
     s.i.apito.z = 1;
     if (f?.[0] === 'Bossa nova' && s.i.ganza.k === 1 && !s.i.ganza.c) s.i.ganza.on = false;
   }
+  /* La versión 18 baja el reco-reco unos 4 dB: en los agudos tapaba al pandeiro */
+  if (v < 18 && s.i.reco.v === 52) s.i.reco.v = D.reco.v;
   s.ver = VER;
   return s;
 };

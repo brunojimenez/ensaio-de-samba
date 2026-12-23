@@ -36,7 +36,7 @@ Para no repetir:
 | Pandeiro 1 y 2 | 66 y 56 | 0,3 y −0,25 | 37 | 18 | 22 |
 | Tamborim | 74 | 0,45 | 9 | 4 | 12 |
 | Ganzá | 44 | 0,5 | 12 | 2 | no hace |
-| Reco-reco | 52 | −0,5 | 16 | 5 | 5 |
+| Reco-reco | 39 | −0,5 | 16 | 5 | 5 |
 | Caixa | 61 | 0,15 | 12 | 5 | 6 |
 | Agogô | 39 | −0,6 | 12 | 6 | 14 |
 | Asalato | 74 | −0,45 | 2 | 5 | 6 |
@@ -160,6 +160,7 @@ Las combinaciones Cuarteto, Regional y Percusión están en `MUSICA.md`, «Combi
 ### Reco-reco
 
 - **Sonido:** «Resortes» (metal) y «Madera», los dos de BRID. Cada raspado corta al anterior, como la misma mano que va y vuelve.
+- **Volumen:** bajó de 52 a 39 (unos 4 dB). En el Partido alto sonaba más que el pandeiro entre 2.500 y 8.000 Hz, y es un adorno.
 - **Pendiente:** el raspado largo de madera tiene una sola toma.
 
 ### Caixa
