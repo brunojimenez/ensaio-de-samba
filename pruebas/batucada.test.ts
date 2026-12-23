@@ -17,25 +17,38 @@ test('la segunda responde a la primera, y la terceira parte siempre junto con la
 
 for (const [nom, cambios] of [['En vivo', { niv: 1 }], ['Avanzado', { niv: 2, vir: 2, es: 2, si: 1, dif: 3 }]] as const) test('diálogos en ' + nom, () => {
   arma(cambios);
-  let preguntas = 0, avisos = 0;
+  let preguntas = 0, avisos = 0, seguidas = 0;
+  const largos = new Set<number>(), lucen = new Set<string>();
   for (let c = 0; c < 200; c++) {
     const r = X.run(), d = X.dialogo(r.c);
     for (const id of ['surdo', 'surdo2', 'surdo3']) expect(r.fuera.has(id), id).toBe(false);
     if (d === 1) { avisos++; expect(r.F.apito.r).toBe('Avisa'); }
+    if (d === 3) seguidas++; else if (seguidas) { largos.add(seguidas); seguidas = 0; }
     if (d < 2) continue;
-    preguntas++;
+    if (d === 2) preguntas++;
     expect(X.anuncia(r.c)).toBe('diálogo');
     expect([r.V, r.parada, r.fuera.has('repinique')]).toEqual([null, false, false]);
     /* la pregunta va entera: hay golpes en las dos mitades, y nadie más toca */
-    for (const m of [0, 8]) expect(r.F.repinique.p.slice(m, m + 8)).toMatch(/[^.]/);
-    for (const { id, s } of X.I) if (id !== 'repinique' && $s.S.i[id].on) {
+    const solos = Object.keys(r.F).filter(id => r.F[id].r === 'Se luce'), solo = solos[0] ?? 'repinique';
+    expect(solos.length).toBeLessThan(2);
+    if (solos.length) lucen.add(solo);
+    if (d === 2) expect(solo).toBe('repinique');
+    expect(r.F[solo].p).toHaveLength(16);
+    for (const z of r.F[solo].p) expect(z === '.' || X.D[solo].s.some((x: any) => x[0] === z), solo + ' ' + z).toBe(true);
+    expect([...r.F[solo].p.slice(8)].filter(z => z !== '.').length).toBeGreaterThan(2);
+    expect(r.F.repinique.p.slice(0, 8)).toMatch(/[^.]/);
+    for (const { id, s } of X.I) if (id !== solo && !(d === 2 && id === 'repinique') && $s.S.i[id].on) {
       expect(r.F[id].p.slice(d === 2 ? 0 : 8), id).toMatch(/^\.+$/);
       for (const z of r.F[id].p) expect(z === '.' || s.some(x => x[0] === z), id + ' ' + z).toBe(true);
     }
     if (d === 3) expect(r.F.surdo.p).toMatch(/O/);
   }
   expect(avisos).toBeGreaterThan(5);
-  expect(preguntas).toBe(avisos * 2);
+  expect([0, 1]).toContain(avisos - preguntas);
+  /* entre respuesta y respuesta todos los solistas tienen su turno */
+  expect([...lucen].sort()).toEqual(Object.keys(X.SE_LUCEN).sort());
+  /* todos responden varias veces antes de que vuelva la bateria, y no siempre las mismas */
+  expect([...largos].sort()).toEqual([3, 4, 5]);
 });
 
 test('la primera no hace viradas en la bateria, y sin repinique no hay diálogo', () => {

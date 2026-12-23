@@ -280,21 +280,32 @@ Por eso ninguno descansa: si falta uno, se corta la conversación. Los papeles y
 
 1. El apito avisa.
 2. El repique de escola pregunta solo, una vuelta entera.
-3. Todos responden juntos. En esa misma vuelta el repique vuelve a llamar.
-4. Entra la bateria completa.
+3. Todos responden un compás y en el siguiente se luce uno solo. Pasan por turno la caixa, el tamborim, el agogô, la cuíca y la terceira. Se repite tres, cuatro o cinco veces: todos con la misma figura y cada vez más fuerte, y al final con otra. En una parte de menos de 16 compases responden una sola vez.
+4. El repique llama y entra la bateria completa.
 
 Tocando libre, el diálogo vuelve cada 32 compases. En Simple no hay.
 
 **Origen del diálogo:** la pregunta y respuesta entre un solista y el grupo tiene *fuente*, y la pregunta es una virada medida de un músico. Las respuestas, el aviso del apito y cuándo ocurre son *propios*.
 
+**Tres maneras que se turnan,** una por sección, para que la base no suene siempre igual:
+
+| Manera | Qué pasa |
+|---|---|
+| Conversación | El repique de escola cambia de toque. Cada 8 compases pregunta uno, y caixas y tamborins le responden. La terceira también cambia. |
+| Olas | Tamborins, agogô y caixas entran y salen. La fuerza baja y vuelve a subir. |
+| Aire | El tamborim y la caixa usan toques con huecos. |
+
+Los tres surdos siguen en todas. Si el usuario elige otro toque para un instrumento, ese toque se respeta. En Simple no hay. Los toques salen de la lista de cada instrumento; las figuras del repique, las respuestas y el orden son *propios*.
+
 **Lo que se decidió de oído:**
 
+- Las tres maneras se turnan. Antes la base era una sola y sonaba chata.
 - El tempo es 120.
 - La pregunta dura una vuelta entera. Con un solo compás se sentía corta: «se queda corto el repique y ya entran todos».
 - Se sacó una llamada de partida en seisillos, porque no convenció.
 - Se quedaron los silencios con golpes de todos juntos: es lo que mejor funciona.
 
-**En En vivo** sigue el orden de un desfile: Batucada 16, Refrão 16, Batucada 16, Silencio 2, Refrão 8. No hay estrofa, porque ahí descansarían las caixas y los tamborins. *Propio.*
+**En En vivo** sigue el orden de un desfile: Batucada 24, Refrão 16, Batucada 24, Silencio 2, Refrão 8. No hay estrofa, porque ahí descansarían las caixas y los tamborins. *Propio.*
 
 ### Combinaciones
 
@@ -368,6 +379,7 @@ Para quien cambia el código:
 | Reparto de la armonía | `src/motor/voces.ts` |
 | Partes que trae cada ritmo | `src/datos/ritmos.ts`, `MODELO` |
 | Diálogo de la Batucada | `src/motor/vuelta.ts`, `dialogo` y `conversa` |
+| Las tres maneras de la Batucada | `src/motor/bateria.ts` |
 | Partida de la Batucada | `src/audio/programador.ts`, `ENTRADAS` |
 | Modos | `src/motor/modos/` |
 | Ritmos y combinaciones | `src/datos/ritmos.ts` |

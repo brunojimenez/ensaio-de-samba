@@ -10,7 +10,7 @@ export const LOCA: Cancion = {
 
 /** El desfile de la bateria: sin estrofa suave, porque ahí descansan caixas y tamborins. El orden es propio */
 export const DESFILE: Cancion = {
-  p: [[4, 16], [2, 16], [4, 16], [5, 2], [2, 8]],
+  p: [[4, 24], [2, 16], [4, 24], [5, 2], [2, 8]],
   rep: true,
 };
 

@@ -13,7 +13,7 @@ for(const P of X.PRE)for(const [nom,p] of X.MODELO)for(const rep of [false,true]
   if(w.j===w.n!-1&&w.s!==5&&X.faltan(R.c)!==1&&!X.dialogo(R.c)&&!R.V)no('cambio sin virada',P[0],nom,i);
   if(w.t===4&&X.I.some(d=>d.ac&&s.i[d.id].on&&!R.fuera.has(d.id)))no('cuerdas en batucada');
   const on=X.I.filter(d=>s.i[d.id].on&&!R.fuera.has(d.id)&&!X.BRILLO.includes(d.id));if(on.length<2)no('banda vacía',nom,i);
-  for(const id in R.NV)if(!R.NV[id].every(Number.isFinite))no('nivel',id)}}
+  for(const id in R.NV)if(id!=='r'&&!R.NV[id].every(Number.isFinite))no('nivel',id)}}
 /* tono: acordes válidos, dominante antes de cada cambio y vuelta al tono */
 for(let ac=0;ac<X.SEC.length;ac++)for(const mt of [0,1,2,3]){const s=X.preset(X.PRE[0]);Object.assign(s,{mt,ac});X.set(s);X.limpia();let cambios=0;
  for(let c=0;c<64;c++){const v=X.vueltaDe(c),x=X.tonal(c),y=X.tonal(c+1);for(const [r,t] of v)if(!Number.isInteger(r)||r<0||r>11||!X.TIPO[t])no('acorde',ac,mt,c,v);
