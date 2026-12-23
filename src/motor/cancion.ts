@@ -68,7 +68,7 @@ export function arreglo(w: Parte) {
       f.push(...o.slice(Math.max(Math.min(2, o.length), Math.ceil(o.length * (w.j + 1) / w.n))));
     }
     if (t === 1) for (const id of on) if (ADORNO.includes(id) && on.length - f.length > 3) f.push(id);
-    if (t === 4 && on.some(id => !D[id].ac)) f.push(...on.filter(id => D[id].ac));
+    if (t === 4 && on.some(id => !D[id].ac)) f.push(...on.filter(id => D[id].ac), ...($s.S.i.vibrafone.on ? ['vibrafone'] : []));
   }
   for (const id of on) {
     const v = [.8, .62, 1.08, D[id].ac ? 1.3 : .72, 1.05, 1, 1.1][t];

@@ -1,5 +1,5 @@
 import { rnd } from './azar';
-import { esBateria, modoDe } from './modos';
+import { esBateria, esSuave, modoDe } from './modos';
 import { $m } from './memoria';
 import type { Frase, Frases } from './memoria';
 import { $s } from '../estado';
@@ -107,12 +107,14 @@ export function turnoBanda() {
       t: [0],
       s: 16
     };
-    $m.F = $s.S.i.pratos.on ? {
+    $m.F = $s.S.i.pratos.on && !esSuave($s.S) ? {
       pratos: {
         p: 'P...............',
         r: '¡Brilla!'
       }
     } : {};
+    /* una ola se lleva el final */
+    if (audible('olas')) $m.F.olas = { p: 'O...............', r: '¡Brilla!' };
     return;
   }
   if (faltan(c) || di) $m.parada = false;else if (w) $m.parada = w.t === 5;else if ($s.S.si && !$s.solo && c % 8 === 7 && rnd() < .6) $m.parada = true;
@@ -126,7 +128,7 @@ export function turnoBanda() {
     return;
   }
   $m.F = {};
-  const q = I.filter(d => d.ac && $m.V?.id !== d.id && !$m.parada && audible(d.id) && !$m.fuera.has(d.id) && $s.S.i[d.id].k >= 0 && rnd() < (w?.t === 3 && !['violao', 'baixo'].includes(d.id) ? 1 : d.t[$s.S.i[d.id].k][2] || 0)),
+  const q = I.filter(d => d.ac && !BRILLO.includes(d.id) && $m.V?.id !== d.id && !$m.parada && audible(d.id) && !$m.fuera.has(d.id) && $s.S.i[d.id].k >= 0 && rnd() < (w?.t === 3 && !['violao', 'baixo'].includes(d.id) ? 1 : d.t[$s.S.i[d.id].k][2] || 0)),
     hay = () => $m.V?.m || (Object.values($m.F) as Frase[]).some(f => f.r);
   if (w?.t === 3) q.sort(() => rnd() - .5);
   for (const d of q) if (!Object.keys($m.F).length || d.t[$s.S.i[d.id].k][2] === 1) $m.F[d.id] = {
@@ -270,6 +272,9 @@ export function luce() {
 /* Platillos y carrilhão: solo a veces, para dar brillo. El platillo marca el comienzo de una sección (8 compases) o la vuelta de un silencio.
    El carrilhão se adelanta media vuelta a la sección que viene, o la abre. Después cada uno descansa varias vueltas */
 
+/** Respuestas del vibráfono, en los huecos de la batida de bossa. Propias */
+export const VIBRA = ['..........q.s.t.', '........t...q...', '...........s..t.', 'D...............', '......s.....q.t.', '..........t.D...'];
+
 export function brilla(c: number, callo: boolean): void {
   const cae = (id: string, x: number) => $s.S.i[id].k === 0 && audible(id) && !$m.fuera.has(id) && !$m.parada && c >= $m.pausa[id] && rnd() < ($s.solo === id ? 1 : x),
     toca = (id: string, p: string) => {
@@ -284,13 +289,31 @@ export function brilla(c: number, callo: boolean): void {
     toca('carrilhao', ante ? azar(['........C.......', '........C.......', '............c...']) : azar(['C...............', 'c...............']));
     $m.pausa.carrilhao = c + 6 + (rnd() * 5 | 0);
   }
-  if (cae('pratos', callo ? .85 : ini ? .5 : .04)) {
+  /* en un ritmo suave el platillo no golpea: sube hasta el comienzo de la parte que viene */
+  if (esSuave($s.S)) {
+    if (cae('pratos', ante ? .55 : 0)) {
+      toca('pratos', '........S.......');
+      $m.pausa.pratos = c + 5;
+    }
+  } else if (cae('pratos', callo ? .85 : ini ? .5 : .04)) {
     toca('pratos', azar(['P...............', 'P...............', 'P...............', 'p.......p.......']));
     $m.pausa.pratos = c + 3 + (rnd() * 4 | 0);
   }
   if (cae('triangulo', callo ? .7 : ini ? .75 : ante ? .3 : .06)) {
     toca('triangulo', ini || callo ? azar(['A...............', 'A...............', 'A.....c.A.......']) : azar(['........A.......', '............A...']));
     $m.pausa.triangulo = c + 2 + (rnd() * 3 | 0);
+  }
+  /* la primera ola abre la música; después vuelven de vez en cuando */
+  if (cae('olas', c === 0 ? 1 : ini ? .35 : 0)) {
+    toca('olas', c ? 'o...............' : 'O...............');
+    $m.pausa.olas = c + 7;
+  }
+  /* el vibráfono responde donde el violão deja espacio, y en la parte instrumental conversa todo el rato */
+  const solista = $m.parte?.t === 3;
+  if (cae('vibrafone', solista ? .9 : ini ? .3 : .45)) {
+    toca('vibrafone', azar(VIBRA));
+    $m.F.vibrafone!.r = 'Responde';
+    $m.pausa.vibrafone = c + (solista ? 1 : 2 + (rnd() * 2 | 0));
   }
 }
 /* Quien llama: casi siempre un repique; también el pandeiro, el tantan o el tamborim. Las cuerdas llaman solo si no hay percusión que pueda */

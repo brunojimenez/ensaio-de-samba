@@ -53,6 +53,7 @@ export const PRE: Ritmo[] = [['Pagode', 90, 35, {
   pandeiro2: 17,
   palmas: 0,
   agogo: 5,
+  conga: 0,
   violao: 0,
   cavaquinho: 1
 }], ['Samba-enredo', 120, 95, {
@@ -96,14 +97,17 @@ export const PRE: Ritmo[] = [['Pagode', 90, 35, {
 ['Bossa nova', 66, 0, {
   violao: 6,
   pandeiro: 18,
-  ganza: 1,
+  cabasa: 0,
   aro: 0,
   triangulo: 0,
+  vibrafone: 0,
+  olas: 0,
+  pratos: 0,
   baixo: 8
 }, undefined, {
   violao: 1.7,
   pandeiro: .75,
-  ganza: .8,
+  cabasa: .8,
   baixo: .65
 }]];
 

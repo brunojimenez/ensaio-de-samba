@@ -41,16 +41,20 @@ Para no repetir:
 | Agogô | 39 | −0,6 | 12 | 6 | 14 |
 | Asalato | 74 | −0,45 | 2 | 5 | 6 |
 | Cuíca | 31 | 0,6 | 6 | 3 | 7 |
-| Palmas | 50 | 0,2 | 2 | 5 | no hace |
+| Palmas | 50 | 0,2 | 9 | 5 | no hace |
 | Cavaquinho | 94 | 0,25 | 119 | 11 | frases calculadas |
 | Banjo | 66 | −0,4 | 5 | 8 | frases calculadas |
 | Violão | 72 | −0,2 | 7 | 6 | baixarias calculadas |
 | Contrabajo | 60 | 0 | 5 | 8 | no hace |
-| Platillos | 58 | −0,3 | 2 | 2 | no hace |
-| Carrilhão | 56 | 0,35 | 2 | 2 | no hace |
-| Apito | 68 | −0,1 | 6 | 2 | no hace |
+| Platillos | 58 | −0,3 | 4 | 3 | no hace |
+| Carrilhão | 56 | 0,35 | 5 | 2 | no hace |
+| Apito | 68 | −0,1 | 9 | 2 | no hace |
 | Aro de caixa | 50 | 0,2 | 2 | 3 | no hace |
 | Triángulo | 42 | 0,5 | 4 | 3 | no hace |
+| Cabasa | 46 | 0,5 | 4 | 3 | no hace |
+| Conga | 56 | −0,35 | 6 | 3 | no hace |
+| Vibráfono | 50 | 0,4 | 4 | 3 | no hace |
+| Olas | 50 | 0 | 2 | 2 | no hace |
 
 ## Quién toca en cada ritmo
 
@@ -67,7 +71,7 @@ El nombre es el toque con que parte.
 | Pandeiro 1 | Roda de samba | Bira Presidente | Roda de samba | Samba de roda de Paulinho | | | Samba corrido | Bossa nova, suave |
 | Pandeiro 2 | | Samba corrido | | Samba de roda, galope | | | | |
 | Tamborim | Teleco-teco | | Teleco-teco con dedo | | Carreteiro | Carreteiro (5 músicos) | | |
-| Ganzá | Samba | | Samba | | Samba | Samba | Parejo | Parejo, suave |
+| Ganzá | Samba | | Samba | | Samba | Samba | Parejo | |
 | Reco-reco | | Con la clave | Samba | | | | | |
 | Caixa | | | | | Samba-enredo | Império Serrano (5 músicos) | | |
 | Agogô | | | Roda de samba | Samba de roda | 4 campanas | 4 campanas | | |
@@ -78,10 +82,14 @@ El nombre es el toque con que parte.
 | Banjo | | Partido alto | | | | | | |
 | Violão | Samba con baixarias | Partido alto | Samba | Samba | | | Samba con baixarias | Bossa nova, al frente |
 | Contrabajo | Samba tradicional | Partido alto sincopado | | | | | Samba | Bossa nova, suave |
-| Platillos | a veces | a veces | | | a veces | a veces | a veces | |
+| Platillos | a veces | a veces | | | a veces | a veces | a veces | sube antes de una parte |
 | Carrilhão | a veces | | | | | | a veces | |
 | Aro de caixa | | | | | | | | Clave de bossa nova |
 | Triángulo | | | | | | | | a veces |
+| Cabasa | | | | | | | | Semicorcheas |
+| Conga | | | | Con las palmas | | | | |
+| Vibráfono | | | | | | | | a veces |
+| Olas | | | | | | | | a veces |
 | Apito | | | | | | solo avisa | | |
 
 Las combinaciones Cuarteto, Regional y Percusión están en `MUSICA.md`, «Combinaciones».
@@ -176,23 +184,31 @@ Las combinaciones Cuarteto, Regional y Percusión están en `MUSICA.md`, «Combi
 
 ### Palmas
 
-- **Sonido:** VCSL, una toma de grupo y una de una persona. Le faltan tomas.
+- **Sonido:** VCSL, 6 tomas de grupo y 3 de una persona.
 - **Toque:** el 3-3-2 tiene fuente.
 
 ### Platillos y carrilhão
 
-- **Sonido:** los platillos son de VSCO 2 CE. El carrilhão son dos trozos del mismo barrido, de Freesound.
+- **Sonido:** los platillos son de VSCO 2 CE. El carrilhão mezcla dos trozos de un barrido de Freesound con tres barridos de VCSL. El platillo que sube es de VCSL, y su punto más fuerte cae justo en el 1.
 - **Papel:** entran al empezar una sección o al volver de un silencio. Esas reglas son propias.
 
 ### Apito
 
-- **Sonido:** es el único **sintetizado** por completo. Lo genera `herramientas/apito.py`.
+- **Sonido:** un silbato de bolita grabado, de VCSL. El anterior, **sintetizado** con `herramientas/apito.py`, sigue como opción.
 - **Papel:** avisa el diálogo de la Batucada.
 
 ### Aro de caixa y triángulo
 
 - **Sonido:** grabados, de VCSL (CC0), dos tomas por golpe. En el aro, el golpe suave es el mismo, más bajo.
 - **Papel:** el aro marca la clave de la Bossa nova. El triángulo suena a veces, al empezar una sección, donde el platillo sería muy fuerte. Esas reglas son propias.
+
+### Cabasa, conga, vibráfono y olas
+
+- **Sonido:** VCSL (CC0). El vibráfono son 4 notas con baqueta blanda; las demás alturas salen de la más cercana. Las olas son un ocean drum, un tambor con bolitas.
+- **Cabasa:** semicorcheas en la Bossa nova, en lugar del ganzá. Wikipedia la describe así.
+- **Conga:** en el Baiano. Es pariente del atabaque, no lo mismo. Toques propios.
+- **Vibráfono:** responde en los huecos del violão con notas del acorde. En la parte instrumental responde casi en cada vuelta. Reglas propias.
+- **Olas:** abren y cierran la bossa, y vuelven a veces. Propio.
 
 ## Las cuerdas
 

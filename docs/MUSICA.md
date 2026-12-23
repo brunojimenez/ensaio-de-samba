@@ -256,7 +256,7 @@ Las tres formas son *propias*. Que cada ritmo traiga la suya lo acordamos con el
 | Samba lento | 70 | 35 % | Marcación | Pum pa | Samba corrido |
 | Bossa nova | 66 | 0 % | no trae | no trae | Bossa nova |
 
-**Bossa nova:** el violão va al frente y lo acompañan contrabajo, pandeiro y ganzá, suaves. El aro de caixa marca la clave y el triángulo abre algunas secciones. En En vivo no hay batucada ni silencio, porque cortan la calma: Estrofa 16, Refrão 8, Estrofa 8, Instrumental 8, Refrão 8. En Canciones, el violão lleva solo la armonía y el segundo cavaquinho calla. La batida tiene *fuente* (ver `TOQUES.md`); la mezcla y la forma son *propias*.
+**Bossa nova:** el violão va al frente y lo acompañan contrabajo, pandeiro y cabasa, suaves. Una ola abre y cierra, un platillo sube antes de algunas partes y el vibráfono responde. El aro de caixa marca la clave y el triángulo abre algunas secciones. En En vivo no hay batucada ni silencio, porque cortan la calma: Estrofa 16, Refrão 8, Estrofa 8, Instrumental 8, Refrão 8. En Canciones, el violão lleva solo la armonía y el segundo cavaquinho calla. La batida tiene *fuente* (ver `TOQUES.md`); la mezcla y la forma son *propias*.
 
 ### La Batucada
 

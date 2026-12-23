@@ -11,7 +11,7 @@ import type { Detalle } from '../datos/instrumentos';
 import { VZ, acordeEn, bajo, forma, grado, rasgueo } from '../motor/armonia';
 import { audible } from '../motor/patrones';
 import { modoDe } from '../motor/modos';
-import { cedePaso, enBossa, manoViolao } from '../motor/voces';
+import { cedePaso, enBossa, manoViolao, notasVibra } from '../motor/voces';
 import { mod } from '../util';
 
 export const arch = (c: string) => c === c.toUpperCase() ? c : c + "_min";
@@ -309,6 +309,13 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
     $s.last[id + 'd'] = n.map((m, x) => nota(id, m, t + x * paso, am, out, dur, null));
     return;
   }
+  if (id === 'vibrafone') {
+    /* la barra sigue sonando: la frase anterior se apaga de a poco cuando llega la nueva */
+    const n = notasVibra(s[5]!.g!, ac);
+    ($s.last.vibra ?? []).splice(0, Math.max(0, ($s.last.vibra?.length ?? 0) + n.length - 4)).forEach((g: GainNode) => g.gain.setTargetAtTime(0, t, .15));
+    ($s.last.vibra ??= []).push(...n.map((m, k) => nota(id, m, t + k * .012, s[2] * fz, out, undefined, null)));
+    return;
+  }
   if (D[id].ac) {
     rasguea(id, ch, t, out, fz, ac);
     return;
@@ -345,7 +352,14 @@ export function hit(id: string, ch: string, t: number, out: AudioNode = $s.G[id]
       $s.last[id]?.gain.setTargetAtTime(0, t + dt, .012);
       $s.last[id] = g;
     }
-    b.start(t + dt);
+    const { crece } = s[5] ?? {};
+    if (crece) {
+      /* parte más tarde, o ya empezado, para que el punto más fuerte caiga justo en el 1 */
+      const espera = 8 * 15 / $s.S.bpm - crece, a = Math.max(t, t + espera), v = g.gain.value;
+      g.gain.setValueAtTime(0, a);
+      g.gain.linearRampToValueAtTime(v, a + .3);
+      b.start(a, Math.max(0, -espera));
+    } else b.start(t + dt);
   }
 }
 /** Un golpe suelto, para escucharlo desde los ajustes aunque la banda esté parada */

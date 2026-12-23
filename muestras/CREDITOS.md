@@ -24,7 +24,7 @@ Cortadas, filtradas y normalizadas desde la previa MP3 (Freesound) o el WAV orig
 
 ## Sintetizado
 
-- `apito_*.wav`: propio, sin grabaciones. Lo genera `herramientas/apito.py`.
+- `apito_*.wav` (sonido «Sintetizado»): propio, sin grabaciones. Lo genera `herramientas/apito.py`.
 
 ## Agregados del 2026-12-21
 
@@ -62,3 +62,16 @@ De [VCSL](https://github.com/sgossner/VCSL), Versilian Studios, CC0:
 - `triangulo_A*`: `Triangle6_Hit_v1`, rr2 y rr1. `triangulo_c_min*`: `Triangle6_HitM_v1`, rr1 y rr2 (apagado con la mano).
 
 Se pasaron a mono, se cortaron, se les sacó el grave de la sala y se normalizaron.
+
+## Más de VCSL (2026-12-23)
+
+Todas de [VCSL](https://github.com/sgossner/VCSL), Versilian Studios, CC0. Se pasaron a mono, se cortaron, se filtró el grave de la sala y se normalizaron.
+
+- `apito2_*` (sonido «Grabado»): Ball Whistle, Long y Short.
+- `palmas_P.2` a `.6`: Clap rr1, 3, 4, 5 y 6. `palmas_p_min.2` y `.3`: SoloClap vl2 y vl4.
+- `carrilhao_C.2`, `.3` y `carrilhao_c_min.2`: Mark Trees, desc1, fastAsc1 y asc1.
+- `pratos_S*`: Suspended Cymbal 1, cresc 1.5s y 2s.
+- `cabasa_*`: Cabasa1 Rub v2 (X) y v1 (x).
+- `conga_A*`, `conga_a_min*`: Conga HitN v2 y HitFM v2. `conga_G*`: Tumba HitN v3.
+- `vibrafone_*`: Vibraphone, Soft Mallets v2. El número es la nota MIDI que suena, una octava sobre la que dice el nombre original.
+- `olas_O*`: Ocean Drum Sus 2 y 3.

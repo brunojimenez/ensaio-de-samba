@@ -58,6 +58,15 @@ export function sueltaMano(): void {
   puesto = '';
 }
 
+/** Notas del vibráfono para un golpe: el grado pedido, en la altura más cercana a la que sonó antes. Grado 4: tercera y séptima juntas */
+let vibra = 74;
+export function notasVibra(g: number, ac: Acorde): number[] {
+  const l = TIPO[ac[1]], cerca = (n: number, de: number) => { const m = mod(n - de + 6) - 6 + de; return m > 86 ? m - 12 : m < 66 ? m + 12 : m; };
+  const de = (k: number) => ac[0] + 62 + (l[k] ?? 12);
+  if (g === 4) { const a = cerca(de(1), 71), b = cerca(de(3), a + 6); vibra = b; return [a, b]; }
+  return [vibra = cerca(de(g), Math.round((vibra * 2 + 76) / 3))];
+}
+
 /** El violão toca bossa nova: lleva solo la armonía, y el segundo cavaquinho calla para no taparla */
 export const enBossa = (): boolean => $s.S.i.violao.on && !!D.violao.t[$s.S.i.violao.k]?.[0].startsWith('Bossa');
 

@@ -103,7 +103,11 @@ export const migra = (s: any): any => {
   /* La versión 15 deja el cavaquinho con el acorde que sigue sonando */
   if (v < 15) s.i.cavaquinho.z = 1;
   /* La versión 16 agrega los surdos de segunda y terceira y el apito: el ciclo de arriba ya los dejó apagados */
-  /* La versión 17 agrega el aro de caixa y el triángulo, prendidos solo en la Bossa nova de fábrica */
+  /* La versión 17 agrega aro, triángulo, cabasa, vibráfono y olas a la Bossa nova y la conga al Baiano. En la bossa la cabasa reemplaza al ganzá, y el apito pasa a ser grabado */
+  if (v < 17) {
+    s.i.apito.z = 1;
+    if (f?.[0] === 'Bossa nova' && s.i.ganza.k === 1 && !s.i.ganza.c) s.i.ganza.on = false;
+  }
   s.ver = VER;
   return s;
 };

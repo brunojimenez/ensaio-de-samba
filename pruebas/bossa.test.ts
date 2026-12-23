@@ -4,7 +4,8 @@ import { X } from './motor';
 import * as A from '../src/acciones';
 import { $s } from '../src/estado';
 import { semilla, usarAzar } from '../src/motor/azar';
-import { batida } from '../src/motor/voces';
+import { reiniciaMotor } from '../src/motor/arreglador';
+import { batida, notasVibra } from '../src/motor/voces';
 
 const N = X.PRE.findIndex(p => p[0] === 'Bossa nova');
 afterAll(() => usarAzar(null));
@@ -35,8 +36,7 @@ test('en Canciones el segundo cavaquinho calla y deja la armonía al violão', (
 
 test('el aro marca la clave y el triángulo adorna a veces, sin sonar seguido', () => {
   $s.S = X.ajusta(X.preset(X.PRE[N])); A.ponNivel(1);
-  usarAzar(semilla(9)); X.reset();
-  X.$m.pausa = { pratos: 0, carrilhao: 2, triangulo: 1 }; /* como al partir la música: X.reset no lo borra */
+  usarAzar(semilla(9)); reiniciaMotor();
   let n = 0, seguidas = 0, antes = false;
   for (let k = 0; k < 96; k++) {
     const suena = !!X.run().F.triangulo;
@@ -44,4 +44,25 @@ test('el aro marca la clave y el triángulo adorna a veces, sin sonar seguido', 
   }
   expect(X.pat('aro')).toBe('X..x..X...x..x..');
   expect(n).toBeGreaterThan(8); expect(n).toBeLessThan(48); expect(seguidas).toBe(0);
+});
+
+test('la primera ola abre la música, el platillo solo sube antes de una parte y el vibráfono responde sin parar solo en el instrumental', () => {
+  $s.S = X.ajusta(X.preset(X.PRE[N])); A.ponNivel(1);
+  usarAzar(semilla(4)); reiniciaMotor();
+  const n = { solo: [0, 0], resto: [0, 0] };
+  for (let k = 0; k < 192; k++) {
+    const r = X.run(), v = r.parte!.t === 3 ? n.solo : n.resto;
+    if (!k) expect(r.F.olas.p[0]).toBe('O');
+    if (r.F.pratos) { expect(r.F.pratos.p).toBe('........S.......'); expect(r.parte!.j).toBe(r.parte!.n! - 1); }
+    v[0]++; v[1] += +!!r.F.vibrafone;
+  }
+  expect(n.solo[1] / n.solo[0]).toBeGreaterThan(.7);
+  expect(n.resto[1] / n.resto[0]).toBeLessThan(.4);
+});
+
+test('el vibráfono toca notas del acorde y se queda en su registro', () => {
+  for (const t in X.TIPO) for (let r = 0; r < 12; r++) for (let g = 0; g < 5; g++) for (const m of notasVibra(g, [r, t] as any)) {
+    expect(X.TIPO[t].map((x: number) => (r + x) % 12)).toContain((m - 62 + 120) % 12);
+    expect(m).toBeGreaterThanOrEqual(64); expect(m).toBeLessThanOrEqual(88);
+  }
 });

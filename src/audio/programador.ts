@@ -103,7 +103,7 @@ export function tick() {
       acorde: ac, seccion: $m.seccion, parte: $m.parte, E: modoDe($s.S).entrena ? $m.E : null, bpm: $s.S.bpm
     });
     if (pulso() && $s.step % 4 === 0) clic(t, $s.step ? .45 : .8);
-    if ($m.golpe && !$s.step && ($m.final !== null || !CAN().rep)) $s.acaba = t + 2.6;
+    if ($m.golpe && !$s.step && ($m.final !== null || !CAN().rep)) $s.acaba = t + ($m.F.olas ? 5 : 2.6);
     $s.next += d;
     $s.step = ($s.step + 1) % 16;
   }
@@ -195,7 +195,9 @@ export function montar_Entrenar() {
   $m.pausa = {
     pratos: 0,
     carrilhao: 2,
-    triangulo: 1
+    triangulo: 1,
+    vibrafone: 1,
+    olas: 0
   };
   /* Quien llama: casi siempre un repique; también el pandeiro, el tantan o el tamborim. Las cuerdas llaman solo si no hay percusión que pueda */
   $m.ultimaLlamada = '';

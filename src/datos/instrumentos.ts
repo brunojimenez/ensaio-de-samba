@@ -27,6 +27,8 @@ export interface Detalle {
   /** Semitonos con la segunda grabación, si son otros */
   st2?: number;
   doble?: number;
+  /** Sonido que sube: segundos hasta su punto más fuerte, que cae media vuelta después del cuadro en que parte */
+  crece?: number;
 }
 /** Golpe: [letra, nombre, volumen, sonido, 1 si corta la resonancia anterior, detalle] */
 export type Golpe = [string, string, number, ParteSonido[]?, number?, Detalle?];
@@ -355,8 +357,11 @@ export const I: Instrumento[] = [{
   id: 'pratos',
   n: 'Platillos',
   v: 58,
-  s: [['P', 'Golpe con baqueta', .9, [['n', 6500, .4, .5, 1]]], ['p', 'Toque suave', .6, [['n', 7500, .5, .2, 1]]]],
-  t: [['Solo a veces', '................'], ['Cada vuelta', 'P...............']]
+  s: [['P', 'Golpe con baqueta', .9, [['n', 6500, .4, .5, 1]]], ['p', 'Toque suave', .6, [['n', 7500, .5, .2, 1]]], ['S', 'Sube hasta el 1', .6,, 1, {
+    de: 'S',
+    crece: 1.9
+  }]],
+  t: [['Solo a veces', '................'], ['Cada vuelta', 'P...............'], ['Sube en cada vuelta', '........S.......']]
 }, {
   id: 'carrilhao',
   n: 'Carrilhão',
@@ -365,11 +370,14 @@ export const I: Instrumento[] = [{
   t: [['Solo a veces', '................'], ['Cada vuelta', 'C...............']]
 }];
 
-/* El apito del mestre: avisa el diálogo entre el repinique y la bateria. El sonido es sintetizado (herramientas/apito.py) */
+/* El apito del mestre: avisa el diálogo entre el repinique y la bateria. El sonido original es sintetizado (herramientas/apito.py); el segundo es un silbato grabado, de VCSL */
 I.push({
   id: 'apito',
   n: 'Apito',
   v: 68,
+  alt: '2',
+  z: 1,
+  son: ['Sintetizado', 'Grabado'],
   s: [['L', 'Largo', .8,, 1], ['c', 'Corto', .7,, 1]],
   t: [['Solo avisa', '................'], ['Marca el tempo', 'c...c...c...c...']]
 });
@@ -391,7 +399,36 @@ I.push({
   t: [['Solo a veces', '................'], ['Cada vuelta', 'A...............'], ['Contratiempo', 'c.A.c.A.c.A.c.A.']]
 });
 
-export const BRILLO = ['pratos', 'carrilhao', 'triangulo'];
+/* Cabasa, conga, vibráfono y olas: grabados, de VCSL. Wikipedia nombra la cabasa en semicorcheas en la bossa; los acentos y los demás toques son propios */
+I.push({
+  id: 'cabasa',
+  n: 'Cabasa',
+  v: 46,
+  s: [['X', 'Roce fuerte', .7,], ['x', 'Roce suave', .4,]],
+  t: [['Semicorcheas', 'XxxxXxxxXxxxXxxx'], ['Con la clave', 'XxxXxxXxxxXxxXxx'], ['Solo corcheas', 'X.x.X.x.X.x.X.x.']]
+}, {
+  id: 'conga',
+  n: 'Conga',
+  v: 56,
+  s: [['A', 'Abierto', .8,, 1], ['a', 'Apagado', .5,, 1], ['G', 'Grave', .85,, 1]],
+  t: [['Con las palmas', 'G..A.aAaG..A.aA.'], ['Marca y responde', 'G...a.a.G.A.A.a.'], ['Corrido', 'GaaAaaAaGaaAaaAa']]
+}, /* Los golpes son notas del acorde: hit() elige la altura más cercana a la anterior */
+{
+  id: 'vibrafone',
+  n: 'Vibráfono',
+  v: 50,
+  ac: 1,
+  s: [['f', 'Fundamental', .8,, 0, { g: 0 }], ['t', 'Tercera', .8,, 0, { g: 1 }], ['q', 'Quinta', .8,, 0, { g: 2 }], ['s', 'Séptima u octava', .8,, 0, { g: 3 }], ['D', 'Dos notas', .72,, 0, { g: 4 }]],
+  t: [['Solo a veces', '................'], ['Responde en cada vuelta', '..........q.s.t.'], ['Acordes largos', 'D.......D.......']]
+}, {
+  id: 'olas',
+  n: 'Olas',
+  v: 50,
+  s: [['O', 'Ola', .7,, 1], ['o', 'Ola suave', .4,, 1, { de: 'O' }]],
+  t: [['Solo a veces', '................'], ['Cada vuelta', 'O...............']]
+});
+
+export const BRILLO = ['pratos', 'carrilhao', 'triangulo', 'vibrafone', 'olas'];
 
 /* Volumen de cada grabación para que se perciba como su par sintetizado */
 export const NIV: Record<string, number> = {
@@ -437,6 +474,15 @@ export const NIV: Record<string, number> = {
   "repique_s_min": 0.77,
   "repique_t_min": 1.7,
   "aro_X": 1,
+  "pratos_S": 1.2,
+  "cabasa_X": 1,
+  "cabasa_x_min": 1,
+  "conga_A": 1,
+  "conga_a_min": 1,
+  "conga_G": 1,
+  "olas_O": 1.4,
+  "apito2_L": 1,
+  "apito2_c_min": 1,
   "triangulo_A": 2.2,
   "triangulo_c_min": 1.8,
   "apito_L": 1,
@@ -629,6 +675,10 @@ export const PAN: Record<string, number> = {
   surdo3: .25,
   apito: -.1,
   aro: .2,
-  triangulo: .5
+  triangulo: .5,
+  cabasa: .5,
+  conga: -.35,
+  vibrafone: .4,
+  olas: 0
 };
 
