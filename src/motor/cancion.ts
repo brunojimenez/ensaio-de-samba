@@ -5,7 +5,7 @@ import { $s } from '../estado';
 import { BRILLO, D, I } from '../datos/instrumentos';
 import { ADORNO, MARCA } from './banda';
 
-/* La estructura que sigue la banda la decide el modo: Canción usa la del usuario, Levada louca la suya (LOCA) */
+/* La estructura que sigue la banda la decide el modo: Canción usa la del usuario, En vivo la suya (LOCA) */
 export const enCan = () => modoDe($s.S).cancion($s.S) !== null;
 
 /** «Cerrar» en Banda: el final dura dos vueltas (llamada y cierre) y cae en el 1 de la tira */

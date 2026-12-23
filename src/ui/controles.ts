@@ -92,7 +92,7 @@ export function montar_Cambio() {
   botones('es').forEach((b, x) => b.onclick = () => ponEntradas(x));
   [...$('vir').querySelectorAll('button')].forEach((b, x) => b.onclick = () => ponAjuste('vir', x));
   if ($s.S.niv < 2) Object.assign($s.S, LEV[$s.S.niv]);
-  /* cada botón dice su nivel en data-v: el orden en pantalla es Levada louca, Simple, Avanzado */
+  /* cada botón dice su nivel en data-v: el orden en pantalla es En vivo, Simple, Avanzado */
   botones('niv').forEach(b => b.onclick = () => ponNivel(+b.dataset.v!));
 
   /* Tempo */

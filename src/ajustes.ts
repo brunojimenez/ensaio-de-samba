@@ -43,7 +43,7 @@ export interface Ajustes {
   sw: number;
   /** 0 Banda, 1 Música, 2 Entrenar, 3 Canciones */
   modo: number;
-  /** En Banda: 0 Simple, 1 Levada louca, 2 Avanzado */
+  /** En Banda: 0 Simple, 1 En vivo, 2 Avanzado */
   niv: number;
   /** En Música y Canciones: 0 Simple, 1 Avanzado */
   nm: number;

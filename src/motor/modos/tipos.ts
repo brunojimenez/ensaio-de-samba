@@ -21,6 +21,6 @@ export interface Modo {
   entrena: boolean;
   /** Un loop plano: los mismos 4 acordes y el toque de siempre */
   plano: boolean;
-  /** Banda libre (Simple, Levada louca, Avanzado): con «Mudanza entre rodadas», estrofa y refrão se alternan cada 8 vueltas */
+  /** Banda libre (Simple, En vivo, Avanzado): con «Mudanza entre rodadas», estrofa y refrão se alternan cada 8 vueltas */
   banda: boolean;
 }

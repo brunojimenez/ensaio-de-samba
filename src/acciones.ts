@@ -33,7 +33,7 @@ export const ponBpm = (x: number): void => cambia(() => {
   if ($s.bpm0 !== null) $s.bpm0 = $s.S.bpm;
 });
 
-/** Lo que fijan Simple (0) y Levada louca (1); Avanzado deja todo como está */
+/** Lo que fijan Simple (0) y En vivo (1); Avanzado deja todo como está */
 export const LEV: Partial<Ajustes>[] = [
   { vir: 0, es: 0, si: 0, dif: 0, mt: 0, ac: 0 },
   { vir: 4, es: 2, si: 1, dif: 3 },

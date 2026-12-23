@@ -67,7 +67,7 @@ El reparto es *propio*. Que el repique de mão haga las entradas de la roda tien
 **Qué hace la app:**
 
 - La virada cae en la última vuelta de una frase.
-- En Levada louca, la frase dura 8 compases.
+- En En vivo, la frase dura 8 compases.
 - En Avanzado se elige: Pocas (cada 16 compases), Normal (cada 8), Muchas (cada 4) o En 4 tiempos.
 - La hace un solo instrumento, elegido al azar. El repique, el pandeiro y el tantan salen más seguido.
 - No la hace dos veces seguidas el mismo, si hay otro que pueda.
@@ -96,7 +96,7 @@ El reparto es *propio*. Que el repique de mão haga las entradas de la roda tien
 
 **Cuándo ocurre:**
 
-- Levada louca: una vez en cada recorrido, en la parte Silencio. El recorrido completo dura 66 compases.
+- En vivo: una vez en cada recorrido, en la parte Silencio. El recorrido completo dura 66 compases.
 - Música: donde el usuario ponga un silencio.
 - Avanzado: al final de cada 16 compases, 6 de cada 10 veces, si «Silencios» está prendido. Con viradas «En 4 tiempos», también donde el usuario ponga un silencio.
 
@@ -202,7 +202,7 @@ El surdo y el contrabajo simplifican los golpes seguidos. La cuíca calla en la 
 - Siempre quedan al menos dos.
 - Con cuatro instrumentos o menos, no descansa nadie.
 
-**En Levada louca y Música manda la parte**, no esta regla. Por eso un grupo chico sí puede perder instrumentos en la batucada. Ver la sección 4.
+**En En vivo y Música manda la parte**, no esta regla. Por eso un grupo chico sí puede perder instrumentos en la batucada. Ver la sección 4.
 
 **Origen:** *propia*.
 
@@ -291,7 +291,7 @@ Tocando libre, el diálogo vuelve cada 32 compases. En Simple no hay.
 - Se sacó una llamada de partida en seisillos, porque no convenció.
 - Se quedaron los silencios con golpes de todos juntos: es lo que mejor funciona.
 
-**En Levada louca** sigue el orden de un desfile: Batucada 16, Refrão 16, Batucada 16, Silencio 2, Refrão 8. No hay estrofa, porque ahí descansarían las caixas y los tamborins. *Propio.*
+**En En vivo** sigue el orden de un desfile: Batucada 16, Refrão 16, Batucada 16, Silencio 2, Refrão 8. No hay estrofa, porque ahí descansarían las caixas y los tamborins. *Propio.*
 
 ### Combinaciones
 
@@ -313,7 +313,7 @@ Tocando libre, el diálogo vuelve cada 32 compases. En Simple no hay.
 | Modo | Estructura | Viradas | Silencios | Descansos |
 |---|---|---|---|---|
 | **Simple** | Un loop de 4 vueltas, siempre igual | No | No | No |
-| **Levada louca** | Estrofa, refrão, estrofa, refrão, instrumental, refrão, batucada, silencio, refrão; y vuelve | Cada 8 compases, con respuestas | En la parte Silencio | Según la parte |
+| **En vivo** | Estrofa, refrão, estrofa, refrão, instrumental, refrão, batucada, silencio, refrão; y vuelve | Cada 8 compases, con respuestas | En la parte Silencio | Según la parte |
 | **Avanzado** | Libre | El usuario elige | El usuario elige | El usuario elige |
 | **Música** | Las partes que arma el usuario | El usuario elige | En la parte Silencio | Según la parte |
 | **Canciones** | La partitura | El usuario elige | Si una parte es Silencio | Según la parte, pero la melodía y el violão no descansan |
@@ -338,7 +338,9 @@ Tocando libre, el diálogo vuelve cada 32 compases. En Simple no hay.
 - **Novenas:** reemplazan a la quinta del acorde, solo si son del tono y no quedan a un semitono de la melodía.
 - **Bajos que caminan:** en Canciones, si la melodía descansa en el último tiempo y el acorde va a cambiar, el violão llega con tres notas de la escala.
 
-Levada louca y Música son *propias*: resumen cómo se mueve una canción, no copian una en particular.
+En vivo y Música son *propias*: resumen cómo se mueve una canción, no copian una en particular.
+
+**Por qué se llama En vivo:** los instrumentos entran, salen y hacen viradas como en una banda que improvisa, y lo que suena no se repite igual. Hasta el 2026-12-23 se llamaba Levada louca.
 
 ## 6. Dudas abiertas
 

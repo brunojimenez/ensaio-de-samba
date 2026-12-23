@@ -7,7 +7,7 @@ Revisión del 2026-12-21. Este documento describe cómo funciona hoy el motor, q
 - La app funciona y suena bien. El problema no es la tecnología de audio: es la **organización del código**.
 - Todo vive en un `index.html` de 5,1 MB: 4,8 MB son muestras en base64 y 1.314 líneas son código.
 - El motor decide cada vuelta con **34 llamadas a `Math.random()` repartidas en 20 funciones**, sin semilla. Por eso no podemos repetir una vuelta ni probarla con exactitud.
-- Los modos (Banda, Canción, Entrenar) y los niveles (Simple, Levada louca, Avanzado) son **banderas** que se revisan en muchos lugares (`S.modo` aparece 25 veces). Cada modo nuevo toca muchas funciones.
+- Los modos (Banda, Canción, Entrenar) y los niveles (Simple, En vivo, Avanzado) son **banderas** que se revisan en muchos lugares (`S.modo` aparece 25 veces). Cada modo nuevo toca muchas funciones.
 - **Propuesta:** separar un **arreglador puro** (estado + semilla → plan de la vuelta) del **programador de audio** y de la **interfaz**, con cada modo como una estrategia. Pasar a módulos con Vite y TypeScript, y sacar las muestras a archivos. La migración se puede hacer por partes, sin dejar de tener la app funcionando.
 
 ## 2. Contexto (C4, nivel 1)
@@ -67,7 +67,7 @@ Lo que está bien:
 |---|---|---|---|
 | H1 | El azar no tiene semilla y está repartido | 34 `Math.random()` en 20 funciones (`turno`, `varia`, `relevo`, `brilla`, `luce`, `llamada`, `sortea`…) | No se puede repetir una vuelta. Las pruebas solo pueden medir promedios. |
 | H2 | Estado global compartido | `S.` aparece 266 veces; 19 `let` globales que cambian en cada vuelta | Un cambio en una función afecta a otras sin aviso. |
-| H3 | Modos como banderas | `S.modo` en 25 lugares; `enCan()`, `S.niv`, `S.modo===2` mezclados en el motor | Agregar Simple o Levada louca obligó a tocar 12 puntos del motor. |
+| H3 | Modos como banderas | `S.modo` en 25 lugares; `enCan()`, `S.niv`, `S.modo===2` mezclados en el motor | Agregar Simple o En vivo obligó a tocar 12 puntos del motor. |
 | H4 | El motor escribe en la interfaz | `turno` y `cuenta` arman textos (`tr(...)`) y el programador pinta la tira | El motor no se puede probar sin la interfaz. |
 | H5 | Pruebas que cortan el texto del archivo | `h.slice(h.indexOf('/* ---------- Audio'))` | Si alguien cambia un comentario, las pruebas se rompen. |
 | H6 | Muestras en base64 dentro del HTML | 4,8 MB de texto | Carga lenta en el celular; cada cambio de código mueve un archivo de 5 MB en git. |
@@ -97,7 +97,7 @@ flowchart LR
     ST[(Store<br/>estado + acciones)]
     AR[Arreglador<br/>planVuelta]
     ES1[Estrategia Simple]
-    ES2[Estrategia Levada louca]
+    ES2[Estrategia En vivo]
     ES3[Estrategia Avanzado]
     ES4[Estrategia Canción]
     ES5[Estrategia Entrenar]
@@ -180,7 +180,7 @@ sequenceDiagram
 
 **ADR-2. Azar con semilla.** Un RNG simple (por ejemplo mulberry32) con semilla por sesión y por vuelta. *Consecuencia:* se puede reproducir un ensayo, compartirlo por enlace y probarlo con exactitud.
 
-**ADR-3. Modos como estrategias.** Simple, Levada louca, Avanzado, Canción y Entrenar implementan la misma interfaz. *Consecuencia:* desaparecen los `if (S.modo…)` del motor.
+**ADR-3. Modos como estrategias.** Simple, En vivo, Avanzado, Canción y Entrenar implementan la misma interfaz. *Consecuencia:* desaparecen los `if (S.modo…)` del motor.
 
 **ADR-4. Vite + TypeScript, salida doble.** Sitio con archivos para Vercel y un solo HTML para claude.ai. *Consecuencia:* hay un paso de build; `npm run build` antes de cada push.
 
@@ -196,7 +196,7 @@ Cada paso deja la app funcionando y se puede subir por separado.
 | 2. **Vite sin cambiar la lógica.** Muestras como archivos. | Hecho: Vite 8, muestras en `muestras/*.wav`, salida doble (`dist/` y `dist-unico/`). |
 | 3. **Módulos.** Datos, teoría, motor, audio e interfaz en archivos propios; las pruebas importan módulos. | Hecho: 22 módulos; las 63 variables globales mutables quedaron explícitas en `src/estado.ts` (`$s`). |
 | 4. **Arreglador y contrato.** `planVuelta` puro; el programador consume el plan. | Hecho: `src/motor/arreglador.ts` es la única entrada del motor. La memoria entre vueltas vive en `src/motor/memoria.ts` con tipos (`PlanVuelta`, `Frase`, `Virada`, `Parte`…). El plan es una vista de solo lectura de esa memoria, para que un cambio en pantalla a media vuelta se oiga al tiro, como antes. El azar del motor pasa por `src/motor/azar.ts`: con `usarAzar(semilla(n))` un ensayo se repite exacto. |
-| 5. **Estrategias.** Simple, Levada louca, Avanzado, Canción y Entrenar, una por vez, comparando huellas. | Hecho: `src/motor/modos/`, un archivo por modo con el contrato `Modo` (`cancion`, `vuelta`, `plano`, `entrena`, `banda`). `modoDe(S)` reemplaza los `if (S.modo…)` del motor, del programador y de la pantalla. |
+| 5. **Estrategias.** Simple, En vivo, Avanzado, Canción y Entrenar, una por vez, comparando huellas. | Hecho: `src/motor/modos/`, un archivo por modo con el contrato `Modo` (`cancion`, `vuelta`, `plano`, `entrena`, `banda`). `modoDe(S)` reemplaza los `if (S.modo…)` del motor, del programador y de la pantalla. |
 | 6. **TypeScript de verdad.** Quitar `@ts-nocheck` módulo por módulo. | Hecho: todo `src/` se revisa en modo estricto, salvo `audio/lame.js` (librería externa). El estado compartido `$s` también tiene tipos. Al agregar solo tipos, el build salió idéntico byte a byte. Encontró un error de la migración: en Entrenar, elegir otro instrumento fallaba por una variable sin declarar. Las pruebas también tienen tipos. |
 | 7. **Interfaz en vistas.** | Hecho: la pantalla cambia el estado solo por `src/acciones.ts`, que corre en Node y tiene pruebas, y se vuelve a dibujar cuando la acción avisa (`alCambiar`). El audio ya no importa la pantalla: avisa al arrancar y al parar (`oyentes`, `ui/tocar.ts`) y deja en la cola eventos con nombre (`Paso`, `Cuenta`). Las vistas leen `$s` directo, a propósito: con un solo `draw()`, un store aparte no agrega nada. Quedan escribiendo `$s` en `ui/` el orden de la lista y los datos propios de la vista (columna, virada visible, acorde). |
 

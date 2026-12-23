@@ -1,4 +1,4 @@
-/* Qué modo corresponde a los ajustes. S.modo: 0 Banda, 1 Música, 2 Entrenar, 3 Canciones. En Banda, S.niv: 0 Simple, 1 Levada louca, 2 Avanzado. */
+/* Qué modo corresponde a los ajustes. S.modo: 0 Banda, 1 Música, 2 Entrenar, 3 Canciones. En Banda, S.niv: 0 Simple, 1 En vivo, 2 Avanzado. */
 import type { Ajustes } from '../../ajustes';
 import type { Modo } from './tipos';
 import { simple } from './simple';

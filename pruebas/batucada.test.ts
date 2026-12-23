@@ -15,7 +15,7 @@ test('la segunda responde a la primera, y la terceira parte siempre junto con la
   for (const [n, p] of X.D.surdo3.t) for (const medio of [0, 8]) expect(golpes(p).find(x => x >= medio), n).toBe(medio + 4);
 });
 
-for (const [nom, cambios] of [['Levada louca', { niv: 1 }], ['Avanzado', { niv: 2, vir: 2, es: 2, si: 1, dif: 3 }]] as const) test('diálogos en ' + nom, () => {
+for (const [nom, cambios] of [['En vivo', { niv: 1 }], ['Avanzado', { niv: 2, vir: 2, es: 2, si: 1, dif: 3 }]] as const) test('diálogos en ' + nom, () => {
   arma(cambios);
   let preguntas = 0, avisos = 0;
   for (let c = 0; c < 200; c++) {

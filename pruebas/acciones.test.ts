@@ -20,7 +20,7 @@ test('el tempo queda entre 50 y 160', () => {
   expect(avisos).toBe(3);
 });
 
-test('Simple y Levada louca fijan sus opciones; Avanzado las deja', () => {
+test('Simple y En vivo fijan sus opciones; Avanzado las deja', () => {
   A.ponNivel(0); expect($s.S).toMatchObject({ niv: 0, vir: 0, es: 0, si: 0, dif: 0, mt: 0, ac: 0 });
   A.ponNivel(1); expect($s.S).toMatchObject({ niv: 1, vir: 4, es: 2, si: 1, dif: 3 });
   A.ponNivel(2); expect($s.S).toMatchObject({ niv: 2, vir: 4, es: 2, si: 1, dif: 3 });

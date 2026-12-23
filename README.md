@@ -36,7 +36,7 @@ src/
   guardado.ts         presets, guardado en localStorage y migración de versiones viejas
   datos/              instrumentos y toques, acordes, ritmos
   motor/              qué suena en cada vuelta: arreglador (entrada), memoria (tipos del plan), azar (semilla),
-                      modos/ (Simple, Levada louca, Avanzado, Música, Entrenar, Canciones), armonía, banda, canción, entrenar, vuelta
+                      modos/ (Simple, En vivo, Avanzado, Música, Entrenar, Canciones), armonía, banda, canción, entrenar, vuelta
   audio/              sonido (Web Audio), programador de tiempos, muestras, conversión a MP3 (lamejs). No importa nada de ui/
   ui/                 dibujos, panel, vista (tira y filas), modos, controles (cada botón con su acción), tocar y grabar
   i18n/               textos (es → pt, en), traducción y cambio de idioma

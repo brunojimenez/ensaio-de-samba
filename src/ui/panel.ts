@@ -49,7 +49,7 @@ export const baja = (f: Element) => f.nextElementSibling && f.before(f.nextEleme
 
 /* Explicación de cada opción: al pasar el mouse por el botón, o todas juntas en el botón ? */
 export const AY: Record<string, [string, string[]]> = {
-  niv: ['Cómo suena', /* en el orden de los botones: Levada louca, Simple, Avanzado */ ['Suena como una canción que no termina: estrofa, refrão, instrumental, batucada y silencio, con muchas viradas.', 'Un loop parejo de 4 acordes, uno por número: siempre el mismo toque, sin viradas, frases, adornos ni silencios.', 'Tú ajustas cada opción.']],
+  niv: ['Cómo suena', /* en el orden de los botones: En vivo, Simple, Avanzado */ ['Como una banda que improvisa: cada instrumento entra, sale y hace viradas, por estrofa, refrão, instrumental, batucada y silencio. Lo que oyes ahora no se repite igual.', 'Un loop parejo de 4 acordes, uno por número: siempre el mismo toque, sin viradas, frases, adornos ni silencios.', 'Tú ajustas cada opción.']],
   vir: ['Viradas', ['Nadie hace viradas.', 'De vez en cuando alguien hace una virada.', 'Cada 8 compases alguien hace una virada, y a veces otro responde.', 'Casi siempre hay alguien haciendo una virada.', 'Tú eliges quién hace la virada en cada uno de los cuatro tiempos, que se repiten en orden.']],
   es: ['Entradas y salidas', ['Todos tocan siempre.', 'El surdo y el tantan no salen nunca; los demás descansan por turnos.', 'Cualquiera puede descansar, también el surdo y el tantan.']],
   si: ['Silencios', ['La banda no para.', 'A veces la banda corta y alguien llama la vuelta: casi siempre el repique, a veces el pandeiro, el tantan o el tamborim.', 'A veces todos callan casi dos compases y una llamada corta avisa la vuelta.']],
