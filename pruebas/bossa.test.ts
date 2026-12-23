@@ -36,6 +36,7 @@ test('en Canciones el segundo cavaquinho calla y deja la armonía al violão', (
 test('el aro marca la clave y el triángulo adorna a veces, sin sonar seguido', () => {
   $s.S = X.ajusta(X.preset(X.PRE[N])); A.ponNivel(1);
   usarAzar(semilla(9)); X.reset();
+  X.$m.pausa = { pratos: 0, carrilhao: 2, triangulo: 1 }; /* como al partir la música: X.reset no lo borra */
   let n = 0, seguidas = 0, antes = false;
   for (let k = 0; k < 96; k++) {
     const suena = !!X.run().F.triangulo;
