@@ -395,3 +395,4 @@ En **Ritmo**, cada ritmo de fábrica ofrece títulos conocidos para cantar mient
 - **Créditos:** cada autor se confirma con una búsqueda antes de agregarlo. Qué ritmo le toca a cada canción es *propio*.
 - **«Madalena do Jucu»:** se acredita al congo de Espírito Santo, porque su autoría se discute (ver `CANCIONES_PENDIENTES.md`).
 - **Guardada para un ijexá:** «É d'Oxum», de Gerônimo y Vevé Calazans.
+- **Créditos con fuentes que no coinciden:** «O amanhã» (algunas suman a Maria Augusta o a Didi), «Disritmia» (un blog suma a Zé Katimba), «Wave» (un sitio suma a Vinicius) y «Coisinha do pai» (Luiz Carlos o Luiz Carlos da Vila).

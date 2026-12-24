@@ -12,7 +12,7 @@ test('cada ritmo de fábrica tiene títulos, con crédito y con su aclaración t
   expect(Object.keys(ENCIMA)).toEqual(X.PRE.map(p => p[0]));
   const titulos = Object.values(ENCIMA).flat().map(c => c.t);
   expect(new Set(titulos).size).toBe(titulos.length);
-  for (const l of Object.values(ENCIMA)) expect(l).toHaveLength(6);
+  for (const l of Object.values(ENCIMA)) expect(l).toHaveLength(10);
   for (const c of Object.values(ENCIMA).flat()) {
     expect(c.t && c.de).toBeTruthy();
     if (c.nota) expect(X.DIC[c.nota]).toHaveLength(2);
