@@ -123,3 +123,12 @@ test('el reco-reco guardado baja a 39, salvo que el usuario lo haya movido', () 
   };
   expect([con(52), con(60)]).toEqual([39, 60]);
 });
+
+test('quien tenía un título de «Para cantar encima» recupera los instrumentos que ese título apagó', () => {
+  const s = X.preset(X.PRE[0]) as any;
+  s.i.cavaquinho.on = false;
+  s.encima = { t: 'Un título', on: ['cavaquinho', 'no-existe'] };
+  const l = X.ajusta(s) as any;
+  expect(l.i.cavaquinho.on).toBe(true);
+  expect(l.encima).toBeUndefined();
+});

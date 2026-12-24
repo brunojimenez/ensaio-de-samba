@@ -91,7 +91,6 @@ export const eligeTema = (id: string): void => cambia(() => {
 });
 
 export const ponModo = (x: number): void => cambia(() => {
-  if (x !== $s.S.modo) dejaDeCantar();
   $s.solo = null;
   $s.frases = {};
   if ($s.S.guar) saleSimple();
@@ -159,29 +158,7 @@ function arma(x: number): void {
   $s.solo = null;
   todosVuelven();
 }
-export const ponCombo = (x: number): void => cambia(() => { delete $s.S.encima; arma(x); });
-
-/* ---------- Para cantar encima ---------- */
-/** Vuelven los instrumentos que sonaban antes de elegir una canción */
-function dejaDeCantar(): void {
-  const e = $s.S.encima;
-  if (!e) return;
-  delete $s.S.encima;
-  suenan(id => e.on.includes(id));
-  todosVuelven();
-}
-
-/** Deja la banda solo con percusión: los acordes de la app chocarían con la melodía que canta el usuario. El mismo título otra vez, y vuelve todo */
-export const cantaEncima = (t: string): void => cambia(() => {
-  const e = $s.S.encima;
-  if (e?.t === t) { dejaDeCantar(); return; }
-  if (e) { e.t = t; return; }
-  const on = I.map(d => d.id).filter(id => $s.S.i[id].on);
-  $s.S.encima = { t, on };
-  suenan(id => on.includes(id) && !D[id].ac);
-  $s.solo = null;
-  todosVuelven();
-});
+export const ponCombo = (x: number): void => cambia(() => arma(x));
 
 /** Afinación, swing, volumen, graves y agudos como vienen con el ritmo elegido. La mezcla y el dispositivo no cambian */
 export const ajustesDeFabrica = (): void => cambia(() => {
@@ -247,14 +224,12 @@ export function entrenaCon(id: string): void {
 /* ---------- Presets ---------- */
 /** x: primero los de fábrica, después los propios. Modo, cuenta, tono y Entrenar no cambian con el preset */
 export const eligePreset = (x: number): void => cambia(() => {
-  dejaDeCantar();
   const { mt, modo, nm, guar, cu, ent, tema, libre, mez, dis, bpm, vir, es, si, dif, t4, tl, ac, tono, gr, ag, ord, sel } = $s.S,
     fabrica = x < PRE.length,
     combo = comboActual();
   $s.S = fabrica ? preset(PRE[x], $s.S) : clone($s.mine[x - PRE.length]);
   Object.assign($s.S, { mt, modo, nm, cu, ent, tema, libre, mez, dis });
   delete $s.S.guar;
-  delete $s.S.encima;
   if ($s.bpm0 !== null) $s.bpm0 = $s.S.bpm;
   if (fabrica) Object.assign($s.S, { vir, es, si, dif, t4, tl, ac, tono, gr, ag });
   /* un ritmo propio trae sus viradas y acordes: Simple los guarda y pone los suyos */
@@ -277,7 +252,6 @@ export const esDeFabrica = (n: string): boolean => PRE.some(p => p[0] === n);
 /** Devuelve false si el navegador no deja guardar */
 export function guardaPreset(n: string): boolean {
   $s.S.name = n;
-  delete $s.S.encima;
   $s.mine = [...$s.mine.filter(m => m.name !== n), clone(ajustesPropios())];
   const ok = store('roda1p', $s.mine);
   aviso();

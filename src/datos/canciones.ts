@@ -124,7 +124,7 @@ export const CANCIONES: Record<string, Cancionero> = {
     bpm: 84,
     tono: -2,
     menor: false, maxixe: true,
-    partes: [[0, 'intro'], [1, 'estrofa1'], [1, 'estrofa2'], [2, 'refrao'], [2, 'refrao'], [3, 'vuelta']],
+    partes: [[0, 'intro'], [2, 'coro1'], [2, 'coro2'], [1, 'estrofa'], [2, 'coro2'], [1, 'estrofa'], [3, 'vuelta']],
     /* los tresillos quedan en semicorcheas: la grilla no tiene tresillos */
     secciones: {
       intro: [
@@ -133,19 +133,19 @@ export const CANCIONES: Record<string, Cancionero> = {
         'G7 | F5:8', 'G7 | r:4 B4:2 r:2', 'C | E5:8', 'C | r:4 A4:4',
         'G7 | D4:4 E4:2 F4:2', 'G7 | G4:2 r:2 D4:2 E4:2', 'G7 | C4 G4:2 F#4 F4 E4:2 D4', 'C | C4:2 r:2 G4:4',
       ],
-      estrofa1: [
+      coro1: [
         'C | C5:4 r:2 B4:2', 'C | A4 B4 G4:2 E4:2 C4:2', 'C | B4:6 A4:2', 'C | G4 G4 E4:2 C4:2 G3:2',
         'C | G4:6 C5:2', 'D7 | F#4:4 F#4:2 C5:2', 'G7 | F4 B3 C4 C#4 D4 Db4:2 C4', 'G7 | B3:2 r:6',
         'G7 | F4:2 F4:2 F4 G4:3', 'G7 | C5:3 B4 A4 B4:3', 'G7 | A4:8', 'G7 | F4:8',
         'G7 | F4:2 F4:2 F4 G4:3', 'G7 | C5:3 B4 A4 B4:3', 'C | A4:8', 'C | E4:2 r:2 G4:4',
       ],
-      estrofa2: [
+      coro2: [
         'C | C5:4 r:2 B4:2', 'C | A4 B4 G4:2 E4:2 C4:2', 'C | B4:6 A4:2', 'C | G4 G4 E4:2 C4:2 G3:2',
         'C | G4:6 C5:2', 'D7 | F#4:4 F#4:2 C5:2', 'G7 | F4 B3 C4 C#4 D4 Db4:2 C4', 'G7 | B3:2 r:6',
         'G7 | F4:2 F4:2 F4 G4:3', 'G7 | C5:3 B4 A4 B4:3', 'G7 | A4:8', 'G7 | F4:8',
         'G7 | F4:2 F4:2 F4 G4:3', 'G7 | C5:3 B4 A4 B4:3', 'C | A4:8', 'C | E4:6 r:2',
       ],
-      refrao: [
+      estrofa: [
         'C | E5 E5:2 E5:2 E5:2 D5', 'A7 | C#5:3 A4 A4 A4:3', 'D7 | A4:8', 'D7 | D5:8',
         'G7 | D5 D5:2 D5:2 D5:2 C5', 'G7 | G4:4 G4 G4:3', 'C | G4:8', 'C | C5:8',
         'Dm | A4:2 A4:2 F4 A4:3', 'F | D5:3 C5 A4 F#4:3', 'C | G4:2 r:2 E4:2 G4:2', 'C | D5 C5:2 G4:2 E4:3',
@@ -569,7 +569,7 @@ export const partesDe = (id: string): [number, number][] =>
 
 export type Orden = 'nombre' | 'autor' | 'anio';
 
-export const llano = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const llano = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 /** Canciones que tienen todas las palabras buscadas (nombre, autor o año; sin importar tildes), en orden */
 export function buscaCanciones(texto: string, orden: Orden): string[] {

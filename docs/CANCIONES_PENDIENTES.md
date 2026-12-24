@@ -62,7 +62,7 @@ No se revisaron el sitio de Casa do Choro ni las colecciones de ciranda y samba 
 ## Ideas de la app que dependen de esto
 
 1. **«Escúchalo en una canción»:** un botón en cada ritmo que abre su canción con ese ritmo puesto. Primera propuesta: Roda de samba, «Com que roupa?»; Samba lento, «Luar do sertão»; Pagode, «Jura» o «Fui no Itororó»; Partido alto, «Sambalelê»; Baiano, «Mulher rendeira»; Samba-enredo, «Corta-jaca»; Bossa nova, «Ay, ay, ay»; Batucada, «Ó abre alas».
-2. **«Para cantar encima»:** dos o tres títulos famosos por ritmo, solo el nombre, sin melodía ni letra. Sirve para las protegidas, como «Madalena do Jucu», con crédito al congo de Espírito Santo.
+2. **«Para cantar encima»:** dos o tres títulos famosos por ritmo, solo el nombre, sin melodía ni letra. Sirve para las protegidas, como «Madalena do Jucu», con crédito al congo de Espírito Santo. **En espera:** se hizo con 80 títulos y se sacó, porque sin melodía ni letra no se reconoce la canción ni se sabe cuándo entrar. Todo quedó en la rama `titulos-en-espera`.
 3. **La bateria en Canciones:** hoy, con la Batucada elegida, acompaña la banda de Roda de samba. Para «Ó abre alas» la bateria tendría que acompañar al cavaquinho.
 
 ## Cosas prácticas

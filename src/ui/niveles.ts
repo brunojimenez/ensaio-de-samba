@@ -1,11 +1,10 @@
 /* El menú de arriba, el selector de ritmo con sus rayos y el color de fondo.
    Ritmo e Instrumentos muestran la misma banda que Estudio, con menos controles. */
-import { cantaEncima, eligePreset, ponModo } from '../acciones';
+import { eligePreset, ponModo } from '../acciones';
 import type { Ajustes } from '../ajustes';
 import { apariencia, ponApariencia } from '../apariencia';
 import type { Color } from '../apariencia';
 import { toggle } from '../audio/programador';
-import { ENCIMA, enlacesDe } from '../datos/encima';
 import { D } from '../datos/instrumentos';
 import { PRE, SENA } from '../datos/ritmos';
 import { $s } from '../estado';
@@ -55,41 +54,6 @@ function abreLista(v: boolean): void {
   $('nomR').setAttribute('aria-expanded', String(v));
 }
 
-/* «Para cantar encima»: títulos conocidos que calzan con el ritmo */
-function abreEncima(v: boolean): void {
-  const l = $('encL'), b = $('encB');
-  if (v) l.style.top = b.offsetTop + b.offsetHeight + 6 + 'px';
-  l.hidden = !v;
-  b.setAttribute('aria-expanded', String(v));
-}
-
-function dibujaEncima(): void {
-  const l = ENCIMA[$s.S.name] ?? [], t = $s.S.encima?.t, p = document.createElement('p');
-  $('encB').hidden = !l.length;
-  $('encB').classList.toggle('va', !!t);
-  $('encT').textContent = t ?? tr('Para cantar encima');
-  const c = l.find(x => x.t === t);
-  $('encG').hidden = !c;
-  if (c) {
-    const { oir, letra } = enlacesDe(c);
-    $<HTMLAnchorElement>('encO').href = oir;
-    $<HTMLAnchorElement>('encV').href = letra;
-  }
-  p.textContent = tr('Tú cantas y la banda te acompaña solo con percusión. Toca el mismo título otra vez y vuelven los demás.');
-  $('encL').replaceChildren(p, ...l.map(c => {
-    const b = document.createElement('button'), n = document.createElement('span'), de = document.createElement('small');
-    n.textContent = c.t;
-    de.textContent = c.de + (c.nota ? '. ' + tr(c.nota) : '');
-    b.append(n, de);
-    b.setAttribute('aria-pressed', String(c.t === t));
-    b.onclick = () => {
-      abreEncima(false);
-      cantaTitulo($s.S.name, c.t);
-    };
-    return b;
-  }));
-}
-
 function abrePaleta(v: boolean): void {
   $('paleta').hidden = !v;
   $('colB').setAttribute('aria-expanded', String(v));
@@ -104,11 +68,10 @@ export function dibujaNiveles(): void {
   $('ani').style.setProperty('--compas', (240 / $s.S.bpm).toFixed(2) + 's');
   hijos('lugares').forEach((b, x) => b.setAttribute('aria-pressed', String(LUGARES[x].nivel === nivel && LUGARES[x].modo === modo)));
   const y = elegido(), n = cuantos();
-  const g = gesto(y), q = [y, nombre(y), $s.LG, $s.S.encima?.t, g.join('.'), ...$s.mine.map(m => m.name + m.bpm + gestoDeBanda(m.i).join('.'))].join('|');
+  const g = gesto(y), q = [y, nombre(y), $s.LG, g.join('.'), ...$s.mine.map(m => m.name + m.bpm + gestoDeBanda(m.i).join('.'))].join('|');
   if (q === firma) return;
   firma = q;
   $('nomT').textContent = nombre(y);
-  dibujaEncima();
   $('veA').textContent = nombre(vecino(-1));
   $('veS').textContent = nombre(vecino(1));
   $('hue').innerHTML = cuadros(g);
@@ -138,7 +101,6 @@ function ponLugar(x: number): void {
   const { nivel, modo } = LUGARES[x];
   ponApariencia({ nivel });
   abreLista(false);
-  abreEncima(false);
   if (modo !== $s.S.modo) {
     if ($s.playing) toggle();
     ponModo(modo);
@@ -149,22 +111,9 @@ function ponLugar(x: number): void {
   scrollTo(0, 0);
 }
 
-/** Para lo que suena y deja el título listo en Ritmo. No parte sola: antes conviene oír el original. El título que ya estaba se suelta */
-export function cantaTitulo(ritmo: string, t: string): void {
-  if ($s.playing) toggle();
-  const suelta = apariencia.nivel === 1 && $s.S.encima?.t === t;
-  ponLugar(0);
-  if ($s.S.name !== ritmo) eligePreset(PRE.findIndex(p => p[0] === ritmo));
-  if (suelta || $s.S.encima?.t !== t) cantaEncima(t);
-  $('encB').focus();
-}
-
 export function montar_Niveles(): void {
   alPintar.paso.push(paso);
   hijos('lugares').forEach((b, x) => b.onclick = () => ponLugar(x));
-  $('encB').onclick = () => abreEncima($('encL').hidden);
-  /* el original y la banda a la vez no se entienden */
-  $('encO').onclick = () => { if ($s.playing) toggle(); };
   $('nomR').onclick = () => abreLista($('presets').hidden);
   $('flA').onclick = $('veA').onclick = () => eligePreset(vecino(-1));
   $('flS').onclick = $('veS').onclick = () => eligePreset(vecino(1));
@@ -186,13 +135,11 @@ export function montar_Niveles(): void {
   addEventListener('pointerdown', e => {
     const t = e.target as HTMLElement;
     if (!t.closest('#presets,#nomR')) abreLista(false);
-    if (!t.closest('#encL,#encB')) abreEncima(false);
     if (!t.closest('#color')) abrePaleta(false);
   });
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (!$('presets').hidden) { abreLista(false); $('nomR').focus(); }
-    if (!$('encL').hidden) { abreEncima(false); $('encB').focus(); }
     if (!$('paleta').hidden) { abrePaleta(false); $('colB').focus(); }
   });
 }

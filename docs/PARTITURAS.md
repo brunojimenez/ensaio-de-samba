@@ -46,7 +46,8 @@ Salen de Mário de Andrade (1893–1945), *Ensaio sobre a Música Brasileira*, S
 
 En todas las de Musica Brasilis, los acordes cifrados y el tempo son nuestros: las partituras traen el acompañamiento de piano, no el cifrado. Se redujeron a un acorde por compás.
 Los acordes disminuidos quedaron como el de séptima más cercano, y los tresillos, en semicorcheas.
-La división en estrofa y refrão de «Amar a uma só mulher», «Cansei» y «Com que roupa?» también es nuestra.
+En «Amar a uma só mulher», el orden de refrão y estrofas sigue la letra de Sinhô; el refrão entre las dos estrofas no está en la partitura.
+La división en estrofa y refrão de «Cansei» y «Com que roupa?» también es nuestra.
 
 Qué se copió de «Jura»: la melodía del canto y, en la introducción, la mano derecha del piano, en Mi♭ y 2/4.
 Qué es nuestro:
