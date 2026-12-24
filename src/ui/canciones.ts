@@ -3,12 +3,14 @@ import { alternaRepite, eligeTema } from '../acciones';
 import { toggle } from '../audio/programador';
 import { CANCIONES, TRADICIONAL, buscaCanciones, partesDe } from '../datos/canciones';
 import type { Orden } from '../datos/canciones';
+import { ENCIMA, buscaEncima } from '../datos/encima';
 import { PD, PN } from '../datos/ritmos';
 import { $s } from '../estado';
 import { tr } from '../i18n/traducir';
 import { modoDe } from '../motor/modos';
 import { $, DE } from '../util';
 import type { Control } from '../util';
+import { cantaTitulo } from './niveles';
 import { nombreTono } from './vista';
 
 const dura = (id: string, bpm: number) => DE(partesDe(id).reduce((a, x) => a + x[1] / 2, 0) * 240 / bpm);
@@ -22,10 +24,27 @@ function dibujaLista(): void {
   $('teN').hidden = ids.length > 0;
 }
 
+/* los títulos conocidos: sin melodía, para que cante el usuario */
+function dibujaParaCantar(): void {
+  const r = $<Control>('tcR'), puesto = String(r.value);
+  r.innerHTML = `<option value="">${tr('Todos los ritmos')}</option>` + Object.keys(ENCIMA).map(n => `<option value="${n}">${tr(n)}</option>`).join('');
+  r.value = puesto;
+  const l = buscaEncima($<HTMLInputElement>('tcB').value, puesto);
+  $('tcL').innerHTML = l.map(c => `<li><button data-t="${c.t}" data-r="${c.ritmo}"><b>${c.t}</b><span>${c.de}${c.nota ? '. ' + tr(c.nota) : ''}</span><span>${tr(c.ritmo)}</span></button></li>`).join('');
+  $('tcN').hidden = l.length > 0;
+}
+
+function abreLista(cantar: boolean): void {
+  $('teA').hidden = cantar;
+  $('teC').hidden = !cantar;
+  [...$('teM').children].forEach((b, x) => b.setAttribute('aria-pressed', String(!!x === cantar)));
+}
+
 export function dibujaCanciones(): void {
   if (modoDe($s.S).id !== 'temas') return;
   const id = $s.S.tema, c = CANCIONES[id];
   dibujaLista();
+  if ($('tcL').dataset.lg !== $s.LG) { $('tcL').dataset.lg = $s.LG; dibujaParaCantar(); }
   $('teI').innerHTML = `${c.autor === TRADICIONAL ? tr('Música tradicional, sin autor conocido. Se publicó en {0}. La melodía la toca el cavaquinho.', c.anio) : tr('Música de {0}, {1}. La melodía la toca el cavaquinho.', c.autor, c.anio)} ${tr('Partitura:')} <a href="${c.url}">${c.fuente}</a>`;
   $('teR').setAttribute('aria-pressed', $s.S.can.rep as unknown as string);
   $('teD').textContent = tr('Dura {0}', dura(id, $s.S.bpm));
@@ -38,6 +57,12 @@ export function dibujaCanciones(): void {
 export function montar_Canciones(): void {
   $('teB').oninput = $('teO').onchange = dibujaLista;
   $('teR').onclick = alternaRepite;
+  ([...$('teM').children] as HTMLElement[]).forEach((b, x) => b.onclick = () => abreLista(!!x));
+  $('tcB').oninput = $('tcR').onchange = dibujaParaCantar;
+  $('tcL').onclick = e => {
+    const { t, r } = (e.target as HTMLElement).closest('button')?.dataset ?? {};
+    if (t && r) cantaTitulo(r, t);
+  };
   $('teL').onclick = e => {
     const id = (e.target as HTMLElement).closest('button')?.dataset.t;
     if (!id) return;

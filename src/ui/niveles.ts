@@ -144,6 +144,16 @@ function ponLugar(x: number): void {
   scrollTo(0, 0);
 }
 
+/** Desde Canciones: va a Ritmo, pone el ritmo del título y parte la percusión */
+export function cantaTitulo(ritmo: string, t: string): void {
+  if ($s.playing) toggle();
+  ponLugar(0);
+  if ($s.S.name !== ritmo) eligePreset(PRE.findIndex(p => p[0] === ritmo));
+  if ($s.S.encima?.t !== t) cantaEncima(t);
+  toggle();
+  $('encB').focus();
+}
+
 export function montar_Niveles(): void {
   alPintar.paso.push(paso);
   hijos('lugares').forEach((b, x) => b.onclick = () => ponLugar(x));

@@ -389,6 +389,7 @@ Para quien cambia el código:
 
 En **Ritmo**, cada ritmo de fábrica ofrece títulos conocidos para cantar mientras toca la banda. La lista está en `src/datos/encima.ts`.
 
+- **Dónde está:** en Ritmo, bajo el nombre del ritmo, y en Canciones, pestaña «Para cantar encima», con todos los títulos, buscador y selector de ritmo.
 - **Qué se muestra:** solo título y crédito. Nada de letra, melodía, acordes, carátulas ni grabaciones, porque casi todas están protegidas.
 - **Qué suena:** el ritmo elegido, solo con percusión. Los acordes de la app chocarían con la melodía. El tempo queda como estaba.
 - **Cómo se sale:** el mismo título otra vez, otro ritmo u otro modo. Vuelven los instrumentos que había.

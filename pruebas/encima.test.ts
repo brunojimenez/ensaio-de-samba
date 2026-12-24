@@ -2,7 +2,7 @@
 import { beforeEach, expect, test } from 'vitest';
 import { X } from './motor';
 import * as A from '../src/acciones';
-import { ENCIMA } from '../src/datos/encima';
+import { ENCIMA, buscaEncima } from '../src/datos/encima';
 import { $s } from '../src/estado';
 
 const on = () => X.I.map(d => d.id).filter(id => $s.S.i[id].on);
@@ -46,4 +46,12 @@ test('lo elegido se recuerda al recargar; un título que ya no existe se olvida'
   expect(X.ajusta(s).encima?.t).toBe('Madalena do Jucu');
   s.encima.t = 'Otra';
   expect(X.ajusta(s).encima).toBeUndefined();
+});
+
+test('en Canciones se buscan todos los títulos por nombre, autor o ritmo, sin tildes', () => {
+  expect(buscaEncima('')).toHaveLength(80);
+  expect(buscaEncima('bossa nova')).toHaveLength(10);
+  expect(buscaEncima('coracao monarco')).toMatchObject([{ t: 'Coração em desalinho', ritmo: 'Pagode' }]);
+  expect(buscaEncima('', 'Batucada')).toHaveLength(10);
+  expect(buscaEncima('xyz')).toEqual([]);
 });

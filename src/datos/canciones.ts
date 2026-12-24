@@ -569,7 +569,7 @@ export const partesDe = (id: string): [number, number][] =>
 
 export type Orden = 'nombre' | 'autor' | 'anio';
 
-const llano = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+export const llano = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 /** Canciones que tienen todas las palabras buscadas (nombre, autor o año; sin importar tildes), en orden */
 export function buscaCanciones(texto: string, orden: Orden): string[] {

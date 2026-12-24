@@ -1,5 +1,7 @@
 /* «Para cantar encima»: canciones conocidas que calzan con cada ritmo. Solo título y crédito: nada de melodía, letra, acordes ni grabaciones,
    porque casi todas están protegidas. Qué ritmo le toca a cada una es criterio propio. Autores confirmados en diciembre de 2026: docs/MUSICA.md */
+import { llano } from './canciones';
+
 export interface ParaCantar { t: string; de: string; /** aclaración, se traduce */ nota?: string }
 
 export const ENCIMA: Record<string, ParaCantar[]> = {
@@ -100,3 +102,13 @@ export const ENCIMA: Record<string, ParaCantar[]> = {
     { t: 'Samba de verão', de: 'Marcos Valle, Paulo Sérgio Valle' },
   ],
 };
+
+/** Todos los títulos por nombre, con su ritmo. Busca sin tildes en el título, el autor, la aclaración y el ritmo */
+export function buscaEncima(texto: string, soloRitmo = ''): (ParaCantar & { ritmo: string })[] {
+  const palabras = llano(texto).split(/\s+/).filter(Boolean);
+  return Object.entries(ENCIMA)
+    .flatMap(([ritmo, l]) => l.map(c => ({ ...c, ritmo })))
+    .filter(c => !soloRitmo || c.ritmo === soloRitmo)
+    .filter(c => { const t = llano(`${c.t} ${c.de} ${c.nota ?? ''} ${c.ritmo}`); return palabras.every(p => t.includes(p)); })
+    .sort((a, b) => a.t.localeCompare(b.t, 'pt'));
+}
