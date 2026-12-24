@@ -2,7 +2,7 @@
 import { beforeEach, expect, test } from 'vitest';
 import { X } from './motor';
 import * as A from '../src/acciones';
-import { ENCIMA, buscaEncima } from '../src/datos/encima';
+import { ENCIMA, buscaEncima, enlacesDe } from '../src/datos/encima';
 import { $s } from '../src/estado';
 
 const on = () => X.I.map(d => d.id).filter(id => $s.S.i[id].on);
@@ -46,6 +46,12 @@ test('lo elegido se recuerda al recargar; un título que ya no existe se olvida'
   expect(X.ajusta(s).encima?.t).toBe('Madalena do Jucu');
   s.encima.t = 'Otra';
   expect(X.ajusta(s).encima).toBeUndefined();
+});
+
+test('cada título lleva a buscar el original y la letra, con los signos bien escritos', () => {
+  const { oir, letra } = enlacesDe(ENCIMA.Baiano.find(c => c.t.startsWith('O que é'))!);
+  expect(new URL(oir).searchParams.get('search_query')).toBe('O que é que a baiana tem? Dorival Caymmi samba');
+  expect(new URL(letra).searchParams.get('q')).toBe('O que é que a baiana tem? Dorival Caymmi');
 });
 
 test('en Canciones se buscan todos los títulos por nombre, autor o ritmo, sin tildes', () => {

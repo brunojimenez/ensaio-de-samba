@@ -103,6 +103,12 @@ export const ENCIMA: Record<string, ParaCantar[]> = {
   ],
 };
 
+/** Búsquedas fuera de la app: ahí están la melodía y la letra, que aquí no se copian */
+export function enlacesDe({ t, de }: ParaCantar): { oir: string; letra: string } {
+  const q = (s: string) => encodeURIComponent(s), autor = de.split(', ')[0];
+  return { oir: 'https://www.youtube.com/results?search_query=' + q(`${t} ${autor} samba`), letra: `https://www.letras.mus.br/?q=${q(`${t} ${autor}`)}&type=songs` };
+}
+
 /** Todos los títulos por nombre, con su ritmo. Busca sin tildes en el título, el autor, la aclaración y el ritmo */
 export function buscaEncima(texto: string, soloRitmo = ''): (ParaCantar & { ritmo: string })[] {
   const palabras = llano(texto).split(/\s+/).filter(Boolean);

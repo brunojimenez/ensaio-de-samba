@@ -5,7 +5,7 @@ import type { Ajustes } from '../ajustes';
 import { apariencia, ponApariencia } from '../apariencia';
 import type { Color } from '../apariencia';
 import { toggle } from '../audio/programador';
-import { ENCIMA } from '../datos/encima';
+import { ENCIMA, enlacesDe } from '../datos/encima';
 import { D } from '../datos/instrumentos';
 import { PRE, SENA } from '../datos/ritmos';
 import { $s } from '../estado';
@@ -68,6 +68,13 @@ function dibujaEncima(): void {
   $('encB').hidden = !l.length;
   $('encB').classList.toggle('va', !!t);
   $('encT').textContent = t ?? tr('Para cantar encima');
+  const c = l.find(x => x.t === t);
+  $('encG').hidden = !c;
+  if (c) {
+    const { oir, letra } = enlacesDe(c);
+    $<HTMLAnchorElement>('encO').href = oir;
+    $<HTMLAnchorElement>('encV').href = letra;
+  }
   p.textContent = tr('Tú cantas y la banda te acompaña solo con percusión. Toca el mismo título otra vez y vuelven los demás.');
   $('encL').replaceChildren(p, ...l.map(c => {
     const b = document.createElement('button'), n = document.createElement('span'), de = document.createElement('small');
@@ -76,10 +83,8 @@ function dibujaEncima(): void {
     b.append(n, de);
     b.setAttribute('aria-pressed', String(c.t === t));
     b.onclick = () => {
-      cantaEncima(c.t);
       abreEncima(false);
-      if ($s.S.encima && !$s.playing) toggle();
-      $('encB').focus();
+      cantaTitulo($s.S.name, c.t);
     };
     return b;
   }));
@@ -144,13 +149,13 @@ function ponLugar(x: number): void {
   scrollTo(0, 0);
 }
 
-/** Desde Canciones: va a Ritmo, pone el ritmo del título y parte la percusión */
+/** Para lo que suena y deja el título listo en Ritmo. No parte sola: antes conviene oír el original. El título que ya estaba se suelta */
 export function cantaTitulo(ritmo: string, t: string): void {
   if ($s.playing) toggle();
+  const suelta = apariencia.nivel === 1 && $s.S.encima?.t === t;
   ponLugar(0);
   if ($s.S.name !== ritmo) eligePreset(PRE.findIndex(p => p[0] === ritmo));
-  if ($s.S.encima?.t !== t) cantaEncima(t);
-  toggle();
+  if (suelta || $s.S.encima?.t !== t) cantaEncima(t);
   $('encB').focus();
 }
 
@@ -158,6 +163,8 @@ export function montar_Niveles(): void {
   alPintar.paso.push(paso);
   hijos('lugares').forEach((b, x) => b.onclick = () => ponLugar(x));
   $('encB').onclick = () => abreEncima($('encL').hidden);
+  /* el original y la banda a la vez no se entienden */
+  $('encO').onclick = () => { if ($s.playing) toggle(); };
   $('nomR').onclick = () => abreLista($('presets').hidden);
   $('flA').onclick = $('veA').onclick = () => eligePreset(vecino(-1));
   $('flS').onclick = $('veS').onclick = () => eligePreset(vecino(1));

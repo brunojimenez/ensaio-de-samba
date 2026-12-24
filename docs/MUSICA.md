@@ -391,7 +391,8 @@ En **Ritmo**, cada ritmo de fábrica ofrece títulos conocidos para cantar mient
 
 - **Dónde está:** en Ritmo, bajo el nombre del ritmo, y en Canciones, pestaña «Para cantar encima», con todos los títulos, buscador y selector de ritmo.
 - **Qué se muestra:** solo título y crédito. Nada de letra, melodía, acordes, carátulas ni grabaciones, porque casi todas están protegidas.
-- **Qué suena:** el ritmo elegido, solo con percusión. Los acordes de la app chocarían con la melodía. El tempo queda como estaba.
+- **Qué suena:** el ritmo elegido, solo con percusión. Los acordes de la app chocarían con la melodía. El tempo queda como estaba. Al elegir un título, lo que sonaba para y la banda espera a Tocar.
+- **Guía:** dos enlaces de búsqueda, al original en YouTube y a la letra en letras.mus.br. La app no copia ninguno de los dos.
 - **Cómo se sale:** el mismo título otra vez, otro ritmo u otro modo. Vuelven los instrumentos que había.
 - **Créditos:** cada autor se confirma con una búsqueda antes de agregarlo. Qué ritmo le toca a cada canción es *propio*.
 - **«Madalena do Jucu»:** se acredita al congo de Espírito Santo, porque su autoría se discute (ver `CANCIONES_PENDIENTES.md`).
